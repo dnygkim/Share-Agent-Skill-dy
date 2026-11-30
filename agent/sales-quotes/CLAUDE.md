@@ -69,7 +69,7 @@
 4. **CSS는 직접 작성 금지** → `<style>`에 마커만 두고 `python scripts/inline_css.py <draft.html>`로 주입. **스타일 기준 = 로컬 설치 정본 `~/.claude/house-style/house-style.css`(마커 `/*__HOUSE_STYLE_DOC__*/` · 문서형 골격)** — `template/house-style.css`는 build_report.py 레거시 구조용 구세대 사본(2026-11-27). 도식(개념도·AWS 인프라)은 기본 포함. 가이드 `references/architecture-infra-diagram.md`.
 5. **정합 규칙 (a)-(h)** 준수 → 빌더 안 합계 `assert` + `python scripts/check_consistency.py {ws}/03_calc.html`로 검증(이 스크립트는 검산본 전용 — 문서형 HTML에서는 표를 찾지 못함). 기준 `references/consistency-checklist.md`. **샘플 유출 검사** → `python scripts/check_leak.py <html> --allow {이번 고객명}` 0건(민감자료 정책 4).
 6. 산정 판단은 `references/effort-estimation-methodology.md`(측정단위·재스킨·재사용 비대칭·경계·함정). **★ 사용자가 투입공수표(이미지/표)를 주면 그게 최우선 정본** → 나머지는 역산.
-7. **`examples/`의 과거 완성본은 샘플로만 참고**한다(`examples/INDEX.md` 인덱스, 로컬 전용·미추적). 스타일·도식·구성·산정 방식을 보되, **고객명·수치·범위·IA·문장을 다른 문서에 재사용·적용하지 않는다**(민감자료 정책 2). 도식(AWS 인프라/개념도)은 `C레저` 예시가 정본 레퍼런스.
+7. **`examples/`의 과거 완성본은 샘플로만 참고**한다(`examples/INDEX.md` 인덱스, 로컬 전용·미추적). 도식·구성·산정 방식을 보되, **색·클래스·레이아웃은 따르지 않는다**(2026-06 옛 양식 — INDEX.md의 스타일·클래스 안내도 같음, 최종 스타일은 전역 정본 문서형). **고객명·수치·범위·IA·문장을 다른 문서에 재사용·적용하지 않는다**(민감자료 정책 2). 도식(AWS 인프라/개념도)은 `C레저` 예시가 정본 레퍼런스.
 8. **playbook 적용**: 분석 시 `references/playbook-domain-questions.md`로 요건 누락 탐지, 산정 후 `references/playbook-effort-validation.md` 5축 자기검증(QA·이관·배포 누락 주의). 산정 노트에 `confidence`+데이터갭 명시.
 9. **corpus(집단기억, KB) 활용** — `references/corpus-knowledge-base.md`. corpus 데이터는 별도 `corpus` 브랜치(corpus.py가 `.corpus/`에 자동 클론):
    - **시작**: 프로젝트 **id=slug 1회 확정**(`{고객}-{주제}`, = `_workspace/{slug}`) → `scripts/corpus.py search`로 유사 선례 검색 → 산정·IA·스타일 보정. `⚠️under_estimated` 경고 시 버퍼 검토.

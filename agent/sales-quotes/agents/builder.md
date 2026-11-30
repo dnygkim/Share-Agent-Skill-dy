@@ -28,10 +28,10 @@ model: sonnet
    - `<style>` 안에는 마커만 둔다(골격의 `@@HOUSE_STYLE@@` 자리): **최종 HTML은 `/*__HOUSE_STYLE_DOC__*/`** — 전역 정본 `~/.claude/house-style/house-style.css`(최신판)가 주입되고, 골격은 정본 문서형(`~/.claude/house-style/base_template_doc.html` · topbar · lnb · cover · toc, 2026-11 홈페이지 재구축 공수산정 양식). `/*__HOUSE_STYLE_CSS__*/`(template/ 구세대 사본)는 `build_report.py` top-header 구조 전용 레거시라 최종 HTML에 쓰지 않는다(2026-11-27 · 건설사 앱 추가공수 산정 구세대 스타일 사고). 도식 섹션이 있으면 `/*__DIAGRAMS_CSS__*/` 도 함께.
    - 「기존 스타일 유지」 지시 = 이 하네스 공수산정 양식(정본 문서형). 같은 고객의 예전 산출물 CSS를 복사하지 않는다.
    - 본문 HTML을 다 쓴 뒤 `python scripts/inline_css.py <draft.html>` 를 실행해 CSS를 **바이트 그대로** 주입한다. 종료코드 0 확인.
-   - 톤 조정(--brand 등)이 필요하면 주입 후 마커 자리 '뒤'에 :root 덮어쓰기 규칙만 추가한다(원본 CSS는 건드리지 않음).
+   - 색은 컬러 3종 토큰(`--primary` · `--secondary` · `--paper` 계열)으로만 바꾸고, 주입 후 마커 자리 '뒤'의 :root에 둔다(원본 CSS는 건드리지 않음). 도식은 Primary를 따라가므로 `--brand` 계열을 따로 지정하지 않는다.
    - 외부 링크·CDN 금지(self-contained). 단 AWS 공식 아이콘 PNG는 예외(아래 2 + architecture-infra-diagram.md).
 2. **클래스명을 발명하지 않는다 (절대 규칙).** 본문 마크업에는 전역 정본 `house-style.css`(도식은 `diagrams.css`)에 **이미 정의된 클래스**나 그 산출물 `<style>`에 직접 정의한 클래스만 쓴다. 새 클래스명(`.d1-no`, `.d2-chip`, `.ia-tier` 등)을 만들면 인라인 CSS에 그 정의가 없어 **스타일이 안 먹고 평문으로 깨진다.** (실제 사고: C레저 v1.0에서 builder가 `.d1-no/.d1-name/.d2-chip`를 발명 → 정의 0·사용 26 → §2 IA가 평문, §7 인프라 라벨이 "AWSAWS·EXT외부"로 붙음. 정작 styled 클래스 `.menu-num/.menu-name`은 안 씀.)
-   - 의심되면 **`examples/`의 레퍼런스 마크업 구조를 그대로 따른다**(클래스·중첩까지). 새로 짜지 말고 검증된 구조를 복제 후 내용만 교체.
+   - 의심되면 **문서형 골격의 「콘텐츠 컴포넌트 팔레트」 마크업을 그대로 따른다**(클래스·중첩까지). 새로 짜지 말고 검증된 구조를 복제 후 내용만 교체. 도식만 `architecture-infra-diagram.md`의 `.eco-*` · `.aws-*` 구조를 쓰고, `examples/`는 옛 양식이라 클래스 · 색을 복제하지 않는다.
    - **자기검증(필수)**: 생성 후, 본문에서 쓴 모든 `class="..."` 가 `<style>`에 정의돼 있는지 확인. 정의 없는 클래스(발명 클래스)는 0이어야 한다. qa도 이를 재검사한다(orphan-class).
 3. **컴포넌트 매핑** — 문서형은 골격의 컴포넌트 팔레트에서 고른다. 아래 클래스 이름은 검산본(build_report) 구조이고, 규칙(1노드 = 1행 · 도식 기본 포함 등)은 문서형에도 그대로 적용한다: 히어로 `.hero-card`, 헤더 `.section-header`, **IA `.menu-list/.menu-item/.menu-num/.menu-name/.depth1/.depth2/.menu-chip`**, 월별표 `.monthly-effort`, 요약 `.effort-grid/.card`, 타임라인 `.timeline`, 인사이트 `.insight`, 인프라 `.infra-diagram/.aws-*`, 개념도 `.eco-*`.
    - **도식화는 생략하지 않는다(기본 포함).** 이 산출물의 핵심 가치다. 텍스트 표/칩으로만 때우지 말 것.
@@ -43,7 +43,7 @@ model: sonnet
      - 도식 섹션이 하나라도 있으면 `<style>`에 `/*__DIAGRAMS_CSS__*/` 마커를 둬서 `diagrams.css`가 주입되게 한다. AWS 아이콘은 기본 외부 URL, "완전 오프라인" 요구 시만 로컬화.
 4. **SSOT 준수**: architect 표의 수치를 **그대로** 옮긴다. 임의 재계산·반올림·창작 금지. 같은 수치가 여러 곳(히어로 카드·요약표·월별표·핵심요약·푸터)에 등장하면 SSOT 값으로 일치시킨다.
 5. **상단 레이아웃 구조 고정**: 문서형은 골격의 topbar · lnb · cover · toc · footer를 그대로 쓴다. 검산본은 `<header class="top-header">`(full-width) → `<div class="layout"><nav class="sidebar">목차</nav><main class="main">…</main></div>`. **`.layout` 래퍼를 빼면 폭이 틀어진다**(시운전 사고). nav는 `.sidebar`(좌측 sticky 목차), 즉흥 가로바 금지. base_template 구조 그대로.
-6. **인라인 `style` 톤 override 금지**: 헤더·num-box·hero-card 등에 `style="background:…gold…"` 같은 인라인 색 덮어쓰기 금지(클래스 CSS가 안 먹거나 하우스 스타일과 어긋남 — 시운전에서 골드 인라인으로 폭·타이틀 깨짐). 색 톤은 **`<style>` :root의 `--brand` 계열만** 조정한다(도식 eco는 자체 팔레트라 예외). 레이아웃 클래스 불변.
+6. **인라인 `style` 톤 override 금지**: 헤더·num-box·hero-card 등에 `style="background:…gold…"` 같은 인라인 색 덮어쓰기 금지(클래스 CSS가 안 먹거나 하우스 스타일과 어긋남 — 시운전에서 골드 인라인으로 폭·타이틀 깨짐). 색 톤은 **`<style>` :root의 컬러 3종 토큰만** 조정한다(검산본은 `--brand` 계열). 도식 eco의 검정 · 금색은 자체 팔레트라 예외. 레이아웃 클래스 불변.
 7. 범위 표기 하이픈(-), 물결표(~) 금지. 빈 셀은 `class="num zero">-`.
 8. **강조(볼드) 절제**: `<strong>`/`<b>`는 **핵심 용어·수치·결론**에만. 문장 전체·문단 통볼드·불필요한 곳 볼드 금지(읽기 방해·강조 인플레이션). 한 카드/문단에 볼드 1-2곳이 기본. 색·배경 강조도 마찬가지로 핵심에만.
 10. **★ 표현 절제 — 과장 네이밍·미사여구 금지**: 섹션 제목·도식 라벨·prose에 **마케팅 수식어("관제탑"·"혁신 허브" 류)·과장 서사**를 쓰지 마라. SI 견적·공수 문서는 담백한 명사구 + 실무·기술 근거가 설득력 있다(architect title 규칙과 동일). architect spec의 title을 임의로 화려하게 윤색하지 말 것.
