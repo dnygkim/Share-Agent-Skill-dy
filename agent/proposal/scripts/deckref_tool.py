@@ -10,11 +10,18 @@
          python3 scripts/deckref_tool.py state skip --id <파일ID> --title <제목> --reason <사유>
          python3 scripts/deckref_tool.py state backlog --add <ID,ID…> | --remove <ID,ID…> | --file ids.txt
          python3 scripts/deckref_tool.py state finish --watermark <ISO> [--note <한 줄>]
-  점검:  python3 scripts/deckref_tool.py check            (공개 리포로 가는 md 파일의 금지 패턴)
+  점검:  python3 scripts/deckref_tool.py check [--src <폴더>]   (공개 리포로 가는 md 파일의 금지 패턴 + 새 줄의 원문 겹침)
+  겹침:  python3 scripts/deckref_tool.py overlap [--src <폴더>] [--all]
+         → 네 패턴 파일의 새 줄(--all 은 전체 줄)이 덱 원문과 글자 그대로 겹치는 구절을 찾는다
   반영:  python3 scripts/deckref_tool.py publish --share <공유 리포 경로> [--message <커밋 제목>] [--dry-run]
          → deck-references 밖 변경이 있으면 중단 · check 통과 · 커밋 · 푸시(rebase 재시도) · 공유 리포 부분 반영
 
 _state.json 은 비공개 상태(파일 ID · 제목 · 건 이름 · 거부 목록) — 공유 리포 미러에서 제외된다.
+
+원문 겹침(2026-11-30): 덱 문장을 그대로 옮긴 줄이 공개 리포로 나가지 않게 check · publish 가 새 줄을 덱 원문과 대조한다.
+  원문 = extract 가 남긴 /tmp/deckref/<파일ID>/full.txt + 이 PC · 컨테이너의 Claude Code 세션 기록에 남은 Drive 읽기 결과 + --src
+  판정 = 공백 · 부호를 뺀 글자가 줄 안에서 12자 이상, 또는 「」 안에서 8자 이상이면서 그 따옴표 글자의 60% 이상 이어서 같음
+  건너뛰는 옵션은 두지 않는다 — 걸린 줄은 같은 구조의 다른 말로 고치고, 원문을 못 구한 덱은 그 덱의 새 줄을 뺀다
 """
 import argparse
 import datetime as dt
@@ -24,6 +31,8 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]            # 원본 리포 루트
@@ -142,6 +151,7 @@ def cmd_extract(a):
     else:
         body_text = re.sub(r'\n\s*\n+', '\n', text).strip()
     trunc = len(body_text) > a.max_chars
+    (out / 'full.txt').write_text(body_text, encoding='utf-8')     # 자르지 않은 본문 — check 의 원문 겹침 검사가 읽음
     (out / 'text.txt').write_text(body_text[:a.max_chars] + ('\n[TRUNCATED]' if trunc else ''), encoding='utf-8')
     info['text_chars'] = len(body_text)
     info['truncated'] = trunc
@@ -223,6 +233,218 @@ def cmd_state(a):
     sys.exit('알 수 없는 state 명령')
 
 
+# ───────────────────────── overlap (원문 겹침 · 2026-11-30) ─────────────────────────
+
+PATTERN_FILES = ('expressions.md', 'diagrams.md', 'infographics.md', 'design-elements.md')
+OV_LINE, OV_QUOTE, OV_SHARE = 12, 8, 0.6          # 줄 안 12자 · 「」 안 8자 + 따옴표 글자의 60%
+QUOTE = re.compile(r'[「『“"]([^」』”"]+)[」』”"]')
+SAVED_TO = re.compile(r'saved to (\S.*?\.(?:txt|json))', re.S)
+
+
+def letters(t):
+    """공백 · 문장부호를 뺀 글자열(소문자)과 원래 자리"""
+    out, idx = [], []
+    for i, ch in enumerate(t):
+        if '가' <= ch <= '힣' or (ch.isascii() and ch.isalnum()):
+            out.append(ch.lower())
+            idx.append(i)
+    return ''.join(out), idx
+
+
+def plain(t):
+    """커넥터 본문 → 태그 · 스타일 · data URI 를 걷은 글"""
+    if '\\<' in t or '\\#' in t or '\\-' in t:
+        t = MD_ESC.sub(r'\1', t)
+    t = DATA_URI.sub(' ', t)
+    if re.search(r'<(?:html|section|style|div|p|span|td)\b', t, re.I):
+        t = re.sub(r'<(script|style|head)\b.*?</\1>', ' ', t, flags=re.S | re.I)
+        t = re.sub(r'<!--.*?-->', ' ', t, flags=re.S)
+        t = H.unescape(re.sub(r'<[^>]+>', ' ', t))
+    return t
+
+
+def session_reads(hours=36):
+    """Claude Code 세션 기록(서브에이전트 포함)에 남은 Drive 읽기 결과 → {파일ID: [본문…]}
+    응답이 바로 들어온 덱(파일로 저장되지 않은 덱)도 여기서 찾는다. 기록이 수백 MB일 수 있어 관련 줄만 파싱한다."""
+    base = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'projects'
+    found = {}
+    if not base.is_dir():
+        return found
+    since = time.time() - hours * 3600
+    rid = re.compile(rb'"tool_use_id"\s*:\s*"([^"]+)"')
+    for p in base.rglob('*.jsonl'):
+        uses = {}
+        try:
+            if p.stat().st_mtime < since:
+                continue
+            with open(p, 'rb') as fh:
+                for raw in fh:
+                    is_use = b'read_file_content' in raw and b'"tool_use"' in raw
+                    is_res = bool(uses) and b'"tool_result"' in raw and any(m.decode() in uses for m in rid.findall(raw))
+                    if not (is_use or is_res):
+                        continue
+                    try:
+                        content = (json.loads(raw).get('message') or {}).get('content')
+                    except (ValueError, AttributeError):
+                        continue
+                    for b in content if isinstance(content, list) else []:
+                        if not isinstance(b, dict):
+                            continue
+                        if b.get('type') == 'tool_use' and str(b.get('name', '')).endswith('read_file_content'):
+                            uses[str(b.get('id'))] = str((b.get('input') or {}).get('fileId', ''))
+                        elif b.get('type') == 'tool_result' and uses.get(str(b.get('tool_use_id'))):
+                            t = read_result(b.get('content'))
+                            if t is not None:
+                                found.setdefault(uses[str(b['tool_use_id'])], []).append(t)
+        except OSError:
+            continue
+    return found
+
+
+def read_result(c):
+    """Drive 읽기 도구 결과 한 건 → 본문(파일로 저장된 응답이면 그 파일, 못 찾으면 None)"""
+    if isinstance(c, list):
+        c = ''.join(x.get('text', '') for x in c if isinstance(x, dict))
+    c = str(c or '')
+    m = SAVED_TO.search(c[:2000]) if c.lstrip().startswith('Error') or 'exceeds maximum' in c[:400] else None
+    if m:
+        f = m.group(1).strip()
+        if os.name == 'nt' and len(f) > 240 and not f.startswith('\\\\?\\'):
+            f = '\\\\?\\' + f                          # Windows 긴 경로
+        return load_input(f)[0] if os.path.isfile(f) else None
+    try:
+        d = json.loads(c)
+        return d.get('fileContent', c) if isinstance(d, dict) else c
+    except ValueError:
+        return c
+
+
+def collect_sources(extra=()):
+    """{파일ID: 글자열} — extract 결과 · --src 폴더(<파일ID>/full.txt) · 세션 기록"""
+    src = {}
+
+    def add(fid, t):
+        src[fid] = src.get(fid, '') + '\x00' + letters(plain(t))[0]
+
+    dirs = [Path('/tmp/deckref'), Path(tempfile.gettempdir()) / 'deckref'] + [Path(x) for x in extra]
+    seen = set()
+    for d in dirs:
+        if not d.is_dir() or d.resolve() in seen:
+            continue
+        seen.add(d.resolve())
+        for sub in sorted(x for x in d.iterdir() if x.is_dir()):
+            for name in ('full.txt', 'text.txt'):
+                if (sub / name).is_file():
+                    add(sub.name, (sub / name).read_text(encoding='utf-8', errors='replace'))
+                    break
+    for fid, texts in session_reads().items():
+        for t in texts:
+            add(fid, t)
+    return src
+
+
+def pattern_lines(all_lines=False):
+    """네 패턴 파일의 새 줄(HEAD 대비) 또는 전체 줄 → [(파일, 줄 번호, 글)]"""
+    if not all_lines:
+        r = subprocess.run(['git', '-c', 'core.quotepath=off', 'diff', '--no-color', '--no-ext-diff', '--ignore-space-at-eol',
+                            '-U0', 'HEAD', '--', *[f'{REL}/{f}' for f in PATTERN_FILES]], cwd=ROOT, capture_output=True)
+        if r.returncode == 0:
+            cur, ln, out = '', 0, []
+            for raw in r.stdout.decode('utf-8', 'replace').split('\n'):
+                if raw.startswith('+++ b/'):
+                    cur = raw[6:].strip().rsplit('/', 1)[-1]
+                elif raw.startswith('@@ '):
+                    m = re.match(r'@@ -\S+ \+(\d+)', raw)
+                    ln = int(m.group(1)) if m else 0
+                elif raw.startswith('+') and cur and not raw.startswith('+++ '):
+                    out.append((cur, ln, raw[1:].rstrip('\r')))
+                    ln += 1
+            return out
+    return [(f, i, ln) for f in PATTERN_FILES if (REF / f).is_file()
+            for i, ln in enumerate((REF / f).read_text(encoding='utf-8').splitlines(), 1)]
+
+
+def telling(seg):
+    """판정할 만한 구절 — 한글 8자 이상 또는 세 글자 넘는 영문 낱말 3개 이상(낱말 하나 · 코드 조각은 제외)"""
+    return len(re.findall(r'[가-힣]', seg)) >= OV_QUOTE or len(set(re.findall(r'[a-z]{3,}', seg.lower()))) >= 3
+
+
+def longest_runs(text, src, want):
+    """text 안에서 원문과 이어서 같은 구간 → [(시작, 끝, 파일ID, 글자 수)] (원래 자리 기준)"""
+    s, idx = letters(text)
+    runs, i = [], 0
+    while i + OV_QUOTE <= len(s):
+        best = None
+        for fid in want.get(s[i:i + OV_QUOTE], ()):
+            j = i + OV_QUOTE
+            while j < len(s) and s[i:j + 1] in src[fid]:
+                j += 1
+            if best is None or j > best[0]:
+                best = (j, fid)
+        if best:
+            runs.append((idx[i], idx[best[0] - 1] + 1, best[1], best[0] - i))
+            i = best[0]
+        else:
+            i += 1
+    return runs
+
+
+def find_overlaps(lines, src):
+    want = {}
+    for _, _, t in lines:
+        s = letters(t)[0]
+        for i in range(len(s) - OV_QUOTE + 1):
+            want.setdefault(s[i:i + OV_QUOTE], set())
+    for fid, t in src.items():
+        for i in range(len(t) - OV_QUOTE + 1):
+            g = t[i:i + OV_QUOTE]
+            if g in want:
+                want[g].add(fid)
+    hits = []
+    for f, ln, t in lines:
+        got = {}
+        for a, b, fid, n in longest_runs(t, src, want):
+            if n >= OV_LINE and telling(t[a:b]):
+                got[t[a:b]] = (n, fid)
+        for m in QUOTE.finditer(t):
+            q = m.group(1)
+            size = len(letters(q)[0])
+            for a, b, fid, n in longest_runs(q, src, want):
+                if n >= OV_QUOTE and n >= size * OV_SHARE and telling(q[a:b]) and not any(q[a:b] in k for k in got):
+                    got[q[a:b]] = (n, fid)
+        hits += [(f, ln, n, fid, seg) for seg, (n, fid) in got.items()]
+    return hits
+
+
+def overlap_report(extra=(), all_lines=False):
+    """→ (문제 줄 목록, 요약 한 줄)"""
+    s = load_state()
+    lines = [x for x in pattern_lines(all_lines) if x[2].strip()]
+    if not lines:
+        return [], '새 줄 없음'
+    src = collect_sources(extra)
+    refs = {fid: v['ref'] for fid, v in s['learned'].items()}
+    bad = []
+    if not all_lines:
+        cited = set(re.findall(r'R-\d{4}', '\n'.join(t for _, _, t in lines)))
+        today = now_kst().date().isoformat()
+        for fid, v in s['learned'].items():
+            if v.get('learned') == today and v['ref'] in cited and fid not in src:
+                bad.append(f"[원문 없음 {v['ref']}] 이 덱의 본문을 찾지 못해 겹침을 확인할 수 없음 — "
+                           f"extract 를 --out /tmp/deckref/{fid} 로 다시 하거나, 이 덱에서 온 새 줄을 뺀다")
+    for f, ln, n, fid, seg in find_overlaps(lines, src):
+        bad.append(f'{f}:{ln} [원문 겹침 {n}자 · {refs.get(fid, "학습 밖 덱")}] 「{seg[:90]}」')
+    return bad, f'{"전체" if all_lines else "새"} 줄 {len(lines)}개 · 원문 {len(src)}건'
+
+
+def cmd_overlap(a):
+    bad, note = overlap_report(a.src or (), a.all)
+    print(('OVERLAP FAIL ' + str(len(bad))) if bad else 'OVERLAP OK', '—', note)
+    for b in bad:
+        print(' -', b)
+    return 1 if bad else 0
+
+
 # ───────────────────────── check ─────────────────────────
 
 CHECKS = [
@@ -255,12 +477,14 @@ def cmd_check(a=None):
     others = [p.name for p in REF.iterdir() if p.is_file() and p.suffix not in ('.md',) and p.name != '_state.json']
     for o in others:
         bad.append(f'{o}: md 외 파일(이미지 · 원문 금지)')
+    ov, ov_note = overlap_report((getattr(a, 'src', None) if a else None) or ())
+    bad += ov
     if bad:
         print('CHECK FAIL', len(bad))
         for b in bad[:80]:
             print(' -', b)
         return 1
-    print(f'CHECK OK — md {len(files)}개 · 거부 목록 {len(deny)}개')
+    print(f'CHECK OK — md {len(files)}개 · 거부 목록 {len(deny)}개 · 원문 겹침 0({ov_note})')
     return 0
 
 
@@ -348,8 +572,13 @@ def main():
         s.add_argument('--' + k)
     c = sub.add_parser('check')
     c.add_argument('--deny', default='')
+    c.add_argument('--src', action='append')
+    o = sub.add_parser('overlap')
+    o.add_argument('--src', action='append')
+    o.add_argument('--all', action='store_true')
     p = sub.add_parser('publish')
     p.add_argument('--share')
+    p.add_argument('--src', action='append')
     p.add_argument('--message')
     p.add_argument('--deny', default='')
     p.add_argument('--dry-run', action='store_true')
@@ -360,6 +589,8 @@ def main():
         cmd_state(a)
     elif a.cmd == 'check':
         sys.exit(cmd_check(a))
+    elif a.cmd == 'overlap':
+        sys.exit(cmd_overlap(a))
     else:
         cmd_publish(a)
 

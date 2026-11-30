@@ -2,7 +2,7 @@
 # check_style.pl — 제안서 문체 점검 (기준 = references/writing-style.md)
 #
 # 사용법:
-#   perl scripts/check_style.pl <덱.html | 04_content.md> [--quiet]
+#   perl scripts/check_style.pl <덱.html | 04_content.md> [--quiet] [--names "고객사,주관사"]
 #
 # [위반] 종료코드 1 — 추출 전에 0건으로 만든다
 #   · ㅁ 명사화 어미(~함 · ~임 · ~음 · ~됨 · ~않음 · ~어짐 · ~따름)로 끝나는 줄 · 절
@@ -18,16 +18,28 @@
 # (2026-11-20 용어의 표현 · writing-style.md §4-1) [위반] ㅁ 어미에 ~듦(만듦 · 줄어듦) · ~씀(다시 씀) · 「~기 어려움」 추가,
 #   [주의] 「표현」 — 한자어 서술(확대하다 · 지속적으로 · 감소합니다 · 개선되면) · ~하여 · ~ 기반의 · 비유어(들어오는 길) ·
 #   「~로 이어지게 하다」 · 「~로 이어지다」 덱 4회 이상 · 본문 연결어미 뒤 쉼표(~하고, · ~하며,)
+# (2026-11-30 3차 학습) [위반] 조사 불일치 — 이름 일괄 치환 뒤 남는 오류(「{고객사}가 가져갈 것」 · 「그래프으로」).
+#   이름은 머리 로고의 alt 에서 자동으로 읽고 --names 로 더한다. [주의] 절대 약속(빠짐없이 · 하나도 · n겹)이 든 거버닝
 # 의존성: perl 5 코어 모듈만. Git Bash(Windows) · macOS 기본 perl 에서 그대로 실행.
 use strict; use warnings; use utf8;
 use FindBin qw($Bin);
 require "$Bin/deck_lib.pl";
 binmode(STDOUT, ':utf8'); binmode(STDERR, ':utf8');
 
-my ($file, $quiet);
-for (@ARGV) { if ($_ eq '--quiet') { $quiet = 1 } else { $file = $_ } }
+my ($file, $quiet, @names);
+while (@ARGV) {
+  my $a = shift @ARGV;
+  if    ($a eq '--quiet') { $quiet = 1 }
+  elsif ($a eq '--names') { my $v = shift(@ARGV) // ''; utf8::decode($v); push @names, grep { length } split /\s*,\s*/, $v }
+  else                    { $file = $a }
+}
 if (!$file) { print "사용법: perl scripts/check_style.pl <덱.html | 04_content.md> [--quiet]\n"; exit 2; }
 my @slides = dl_slides($file);
+if ($file !~ /\.md$/i) {      # 머리 로고 락업의 alt = 고객사 · 주관사 · 제안사 이름 → 조사 점검 대상
+  my $raw = dl_read($file); my %seen;
+  push @names, grep { length($_) >= 2 && !$seen{$_}++ } map { my $x = $_; $x =~ s/^\s+|\s+$//g; $x }
+    map { /alt="([^"]{2,24})"/g } ($raw =~ /<div class="lock(?:up)?"[^>]*>(.*?)<\/div>/gs)[0 .. 2];
+}
 die "장표를 찾지 못함 (HTML 은 <section class=\"slide\">, md 는 「### [코드] 태그라인」 블록)\n" unless @slides;
 
 # ── 규칙 ──────────────────────────────────────────────────
@@ -59,6 +71,28 @@ sub bad_ending {
   return '씀'  if $multi && $t =~ /씀$/ && $t !~ /말씀$/;                  # 다시 씀
   return '움'  if $multi && $t =~ $ADJ_UM && $w[-2] =~ /(?:이|가|기|게)$/;  # 찾기 어려움 (「운영상 어려움」 같은 명사는 제외)
   return 0;
+}
+
+# 2026-11-30 조사 불일치 — 이름 · 용어를 한꺼번에 바꾼 뒤 남는 오류. 받침 있는지만 보고 확실한 것만 잡는다
+sub jong { my $o = ord($_[0]) - 0xAC00; return ($o < 0 || $o > 11171) ? -1 : $o % 28 }   # 0 = 받침 없음 · 8 = ㄹ
+my $JEND = qr/(?=$|[\s,.·)」』”’"'\/])/;
+sub bad_josa {
+  my ($line) = @_; my @hit;
+  while ($line =~ /([가-힣]+)으로$JEND/g) { my $w = $1; my $j = jong(substr($w, -1)); push @hit, "${w}으로 → ${w}로" if $j == 0 || $j == 8 }
+  while ($line =~ /([가-힣]+)를$JEND/g)   { my $w = $1; push @hit, "${w}를 → ${w}을" if jong(substr($w, -1)) > 0 }
+  while ($line =~ /([가-힣]{2,})와(?=\s)/g) { my $w = $1; push @hit, "${w}와 → ${w}과" if jong(substr($w, -1)) > 0 }
+  for my $n (@names) {
+    my $j = jong(substr($n, -1)); next if $j < 0;
+    my $q = quotemeta $n;
+    if ($j > 0) {
+      while ($line =~ /$q(가|는)$JEND/g) { push @hit, "$n$1 → $n" . ($1 eq '가' ? '이' : '은') }
+      while ($line =~ /${q}로$JEND/g)    { push @hit, "${n}로 → ${n}으로" if $j != 8 }
+    } else {
+      while ($line =~ /$q(은|을|과)$JEND/g) { push @hit, "$n$1 → $n" . ($1 eq '은' ? '는' : $1 eq '을' ? '를' : '와') }
+      while ($line =~ /${q}이(?=\s)/g)     { push @hit, "${n}이 → ${n}가" }
+    }
+  }
+  my %s; return grep { !$s{$_}++ } @hit;
 }
 
 # 2026-11-20 용어의 표현 (writing-style.md §4-1 ①③) — [주의]로 센다
@@ -107,6 +141,7 @@ for my $sl (@slides) {
       my $e = bad_ending($seg) or next;
       push @fail, "[어미 ~$e] $where: $seg";
     }
+    push @fail, "[조사] $where: $_  (「" . substr($line, 0, 60) . "」)" for bad_josa($line);
     for my $h (@HONOR) { push @fail, "[호칭 $h] $where: $line" if index($line, $h) >= 0; }
     push @fail, "[대시 —] $where: $line" if $line =~ /—/;
     push @fail, "[이모지] $where: $line" if $line =~ /[\x{1F300}-\x{1FAFF}]/;
@@ -134,6 +169,8 @@ for my $sl (@slides) {
       push @warn, "[거버닝 " . length($t) . "자] $where: $t" if length($t) > $TITLE_MAX;
       push @warn, "[거버닝 2문장] $where: $t" if $t =~ /(?:니다|[가-힣])\.\s+\S/;
       push @warn, "[거버닝 「통한」] $where: $t" if $t =~ /통한|통해/;
+      push @warn, "[거버닝 절대 약속 — 방식 · 체계로] $where: $t"
+        if $t =~ /빠짐없이|하나도|하나 틀리지|모두 담은|처음부터 끝까지 같은|\d겹|[가-힣]\s?없이 (?:모두|전부)|절대|반드시/;
       push @warn, "[거버닝 미완결 ~으로] $where: $t" if $t =~ /(?:으로|[가-힣]로)$/ && $t !~ /(?:그대로|바로|새로|서로|따로|주로|별로|날로|홀로)$/;
       push @warn, "[거버닝 미완결 조사 · 부사 끝] $where: $t"
         if ($t =~ /(?:을|를|에|에서|에게|까지|부터|처럼|보다)$/ && $t !~ /(?:마을|가을|고을)$/)

@@ -85,6 +85,7 @@ sub dl_slides_html {
     }
     my ($tag) = $w =~ /<div class="tagline">(.*?)<\/div>/s;
     ($tag) = $w =~ /<div class="tag(?:\s[^"]*)?">(.*?)<\/div>/s unless defined $tag;   # 락업형 태그 줄(.tag · .tag.stg)
+    $tag =~ s/<span class="(?:prog|stg)"[^>]*>\s*(?:<em[^>]*>.*?<\/em>\s*)+<\/span>//s if defined $tag;   # 과제 진행 칩(2026-11-30) — 단계 이름 나열은 태그라인이 아님
     my ($ttl) = $w =~ /<div class="bigtitle">(.*?)<\/div>/s;
     ($ttl) = $w =~ /<h1[^>]*class="[^"]*slide-title[^"]*"[^>]*>(.*?)<\/h1>/s unless defined $ttl;
     ($ttl) = $w =~ /<h[12][^>]*>(.*?)<\/h[12]>/s unless defined $ttl;
