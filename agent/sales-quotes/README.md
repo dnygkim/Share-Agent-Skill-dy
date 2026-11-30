@@ -359,6 +359,7 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 
 | <div align="center"><sub>날짜</sub></div> | <sub>변경</sub> | <sub>사유</sub> |
 |:---|:---:|:---:|
+| <sub>2026.11.30</sub> | <sub>문서형 도식 색 수정 — `diagrams.css`에 색 기본값을 넣어 문서형에서도 연결선 · 협력 원 표시, 강조색은 컬러 3종의 Primary를 따라감(검산본 모양 변화 없음) / 스타일 기준 지시 통일 — examples · `--brand` 기준 문장을 전역 정본 문서형 · 컬러 3종 기준으로 정리 / 타입 D 인테이크에 정본 입력 파일 · AS-IS 실측 가능 여부 추가</sub> | <sub>통합 뒤 점검에서 확인 — 정본 CSS에 없는 색 변수 때문에 문서형 도식이 깨지고, 옛 양식을 따르라는 문장이 남아 있던 문제</sub> |
 | <sub>2026.11.30</sub> | <sub>개념도 코드 이름 일반화 — 색 그룹 `core` · `partner` · `external` · `infra`, 색 변수 `--eco-black` · `--eco-dark` · `--eco-deep`. 옛 이름을 쓴 spec · 빌더 · HTML은 `eco_names.py`가 자동 변환(모양 변화 없음)</sub> | <sub>특정 사례에서 따온 코드 이름의 일반화(오너 지시)</sub> |
 | <sub>2026.11.30</sub> | <sub>**★ `agent/prd` 통합** — 타입 D 기초 PRD(RRD) · `STATE.md` 업데이트 절차 · 산정 단위 확인(`02a_units.md`) 편입, `references/rrd-spec.md` · `state-template.md` 신설 / 최근 작업 기준 현재 양식 `report-spec.md` §1-2 신설 / 렌더 기본 = 전역 정본 문서형, `build_report.py`는 검산 전용 / 입출력 폴더 `input-{YYMMDD}_{사업명}` · 파일명 `업무명-문서명-버전-작성일자`로 통일</sub> | <sub>공수산정 하네스가 둘(prd · sales-quotes)로 나뉘어 규칙이 서로 다르고, 문서의 렌더 기본값 · 파일명이 최근 실제 작업과 어긋나 생긴 혼동 정리(오너 지시)</sub> |
 | <sub>2026.11.30</sub> | <sub>`report-spec.md` 작성 표기 범위 확대 — 회사명 표기(개인명 미표기)를 타입 C 한정에서 고객 · 주관사 발송본 전체로, 소스 author meta는 유지</sub> | <sub>발송본 헤더의 개인명 표기 수정 지시(오너 확정)</sub> |
