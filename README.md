@@ -117,7 +117,7 @@ bash share/schedule-weekly-mac.sh
 제안      rfp-analysis-research → ux-journey-insight → proposal-structure-validation → proposal-slide-builder
           └ agent/proposal 7단계가 이 스킬들을 단계별로 자동 호출
 
-착수·설계  agent/prd (공수 · 기초 PRD) → ia-builder (IA) → agent/screen-spec-id (화면ID · 화면명세서)
+착수·설계  agent/sales-quotes (공수 · 기초 PRD) → ia-builder (IA) → agent/screen-spec-id (화면ID · 화면명세서)
           → requirements-generator · wbs-generator
           └ 조합 예시, 순서 강제 없음
 
