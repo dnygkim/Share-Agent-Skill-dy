@@ -26,7 +26,7 @@
     width: 30%;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #2a2114 0%, var(--paradise-black) 60%, #000 100%);
+    background: radial-gradient(circle at 30% 30%, #2a2114 0%, var(--eco-black) 60%, #000 100%);
     border: 2px solid var(--gold-light);
     box-shadow: 0 0 0 10px rgba(176, 141, 87, 0.08), 0 0 0 1px rgba(212, 184, 124, 0.4) inset, 0 12px 40px rgba(0,0,0,0.45);
     display: flex; flex-direction: column;
@@ -86,19 +86,19 @@
     line-height: 1.25;
     opacity: 0.85;
   }
-  /* 4 색상 그룹 */
-  .eco-sat.paradise {
-    background: linear-gradient(160deg, var(--paradise-dark) 0%, var(--paradise-black) 100%);
+  /* 4 색상 그룹 — core(핵심) · partner(협력) · external(외부) · infra(기반) */
+  .eco-sat.core {
+    background: linear-gradient(160deg, var(--eco-dark) 0%, var(--eco-black) 100%);
     border-color: var(--gold-light);
     color: var(--gold-light);
   }
-  .eco-sat.paradise .eco-s-desc { color: var(--gold-pale); }
-  .eco-sat.cosmojin {
+  .eco-sat.core .eco-s-desc { color: var(--gold-pale); }
+  .eco-sat.partner {
     background: linear-gradient(160deg, var(--brand) 0%, var(--brand-dark) 100%);
     border-color: var(--gold-pale);
     color: #fff;
   }
-  .eco-sat.cosmojin .eco-s-desc { color: var(--gold-pale); }
+  .eco-sat.partner .eco-s-desc { color: var(--gold-pale); }
   .eco-sat.external {
     background: linear-gradient(160deg, #fff 0%, var(--brand-soft) 100%);
     border-color: var(--brand);
@@ -134,7 +134,7 @@
     z-index: 0;
     opacity: 0.55;
   }
-  .eco-group-label.p { top: 4%; left: 50%; transform: translateX(-50%); color: var(--paradise-black); }
+  .eco-group-label.p { top: 4%; left: 50%; transform: translateX(-50%); color: var(--eco-black); }
   .eco-group-label.c { top: 50%; right: 0; transform: translateY(-50%) rotate(90deg) translateX(0); transform-origin: right center; color: var(--brand-dark); }
   .eco-group-label.e { bottom: 4%; left: 50%; transform: translateX(-50%); color: var(--brand-dark); }
   .eco-group-label.i { top: 50%; left: 0; transform: translateY(-50%) rotate(-90deg) translateX(0); transform-origin: left center; color: #475569; }

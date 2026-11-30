@@ -7,7 +7,7 @@
 - **TO-BE(제안)는 AS-IS의 delta로 도출** — 일반 모범 구성도를 갖다 붙이지 마라. AS-IS 각 요소를 **유지/변경/신규/제거**로 분류하고 각 변경에 **근거(RFP 요구·현행 한계)**를 단다. 현행 필수 요소(이중화·환경분리·연계 시스템·IDC·핵심 장비)를 **근거 없이 없애지 마라**(사고: TO-BE에서 연계 4종 누락). 노드 `meta`에 상태("유지·이중화"·"신규(RFP:GEO/SEO)"·"현대화 JDK17") 표기. AS-IS→TO-BE **delta 표(유지/변경/신규/제거+근거)**를 함께 둔다. **RFP에 인프라 요구가 없고 현행 자료도 없을 때만** 일반 권장 구성도(개략·"추정") 허용.
 
 ## 두 가지 도식
-1. **개념도 (허브-위성 방사형, `.eco-*`)** — "통합 생태계 한 장으로 보기"처럼 중심 + 주변 행위자/시스템을 원형 배치. 사업/생태계 개요에 사용. CSS: `.eco-hub`/`.eco-svg`(연결선)/`.eco-center`/`.eco-sat`(`data-i="0~9"`로 위치 지정)/`.eco-group-label`/`.eco-legend`.
+1. **개념도 (허브-위성 방사형, `.eco-*`)** — "통합 생태계 한 장으로 보기"처럼 중심 + 주변 행위자/시스템을 원형 배치. 사업/생태계 개요에 사용. CSS: `.eco-hub`/`.eco-svg`(연결선)/`.eco-center`/`.eco-sat`(`data-i="0~9"`로 위치 지정, 색 그룹 = `core` 핵심 · `partner` 협력 · `external` 외부 · `infra` 기반)/`.eco-group-label`/`.eco-legend`.
 2. **AWS 인프라 구성도 (`.infra-diagram`/`.aws-*`)** — AWS 공식 아이콘으로 VPC/계정/외부 경계를 박스로, 서비스를 아이콘 그리드로 배치. CSS: `.infra-diagram`/`.aws-flow`/`.aws-row`/`.aws-col`/`.aws-box`(`.aws-account` 핑크 경계 / `.aws-external` 외부)/`.aws-box-label`(`.ico`)/`.aws-svc-grid`/`.aws-svc`(`.ico`/`.name`/`.meta`)/`.aws-legend`/`.aws-flow-list`.
 
 ## AWS 공식 아이콘 소스 (핵심)
@@ -53,7 +53,7 @@ https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/{카�
 ## 추가 :root 변수 (diagrams.css 의존)
 개념도/일부 박스가 다음 색을 참조한다. builder는 `<style>` :root에 추가:
 ```
---paradise-black:#0a0a0a; --paradise-dark:#1a1a1a; --paradise-deep:#2a2114;
+--eco-black:#0a0a0a; --eco-dark:#1a1a1a; --eco-deep:#2a2114;
 --gold-light:#d4b87c; --gold-pale:#ebd8a7;
 ```
 (프로젝트 톤에 맞게 조정 가능. AWS 계정 경계 핑크 #E7157B는 AWS 표준이므로 유지 권장.)

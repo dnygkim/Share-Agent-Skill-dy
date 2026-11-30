@@ -36,7 +36,7 @@ analyst 분석에서 **연동/API/백엔드/경계** 정보만 받아, builder�
 ## 출력 프로토콜 (★ 기본 = JSON 섹션)
 `_workspace/{slug}/02b_solution.json` — `build_report.py`가 결정적 렌더하는 **`infra`/`concept` kind 섹션 객체**를 그대로 출력한다(스키마는 `scripts/build_report.py` 상단 docstring). 직접 HTML/도식을 짜지 마라 — 스크립트가 `.aws-row`/`.eco-hub`를 박는다.
 - **infra**: `{kind:"infra", table:{rows:[{cols:[{box:"aws-account|aws-external", ico, label, flex?, services:[{img|emoji, name, meta}]}]}], flow:{title, steps[]}}}`. AWS 아이콘은 awslabs/aws-icons-for-plantuml raw PNG `img` URL, 없으면 `emoji`.
-- **concept**: `{kind:"concept", table:{center:{label,title,sub}, satellites:[{cls,icon,name,desc}](≤10), legend:[{swatch_style,html}]}}`. 위성 ≤10(스크립트가 10각형 좌표에 배치, svg line은 위성 수만큼만).
+- **concept**: `{kind:"concept", table:{center:{label,title,sub}, satellites:[{cls,icon,name,desc}](≤10), legend:[{swatch_style,html}]}}`. `cls` = `core`(핵심) · `partner`(협력) · `external`(외부) · `infra`(기반). 위성 ≤10(스크립트가 10각형 좌표에 배치, svg line은 위성 수만큼만).
 - architect가 이 두 섹션을 `02_spec.json`의 `sections`에 §4(영역/모듈 분석) 위치로 합류시킨다. 인프라 불필요 시 빈 배열 + "생략 근거" 1줄.
 - (선택, 기본 생략) `02b_solution.md` — builder/architect는 JSON만 소비하고, 인프라/개념도는 최종 draft에 **도식으로 렌더되어 사람이 그걸 보면 된다** → 별도 요약본은 기본 만들지 않는다(출력 토큰 절감). 디버깅·부분 수정 시에만 짧게.
 

@@ -35,7 +35,7 @@ build_report.py — 구조화 데이터(JSON) → 하우스 스타일 HTML 리�
     # --- 개념도(생태계 허브): center + 위성 최대 10 ---
     {"no","id","title","area","kind":"concept","table":{
         "center":{"label","title","sub"},
-        "satellites":[{"cls":"paradise|cosmojin|external|infra","icon","name","desc"}],  # ≤10
+        "satellites":[{"cls":"core|partner|external|infra","icon","name","desc"}],  # ≤10
         "legend":[{"swatch_style":"background:var(--brand);","html":"<strong>코어</strong>"}]}},
     # --- AWS 인프라: row > col > aws-box(aws-account|aws-external) > 서비스 그리드 ---
     #     AS-IS/TO-BE 둘 다 그릴 땐 infra 섹션 2개(title "현행 인프라 (AS-IS)" / "제안 인프라 (TO-BE)") + 사이에 마이그레이션 prose
@@ -66,6 +66,8 @@ for _s in (sys.stdout, sys.stderr):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = os.path.join(HERE, "..", "template")
+sys.path.insert(0, HERE)
+import eco_names  # 개념도 옛 이름 호환
 
 
 def esc(s):
@@ -102,7 +104,7 @@ def css_block(palette):
     with open(os.path.join(TPL, "diagrams.css"), encoding="utf-8") as f:
         css += "\n" + f.read()   # 개념도(eco)·인프라(aws) 스타일도 항상 인라인
     # eco 개념도용 기본 변수(없으면 eco 색 깨짐) + 팔레트 brand 오버라이드
-    v = ["--paradise-black:#0a0a0a;", "--paradise-dark:#1a1a1a;", "--paradise-deep:#2a2114;",
+    v = ["--eco-black:#0a0a0a;", "--eco-dark:#1a1a1a;", "--eco-deep:#2a2114;",
          "--gold-light:#d4b87c;", "--gold-pale:#ebd8a7;"]
     if palette:
         if palette.get("brand"): v.append(f"--brand:{palette['brand']};")
@@ -408,13 +410,13 @@ def render_concept(t):
     center = (f'<div class="eco-center"><div class="eco-c-label">{esc(c.get("label",""))}</div>'
               f'<div class="eco-c-title">{rich(c.get("title",""))}</div>'
               f'<div class="eco-c-sub">{esc(c.get("sub",""))}</div></div>')
-    sd = [f'<div class="eco-sat {esc(s.get("cls",""))}" data-i="{i}"><div class="eco-s-icon">{esc(s.get("icon",""))}</div>'
+    sd = [f'<div class="eco-sat {esc(eco_names.group(s.get("cls","")))}" data-i="{i}"><div class="eco-s-icon">{esc(s.get("icon",""))}</div>'
           f'<div class="eco-s-name">{esc(s.get("name",""))}</div><div class="eco-s-desc">{esc(s.get("desc",""))}</div></div>'
           for i, s in enumerate(sats)]
     legend = ""
     if t.get("legend"):
         legend = '\n<div class="eco-legend">' + "".join(
-            f'<span><span class="swatch" style="{esc(l.get("swatch_style",""))}"></span>{rich(l.get("html",""))}</span>'
+            f'<span><span class="swatch" style="{esc(eco_names.css(l.get("swatch_style","")))}"></span>{rich(l.get("html",""))}</span>'
             for l in t["legend"]) + "</div>"
     return f'<div class="eco-hub">\n<svg class="eco-svg" viewBox="0 0 100 100" preserveAspectRatio="none">{lines}</svg>\n{center}\n' + "\n".join(sd) + "\n</div>" + legend
 
