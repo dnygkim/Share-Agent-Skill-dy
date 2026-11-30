@@ -135,7 +135,7 @@ cp -r skills/flowchart-defense ~/.claude/skills/flowchart-defense
 ```
 
 - 리포 루트 기준 명령 · 스킬 일괄 설치는 원본 리포 `bash install-global.sh` · 공유 리포 `share/update.sh`
-- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/feature-spec-sb` · `agent/test-runner`의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
+- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/test-runner` 등 대상 하네스의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
 - 의존성: 이미지 · PDF · mermaid 입력의 MD 리포트는 추가 설치 불필요 · PPTX 입력과 워드 변환에만 아래 도구 필요
 
 | <div align="center"><sub>도구</sub></div> | <sub>용도</sub> | <sub>필요한 때</sub> |

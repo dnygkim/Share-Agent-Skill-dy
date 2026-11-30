@@ -13,6 +13,7 @@ $agents = @('proposal', 'feature-spec-sb', 'test-runner')   # 스킬을 받을 a
 if (-not (Test-Path $src)) { Write-Error "정본 폴더가 없습니다: $src"; exit 1 }
 
 foreach ($a in $agents) {
+  if (-not (Test-Path (Join-Path $root "agent/$a"))) { continue }   # 이 리포에 없는 하네스는 건너뜀(공유 리포)
   $dst = Join-Path $root "agent/$a/.claude/skills"
   if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
   New-Item -ItemType Directory -Force -Path $dst | Out-Null

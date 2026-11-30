@@ -88,7 +88,7 @@ Copy-Item -Recurse rfp-analysis-research "$HOME/.claude/skills/rfp-analysis-rese
 ## 하네스와 함께 쓸 때
 
 - 하네스 파이프라인 안에서 쓰려면 개별 복사 대신 리포 루트에서 `bash ./sync-skills.sh`(PowerShell `./sync-skills.ps1`) 실행 → `agent/<이름>/.claude/skills/`로 일괄 복사
-- 현재 사본 대상 하네스: `proposal` · `feature-spec-sb` · `test-runner`
+- 현재 사본 대상 하네스: `proposal` · `test-runner` 등(`sync-skills` 목록 중 이 리포에 있는 폴더)
 
 ## 수정 규칙
 

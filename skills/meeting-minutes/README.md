@@ -122,7 +122,7 @@ cp -r skills/meeting-minutes ~/.claude/skills/meeting-minutes
 - 리포 루트 기준 명령 · 스킬 일괄 설치는 원본 리포 `bash install-global.sh` · 공유 리포 `share/update.sh`
 - 의존성: Python 3 + `openpyxl`(`build_minutes.py` 실행용 · `pip install openpyxl`) · `python3`이 없으면 `python`
 - 실행은 Claude 담당 — 확정 초안을 `data.json`(임시 폴더)으로 변환 → 스크립트 실행 → 엑셀은 사용자 작업 폴더 저장
-- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/feature-spec-sb` · `agent/test-runner`의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
+- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/test-runner` 등 대상 하네스의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
 
 ## 폴더 구성
 
