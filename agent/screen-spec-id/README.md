@@ -11,7 +11,7 @@
 | <sub>넣는 것</sub> | <sub>IA 엑셀(채널별 시트 + `No.` 헤더 행 + `Depth 0~N` 계단식 트리) · `input/`에 두거나 대화로 경로 전달 · (선택) 사용자 양식 파일</sub> |
 | <sub>나오는 것</sub> | <sub>`output/{프로젝트}_화면명세서_v0.1_{YYYYMMDD}.xlsx` · 기본 양식(샘플타입2) = 표지 · 개정이력 · 규정(코드표) · 채널별 시트</sub> |
 | <sub>시작 방법</sub> | <sub>`agent/screen-spec-id/` 폴더에서 Claude Code 실행 → `CLAUDE.md` 자동 로딩 → `이 IA로 화면명세서 만들어줘`</sub> |
-| <sub>연계</sub> | <sub>앞 = IA 확정(`skills/ia-builder` 등) · 이름이 비슷한 `agent/feature-spec-sb` = PRD → 화면설계서(와이어프레임 HTML) · 이 하네스 = IA → 화면ID · 화면명세서 엑셀</sub> |
+| <sub>연계</sub> | <sub>앞 = IA 확정(`skills/ia-builder` 등) · 이 하네스 = IA → 화면ID · 화면명세서 엑셀</sub> |
 | <sub>범위</sub> | <sub>초기 버전(v0.x) 생성까지 · 설계 중 추가되는 Popup · Tab · Bottom Sheet는 이후 수기 관리</sub> |
 
 ## 이렇게 요청

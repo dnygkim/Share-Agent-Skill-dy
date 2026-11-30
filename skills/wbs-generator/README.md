@@ -148,7 +148,7 @@ cp -r skills/wbs-generator ~/.claude/skills/wbs-generator
 - 의존성: Python 3 + `pip install openpyxl holidays` — `openpyxl` = 엑셀 생성 · `holidays` = 한국 공휴일 자동 계산(미설치 시 공휴일 빈 상태로 생성 + 경고)
 - 실행은 Claude 담당(사용자 직접 입력 불필요) — `python scripts/build_wbs.py <입력.json> <출력.xlsx> template/WBS_template.xlsx` · Windows PowerShell은 `$env:PYTHONIOENCODING="utf-8"; $env:PYTHONUTF8="1"` 선행
 - 템플릿 재생성: `python scripts/make_template.py <원본_WBS샘플.xlsx> template/WBS_template.xlsx`
-- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/feature-spec-sb` · `agent/test-runner`의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
+- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/test-runner` 등 대상 하네스의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
 
 ## 폴더 구성
 
