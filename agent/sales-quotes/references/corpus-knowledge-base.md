@@ -18,7 +18,7 @@ corpus 브랜치 루트 (= .corpus/)
   deliverables/{id}/report.html    # 원본 풀 산출물(최후 딥레퍼런스)
   index.jsonl                      # 기계검색용(corpus.py search). workspace/ 중간물은 검색 제외(노이즈 0)
 ```
-- **★ id = 안정 slug `{고객}-{주제}`** (예: `woongjin-direct`, `snu-sdn`). **`_workspace/{slug}`의 slug와 동일하게 쓴다**(매핑 불필요). 날짜·버전은 폴더명이 아니라 `meta`(date)에 둔다.
+- **★ id = 안정 slug `{고객}-{주제}`** (예: `acme-direct`, `demo-portal`). **`_workspace/{slug}`의 slug와 동일하게 쓴다**(매핑 불필요). 날짜·버전은 폴더명이 아니라 `meta`(date)에 둔다.
 - **같은 프로젝트 재작업 = 같은 id**로 폴더를 덮어써 최신화(이력은 git 히스토리에 남음). 완전 별건만 새 id.
 - ORCHESTRATOR가 **착수 시 id를 1회 확정** → 이후 snapshot·save가 같은 id를 사용(중간물과 최종본이 같은 폴더로 모임).
 - **검색 격리**: `search`는 `index.jsonl`(최종본 메타)만 본다 → `workspace/` 중간물은 검색 결과에 안 섞인다(노이즈 0).

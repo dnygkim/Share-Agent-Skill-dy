@@ -26,7 +26,7 @@
 - 간트 totalWeeks(JS) / footer 개월수
 
 ## 검증 방법
-- **산술(a~f)**: `scripts/check_consistency.py`로 HTML 표를 파싱·합산해 자동 대조. 간트는 JS `tasks[]`/`totalWeeks` 파싱.
+- **산술(a~f)**: `scripts/check_consistency.py`로 검산본(`03_calc.html`) 표를 파싱·합산해 자동 대조. 최종 문서형은 건별 빌더의 `assert`로 같은 규칙을 건다. 간트는 JS `tasks[]`/`totalWeeks` 파싱.
 - **잔존(g,h)**: 단순 문자열 grep — 이전 브랜드 hex / 옛 총량·개월수 문자열이 0건인지. **수정 작업 후 반드시 실행**(in-place 수정의 누락을 잡는 핵심).
 - **표기(8장)**: 물결표(~) 미사용(HTML 본문 `~5스타일` 류는 예외), 빈 셀 `.num zero">-`, 버전 문자열 일관.
 - 발견은 위치(섹션·라인) · 현재값 · 기대값 · 근거(어느 규칙 위반)로 보고. 상충 데이터는 임의 삭제 금지(출처 병기).

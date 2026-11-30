@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `3b12918`(2026.11.30 커밋) · 하네스 6종 · 스킬 18종 · 릴리즈노트 178건(최신 2026.11.30)
+**현재 반영본** — 원본 `527f0e5`(2026.11.30 커밋) · 하네스 5종 · 스킬 18종 · 릴리즈노트 178건(최신 2026.11.30)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 항목만 뺀 나머지를 1:1로 담고, 원본이 바뀌면 매주 함께 갱신
@@ -77,8 +77,7 @@ bash share/schedule-weekly-mac.sh
 | <div align="center"><sub>에이전트(하네스)</sub></div> | <sub>역할</sub> | <sub>이렇게 요청</sub> |
 |:---|:---|:---|
 | <sub>[`agent/proposal/`](agent/proposal/)</sub> | <sub>제안서 작성 7단계 파이프라인 (RFP 분석 · 리서치 → 컨셉 · 스토리 GATE → 목차 GATE → 1차 추출 → 피드백 대장 GATE → n차 추출 + 변경분 HTML → 최종본) · 매주 드라이브 제안서를 학습한 레퍼런스(`deck-references/` — 문장 · 도식 · 인포그래픽 · 디자인 요소)를 작업 시작 때 참고</sub> | <sub>`이 RFP로 제안서 만들어줘` · `표지만 만들어줘`</sub> |
-| <sub>[`agent/prd/`](agent/prd/)</sub> | <sub>공수산정·기초 PRD(RRD) 생성 + STATE.md 기반 살아있는 문서 갱신</sub> | <sub>`이 자료로 PRD 만들어줘` · `회의록 반영해서 PRD 업데이트해줘`</sub> |
-| <sub>[`agent/sales-quotes/`](agent/sales-quotes/)</sub> | <sub>Sales & Quotes — 요건정의서 · 개발계획서 · RFP · 기존 사이트 → 분석 · IA 추출 → IA · 공수 설계 → 이트라이브 IA · 공수산정 HTML 리포트 생성 + 정합성 검수</sub> | <sub>`이 계획서로 산출물 만들어줘` · `공수 HTML 뽑아줘`</sub> |
+| <sub>[`agent/sales-quotes/`](agent/sales-quotes/)</sub> | <sub>Sales & Quotes — RFP · 요건정의서 · 회의록 · 기존 사이트 → 분석 · IA 추출 → 산정 단위 · 공수 설계 → IA · 공수산정 HTML(제출본 포함) 또는 기초 PRD(RRD) 생성 + 정합성 검수 + `STATE.md` 기반 갱신(2026.11.30 `agent/prd` 통합)</sub> | <sub>`공수 HTML 뽑아줘` · `이 자료로 기초 PRD 만들어줘` · `회의록 반영해서 업데이트해줘`</sub> |
 | <sub>[`agent/screen-spec-id/`](agent/screen-spec-id/)</sub> | <sub>메뉴구조도(IA) 엑셀 → 화면ID 채번 → 화면명세서 v0.x 자동 생성</sub> | <sub>`이 IA로 화면명세서 만들어줘`</sub> |
 | <sub>[`agent/test-runner/`](agent/test-runner/)</sub> | <sub>qa-master TC 엑셀을 브라우저(claude-in-chrome · Playwright)에서 직접 수행 → Pass/Fail/Block·전수 증적 기입 → 회차별 결과 엑셀 + HTML 리포트. qa-master(설계)의 짝(실행)</sub> | <sub>`PC에서 이 TC 돌려줘` · `어제 Fail 난 것만 다시 확인해줘`</sub> |
 | <sub>[`agent/worker/`](agent/worker/)</sub> | <sub>단순작업 위임 로컬 서브에이전트(`~/.claude/agents/worker.md`)의 백업</sub> | <sub>요청 불필요 — 단순 작업이면 자동 위임</sub> |
@@ -165,7 +164,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 
 | <sub>일자</sub> | <sub>공통</sub> | <sub>하네스</sub> | <sub>스킬</sub> |
 |:---:|:---|:---|:---|
-| <sub>2026.11.30</sub> |  | <sub>[proposal](agent/proposal/README.md)</sub> |  |
+| <sub>2026.11.30</sub> |  | <sub>[proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md)</sub> |  |
 | <sub>2026.11.29</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.11.27</sub> |  | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>[im-not-ai](skills/im-not-ai/README.md) · [ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.11.26</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -178,19 +177,19 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 | <sub>2026.11.19</sub> |  | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.11.17</sub> |  | <sub>[proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md)</sub> |
 | <sub>2026.11.16</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md)</sub> |
-| <sub>2026.11.13</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[prd](agent/prd/README.md) · [proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md) · [screen-spec-id](agent/screen-spec-id/README.md) · [test-runner](agent/test-runner/README.md) · [worker](agent/worker/README.md)</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md) · [deckslide-design-guideline](skills/deckslide-design-guideline/README.md) · [dev-reading](skills/dev-reading/README.md) · [eli5](skills/eli5/README.md) · [flowchart-defense](skills/flowchart-defense/README.md) · [handoff](skills/handoff/README.md) · [ia-builder](skills/ia-builder/README.md) · [meeting-minutes](skills/meeting-minutes/README.md) · [proposal-slide-builder](skills/proposal-slide-builder/README.md) · [proposal-structure-validation](skills/proposal-structure-validation/README.md) · [qa-master](skills/qa-master/README.md) · [requirements-generator](skills/requirements-generator/README.md) · [rfp-analysis-research](skills/rfp-analysis-research/README.md) · [ux-journey-insight](skills/ux-journey-insight/README.md) · [wbs-generator](skills/wbs-generator/README.md) · [weekly-report](skills/weekly-report/README.md)</sub> |
+| <sub>2026.11.13</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md) · [screen-spec-id](agent/screen-spec-id/README.md) · [test-runner](agent/test-runner/README.md) · [worker](agent/worker/README.md)</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md) · [deckslide-design-guideline](skills/deckslide-design-guideline/README.md) · [dev-reading](skills/dev-reading/README.md) · [eli5](skills/eli5/README.md) · [flowchart-defense](skills/flowchart-defense/README.md) · [handoff](skills/handoff/README.md) · [ia-builder](skills/ia-builder/README.md) · [meeting-minutes](skills/meeting-minutes/README.md) · [proposal-slide-builder](skills/proposal-slide-builder/README.md) · [proposal-structure-validation](skills/proposal-structure-validation/README.md) · [qa-master](skills/qa-master/README.md) · [requirements-generator](skills/requirements-generator/README.md) · [rfp-analysis-research](skills/rfp-analysis-research/README.md) · [ux-journey-insight](skills/ux-journey-insight/README.md) · [wbs-generator](skills/wbs-generator/README.md) · [weekly-report](skills/weekly-report/README.md)</sub> |
 | <sub>2026.11.11</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[proposal](agent/proposal/README.md)</sub> |  |
 | <sub>2026.11.10</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>[rfp-analysis-research](skills/rfp-analysis-research/README.md)</sub> |
 | <sub>2026.11.06</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> |  |  |
 | <sub>2026.11.04</sub> |  | <sub>[test-runner](agent/test-runner/README.md)</sub> | <sub>[qa-master](skills/qa-master/README.md)</sub> |
-| <sub>2026.10.22</sub> | <sub>[하네스 공통](agent/)</sub> | <sub>[prd](agent/prd/README.md) · [proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md) · [screen-spec-id](agent/screen-spec-id/README.md)</sub> |  |
+| <sub>2026.10.22</sub> | <sub>[하네스 공통](agent/)</sub> | <sub>[proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md) · [screen-spec-id](agent/screen-spec-id/README.md)</sub> |  |
 | <sub>2026.10.19</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> |  | <sub>[rfp-analysis-research](skills/rfp-analysis-research/README.md)</sub> |
 | <sub>2026.10.09</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> |  | <sub>[handoff](skills/handoff/README.md)</sub> |
 | <sub>2026.09.11</sub> |  | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>[proposal-slide-builder](skills/proposal-slide-builder/README.md)</sub> |
 | <sub>2026.09.03</sub> |  | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> |  |
 | <sub>2026.09.02</sub> |  |  | <sub>[eli5](skills/eli5/README.md)</sub> |
 | <sub>2026.08.27</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> |  |  |
-| <sub>2026.08.20</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[prd](agent/prd/README.md)</sub> |  |
+| <sub>2026.08.20</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> |  |
 | <sub>2026.08.19</sub> |  | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> |  |
 | <sub>2026.08.04</sub> |  |  | <sub>[ia-builder](skills/ia-builder/README.md)</sub> |
 | <sub>2026.07.21</sub> |  |  | <sub>[dev-reading](skills/dev-reading/README.md) · [flowchart-defense](skills/flowchart-defense/README.md) · [ia-builder](skills/ia-builder/README.md) · [meeting-minutes](skills/meeting-minutes/README.md) · [requirements-generator](skills/requirements-generator/README.md) · [wbs-generator](skills/wbs-generator/README.md) · [weekly-report](skills/weekly-report/README.md)</sub> |
@@ -198,7 +197,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 | <sub>2026.07.16</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.07.15</sub> |  | <sub>[proposal](agent/proposal/README.md) · [worker](agent/worker/README.md)</sub> |  |
 | <sub>2026.07.13</sub> |  | <sub>[screen-spec-id](agent/screen-spec-id/README.md)</sub> | <sub>[deckslide-design-guideline](skills/deckslide-design-guideline/README.md)</sub> |
-| <sub>2026.07.07</sub> |  | <sub>[prd](agent/prd/README.md) · [proposal](agent/proposal/README.md)</sub> | <sub>[proposal-slide-builder](skills/proposal-slide-builder/README.md) · [proposal-structure-validation](skills/proposal-structure-validation/README.md) · [rfp-analysis-research](skills/rfp-analysis-research/README.md) · [ux-journey-insight](skills/ux-journey-insight/README.md)</sub> |
+| <sub>2026.07.07</sub> |  | <sub>[proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>[proposal-slide-builder](skills/proposal-slide-builder/README.md) · [proposal-structure-validation](skills/proposal-structure-validation/README.md) · [rfp-analysis-research](skills/rfp-analysis-research/README.md) · [ux-journey-insight](skills/ux-journey-insight/README.md)</sub> |
 | <sub>2026.06.14</sub> |  | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> |  |
 | <sub>2026.06.13</sub> |  | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> |  |
 | <sub>2026.06.12</sub> |  | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> |  |
@@ -207,11 +206,13 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.11</b> · 67건</summary>
+<summary><b>2026.11</b> · 68건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
 | <sub>2026.11.30</sub> | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>제안서 3차 학습 — B자산운용 홈페이지 재구축 최종본 묶음(제안서 150장 · 요약서 52장 · 인력 프로필 26쪽 · 디자인 컨셉 3종)과 작업본 3판을 장표 코드로 대조. 과제가 장을 끌고 가는 구축형 골격 · 컨소시엄 합본 · 제출 묶음(`skeleton-bid` §5-4–5-6), 사람이 고친 헤드라인 7유형 · 두 절 헤드라인(`writing-style` §3-1 · §3-2), 구축형 도식 27종 · 초안에서 사람이 바꾼 배치(`slide-layout-guide` §2-8 · §5-1), 장표 유형 12종 합격선 · 제출 전 점검(`slide-quality-bar`), RFP 작성 지침 대조표(`release-packager` STEP 1-1), 이전 덱 복제 금지 · PDF에서 깨지는 배경 시험 표(`deck-production-playbook` §1-1 · §7). `check_slides.py` 절 번호 · 숨은 잔재(`--release`) · PDF 배경, `check_style.pl` 조사 · 절대 약속 추가, 락업 골격 구축형 견본 K01–K08, `deck-references` 새 줄 89개. 주간 학습에 원문 겹침 검사 추가(`deckref_tool.py check · overlap` — 덱 문장을 그대로 옮긴 새 줄과 원문을 찾지 못한 덱의 새 줄 차단), 기존 줄 약 100곳을 같은 구조의 다른 말로 교체</sub> | <sub>김단영</sub> |
+|  | <sub>하네스</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>**★ `agent/prd` 통합** — 타입 D 기초 PRD(RRD) · `STATE.md` 업데이트 절차 · 산정 단위 확인(`02a_units.md`) 편입, `references/rrd-spec.md` · `state-template.md` 신설 / 최근 작업 기준 현재 양식 `report-spec.md` §1-2 신설 / 렌더 기본 = 전역 정본 문서형, `build_report.py`는 검산 전용 / 입출력 폴더 `input-{YYMMDD}_{사업명}` · 파일명 `업무명-문서명-버전-작성일자`로 통일</sub> | <sub>—</sub> |
+|  | <sub>하네스</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>`report-spec.md` 작성 표기 범위 확대 — 회사명 표기(개인명 미표기)를 타입 C 한정에서 고객 · 주관사 발송본 전체로, 소스 author meta는 유지</sub> | <sub>—</sub> |
 | <sub>2026.11.29</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(968fb31까지): 앰비언트 프리셋의 모션 수동 전환 스위치 연결 수정 · 디자인 시스템 생성 시 AMOLED 명시 질의 인식 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.11.27</sub> | <sub>하네스</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>`inline_css.py`에 정본 마커 `/*__HOUSE_STYLE_DOC__*/` 추가 — 로컬 설치 정본 `~/.claude/house-style/house-style.css`(→ 리포 `global-house-style`) 주입, 수기 렌더 골격 = 정본 문서형(topbar · lnb · cover · toc). `template/house-style.css` 마커는 build_report.py 레거시 전용으로 유지</sub> | <sub>—</sub> |
 |  | <sub>스킬</sub> | <sub>[im-not-ai](skills/im-not-ai/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.4.7 → v2.4.8 · 커밋 4건(e9793d7까지): 명사 연쇄와 긴 관형절을 만드는 F-5·E-5 처방 수정 · F-5 '-적' 탈락을 굳은 두 낱말 합성어로만 한정 · C-8 해체 예시 하나에 대조 표지를 남기도록 플레이북 정리</sub> | <sub>김단영</sub> |
@@ -244,7 +245,6 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 |  | <sub>하네스</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>공수 방법론 §12 산정 함정 4건 추가 — 1 M/M 환산 20.8일 고정 · 정본 → 제출 견적 압축 시 항목별 브리지 기록 · 고객본은 월별 × 등급 표만 · AI 공수표는 총괄 = 상세 = 월별표 검증 전 정본 제외, §13에 제안서 인력 장 = 제출 견적 = 정본 3자 일치 점검</sub> | <sub>—</sub> |
 |  | <sub>스킬</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md)</sub> | <sub>스레드 맥락 · 멘션 전달 추가 — 스레드 안 멘션이면 앞선 대화를 보고 답변(오답 정정 포함), 「@이름 에게 알려 줘」 · 「이 분한테 답변 드려」로 대상을 멘션해 답변(스레드 참여자 · @멘션만 · 3명까지 · 채널 전체 호출 제거), 질문자 권한(관리자 · 팀원) 전달, 다른 사람 멘션을 지워 전달 대상이 사라지던 문제 수정, `--check` 권한 표시 · `--sim` 시험 명령, 매니페스트에 `channels:history` · `users:read` 추가</sub> | <sub>김단영</sub> |
 | <sub>2026.11.13</sub> | <sub>공통</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>README 전면 개편 — 목적 · 넣는 것 · 산출물 형태 · 요청 예시 · 진행 단계 순으로 재구성, 릴리즈노트 맨 아래로 이동</sub> | <sub>김단영</sub> |
-|  | <sub>하네스</sub> | <sub>[prd](agent/prd/README.md)</sub> | <sub>README 전면 개편 — 목적 · 넣는 것 · 산출물 형태 · 요청 예시 · 진행 단계 순으로 재구성, 릴리즈노트 맨 아래로 이동</sub> | <sub>김단영</sub> |
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>README 전면 개편 — 목적 · 넣는 것 · 산출물 형태 · 요청 예시 · 진행 단계 순으로 재구성, 릴리즈노트 맨 아래로 이동</sub> | <sub>김단영</sub> |
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>장표 품질 기준 신설 — 드라이브 `! 사업제안&견적` 최종 제출본 12건(A손보 2027 · A정유를 기준으로 B손보 · A지주 그룹 플랫폼 · B공제 · A여행사 · A건설 · A공제 · A항공 · A전자 온라인몰 · C그룹 IT사)을 장표 단위로 읽고 `references/slide-quality-bar.md`로 정리: ① 덱 유형별 골격 · 분량(경쟁입찰 운영 · 구축 / 평가 목차 지정형 / 제언서 RFI 응답형 · 피치형 / 견적형 / 발표 요약본) ② 장표 한 장의 해부(헤더 · 태그라인 · 거버닝 · 리드 · 근거 캡션 · 결론 바 · ※ 단서 · 그룹마다 강조 1개) ③ 장표 유형 30여 종의 레이아웃 · 반드시 들어갈 내용 · 불합격 예 ④ 잘 쓴 문장 · 버릴 문장 ⑤ 완성도 점검표(수치 일치 · 콜아웃 번호 · 명칭 통일 · 스토리 회수). `writing-style.md` §5에 반례 5종(「~을 통한 ~ 확보」 · 최상급 · 인칭 · 반복 · 띄어쓰기), `check_style.pl` [주의] 확장, slide-builder 자기검증 · qa 체크리스트 · `CLAUDE.md` 3-1 · `ORCHESTRATOR.md` S4 · `skeleton-bid.md` §3 연결. 드라이브 폴더 번호 변경에 맞춰 기준 덱 경로를 이름 기준으로</sub> | <sub>김단영</sub> |
 |  | <sub>하네스</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>README 전면 개편 — 목적 · 넣는 것 · 산출물 형태 · 요청 예시 · 진행 단계 순으로 재구성, 변경 이력 맨 아래로 이동</sub> | <sub>—</sub> |
@@ -282,7 +282,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 </details>
 
 <details>
-<summary><b>2026.10</b> · 9건</summary>
+<summary><b>2026.10</b> · 8건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
@@ -314,7 +314,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 |  | <sub>공통</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>HTML 기본 스타일 전면 통일 — `agent/proposal`(슬라이드형)·`agent/prd`(문서형)·`proposal-slide-builder` 가 이 정본을 공유. 자체 팔레트(CI 5색·`--brand` 대시보드) 은퇴 · CI 옵트인 · 하네스는 추출 전 기본 스타일 확인</sub> | <sub>김단영</sub> |
 |  | <sub>공통</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>LNB 상단 정렬(`margin-top:0`)·앵커 목적지 보정(`[id]{scroll-margin-top}`)·목차 `#s0` 목적지 신설 — A협회 RFI 분석서에서 손으로 덧댄 보정을 정본으로 흡수</sub> | <sub>김단영</sub> |
 | <sub>2026.08.20</sub> | <sub>공통</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>최초 등록 — `~/.claude/house-style/` + `~/.claude/CLAUDE.md`의 Git 백업/정본</sub> | <sub>김단영</sub> |
-|  | <sub>하네스</sub> | <sub>[prd](agent/prd/README.md)</sub> | <sub>인테이크에 스타일 확인 단계 신설 — HTML 산출 시 컬러를 임의 고정하지 않고 매 프로젝트 확인 후 적용</sub> | <sub>김단영</sub> |
+|  | <sub>하네스</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>(통합 전 prd) 인테이크에 스타일 확인 단계 신설 — HTML 산출 시 컬러를 임의 고정하지 않고 매 프로젝트 확인 후 적용</sub> | <sub>—</sub> |
 | <sub>2026.08.19</sub> | <sub>하네스</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>**★ 하우스 스타일 전면 개정 — warm paper × near-black 에디토리얼**: `house-style.css` 재작성(팔레트 cream/ink · radius 0-2px · 그라디언트·박스섀도 제거 · Paperlogy+Pretendard 웹폰트 · 간트/WBS `--ph-*` 저채도 9색 램프 · `@page A4` 인쇄 규칙 신설). **클래스명 100% 유지**(check_classes·build_report 호환), 구 `--brand` 계열은 별칭으로 잔존(diagrams.css·spec palette 주입용). 부수: `diagrams.css` `.pub/.designv` 를 토큰 참조로(구 파스텔이 house-style을 덮고 있었음) · `build_report.py` 구 파스텔 role 배경 매핑 + insight 제목 데코 이모지 제거 · `base_template.html` 주석/이모지 정리 · house-style-guide·report-spec §4 개정</sub> | <sub>—</sub> |
 | <sub>2026.08.04</sub> | <sub>스킬</sub> | <sub>[ia-builder](skills/ia-builder/README.md)</sub> | <sub>기본형 결과 예시(samples/결과_예시.xlsx) 업데이트</sub> | <sub>김단영</sub> |
 
@@ -340,8 +340,8 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 |  | <sub>하네스</sub> | <sub>[worker](agent/worker/README.md)</sub> | <sub>최초 등록 — 로컬 서브에이전트 worker 백업</sub> | <sub>김단영</sub> |
 | <sub>2026.07.13</sub> | <sub>하네스</sub> | <sub>[screen-spec-id](agent/screen-spec-id/README.md)</sub> | <sub>최초 등록 — IA→화면ID 채번→화면명세서 자동생성</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[deckslide-design-guideline](skills/deckslide-design-guideline/README.md)</sub> | <sub>최초 등록 — PPT 장표 디자인 지침 스킬</sub> | <sub>김단영</sub> |
-| <sub>2026.07.07</sub> | <sub>하네스</sub> | <sub>[prd](agent/prd/README.md)</sub> | <sub>최초 등록 — 공수산정 + 기초 PRD(RRD) 빌더 하네스</sub> | <sub>김단영</sub> |
-|  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>최초 등록 — 제안서 작성 파이프라인 (모노레포 재배치)</sub> | <sub>김단영</sub> |
+| <sub>2026.07.07</sub> | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>최초 등록 — 제안서 작성 파이프라인 (모노레포 재배치)</sub> | <sub>김단영</sub> |
+|  | <sub>하네스</sub> | <sub>[sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>(통합 전 prd) 최초 등록 — 공수산정 + 기초 PRD(RRD) 빌더 하네스</sub> | <sub>—</sub> |
 |  | <sub>스킬</sub> | <sub>[proposal-slide-builder](skills/proposal-slide-builder/README.md)</sub> | <sub>최초 등록 — 모노레포 재구성, 개별 사용 지원</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[proposal-structure-validation](skills/proposal-structure-validation/README.md)</sub> | <sub>최초 등록 — 모노레포 재구성, 개별 사용 지원</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[rfp-analysis-research](skills/rfp-analysis-research/README.md)</sub> | <sub>최초 등록 — 모노레포 재구성, 개별 사용 지원</sub> | <sub>김단영</sub> |

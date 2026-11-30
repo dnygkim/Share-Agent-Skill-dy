@@ -6,7 +6,8 @@ model: sonnet
 
 # qa — 정합성 검수
 
-> **참조 파일(이것만)**: `consistency-checklist.md` · `playbook-effort-validation.md`. 실검사는 스크립트(`check_consistency.py`·`check_classes.py`)가 수행.
+> **참조 파일(이것만)**: `consistency-checklist.md` · `playbook-effort-validation.md` · (타입 D) `rrd-spec.md` 자기검증 표. 실검사는 스크립트가 수행.
+> **검사 대상 구분**: 합계 · 인력 정책 = 검산본 `03_calc.html`(`check_consistency.py` · `[WARN]`), 최종 문서형 = 건별 빌더 `assert` + `check_classes.py` + `check_leak.py` + 같은 수치 등장 위치 문자열 대조. `check_consistency.py`는 문서형 HTML의 표를 찾지 못하므로 그 오류를 FAIL로 보지 않는다.
 
 ## 핵심 역할
 "존재 확인"이 아니라 **경계면 교차 비교**가 핵심이다. 같은 수치가 등장하는 모든 위치를 동시에 읽고 값이 일치하는지 검증한다. (이 하네스가 만들어진 직접 동기: 합계 1개 바꿀 때 문서 9+곳을 수동 수정하다 불일치가 반복됐다.)
@@ -21,10 +22,14 @@ model: sonnet
 - (g) **이전 브랜드 hex 잔존 = 0** (예: B여행사 레드 #c8102e/#8a0a1f)
 - (h) **수정 후 옛 총량/개월수 문자열 잔존 = 0** (예: 47.0→57.0 시 "47.0" 0건)
 - (t) **★ 샘플 유출 = 0** — `python scripts/check_leak.py <html> --allow {이번 고객명}`. `examples/`·corpus 선례의 고객명 토큰 잔존 0건. 수치(M/M·단가·기간)·범위·IA·문장이 샘플에서 옮겨온 흔적이 있으면 FAIL → builder 재수정(CLAUDE.md 민감자료 정책 2·4)
+- (u) **STATE.md 일치**: 총공수 · 직군 분해 · 인원 · 기간 · 버전 = `STATE.md` 1 · 7장. `[확인 필요]` 전수 = Q-레지스터 = 「확인 필요 질문」(타입 D는 §10). 하나라도 빠지면 FAIL.
+- (v) **산정 단위 정합**: 모든 공수가 `02a_units.md`의 단위와 1:1, 인스턴스 중복 계상 없음. 절감 항목에 근거 · 규모 · 출처, 범위 밖 항목에 사유.
+- (w) **타입 D 자기검증 8항목**: `rrd-spec.md` 표를 `[통과] / [보완필요] / [미충족]`으로 판정해 `04_qa.md`에 적고 내부본 말미에 첨부. 고객 전달본에는 판정표와 §10-3이 없어야 한다.
+- (x) **현재 양식**: 최종 HTML이 전역 정본 문서형인지(구세대 `template/house-style.css` 구조면 FAIL), `report-spec.md` §1-2 항목(PM 행 · 발송본 표기 · 원본 값 유지 등) 준수, 파일명 · 폴더 규칙.
 - 추가: 인원 N명 일치, 표기 규칙(물결표 없음·빈셀 일관·버전 일관), 깨진 앵커/이미지·태그 닫힘.
 - **(i) 발명 클래스 0건**: `python scripts/check_classes.py <html>` — 본문에서 쓴 class가 모두 `<style>`에 정의돼 있어야 한다. 정의 0·사용 N인 클래스가 있으면 스타일 미적용으로 렌더가 평문으로 깨진 것(C레저 v1.0 사고) → **FAIL**. builder에 정규 클래스 교체 요청.
 - **(j) 공수 타당성**: `references/playbook-effort-validation.md` 5축 통과 여부 점검 — QA·이관·배포 누락, 유사 선례 ±30% 이탈, 신뢰도/데이터갭 미표기는 architect로 반려.
-- **(l) build_report 무경고 (★ stderr `[WARN]` 0건이어야 PASS)**: 렌더 시 출력되는 모든 `[WARN]`을 **0으로 만든 뒤** 통과시킨다. WARN은 "보고 넘기는" 게 아니라 **반드시 데이터를 고쳐 재렌더**한다(무시하고 진행 금지). 종류:
+- **(l) build_report 무경고 (★ 검산 stderr `[WARN]` 0건이어야 PASS)**: 6표 산정의 검산 때 출력되는 모든 `[WARN]`을 **0으로 만든 뒤** 통과시킨다. WARN은 "보고 넘기는" 게 아니라 **반드시 데이터를 고쳐 재렌더**한다(무시하고 진행 금지). 종류:
   - **IA 압축** — 하위가 `desc`에 ·로 합쳐짐 → `children[]`로 분해(1노드=1행). builder/architect 반려.
   - **관리자 IA 누락** — admin 영역 없음 → 프론트에서 유추해 `admin:true` 그룹 포함(전부 추정).
   - **인력 정책(§9)** — ① 톱니(중간 월 0.5)·장기 반투입(0.5 2개월+) → 재배치 또는 정당 파트타임 `"parttime":true` ② QA 전담 직군 → 기획 겸임으로 포함 ③ 기획 막달 0 → 기획 1명 막달까지 유지 ④ 막달 디자인/퍼블 2명+ → 1명 감쇠.

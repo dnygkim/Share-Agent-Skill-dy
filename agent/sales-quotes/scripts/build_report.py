@@ -21,9 +21,9 @@ build_report.py — 구조화 데이터(JSON) → 하우스 스타일 HTML 리�
                "groups": [{"num","name","desc","effort","admin":false,   # admin:true=관리자 영역(유추·추정)
                            "children":[{"name","desc","effort"}]}],       # 하위는 반드시 children로(1노드=1행)
                "subtotal": "..", "total": ".."}},   # ★ 사용자 그룹 + 관리자 그룹(admin:true) 모두 포함
-    {"no","id","title","area","kind":"monthly","table":{"groups":[{"name","bg","members":[{"role","grade","months":[..],"parttime":false}]}]}},
+    {"no","id","title","area","kind":"monthly","table":{"months":["M","M+1",..],"groups":[{"name","bg","members":[{"role","grade","months":[..],"parttime":false}]}]}},
     #   monthly: members[].months 만(소계·총계는 compute_monthly가 계산). parttime:true = 투입연속성 가드(톱니·장기0.5) 예외(PM 감리·QA 입회 등).
-    {"no","id","title","area","kind":"area",  "table":{"rows":[{"num","name","desc","di","pu","de"}]}},
+    {"no","id","title","area","kind":"area",  "table":{"pm_planning":N,"areas":[{"num","name","desc","di","pu","de"}]}},
     {"no","id","title","area","kind":"gantt", "table":{"months":N,"groupHeaders":{..},"tasks":[{"label","phase","start","end"}]}},
     {"no","id","title","area","kind":"summary","table":{"cards":[{"ttl","body"}]}},
     # --- 매트릭스: 역할 × 단계 (cell = 문자열 | 리스트 | "-"(empty)) ---
@@ -618,7 +618,7 @@ def main():
     norm = a.out.replace("\\", "/")
     if not any(seg in norm for seg in ("_workspace/", "output/")):
         print(f'[WARN] 출력 경로가 약속된 위치 밖입니다: {a.out}\n'
-              f'       산출물·중간물은 "_workspace/{{slug}}/03_draft.html"(중간) 또는 "output/{{주제}}_vX.Y.html"(최종)에 두세요. '
+              f'       검산본은 "_workspace/{{slug}}/03_calc.html"에 두세요(최종 HTML은 문서형 빌더로 output/에). '
               f'temp/홈 디렉토리에 흩어지면 KB 누적·추적이 깨집니다.', file=sys.stderr)
     d = json.load(open(a.data, encoding="utf-8"))
     # 구성 가드: 확인 질문 섹션(항상) + 인프라 TO-BE는 AS-IS 동반

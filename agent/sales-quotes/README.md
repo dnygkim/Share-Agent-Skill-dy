@@ -1,16 +1,16 @@
-# Sales & Quotes — IA·공수산정 HTML 리포트 생성 하네스
+# Sales & Quotes — IA · 공수산정 · 기초 PRD 생성 하네스
 
-RFP · 요건서 · 기능목록 · 기존 사이트 URL을 넣으면 IA 정보구조도와 공수 6표를 담은 이트라이브 IA·공수산정 HTML 리포트를 정합성 검수까지 거쳐 한 번에 생성하는 에이전트 하네스
+RFP · 요건서 · 기능목록 · 기존 사이트 URL을 넣으면 IA 정보구조도와 공수 6표를 담은 이트라이브 IA·공수산정 HTML 리포트 또는 기초 PRD(RRD)를 정합성 검수까지 거쳐 생성하고, 이후 회의록 · 답변 · 견적서가 들어오면 `STATE.md`를 먼저 고쳐 바뀐 부분만 갱신하는 에이전트 하네스(2026.11.30 `agent/prd` 통합)
 
 ## 한눈에 보기
 
 | <div align="center"><sub>항목</sub></div> | <sub>내용</sub> |
 |:---|:---:|
-| <sub>목적</sub> | <sub>이트라이브 IA·공수산정 HTML 리포트(A상조 04/05 · ETF 플랫폼 01 · C레저 02 류)를 한 번에 생성하고 이후 대화로 고치는 방식 · 렌더는 `build_report.py`가 JSON 스펙으로 결정적 수행, 구조 · 스타일 · 수치 정합을 코드로 보장</sub> |
-| <sub>이럴 때 사용</sub> | <sub>RFP · 요건을 받아 공수 산정 근거 문서가 필요할 때 · 기존 사이트 리뉴얼의 IA 추출 + 공수 산정 · 고객 제출용 공수산정안 작성 · 투입표 한 장 기준의 전체 표 재정렬</sub> |
-| <sub>넣는 것</sub> | <sub>`input/`의 RFP · 요건정의서 · 개발계획서(.md · .docx · .pdf) · 기능목록(.xls) · 인프라 구성도 이미지 · 사이트 URL(.txt) 또는 대화로 준 경로 · URL · 고객 Q&A, 투입공수표(이미지 · 표)는 최우선 정본</sub> |
-| <sub>나오는 것</sub> | <sub>`output/{NN}_{주제}_v{X.Y}.html` 자기완결 단일 HTML(하우스 스타일 · CSS 인라인) + 단계별 중간물 `_workspace/{slug}/` + corpus(KB) 버전 저장</sub> |
-| <sub>산출물 유형</sub> | <sub>타입 A IA 정보구조도 · 타입 B 공수산정 리포트(기본) · 타입 C 제출용 공수산정안, 변형 4종(단독 · 통합 · 옵션 비교 · 동시진행)</sub> |
+| <sub>목적</sub> | <sub>이트라이브 IA·공수산정 HTML 리포트(A상조 04/05 · ETF 플랫폼 01 · C레저 02 류)를 한 번에 생성하고 이후 대화로 고치는 방식 · 전역 정본 하우스 스타일의 문서형으로 렌더, 합계는 검산 스크립트와 건별 빌더가 보장 · 공수산정 · 견적 근거 · 기초 PRD는 이 하네스 하나로 일원화</sub> |
+| <sub>이럴 때 사용</sub> | <sub>RFP · 요건을 받아 공수 산정 근거 문서가 필요할 때 · 기존 사이트 리뉴얼의 IA 추출 + 공수 산정 · 고객 제출용 공수산정안 작성 · 투입표 한 장 기준의 전체 표 재정렬 · 계약 뒤 추가 투입공수 근거 · 착수 배포와 고객 범위 합의용 기초 PRD</sub> |
+| <sub>넣는 것</sub> | <sub>`input/input-{YYMMDD}_{사업명}/`의 RFP · 회의록 · 요건정의서 · 개발계획서(.md · .docx · .pdf) · 기능목록(.xls) · 인프라 구성도 이미지 · 사이트 URL(.txt) 또는 대화로 준 경로 · URL · 고객 Q&A, 투입공수표(이미지 · 표)는 최우선 정본</sub> |
+| <sub>나오는 것</sub> | <sub>`output/output-{YYMMDD}_{사업명}/{업무명}-{문서명}-{버전}-{작성일자}.html` 자기완결 단일 HTML(하우스 스타일 · CSS 인라인) + 프로젝트 지속 상태 `STATE.md` · 단계별 중간물 `_workspace/{slug}/` + corpus(KB) 버전 저장</sub> |
+| <sub>산출물 유형</sub> | <sub>타입 A IA 정보구조도 · 타입 B 공수산정 리포트(기본) · 타입 C 제출용 공수산정안 · 타입 D 기초 PRD(RRD), 변형 5종(단독 · 통합 · 옵션 비교 · 동시진행 · 추가 투입)</sub> |
 | <sub>시작 방법</sub> | <sub>`agent/sales-quotes/` 폴더에서 Claude Code 실행 → `CLAUDE.md` 자동 로딩, 별도 호출 · 설치 불필요 · 대화 흐름 예시는 `사용자가이드.html`</sub> |
 | <sub>연계</sub> | <sub>corpus(KB, 사내 git `corpus` 브랜치)의 선례 검색 · 완성본 환원 · 다른 하네스 · 스킬 의존 부재</sub> |
 | <sub>주의</sub> | <sub>고객 자료 전부 민감자료 — 추적 · 재활용 · 외부 반출 금지(아래 「민감자료 정책」)</sub> |
@@ -23,6 +23,9 @@ RFP · 요건서 · 기능목록 · 기존 사이트 URL을 넣으면 IA 정보�
 | <sub>기존 사이트 리뉴얼</sub> | <sub>`이 사이트(URL) 리뉴얼 공수 HTML 만들어줘`</sub> | <sub>사이트 IA 3뎁스+ 실측(page/view 카운트 · 관리자 · API 유추) 반영 리포트</sub> |
 | <sub>IA만 필요</sub> | <sub>`이 사이트 IA 정보구조도 만들어줘`</sub> | <sub>타입 A IA 정보구조도 — 공수 값이 없으면 공수 컬럼 자동 생략</sub> |
 | <sub>고객 제출본</sub> | <sub>`이 건 공수산정안 제출본으로 만들어줘`</sub> | <sub>타입 C 제출용 공수산정안 — 5장 고정 · 표 10개 · 단가 · 금액 제외 · v1.0</sub> |
+| <sub>계약 뒤 추가 투입</sub> | <sub>`추가 투입공수 산정안이랑 근거 만들어줘`</sub> | <sub>타입 B 변형 — 과제 범위 · 과제별 작업 내용 · 인력 배분(월별 작업 마일스톤) · 과제 목록</sub> |
+| <sub>기초 PRD · RRD</sub> | <sub>`이 자료로 기초 PRD 만들어줘` · `이 RFP로 PRD 만들어줘`</sub> | <sub>타입 D 기초 PRD — 헤더 + 10섹션 + 자기검증 8항목(HTML · md · docx)</sub> |
+| <sub>회의록 · 고객 답변 · 견적서 반영</sub> | <sub>`회의록 반영해서 업데이트해줘` · `이 견적서에 맞춰 수정해줘`</sub> | <sub>STATE.md 선갱신 → 영향 부분만 재작성 → 버전 +0.1 · 히스토리 1줄</sub> |
 | <sub>수치 부분 수정</sub> | <sub>`퍼블 마지막달 0.5→1로`</sub> | <sub>SSOT 1셀 변경 → 파생값 재계산 → 같은 수치 등장 위치 전부 갱신 · 정합 재검수(in-place)</sub> |
 | <sub>내 투입표 기준 정렬</sub> | <sub>`내가 만든 투입표 줄 테니, 이걸 기준으로 산출물 전체가 서로 모순 없도록 맞춰줘`</sub> | <sub>투입표 = 최우선 정본, 영역별 · 매트릭스 · WBS · 간트 · 핵심 요약 · 히어로 카드 역산</sub> |
 
@@ -38,7 +41,7 @@ corpus 조회 · 실제 공수 회수 · 피드백 요청은 아래 「corpus(KB
 에이전트  corpus: 유사 선례 2건 [acme-shop-renewal(…M/M) · …]
 에이전트  GATE — 총 M/M · 인원 · 기간 · 범위 · 전제. 이대로 렌더할까요, 조정할 부분이 있나요?
 사용자    진행
-에이전트  output/01_테스트커머스_리뉴얼공수산정_v1.0.html · 현재 14시 30분입니다. 작업 완료했습니다
+에이전트  테스트커머스리뉴얼-투입공수산정-v0.1-20261130.html · 현재 14시 30분입니다. 작업 완료했습니다
 ```
 
 ## 진행 단계
@@ -49,15 +52,15 @@ corpus 조회 · 실제 공수 회수 · 피드백 요청은 아래 「corpus(KB
 
 | <div align="center"><sub>단계</sub></div> | <sub>하는 일</sub> | <sub>사용자 할 일</sub> | <sub>결과물</sub> |
 |:---|:---:|:---:|:---:|
-| <sub>① 착수</sub> | <sub>`input/` 우선 확인(워크스페이스 전역 검색 금지) · 산출물 종류 1줄 선언 · 시작 시각 표시 · `_workspace/{slug}/` 상태로 실행 모드 결정(빈 폴더 = 초기 실행 · 부분 수정 = 해당 단계만 · 새 입력 = 기존을 `{slug}_prev/`로 옮긴 뒤 초기 실행)</sub> | <sub>자료를 `input/`에 두거나 경로 · URL 제공. `input/`이 비어 있으면 요청받은 자료 제공</sub> | <sub>시작 시각 한 줄</sub> |
-| <sub>② 인테이크</sub> | <sub>고정 필수 5 + 조건부 + 동적 질문을 한 번에 하나씩 · 입력 자료 출처 인벤토리(영역 × 자료 제공 · 부분 제공 · 유추) · 산출물 변형 결정</sub> | <sub>질문마다 답변, 모르면 「알아서」(표준 가정)</sub> | <sub>정성 신호(공수 가중 근거)</sub> |
+| <sub>① 착수</sub> | <sub>`input/` 우선 확인(워크스페이스 전역 검색 금지) · 산출물 종류 1줄 선언 · 시작 시각 표시 · `_workspace/{slug}/STATE.md`로 실행 모드 결정(없음 = 신규 · 있음 + 새 자료 = 업데이트 · 부분 수정 = 해당 단계만 · 새 판 요청 = 기존을 `{slug}_prev/`로 옮긴 뒤 신규)</sub> | <sub>자료를 `input/`에 두거나 경로 · URL 제공. `input/`이 비어 있으면 요청받은 자료 제공</sub> | <sub>시작 시각 한 줄</sub> |
+| <sub>② 인테이크</sub> | <sub>고정 필수 5 + 조건부 + 동적 질문을 한 번에 하나씩 · 입력 자료 출처 인벤토리(영역 × 자료 제공 · 부분 제공 · 유추) · 산출물 변형 결정</sub> | <sub>질문마다 답변, 모르면 「알아서」(표준 가정)</sub> | <sub>`STATE.md` · 정성 신호(공수 가중 근거)</sub> |
 | <sub>③ corpus 검색</sub> | <sub>프로젝트 id(= slug `{고객}-{주제}`) 1회 확정 · `corpus.py pull` + `search` · 케이스 종합(`cases/{유형}.md`) → 유사 프로젝트 순 참조</sub> | <sub>한 줄 보고 확인(연결 시 선례 N건 · 실패 시 미연결 사유)</sub> | <sub>참조 선례 목록</sub> |
 | <sub>④ 분석</sub> | <sub>site-analyst(사이트 URL 있을 때) ∥ analyst — 케이스 판별(A-H) · 요건 전수 항목화 · IA 3뎁스+ · 관리자 · API 유추 · 인사이트</sub> | <sub>로그인 · 봇 차단 영역은 요청 시 캡처 · 테스트 계정 · 메뉴 구술 제공</sub> | <sub>`01a_site-ia.md` · `01a_site-ia.json` · `01_analysis.md`</sub> |
-| <sub>⑤ 설계 · 산정</sub> | <sub>architect — 월별 투입표(SSOT) · 공수 6표 · IA · 섹션 구성을 JSON 스펙으로 ∥ solution-architect — AS-IS/TO-BE 인프라 · 개념도(infra · concept 범위일 때만)</sub> | <sub>—</sub> | <sub>`02_spec.json`(+ `02_spec.md`) · `02b_solution.json`</sub> |
-| <sub>**⑥ 다관점 검토 · GATE**</sub> | <sub>persona-review(estimate) — PM · 아키텍트 · 개발 · 디자인/퍼블 · 고객 관점의 공수 · 인사이트 · 콘텐츠 발전도 검토, P0면 architect 반려 · 재산정 후 GATE 제시</sub> | <sub>**총 M/M · 인원 · 기간 · 범위 · 전제 확인 → 렌더 승인 또는 조정 지시**</sub> | <sub>`02c_persona_review.md`</sub> |
-| <sub>⑦ 렌더</sub> | <sub>builder — `build_report.py`로 JSON → HTML 결정적 렌더, prose 슬롯만 작성 · LLM 수기 렌더는 폴백</sub> | <sub>—</sub> | <sub>`03_draft.html`</sub> |
+| <sub>⑤ 설계 · 산정</sub> | <sub>architect — 산정 단위 · 환산표 → 월별 투입표(SSOT) · 공수 6표 · IA · 섹션 구성을 JSON 스펙으로 ∥ solution-architect — AS-IS/TO-BE 인프라 · 개념도(infra · concept 범위일 때만)</sub> | <sub>—</sub> | <sub>`02a_units.md` · `02_spec.json`(+ `02_spec.md`) · `02b_solution.json`</sub> |
+| <sub>**⑥ 다관점 검토 · GATE**</sub> | <sub>persona-review(estimate) — PM · 아키텍트 · 개발 · 디자인/퍼블 · 고객 관점의 공수 · 인사이트 · 콘텐츠 발전도 검토, P0면 architect 반려 · 재산정 후 GATE 제시</sub> | <sub>**산정 단위 · 총 M/M · 인원 · 기간 · 범위 · 전제 확인 → 렌더 승인 또는 조정 지시**<br>타입 D는 GATE 1(산정 단위) · GATE 2(시나리오 추천안) 2회</sub> | <sub>`02c_persona_review.md`</sub> |
+| <sub>⑦ 렌더</sub> | <sub>builder — `build_report.py`로 검산(`03_calc.html` · 배포 금지) 후 건별 빌더로 문서형 HTML 렌더 · CSS는 `inline_css.py` 주입</sub> | <sub>—</sub> | <sub>`03_draft.html`</sub> |
 | <sub>⑧ 검수</sub> | <sub>qa — 정합 (a)-(h) · 발명 클래스 · 샘플 유출 · `[WARN]` 0 · RFP 커버리지 등, FAIL이면 builder 보정 → 재검수 · persona-review(final)는 조건부</sub> | <sub>2라운드 후 잔여 불일치 에스컬레이션 시 판단</sub> | <sub>`04_qa.md`(+ `04b_persona_review.md`)</sub> |
-| <sub>⑨ 저장 · 환원</sub> | <sub>`output/` 저장 · `corpus.py put-html` 버전 커밋 · qa PASS 후 `corpus.py save` 환원 · 완료 시각 + 내부망 짧은 주소(`http://<IP>:<포트>/`) 보고</sub> | <sub>결과 확인, 이후 대화로 수정</sub> | <sub>`output/{NN}_{주제}_v{X.Y}.html` · `05_meta.json`</sub> |
+| <sub>⑨ 저장 · 환원</sub> | <sub>`output/` 저장 · `corpus.py put-html` 버전 커밋 · qa PASS 후 `corpus.py save` 환원 · 완료 시각 + 내부망 짧은 주소(`http://<IP>:<포트>/`) 보고</sub> | <sub>결과 확인, 이후 대화로 수정</sub> | <sub>`output/output-{YYMMDD}_{사업명}/` 최종 HTML · 드라이브 사본 · `05_meta.json`</sub> |
 | <sub>수시 · 피드백</sub> | <sub>feedback-curator — 이번 세션 수정 건 번호 열거 → 선택 → 오너용 수정 제안 리포트, 에이전트 자동 수정 없이 검토 큐 누적</sub> | <sub>대상 번호 선택 · 반영 여부는 오너 판단</sub> | <sub>`feedback/proposals.md`(corpus)</sub> |
 
 - 시각 표시 형식: 착수 「현재 HH시 MM분입니다. 작업 시작합니다.」 · 완료 「현재 HH시 MM분입니다. 작업 완료했습니다.」, 시:분은 매번 조회
@@ -65,6 +68,23 @@ corpus 조회 · 실제 공수 회수 · 피드백 요청은 아래 「corpus(KB
 - 단계 실패 시 1회 재시도, 재실패면 해당 산출물 없이 진행 + 최종 보고에 누락 명시
 - 산정 충돌(필요 > 가용)은 숨김 없이 표면화 + 완화안(범위 분리 · 기간 연장) 병기
 - 사이트 로그인 · 봇 차단 영역은 추측 금지, 자료를 못 받으면 `접근불가` + `추정` 플래그와 보고서의 미접근 · 추정 명시
+
+### 업데이트 (새 정보 유입 시)
+
+```
+새 자료 추가 → ① 분류 → ② STATE.md 선갱신 → ③ 영향 위치 결정 → ④ 그 부분만 재작성 · 재렌더 → ⑤ 정합 재검증 · 버전
+```
+
+| <div align="center"><sub>변경 종류</sub></div> | <sub>버전 처리</sub> |
+|:---|:---:|
+| <sub>오탈자 · 표현 · 링크(v1.0 미만)</sub> | <sub>제자리 갱신</sub> |
+| <sub>정보 유입에 따른 내용 변경</sub> | <sub>+0.1 · 초안 v0.1 재추출은 v0.1 유지 + 작성일자 갱신, 이전 날짜본은 `old/`</sub> |
+| <sub>산정 단위 · 공수 정본이 바뀌는 재산정</sub> | <sub>사용자에게 알린 뒤 +0.1 · 전후 수치 병기</sub> |
+| <sub>제출본(v1.0) 뒤 변경</sub> | <sub>v2.0 새 파일 · v1.0 보존</sub> |
+
+- STATE.md에는 확정(DEC) · 확인 필요(Q) · 전제와 재산정 조건(PRE) · 공수 정본과 출처 · 버전 히스토리를 기록, 절차 정본 `ORCHESTRATOR.md` 「업데이트 프로토콜」
+- 통합 전 작업처럼 STATE.md가 없으면 최신 산출물에서 먼저 채운 뒤 업데이트
+- 기존 확정과 모순되는 정보는 삭제 금지, 양쪽 출처를 적어 사용자 판단
 
 ### 인테이크 질문
 
@@ -89,13 +109,16 @@ corpus 조회 · 실제 공수 회수 · 피드백 요청은 아래 「corpus(KB
 
 | <div align="center"><sub>파일</sub></div> | <sub>형식</sub> | <sub>위치</sub> | <sub>내용</sub> |
 |:---|:---:|:---:|:---:|
-| <sub>`{NN}_{주제}_v{X.Y}.html` 예) `01_테스트커머스_리뉴얼공수산정_v1.0.html`</sub> | <sub>HTML 단일 파일(CSS 인라인 + 말미 JS)</sub> | <sub>`output/`</sub> | <sub>최종 리포트(1파일 = 1주제) · 초안 v0.1 · 정식 v1.0 · 수정은 in-place 기본, 매우 큰 수정만 버전업</sub> |
+| <sub>`{업무명}-{문서명}-{버전}-{작성일자}.html` 예) `테스트커머스리뉴얼-투입공수산정-v0.1-20261130.html`</sub> | <sub>HTML 단일 파일(CSS 인라인) · 타입 D는 md · docx 가능</sub> | <sub>`output/output-{YYMMDD}_{사업명}/` + 드라이브 `03. Business`</sub> | <sub>최종 산출물(1파일 = 1주제) · 초안 v0.1 · 제출 v1.0 · 이전 날짜본은 `old/`</sub> |
+| <sub>`STATE.md`</sub> | <sub>md</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>프로젝트 지속 상태 — 공수 정본과 출처 · 산정 단위 · 확정 · 확인 필요 · 전제 · 버전 히스토리</sub> |
 | <sub>`01a_site-ia.md` · `01a_site-ia.json`</sub> | <sub>md · json</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>사이트 IA 트리(type · 출처) · footer · 회원 도메인 · 관리자 · API 유추 · page/view 카운트(사이트 URL 있을 때)</sub> |
 | <sub>`01_analysis.md`</sub> | <sub>md</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>프로젝트 케이스 · 입력 자료 출처 인벤토리 · 요건 리스트 · 현황 · 인사이트 · 정성 신호 · 참조 선례</sub> |
-| <sub>`02_spec.json`(+ `02_spec.md`)</sub> | <sub>json(+ md 짧은 요약)</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>`build_report.py` 입력 스펙(SSOT) — meta · hero · sections · footer</sub> |
+| <sub>`02a_units.md`</sub> | <sub>md</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>산정 단위 선언 · 인스턴스 → 고유 단위 환산표 · 재사용 구조</sub> |
+| <sub>`02_spec.json`(+ `02_spec.md`)</sub> | <sub>json(+ md 짧은 요약)</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>공수 SSOT — 문서형 빌더와 검산 스크립트의 공통 입력(meta · hero · sections · footer)</sub> |
+| <sub>`02e_rrd.md`</sub> | <sub>md</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>타입 D 전용 — 범위 · R&R · 영향도 · 개요 · 흐름 · 총평 · 리스크(§0·1·4·5·6·8·9·10)</sub> |
 | <sub>`02b_solution.json`</sub> | <sub>json</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>infra · concept 섹션 객체, `02_spec.json`에 합류</sub> |
 | <sub>`02c_persona_review.md` · `04b_persona_review.md`</sub> | <sub>md</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>페르소나별 코멘트 · P0/P1/P2 · 합의 결론(GATE 전 · 최종 전 조건부)</sub> |
-| <sub>`03_draft.html`</sub> | <sub>html</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>렌더 결과(검수 대상)</sub> |
+| <sub>`build_*.py` · `03_calc.html` · `03_draft.html`</sub> | <sub>py · html</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>건별 빌더 · 검산본(배포 금지) · 문서형 렌더 결과(검수 대상)</sub> |
 | <sub>`04_qa.md`</sub> | <sub>md</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>PASS/FAIL 요약 · 불일치 목록(위치 · 현재값 · 기대값 · 근거) · builder 재수정 요청</sub> |
 | <sub>`05_meta.json`</sub> | <sub>json</sub> | <sub>`_workspace/{slug}/`</sub> | <sub>corpus 환원용 리치 메타(식별 · 공수 · 섹션 콘텐츠)</sub> |
 | <sub>`deliverables/{id}/report.html` + 섹션 원자</sub> | <sub>git 커밋</sub> | <sub>corpus 브랜치(`.corpus/`)</sub> | <sub>버전 이력 · 태그 `kb/{id}` · 다음 유사 산정의 선례</sub> |
@@ -107,9 +130,12 @@ corpus 조회 · 실제 공수 회수 · 피드백 요청은 아래 「corpus(KB
 | <sub>타입 A IA 정보구조도</sub> | <sub>IA만 필요할 때</sub> | <sub>사이트 · 시스템 메뉴 구조(1-3뎁스) + 관리자 IA, 공수 값이 없으면 IA 표 공수 컬럼 자동 생략</sub> |
 | <sub>타입 B 공수산정 리포트</sub> | <sub>기본</sub> | <sub>아래 「리포트 구성」 + 공수 6표</sub> |
 | <sub>타입 C 제출용 공수산정안</sub> | <sub>「공수산정안 제출」 요청</sub> | <sub>5장 고정(프로젝트 개요 · 주요 요구사항별 구현방향 · 사업 수행계획 · 투입공수 · 기타 고려사항) · 표 10개 · 본문 약 1.2만 자(타입 B 대비 약 50%) · 단가 · 금액 · 개정 이력 · 출처 섹션 제외 · 제출본 v1.0, 제출 뒤 변경은 v2.0 새 파일(v1.0 보존) · 정본 `references/report-spec.md` §1-1</sub> |
-| <sub>변형 4종</sub> | <sub>시스템 · 옵션 구성에 따라</sub> | <sub>① 단독안(시스템 1개) ② 통합안(여러 건을 한 사이트로) ③ 옵션 비교안(옵션1/옵션2) ④ 동시진행안</sub> |
+| <sub>타입 D 기초 PRD(RRD)</sub> | <sub>「기초 PRD · RRD」 요청 — 견적 근거 · 착수 내부 배포 · 고객 범위 합의를 문서 하나로</sub> | <sub>헤더 + 10섹션(개요 · 현황 진단 · 산정 단위 · 요구사항/범위 · 대응 전략/R&R · 영향도 · 공수 · 진행 흐름 · 총평 · 사전 확인/리스크) + 자기검증 8항목 · 정본 `references/rrd-spec.md` · 고객 전달본은 협상 전략 · 판정표 제외</sub> |
+| <sub>변형 5종</sub> | <sub>시스템 · 옵션 구성에 따라</sub> | <sub>① 단독안(시스템 1개) ② 통합안(여러 건을 한 사이트로) ③ 옵션 비교안(옵션1/옵션2) ④ 동시진행안 ⑤ 추가 투입공수 산정(계약 뒤 늘어난 범위)</sub> |
 
-### 리포트 구성 (타입 B)
+- **현재 양식(2026.11 최근 작업 기준)**: 문서형 1200px · 컬러 3종 질문 · PM 별도 행 · 단계별 공수 한 표 · 월별 작업 마일스톤 취합 · 받은 투입표/견적서 값 그대로 · 발송본 회사명 표기 — 정본 `references/report-spec.md` §1-2
+
+### 리포트 구성 (타입 B · 전체 구축 사업)
 
 | <div align="center"><sub>순서</sub></div> | <sub>섹션</sub> | <sub>포함</sub> |
 |:---|:---:|:---:|
@@ -126,7 +152,7 @@ corpus 조회 · 실제 공수 회수 · 피드백 요청은 아래 「corpus(KB
 | <sub>F</sub> | <sub>푸터(총공수 · 개월 · 인원)</sub> | <sub>고정</sub> |
 
 - 기본 적용: 이트라이브 화이트 로고(`template/etribe_logo_white.png`) · 스크롤 고정 Mini GNB · 상위 그룹 타이틀과 2단 목차(`report-spec.md` §3b)
-- 기본 톤 warm paper × near-black, 고객 브랜드색은 `palette` 지정 시 `--brand` 별칭(도식)에만 반영
+- 색은 추출 직전 컬러 질문 단계(Primary · Secondary · Default)의 답으로만 결정, 전부 기본이면 warm paper × near-black
 
 ## 준비 (처음 한 번)
 
@@ -158,9 +184,11 @@ sales-quotes/
 │   └── feedback-curator.md
 ├── references/
 │   ├── report-spec.md                    생성 규칙 정본 — 입력 계약 · 섹션 순서 · 6표 · 정합 a-h · 변형 · 타입 C
+│   ├── rrd-spec.md                       타입 D 기초 PRD(RRD) 섹션 작성 기준(구 prd 마스터프롬프트)
+│   ├── state-template.md                 STATE.md 템플릿
 │   ├── project-cases.md                  프로젝트 케이스 A-H · delta 2축
 │   ├── effort-estimation-methodology.md  공수 산정 방법론 · 함정(architect 두뇌)
-│   ├── house-style-guide.md              디자인 토큰 · 클래스 카탈로그
+│   ├── house-style-guide.md              검산본(build_report) 구조의 토큰 · 클래스
 │   ├── section-catalog.md                표준 섹션 순서
 │   ├── consistency-checklist.md          수치 정합성 (a)-(h) 교차검증(qa 핵심)
 │   ├── site-ia-extraction.md             기존 사이트 IA 3뎁스+ 추출 · 유추(+정밀도 규칙)
@@ -171,24 +199,24 @@ sales-quotes/
 │   └── playbook-effort-validation.md     공수 5축 자기검증(architect · qa)
 ├── template/
 │   ├── base_template.html    섹션 스켈레톤(CSS는 마커 주입)
-│   ├── house-style.css       하우스 스타일 전체 CSS(warm paper × near-black)
+│   ├── house-style.css       검산본(build_report) 전용 CSS — 최종 HTML은 전역 정본 사용
 │   ├── diagrams.css          개념도(eco) + AWS 인프라(aws-*) CSS
 │   └── etribe_logo_white.png 헤더 로고 · Mini GNB 기본 로고
 ├── scripts/
-│   ├── build_report.py       렌더 엔진 — JSON 스펙 → HTML 결정적 렌더 · CSS 주입 · 팔레트 · [WARN] 가드
-│   ├── inline_css.py         CSS 바이트 그대로 <style> 주입(폴백 렌더용 · 중괄호 균형 가드)
-│   ├── check_consistency.py  표 파싱 · 합산 정합 자동 검증
+│   ├── build_report.py       검산 — JSON 스펙 → 6표 합계 · 인력 정책 [WARN] 확인(03_calc.html)
+│   ├── inline_css.py         전역 정본 CSS를 바이트 그대로 <style>에 주입(중괄호 균형 가드)
+│   ├── check_consistency.py  검산본 표 파싱 · 합산 정합 자동 검증
 │   ├── check_classes.py      발명 클래스(정의 0 · 사용 N) 검출 — 렌더 깨짐 가드
 │   ├── check_leak.py         샘플 고객 토큰 잔존 검사(qa 게이트)
 │   ├── corpus.py             corpus 동기화 · 검색 · 스냅샷 · 환원 · 버전 · 피드백 · 제안
 │   ├── ia_extract.py         사이트 IA 정밀 추출(메가패널 · 탭/그룹 · 이중 카운트 · footer · 로그인)
 │   └── extract_assets.py     RFP(.docx · .pptx · .xlsx) 임베드 이미지 추출 → Read 판독
 ├── examples/                 과거 완성본 샘플(로컬 전용 · git 미추적, INDEX.md만 추적) — 형식 · 구성 참고 전용
-├── input/                    사용자 입력 자료(git 미추적)
-├── output/                   최종 HTML(실행 시 생성 · git 미추적)
+├── input/input-{YYMMDD}_{사업명}/    사용자 입력 자료(git 미추적)
+├── output/output-{YYMMDD}_{사업명}/  최종 HTML(실행 시 생성 · git 미추적)
 └── _workspace/{slug}/        프로젝트별 중간물(실행 시 생성 · git 미추적)
-                              01a_site-ia · 01_analysis · 02_spec · 02b_solution · 02c_persona_review
-                              03_draft · 04_qa · 04b_persona_review · 05_meta
+                              STATE · 01a_site-ia · 01_analysis · 02a_units · 02_spec · 02b_solution
+                              02c_persona_review · 02e_rrd(타입 D) · build_*.py · 03_calc · 03_draft · 04_qa · 04b_persona_review · 05_meta
 ```
 
 corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `.corpus/`에 클론, 도구 코드(`etribe` 브랜치)와 분리
@@ -207,13 +235,13 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 | <sub>**architect**</sub> | <sub>opus</sub> | <sub>항상</sub> | <sub>월별 투입표(SSOT) · 매트릭스 · WBS · 간트 · 공수 산정 + 정성 신호 공수 가중 + 5축 자기검증 → `02_spec.json`</sub> |
 | <sub>**solution-architect**</sub> | <sub>opus</sub> | <sub>infra · concept 범위일 때 · architect와 병렬</sub> | <sub>기술 아키텍처 · AS-IS/TO-BE 인프라(AWS 형식) · 통합 생태계 개념도, 공수와 무관</sub> |
 | <sub>**persona-review**</sub> | <sub>opus</sub> | <sub>GATE 전 항상 · 최종 전 조건부</sub> | <sub>PM · 아키텍트 · 개발 · 디자인/퍼블 · 고객 다관점 검토 — qa가 못 보는 설득력 · 현실성 · 고객 수용성 · 콘텐츠 발전도</sub> |
-| <sub>**builder**</sub> | <sub>sonnet</sub> | <sub>항상</sub> | <sub>`02_spec.json`을 `build_report.py`로 결정적 렌더(6표 · 인프라 · 개념도 · CSS · 팔레트), 자유 서술 prose만 작성 · LLM 수기 렌더는 폴백</sub> |
+| <sub>**builder**</sub> | <sub>sonnet</sub> | <sub>항상</sub> | <sub>`02_spec.json`을 검산(`build_report.py`)한 뒤 건별 빌더로 전역 정본 문서형 HTML 렌더</sub> |
 | <sub>**qa**</sub> | <sub>sonnet</sub> | <sub>항상</sub> | <sub>정합 · 발명 클래스 · 샘플 유출 · 공수 5축 등 검증(실검사는 스크립트)</sub> |
 | <sub>**feedback-curator**</sub> | <sub>opus</sub> | <sub>사용자 수정 확정 시 on-demand</sub> | <sub>수정 건의 오너용 수정 제안 리포트 정리 · 에이전트 직접 수정 금지</sub> |
 
 - 모델 티어링: 추론 = opus · 기계적 = sonnet(비용 · 속도), 앞단(site-analyst ∥ analyst) · 중간단(architect ∥ solution-architect) 병렬로 지연 단축
 - opus 호출: 평시 3회(analyst · architect · persona-review estimate), 인프라 범위면 +1(solution-architect), 최종 재검토 조건 충족 시 +1(persona-review final)
-- persona-review final 조건: estimate의 P0/P1 보완이 콘텐츠를 실질 변경 · builder 폴백(수기 렌더) · 대형 · 고위험 · 고객 직제출로 사용자가 최종 확인 요청
+- persona-review final 조건: estimate의 P0/P1 보완이 콘텐츠를 실질 변경 · 빌더에 없던 새 섹션 직접 작성 · 대형 · 고위험 · 고객 직제출로 사용자가 최종 확인 요청
 - 실행 방식: 메인이 `ORCHESTRATOR.md`를 읽고 단계마다 `agents/*.md` 역할 정의를 프롬프트로 주입해 서브에이전트(general-purpose) 스폰, 각 에이전트는 자기 .md의 「참조 파일」만 읽기
 
 ## 핵심 산출 규칙
@@ -231,7 +259,9 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 - **투입공수표 = 최우선 정본**: 사용자가 투입공수표(이미지 · 표)를 주면 나머지 표 역산
 - **산정 독립성**: 세션 · 메모리의 다른 프로젝트 수치 · 미커밋 수치의 비교 · 앵커 금지. 허용된 참조는 corpus(커밋 KB)뿐 — 선례는 밴드 보정 · 교훈 · 과소산정 경고 용도, 인용 흔적 필수
 - **출력 위치**: 산출물은 `_workspace/{slug}/` · `output/`만(temp · 홈 금지). build_report의 모든 `[WARN]`을 0으로 만든 뒤 qa PASS
-- **렌더 = 결정적 스크립트**: `build_report.py`가 JSON → HTML(전 섹션 kind). 클래스 발명 · CSS 직접 작성 · prose 자유 HTML 최소화(상세 · 변경 경위는 「변경 이력」)
+- **산정 단위 먼저**: 무엇을 1단위로 세는지 정한 뒤 공수 산출, 반복은 1회 제작 + N회 재사용, 영역 × 직군 × 등급 추적
+- **STATE.md 선갱신**: 새 정보는 산출물보다 STATE.md 먼저, `[확인 필요]`는 Q-레지스터 즉시 등록
+- **렌더 = 전역 정본 문서형**: 건별 빌더가 데이터에서 표를 만들고 합계를 `assert`로 검사, `build_report.py`는 검산 전용. 클래스 발명 · CSS 직접 작성 금지
 - **표현 절제**: 섹션 제목 · 도식 라벨의 과장 네이밍 · 마케팅 수식어 금지, 섹션 도입 prose는 짧은 리드(1-2문장) + 표 · 불릿
 
 ## 민감자료 정책
@@ -287,6 +317,9 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 | <div align="center"><sub>용어</sub></div> | <sub>뜻</sub> |
 |:---|:---:|
 | <sub>SSOT</sub> | <sub>월별 투입 인력표 — 모든 공수 수치의 단일 출처, 영역별 공수 · 역할 매트릭스 · WBS · 간트 · 히어로 · 푸터는 전부 여기서 파생</sub> |
+| <sub>STATE.md</sub> | <sub>프로젝트별 지속 상태 파일 — 확정(DEC) · 확인 필요(Q) · 전제(PRE) · 공수 정본과 출처 · 버전 히스토리</sub> |
+| <sub>산정 단위</sub> | <sub>공수를 세는 1단위(페이지 · 화면 · 템플릿 · 모듈 · 기능 · API)</sub> |
+| <sub>RRD</sub> | <sub>Requirements Reference Document — 범위 · R&R · 전제 합의용 고객 참조 문서(타입 D)</sub> |
 | <sub>GATE</sub> | <sub>최종 렌더 직전 사용자 확인 지점 — 총 M/M · 인원 · 기간 · 범위 · 전제 + persona-review 결과</sub> |
 | <sub>slug · id</sub> | <sub>프로젝트 식별자 `{고객}-{주제}`(예: `acme-shop-renewal`) — `_workspace/{slug}/`와 corpus id 공통</sub> |
 | <sub>corpus(KB)</sub> | <sub>팀 공용 과거 산출물 저장소(사내 git `corpus` 브랜치) — 유사 선례 검색 · 완성본 환원 · 실제 공수 피드백</sub> |
@@ -311,7 +344,8 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 - 위치: `.claude/` 대신 자급식 독립 폴더(당초 `works/` 하위 · 사용자 선택, 현재 리포 `agent/sales-quotes/` · 2026.11.19 `harness_st-etribe`에서 이름 변경), 자동 트리거가 필요해지면 `.claude/skills/`로 승격 가능
 - 모델 티어링: 추론(analyst · architect · solution-architect · persona-review · feedback-curator) = opus / 기계적(site-analyst · builder · qa) = sonnet, 실행 모드 = 서브에이전트(general-purpose에 역할 정의 주입)
 - 인프라 기본 = AWS 형식 · AWS 공식 아이콘(외부 PNG) — 사용자 선호
-- 렌더 기본 = 스크립트 결정적 렌더(`build_report.py`), LLM 수기 렌더는 폴백
+- 렌더 기본 = 전역 정본 문서형(2026.11.30), `build_report.py`는 검산 전용 — 구세대 CSS 사본으로 인한 2026.11.27 사고와, 최근 작업(2026.11)이 모두 문서형인 점을 문서 기본값에 반영
+- `agent/prd` 통합(2026.11.30): 고유 기능(STATE.md · 업데이트 절차 · 산정 단위 GATE · RRD 10섹션)만 옮기고 겹치는 규칙은 이 하네스 기준으로 정리, 대조표 `references/rrd-spec.md` 「통합 기준」
 - 배포 원격: 사내 GitLab `code.etribe.co.kr/smart-technology/harness_st` — `etribe` 브랜치(도구 코드 · clone 대상) · `corpus` 브랜치(데이터, orphan) · main은 protected(미사용)
 
 ### 표기 규칙
@@ -322,6 +356,8 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 
 | <div align="center"><sub>날짜</sub></div> | <sub>변경</sub> | <sub>사유</sub> |
 |:---|:---:|:---:|
+| <sub>2026.11.30</sub> | <sub>**★ `agent/prd` 통합** — 타입 D 기초 PRD(RRD) · `STATE.md` 업데이트 절차 · 산정 단위 확인(`02a_units.md`) 편입, `references/rrd-spec.md` · `state-template.md` 신설 / 최근 작업 기준 현재 양식 `report-spec.md` §1-2 신설 / 렌더 기본 = 전역 정본 문서형, `build_report.py`는 검산 전용 / 입출력 폴더 `input-{YYMMDD}_{사업명}` · 파일명 `업무명-문서명-버전-작성일자`로 통일</sub> | <sub>공수산정 하네스가 둘(prd · sales-quotes)로 나뉘어 규칙이 서로 다르고, 문서의 렌더 기본값 · 파일명이 최근 실제 작업과 어긋나 생긴 혼동 정리(오너 지시)</sub> |
+| <sub>2026.11.30</sub> | <sub>`report-spec.md` 작성 표기 범위 확대 — 회사명 표기(개인명 미표기)를 타입 C 한정에서 고객 · 주관사 발송본 전체로, 소스 author meta는 유지</sub> | <sub>발송본 헤더의 개인명 표기 수정 지시(오너 확정)</sub> |
 | <sub>2026.11.19</sub> | <sub>이름 변경 — `harness_st-etribe` → **Sales & Quotes**(폴더 `agent/sales-quotes/`), 사용자 가이드 · 연계 하네스(prd · proposal) · 민감자료 정책 경로 갱신</sub> | <sub>하네스 이름을 영업 · 견적 용도로 정리(오너 지시)</sub> |
 | <sub>2026.11.27</sub> | <sub>`inline_css.py`에 정본 마커 `/*__HOUSE_STYLE_DOC__*/` 추가 — 로컬 설치 정본 `~/.claude/house-style/house-style.css`(→ 리포 `global-house-style`) 주입, 수기 렌더 골격 = 정본 문서형(topbar · lnb · cover · toc). `template/house-style.css` 마커는 build_report.py 레거시 전용으로 유지</sub> | <sub>건설사 앱 추가공수 산정 근거가 template/ 구세대 사본(11-16 컬러 토큰 · 11-26 매거진 타이틀 미반영)으로 렌더되어 「예전 버전」으로 보인 사고(오너 지적)</sub> |
 | <sub>2026.11.17</sub> | <sub>공수 방법론 §12 산정 함정 12 추가 — 견적 PDF 숨은 비율 셀(EQ 엑셀 상세내역 상단 흰 글자 · 인쇄 영역 안)을 인쇄 영역 밖으로 옮기고 `pdftotext`로 0 확인</sub> | <sub>제안 하네스 시각 확인에서 이트라이브 견적 PDF 46건 중 38건의 텍스트 층에 특급 · 고급 이하 제안단가 비율 잔존 확인</sub> |
@@ -399,3 +435,5 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 | <sub>2026.06.13</sub> | <sub>**★ 고객 제공 구성도는 원본 그대로(figure kind)**: AS-IS 인프라가 고객 제공 도식이면 `infra`(aws 그리드)로 다시 그리지 말고 **원본 이미지를 `figure`로 임베드**(로컬→base64 인라인, self-contained). solution-architect 지침 + AS-IS/TO-BE 가드 figure 인식</sub> | <sub>aws 그리드 템플릿이 온프레미스 토폴로지(L4·서버명·연결선·VM·연계)를 표현 못 해 고객 구성도를 요약·변형한 사고 — 제공 도식 변형 금지</sub> |
 | <sub>2026.06.13</sub> | <sub>**★ 자료 > 유추 원칙 + 입력 자료 출처 인벤토리(하네스 진화)**: analyst에 "입력 자료 출처 인벤토리" 절 신설(영역×출처 매핑: 자료제공/부분/없음), report-spec 입력계약 "자료 우선" 행, ORCHESTRATOR Phase1 인벤토리, qa (n) 제공자료 반영 점검(자료를 유추로 표기 시 FAIL), 관리자=유추 편향→케이스 분기</sub> | <sub>**근본 원인: "관리자=유추" 디폴트 편향 + 입력 자료 출처 분류 단계 부재 → 자료(xls ADMIN 79기능) 무시·유추 사고. IA·기능·인프라·연동 전 영역 일반화**</sub> |
 | <sub>2026.08.19</sub> | <sub>**★ 하우스 스타일 전면 개정 — warm paper × near-black 에디토리얼**: `house-style.css` 재작성(팔레트 cream/ink · radius 0-2px · 그라디언트·박스섀도 제거 · Paperlogy+Pretendard 웹폰트 · 간트/WBS `--ph-*` 저채도 9색 램프 · `@page A4` 인쇄 규칙 신설). **클래스명 100% 유지**(check_classes·build_report 호환), 구 `--brand` 계열은 별칭으로 잔존(diagrams.css·spec palette 주입용). 부수: `diagrams.css` `.pub/.designv` 를 토큰 참조로(구 파스텔이 house-style을 덮고 있었음) · `build_report.py` 구 파스텔 role 배경 매핑 + insight 제목 데코 이모지 제거 · `base_template.html` 주석/이모지 정리 · house-style-guide·report-spec §4 개정</sub> | <sub>기준 레퍼런스 = A세무법인 업무 AI 플래너 권한정책 매트릭스. 파랑 브랜드+그라디언트 카드 톤이 문서형 산출물에 과했음. E손보 spec 재렌더로 검증(정합 13검사 0실패 · 발명클래스 0)</sub> |
+| <sub>2026.08.20</sub> | <sub>(통합 전 prd) 인테이크에 스타일 확인 단계 신설 — HTML 산출 시 컬러를 임의 고정하지 않고 매 프로젝트 확인 후 적용</sub> | <sub>하네스 통합 이력 보존</sub> |
+| <sub>2026.07.07</sub> | <sub>(통합 전 prd) 최초 등록 — 공수산정 + 기초 PRD(RRD) 빌더 하네스</sub> | <sub>하네스 통합 이력 보존</sub> |
