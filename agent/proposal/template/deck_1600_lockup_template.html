@@ -23,6 +23,8 @@
    · 클래스 tagline · bigtitle · pill · sec 는 scripts(deck_lib · deck_toc)가 읽는 이름이다.
    · 면은 플랫 · 직각, 강조선 금지(카드 위 색 줄 · 상자 왼쪽 색 줄 · 2px 색 테두리) —
      남기는 선 = 점선(지원 · 협업) · 축선 · 제목 밑줄 · 칩 · 화면 목업 테두리.
+   · (2026-11-30) 구축 · 재구축형 견본 K01–K08 추가 — 브릿지 · 연결표 · 수렴표 · 구축 방향 · 구성 지도 ·
+     화면 + 설명 카드 · 정보구조 전후 · 3주체 레인 + 태그 줄 과제 진행 칩(.prog). 운영형 덱이면 지운다.
    · 색 역할 — 블랙 = 강조 면, Primary(CI) = 강조 글자 · 작은 면, AI 표식 = --ai 한정,
      경고 = --rd 한정, 단계 색 = --sc(단계 체계가 있는 덱만).
    ============================================================================ */
@@ -202,6 +204,120 @@ body{font-family:var(--sans);background:#D5D9DF;color:var(--ink);line-height:1.5
 .wf-co b{display:inline-flex;align-items:center;justify-content:center;height:20px;min-width:30px;padding:0 5px;background:var(--sc,var(--pt));color:#fff;font-size:11.5px;font-weight:800}
 .wf-ph .cap{align-self:center;font-size:12.5px;color:var(--gray)}
 
+/* ══ 구축 · 재구축형 부품 (2026-11-30 — 2026-11 구축 제안 150장에서 일반화 · slide-layout-guide.md §2-8)
+   운영형 덱이면 이 블록과 K01–K08 견본 장을 지운다. 배경은 단색 · 테두리 선만 — 반복 · 원뿔 · 반투명 그라데이션은
+   PDF 뷰어에 따라 분홍색 · 투명으로 깨진다(deck-production-playbook.md §7). ══ */
+/* 과제 진행 칩 — 태그 줄 오른쪽, 현재 과제만 채움(과제 = 4장 절 이름) */
+.prog{display:inline-flex;align-items:center;margin-left:10px}
+.prog em{position:relative;font-style:normal;display:inline-flex;align-items:center;justify-content:center;height:24px;min-width:60px;padding:0 12px;
+  border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--gray);font-size:12.5px;font-weight:700;line-height:1}
+.prog em+em{margin-left:16px}
+.prog em+em:before{content:"";position:absolute;right:calc(100% + 1px);top:50%;width:16px;height:1px;background:var(--line)}
+.prog em.on{background:var(--pt);border-color:var(--pt);color:#fff}
+/* 브릿지 장 — 문장 1개 · 하위 절 한 줄 · 그림 1점(그림 쓰임은 확인 뒤) */
+.brg{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.brg .q{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1.32}
+.brg .q .k{color:var(--pt)}
+.brg .m{font-size:19px;font-weight:600;color:var(--ink2)}
+.brg .im{width:420px;height:230px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gray2)}
+/* 표 머리 글 공통 */
+.hd{font-size:13.5px;font-weight:700;color:var(--gray);padding:0 2px 9px;border-bottom:1px solid var(--ink);align-self:end}
+.hd.k{color:var(--pt)}
+/* 문제 → 원인 → 대응 → 변화 5열 연결표 */
+.lk{display:grid;grid-template-columns:112px 1.1fr 1.05fr 1.25fr 1.05fr;gap:9px 24px;min-height:0}
+.lk .tg{background:var(--dk);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.lk .tg.p{background:var(--pt)}
+.lk .c{position:relative;background:var(--sf);padding:8px 16px;display:flex;align-items:center;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink)}
+.lk .c.w{background:var(--card);border:1px solid var(--line)}
+.lk .c.p{background:var(--pt-p);font-weight:700}
+.lk .c.o{background:var(--card);border:1px solid var(--ink);font-weight:700}
+.lk .c.ar:after{content:"›";position:absolute;right:-17px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:700;color:var(--gray2)}
+/* 시사점 n → 반영 → 과제 묶음 */
+.cvg{display:grid;grid-template-columns:minmax(0,1fr) 52px 440px 172px;gap:0 14px;min-height:0}
+.cvg .s{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid var(--line);min-height:0}
+.cvg .s .nb{width:28px;height:28px;border-radius:50%;background:var(--dk)}
+.cvg .s .e{font-size:12.5px;font-weight:700;color:var(--pt)}
+.cvg .s .n{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.cvg .s .n small{font-size:13.5px;font-weight:500;color:var(--gray);margin-left:10px;letter-spacing:-.01em}
+.cvg .a{display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);color:var(--gray2);font-size:20px}
+.cvg .r{display:flex;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.cvg .r span{flex:1 1 auto;align-self:stretch;display:flex;align-items:center;background:var(--pt-p);padding:0 18px;font-size:15px;font-weight:700;line-height:1.4}
+.cvg .g{margin:5px 0;background:var(--dk);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.cvg .g b{font-size:20px;font-weight:800}
+.cvg .g small{font-size:12.5px;opacity:.78}
+.cvg .g.p{background:var(--pt)}
+/* 구축 방향 — 전제 3 → 방향 띠 → 축 × 참여사별 하는 일 × 근거 */
+.prem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.prem > div{position:relative;background:var(--sf);padding:14px 20px;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center}
+.prem > div+div:before{content:"";position:absolute;left:-19px;top:50%;margin-top:-8px;border-left:11px solid var(--gray2);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.prem i{font-style:normal;font-size:28px;font-weight:900;color:var(--gray2);letter-spacing:-.04em}
+.prem b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.prem small{display:block;font-size:13px;color:var(--gray)}
+.dirb{display:flex;align-items:stretch;background:var(--dk);color:#fff;min-height:56px}
+.dirb i{font-style:normal;flex:0 0 130px;background:var(--pt);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+.dirb b{display:flex;align-items:center;padding:0 28px;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.dirb em{font-style:normal;color:var(--pt-l);margin:0 6px}
+.dirr{display:grid;grid-template-columns:210px minmax(0,1fr) 430px;gap:0 22px;min-height:0}
+.dirr .ax,.dirr .do,.dirr .ev{border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px 0;min-height:0}
+.dirr .ax span{font-size:13px;font-weight:700;color:var(--pt)}
+.dirr .ax b{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.dirr .do p{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;font-size:15.5px;font-weight:700}
+.dirr .do p i{font-style:normal;height:25px;display:flex;align-items:center;justify-content:center;background:var(--dk);color:#fff;font-size:13px;font-weight:800}
+.dirr .do p:nth-child(2) i{background:var(--pt)}
+.dirr .ev{font-size:13.5px;color:var(--ink2)}
+/* 구현 방안 구성 지도 — 과제 × 이용자 변화 × 해당 절 × 확인 값 */
+.map{display:grid;grid-template-columns:176px 1fr 1.15fr 270px;gap:9px 12px;min-height:0}
+.map .t{background:var(--dk);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.map .t.p{background:var(--pt)}
+.map .t.n{background:transparent;border:1px dashed var(--gray2);color:var(--ink)}
+.map .t small{font-size:11.5px;font-weight:700;letter-spacing:.1em;opacity:.78}
+.map .t b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.map .c{background:var(--pt-p);display:flex;align-items:center;padding:8px 20px;font-size:16px;font-weight:700;line-height:1.45}
+.map .s{background:var(--sf);display:flex;flex-wrap:wrap;align-content:center;gap:8px;padding:8px 16px}
+.map .s span{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.map .s span i{font-style:normal;color:var(--pt)}
+.map .v{background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:8px 18px;font-size:15px;font-weight:600;line-height:1.45}
+/* 화면 + 설명 카드 — 한 장에 2짝 */
+.sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;min-height:0}
+.sv > div{display:flex;flex-direction:column;gap:12px;min-height:0}
+.sv .h{font-size:19px;font-weight:800;letter-spacing:-.03em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.sv .h small{font-size:13.5px;font-weight:700;color:var(--pt);margin-left:10px}
+.sv .b{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:14px;min-height:0}
+.sv .scr{background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;overflow:hidden;min-height:0}
+.sv .scr img{width:100%;height:auto;display:block}
+.sv .scr .ln{height:14px;background:var(--line2)} .sv .scr .ln.s{width:55%} .sv .scr .ln.b{flex:1 1 0;min-height:40px}
+.sv .ex{display:grid;grid-template-rows:repeat(3,1fr);gap:10px;min-height:0}
+.sv .ex div{background:var(--sf);padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.sv .ex b{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.sv .ex p{font-size:14px;color:var(--ink2);line-height:1.55}
+/* 정보구조 AS-IS · TO-BE 위아래 + 변경 배지 4종 */
+.ia{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;min-height:0}
+.ia .lb{background:var(--gray);color:#fff;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:17px;font-weight:800;letter-spacing:.06em}
+.ia .lb.to{background:var(--pt)}
+.ia .cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;min-height:0}
+.ia .cols > div{background:var(--card);border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;min-height:0}
+.ia .cols b{font-size:15.5px;font-weight:800;background:var(--line2);padding:6px 10px;margin-bottom:6px}
+.ia .cols.to b{background:var(--dk);color:#fff}
+.ia .cols p{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;line-height:1.35;padding:4px 10px;border-bottom:1px solid var(--line2)}
+.ia .cols p.x{background:var(--rd-p);color:var(--rd);font-weight:700}
+.ia .bd{font-size:11.5px;font-weight:800;padding:1px 7px;background:var(--line2);color:var(--ink2)}
+.ia .bd.n{background:var(--pt);color:#fff}
+.ia .bd.r{background:var(--pt-p);color:var(--pt)}
+.ia .full{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray)}
+.ia .full .chip.rd{background:var(--rd-p);border-color:var(--rd-p)}
+/* 3주체 레인 — 되돌림은 점선 + 조건 라벨, 끝은 세로 막대 2 */
+.lane{position:relative;display:grid;grid-template-rows:repeat(3,1fr);gap:8px;min-height:0}
+.lane .ln{display:grid;grid-template-columns:140px minmax(0,1fr);background:var(--sf)}
+.lane .ln > b{background:var(--dk);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:800;line-height:1.35;text-align:center}
+.lane .ln > b small{font-size:12.5px;font-weight:500;opacity:.75}
+.lane .ln.p > b{background:var(--pt)}
+.lane .bx{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--gray2);font-size:15px;font-weight:700;line-height:1.35}
+.lane .bx.p{background:var(--pt);border-color:var(--pt);color:#fff}
+.lane .bx.v{writing-mode:vertical-rl;letter-spacing:.14em;font-size:18px;font-weight:800;background:var(--dk);border-color:var(--dk);color:#fff}
+.lane .bx.v.p{background:var(--pt);border-color:var(--pt)}
+.lane .cnd{position:absolute;font-size:12.5px;color:var(--gray);line-height:1.35;text-align:center}
+.lane svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
 /* ── 표지 · 간지 · 맺음 (플랫 — 그림자 · 뉴모피즘은 쓰려면 이 세 종류에만) ── */
 .slide.cover,.slide.divd,.slide.close{padding:0}
 .cv{position:absolute;left:64px;right:64px;top:170px}
@@ -344,7 +460,174 @@ body.nocursor,body.nocursor *{cursor:none!important}
   <div class="dfoot"><span class="cr">© 2026 ETRIBE Inc. All rights reserved.</span><span class="pg">5</span></div>
 </section>
 
-<!-- 6 · 맺음 — 흰 바탕 점층 문장 + 표지 컨셉어 회수 -->
+<!-- ══════ 구축 · 재구축형 견본 K01–K08 (2026-11-30) — 운영형 덱이면 통째로 지운다 ══════
+     과제 이름 4개는 진단 라벨 → 시사점 묶음 → 컨셉 → 구축 방향 → 4장 절 이름 → 진행 칩 → 브릿지 문장까지 같은 말로 쓴다. -->
+
+<!-- 6 · 브릿지 장 — 절이 바뀔 때 문장 1개(강조 1구절) + 하위 절 한 줄. 그림 1점은 사용자 확인 뒤 -->
+<section class="slide" data-code="K01" data-chap="3. {장 이름}">
+  <header class="top"><div class="lock"><i class="dash"></i><span class="lg">{고객사}</span><span class="x">×</span><span class="lg">ETRIBE</span></div><div class="nav"><span class="pill">3. {장 이름}</span></div></header>
+  <div class="brg">
+    <div class="q">{고객 서비스}를 새로 지을 때<br><span class="k">먼저 정할 것</span>은 무엇일까요?</div>
+    <div class="m">하위 절 이름 · 하위 절 이름 · 하위 절 이름</div>
+    <div class="im">그림 1점 자리 (쓰지 않으면 지운다)</div>
+  </div>
+  <div class="dfoot"><span class="cr">© 2026 ETRIBE Inc. All rights reserved.</span><span class="pg">6</span></div>
+</section>
+
+<!-- 7 · 문제 → 원인 → 대응 설계 → 확인 값 (앞 장 진단 카드 n과 같은 행 · 같은 과제 라벨) -->
+<section class="slide" data-code="K02" data-chap="2.5 현행 진단">
+  <header class="top"><div class="lock"><i class="dash"></i><span class="lg">{고객사}</span><span class="x">×</span><span class="lg">ETRIBE</span></div><div class="nav"><span class="pill">2. 제안 개요</span><span class="sec">2.5 현행 진단</span></div></header>
+  <div class="head">
+    <div class="tagline"><span class="no">2.5.2</span>과제 해결 방향</div>
+    <div class="bigtitle">{n}가지 문제마다 짝지은 <span class="k">원인 · 대응 · 확인 값</span></div>
+  </div>
+  <div class="body">
+    <div class="lk grow" style="grid-template-rows:auto repeat(6,1fr)">
+      <span class="hd">핵심 과제</span><span class="hd">현상</span><span class="hd">원인</span><span class="hd k">대응 설계</span><span class="hd">확인 값</span>
+      <div class="tg p">{과제1}</div><div class="c ar">관찰 사실(명사구)</div><div class="c w ar">원인은 구조 · 환경으로</div><div class="c p ar">무엇을 어떻게 설계하는지</div><div class="c o">오픈 뒤 볼 값</div>
+      <div class="tg p">{과제1}</div><div class="c ar">관찰 사실</div><div class="c w ar">원인 한 줄</div><div class="c p ar">대응 한 줄</div><div class="c o">확인 값</div>
+      <div class="tg p">{과제1}</div><div class="c ar">관찰 사실</div><div class="c w ar">원인 한 줄</div><div class="c p ar">대응 한 줄</div><div class="c o">확인 값</div>
+      <div class="tg p">{과제2}</div><div class="c ar">관찰 사실</div><div class="c w ar">원인 한 줄</div><div class="c p ar">대응 한 줄</div><div class="c o">확인 값</div>
+      <div class="tg p">{과제3}</div><div class="c ar">관찰 사실</div><div class="c w ar">원인 한 줄</div><div class="c p ar">대응 한 줄</div><div class="c o">확인 값</div>
+      <div class="tg">{과제4}</div><div class="c ar">관찰 사실</div><div class="c w ar">원인 한 줄</div><div class="c p ar">대응 한 줄</div><div class="c o">확인 값</div>
+    </div>
+    <div class="bar">화면이 아니라 바꿀 구조를 한 문장으로, <em>강조 한 구절</em></div>
+  </div>
+  <div class="dfoot"><span class="cr">© 2026 ETRIBE Inc. All rights reserved.</span><span class="pg">7</span></div>
+</section>
+
+<!-- 8 · 시사점 n → 반영 → 과제 묶음 수렴표 (오른쪽 과제 칸 높이 = 묶인 행 수) -->
+<section class="slide" data-code="K03" data-chap="3.3 진단 · 분석 종합">
+  <header class="top"><div class="lock"><i class="dash"></i><span class="lg">{고객사}</span><span class="x">×</span><span class="lg">ETRIBE</span></div><div class="nav"><span class="pill">3. {장 이름}</span><span class="sec">3.3 진단 · 분석 종합</span></div></header>
+  <div class="head">
+    <div class="tagline"><span class="no">3.3.1</span>시사점 정리</div>
+    <div class="bigtitle">진단과 분석에서 나온 7가지, <span class="k">설계의 기준</span></div>
+  </div>
+  <div class="body">
+    <div class="cvg grow" style="grid-template-rows:auto repeat(7,1fr)">
+      <span class="hd">진단 · 분석에서 본 것</span><span class="hd"></span><span class="hd k">{고객 서비스} 반영</span><span class="hd">핵심 과제</span>
+      <div class="s"><span class="nb">1</span><div><div class="e">시장</div><div class="n">본 것 한 구절<small>근거 한 줄</small></div></div></div><div class="a">→</div><div class="r"><span>설계에 넣는 것(명사구)</span></div><div class="g p" style="grid-column:4;grid-row:2 / span 3"><b>{과제1}</b><small>한 줄 설명</small></div>
+      <div class="s"><span class="nb">2</span><div><div class="e">핵심 방문자</div><div class="n">본 것 한 구절<small>근거 한 줄</small></div></div></div><div class="a">→</div><div class="r"><span>설계에 넣는 것</span></div>
+      <div class="s"><span class="nb">3</span><div><div class="e">구조</div><div class="n">본 것 한 구절<small>근거 한 줄</small></div></div></div><div class="a">→</div><div class="r"><span>설계에 넣는 것</span></div>
+      <div class="s"><span class="nb">4</span><div><div class="e">진입</div><div class="n">본 것 한 구절<small>근거 한 줄</small></div></div></div><div class="a">→</div><div class="r"><span>설계에 넣는 것</span></div><div class="g p" style="grid-column:4;grid-row:5 / span 2"><b>{과제2}</b><small>한 줄 설명</small></div>
+      <div class="s"><span class="nb">5</span><div><div class="e">상세</div><div class="n">본 것 한 구절<small>근거 한 줄</small></div></div></div><div class="a">→</div><div class="r"><span>설계에 넣는 것</span></div>
+      <div class="s"><span class="nb">6</span><div><div class="e">신뢰</div><div class="n">본 것 한 구절<small>근거 한 줄</small></div></div></div><div class="a">→</div><div class="r"><span>설계에 넣는 것</span></div><div class="g" style="grid-column:4;grid-row:7"><b>{과제3}</b></div>
+      <div class="s"><span class="nb">7</span><div><div class="e">콘텐츠</div><div class="n">본 것 한 구절<small>근거 한 줄</small></div></div></div><div class="a">→</div><div class="r"><span>설계에 넣는 것</span></div><div class="g" style="grid-column:4;grid-row:8"><b>{과제4}</b></div>
+    </div>
+    <div class="bar">7가지 기준은 <em>{과제1} · {과제2} · {과제3} · {과제4}</em>로 정리</div>
+  </div>
+  <div class="dfoot"><span class="cr">© 2026 ETRIBE Inc. All rights reserved.</span><span class="pg">8</span></div>
+</section>
+
+<!-- 9 · 구축 방향 — 전제 3 → 방향 띠 → 축 × 참여사별 하는 일 × 근거 (컨소시엄이 아니면 참여사 줄 1개) -->
+<section class="slide" data-code="K04" data-chap="3.3 진단 · 분석 종합">
+  <header class="top"><div class="lock"><i class="dash"></i><span class="lg">{고객사}</span><span class="x">×</span><span class="lg">{주관사}</span><span class="x">+</span><span class="lg">ETRIBE</span></div><div class="nav"><span class="pill">3. {장 이름}</span><span class="sec">3.3 진단 · 분석 종합</span></div></header>
+  <div class="head">
+    <div class="tagline"><span class="no">3.3.2</span>컨셉 실현을 위한 구축 방향</div>
+    <div class="bigtitle">{바꿀 것}을 {도착점}으로 옮기는 <span class="k">4개의 구축 축</span></div>
+  </div>
+  <div class="body">
+    <div class="prem"><div><i>01</i><span><b>시장에서 달라진 것 한 줄</b><small>근거 · 기준일</small></span></div><div><i>02</i><span><b>이용자가 실제로 하는 일 한 줄</b><small>근거 · 기준일</small></span></div><div><i>03</i><span><b>그래서 갈리는 지점 한 줄</b><small>근거 · 기준일</small></span></div></div>
+    <div class="dirb"><i>구축 방향</i><b>{핵심 가치}를 <em>{과제1} · {과제2} · {과제3}</em> 차례로 잇는 {대상}</b></div>
+    <div class="dirr grow" style="grid-template-rows:auto repeat(4,1fr)">
+      <span class="hd">축</span><span class="hd k">참여사가 하는 일</span><span class="hd">근거</span>
+      <div class="ax"><span>{과제1}</span><b>축 이름 명사구</b></div><div class="do"><p><i>{주관사}</i>하는 일 한 줄</p><p><i>이트라이브</i>하는 일 한 줄</p></div><div class="ev"><span>실적 · 조직 · 자산 근거</span><span>실적 · 조직 · 자산 근거</span></div>
+      <div class="ax"><span>{과제2}</span><b>축 이름 명사구</b></div><div class="do"><p><i>{주관사}</i>하는 일 한 줄</p><p><i>이트라이브</i>하는 일 한 줄</p></div><div class="ev"><span>근거</span><span>근거</span></div>
+      <div class="ax"><span>{과제3}</span><b>축 이름 명사구</b></div><div class="do"><p><i>{주관사}</i>하는 일 한 줄</p><p><i>이트라이브</i>하는 일 한 줄</p></div><div class="ev"><span>근거</span><span>근거</span></div>
+      <div class="ax"><span>{과제4}</span><b>축 이름 명사구</b></div><div class="do"><p><i>{주관사}</i>하는 일 한 줄</p><p><i>이트라이브</i>하는 일 한 줄</p></div><div class="ev"><span>근거</span><span>근거</span></div>
+    </div>
+    <div class="bar"><em>{대표 컨셉 문장}</em></div>
+  </div>
+  <div class="dfoot"><span class="cr">© 2026 {주관사} + ETRIBE Inc. All rights reserved.</span><span class="pg">9</span></div>
+</section>
+
+<!-- 10 · 구현 방안 구성 지도 — RFP 순서를 과제 순서로 다시 짠 덱이면 4장 맨 앞에 필수(조견표와 한 쌍). 칩의 절 번호 = 실제 장표 번호 -->
+<section class="slide" data-code="K05" data-chap="4. 구현 방안">
+  <header class="top"><div class="lock"><i class="dash"></i><span class="lg">{고객사}</span><span class="x">×</span><span class="lg">ETRIBE</span></div><div class="nav"><span class="pill">4. 구현 방안</span></div></header>
+  <div class="head">
+    <div class="tagline"><span class="no">4.2</span>구현 장의 구성</div>
+    <div class="bigtitle">과제 차례로 다시 짠 <span class="k">구현 장 지도</span></div>
+  </div>
+  <div class="body">
+    <div class="map grow" style="grid-template-rows:auto repeat(5,1fr)">
+      <span class="hd">과제</span><span class="hd">이용자 쪽 변화</span><span class="hd">구현 장</span><span class="hd">확인 값</span>
+      <div class="t p"><small>TASK 1</small><b>{과제1}</b></div><div class="c">이용자에게 달라지는 일 한 문장</div><div class="s"><span><i>4.2.1</i>절 이름</span><span><i>4.2.2</i>절 이름</span><span><i>4.2.3</i>절 이름</span></div><div class="v">확인할 값 · 값</div>
+      <div class="t p"><small>TASK 2</small><b>{과제2}</b></div><div class="c">이용자에게 달라지는 일</div><div class="s"><span><i>4.3.1</i>절 이름</span><span><i>4.3.2</i>절 이름</span><span><i>4.3.3</i>절 이름</span></div><div class="v">확인할 값</div>
+      <div class="t p"><small>TASK 3</small><b>{과제3}</b></div><div class="c">이용자에게 달라지는 일</div><div class="s"><span><i>4.4.1</i>절 이름</span><span><i>4.4.2</i>절 이름</span></div><div class="v">확인할 값</div>
+      <div class="t"><small>TASK 4</small><b>{과제4}</b></div><div class="c">이용자에게 달라지는 일</div><div class="s"><span><i>4.5.1</i>절 이름</span><span><i>4.5.2</i>절 이름</span></div><div class="v">확인할 값</div>
+      <div class="t n"><small>과제 공통 잣대</small><b>공통 기반</b></div><div class="c">데이터 · 보안 · 접근성 · 브랜드를 각 과제에 함께 적용</div><div class="s"><span><i>4.6.1</i>절 이름</span><span><i>4.6.2</i>절 이름</span></div><div class="v">인증 · 점검 · 승인 이력</div>
+    </div>
+    <div class="d2">구현 장은 과제 차례로 배열했고, RFP 지정 목차와의 대응은 별첨 조견표에 있습니다</div>
+  </div>
+  <div class="dfoot"><span class="cr">© 2026 ETRIBE Inc. All rights reserved.</span><span class="pg">10</span></div>
+</section>
+
+<!-- 11 · 화면 + 설명 카드 2짝 — 절차 칸(STEP) · 작은 표 대신 화면 조각이 주인공 -->
+<section class="slide" data-code="K06" data-chap="4.3 {과제2} · 정보구조 · 콘텐츠">
+  <header class="top"><div class="lock"><i class="dash"></i><span class="lg">{고객사}</span><span class="x">×</span><span class="lg">ETRIBE</span></div><div class="nav"><span class="pill">4. 구현 방안</span><span class="sec">4.3 {과제2} · 정보구조 · 콘텐츠</span></div></header>
+  <div class="head">
+    <div class="tagline"><span class="no">4.3.1</span>{절 이름} 2/3<span class="prog"><em>{과제1}</em><em class="on">{과제2}</em><em>{과제3}</em><em>{과제4}</em><em>공통 기반</em></span></div>
+    <div class="bigtitle">먼저 보일 것 두 가지, <span class="k">한눈에 보이는 구성과 성과</span></div>
+  </div>
+  <div class="body">
+    <div class="sv grow">
+      <div><div class="h">화면 구역 이름<small>한 줄 성격</small></div><div class="b"><div class="scr"><div class="ln s"></div><div class="ln"></div><div class="ln b"></div><div class="ln"></div><div class="ln b"></div></div><div class="ex"><div><b>소제목(서술형 가능)</b><p>화면이 하는 동작 두 줄</p></div><div><b>소제목</b><p>화면이 하는 동작 두 줄</p></div><div><b>소제목</b><p>화면이 하는 동작 두 줄</p></div></div></div></div>
+      <div><div class="h">화면 구역 이름<small>한 줄 성격</small></div><div class="b"><div class="scr"><div class="ln"></div><div class="ln b"></div><div class="ln s"></div><div class="ln b"></div><div class="ln"></div></div><div class="ex"><div><b>소제목</b><p>화면이 하는 동작 두 줄</p></div><div><b>소제목</b><p>화면이 하는 동작 두 줄</p></div><div><b>기준 표기</b><p>기준일 · 고지 · 예시 단서</p></div></div></div></div>
+    </div>
+  </div>
+  <div class="dfoot"><span class="cr">© 2026 ETRIBE Inc. All rights reserved.</span><span class="pg">11</span></div>
+</section>
+
+<!-- 12 · 정보구조 AS-IS · TO-BE — 현행 문제 칸만 경고색, 개편 항목마다 배지(신설 · 통합 · 개편 · 이동), 유틸 · 푸터 줄 -->
+<section class="slide" data-code="K07" data-chap="4.3 {과제2} · 정보구조 · 콘텐츠">
+  <header class="top"><div class="lock"><i class="dash"></i><span class="lg">{고객사}</span><span class="x">×</span><span class="lg">ETRIBE</span></div><div class="nav"><span class="pill">4. 구현 방안</span><span class="sec">4.3 {과제2} · 정보구조 · 콘텐츠</span></div></header>
+  <div class="head">
+    <div class="tagline"><span class="no">4.3.2</span>정보구조 재정의<span class="prog"><em>{과제1}</em><em class="on">{과제2}</em><em>{과제3}</em><em>{과제4}</em><em>공통 기반</em></span></div>
+    <div class="bigtitle">기업의 분류 순서에서 방문 목적 순서로, <span class="k">다시 세운 정보구조</span></div>
+  </div>
+  <div class="body">
+    <div class="ia grow" style="grid-template-rows:1fr auto 1.06fr auto">
+      <div class="lb">AS-IS</div><div class="cols"><div><b>현행 1</b><p>하위 메뉴</p><p class="x">문제 메뉴</p><p>하위 메뉴</p></div><div><b>현행 2</b><p>하위 메뉴</p><p>하위 메뉴</p></div><div><b>현행 3</b><p>하위 메뉴</p><p>하위 메뉴</p></div><div><b>현행 4</b><p>하위 메뉴</p></div><div><b>현행 5</b><p>하위 메뉴</p><p>하위 메뉴</p></div><div><b>현행 6</b><p class="x">문제 메뉴</p><p>하위 메뉴</p></div></div>
+      <div class="full"><b>관찰된 문제</b><span class="chip rd sm">{핵심 상품} = 한 칸</span><span class="chip rd sm">{문서} = 하위 메뉴</span><span class="chip rd sm">{기능} 부재</span></div>
+      <div class="lb to">TO-BE</div><div class="cols to"><div><b>개편 1</b><p>메뉴<span class="bd n">신설</span></p><p>메뉴<span class="bd n">신설</span></p><p>메뉴<span class="bd">통합</span></p></div><div><b>개편 2</b><p>메뉴<span class="bd">통합</span></p><p>메뉴<span class="bd n">신설</span></p><p>메뉴<span class="bd r">이동</span></p></div><div><b>개편 3</b><p>메뉴<span class="bd n">신설</span></p><p>메뉴<span class="bd r">개편</span></p></div><div><b>개편 4</b><p>메뉴<span class="bd r">이동</span></p><p>메뉴<span class="bd n">신설</span></p></div><div><b>개편 5</b><p>메뉴<span class="bd r">이동</span></p><p>메뉴<span class="bd">통합</span></p></div></div>
+      <div class="full"><span class="chip dk sm">유틸</span>화면 전환 · 검색 · 언어 · 메뉴<span class="chip dk sm" style="margin-left:18px">푸터</span>개인정보 처리방침 · 사이트맵 · 관련 사이트<span style="margin-left:auto"><span class="bd n">신설</span> <span class="bd">통합</span> <span class="bd r">개편 · 이동</span></span></div>
+    </div>
+  </div>
+  <div class="dfoot"><span class="cr">© 2026 ETRIBE Inc. All rights reserved.</span><span class="pg">12</span></div>
+</section>
+
+<!-- 13 · 3주체 레인 — 상자 좌표는 레인 높이 기준 %. 되돌림 = 점선 + 조건 라벨 -->
+<section class="slide" data-code="K08" data-chap="4.6 공통 기반">
+  <header class="top"><div class="lock"><i class="dash"></i><span class="lg">{고객사}</span><span class="x">×</span><span class="lg">ETRIBE</span></div><div class="nav"><span class="pill">4. 구현 방안</span><span class="sec">4.6 공통 기반</span></div></header>
+  <div class="head">
+    <div class="tagline"><span class="no">4.6.1</span>자료 연계 절차<span class="prog"><em>{과제1}</em><em>{과제2}</em><em>{과제3}</em><em>{과제4}</em><em class="on">공통 기반</em></span></div>
+    <div class="bigtitle">{원천 자료}를 단계마다 검증하는 <span class="k">연계 절차</span></div>
+  </div>
+  <div class="body">
+    <div class="lane grow">
+      <div class="ln"><b>현업<small>({고객사})</small></b><span></span></div>
+      <div class="ln"><b>데이터 파트<small>({고객사})</small></b><span></span></div>
+      <div class="ln p"><b>수행사</b><span></span></div>
+      <svg viewBox="0 0 1472 520" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="lnA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+        <g fill="none" stroke="#333" stroke-width="1.5"><path d="M260 118V222" marker-end="url(#lnA)"/><path d="M260 298V398" marker-end="url(#lnA)"/><path d="M370 434H492V84H520" marker-end="url(#lnA)"/><path d="M700 84H870V222" marker-end="url(#lnA)"/><path d="M870 298V398" marker-end="url(#lnA)"/><path d="M980 434H1060V260H1126" marker-end="url(#lnA)"/><path d="M1206 260H1276" marker-end="url(#lnA)"/></g>
+        <g fill="none" stroke="#777" stroke-width="1.3" stroke-dasharray="5 4"><path d="M370 260H406V84H374" marker-end="url(#lnA)"/><path d="M610 130V500H260V472" marker-end="url(#lnA)"/></g></svg>
+      <div class="bx" style="left:10.2%;top:9.5%;width:15%;height:13.5%">필요 화면 정하기</div>
+      <div class="bx" style="left:10.2%;top:43%;width:15%;height:13.5%">조회 가능 확인</div>
+      <div class="bx p" style="left:10.2%;top:76.6%;width:15%;height:13.5%">화면 설계</div>
+      <div class="bx" style="left:35.4%;top:9.5%;width:12.2%;height:13.5%;background:var(--dk);border-color:var(--dk);color:#fff">설계 확인</div>
+      <div class="bx" style="left:51.6%;top:43%;width:15%;height:13.5%">연계 구현</div>
+      <div class="bx p" style="left:51.6%;top:76.6%;width:15%;height:13.5%">화면 구현</div>
+      <div class="bx v" style="left:76.5%;top:8%;width:5.4%;height:84%">시험 · 확인</div>
+      <div class="bx v p" style="left:86.7%;top:8%;width:5.4%;height:84%">운영 반영</div>
+      <div class="cnd" style="left:27.9%;top:27%;width:5.4%">불가 시<br>협의</div>
+      <div class="cnd" style="left:42.2%;top:62%;width:9%">화면 보완 요청</div>
+    </div>
+    <div class="bar">수집은 {고객사} 기준으로, 표시와 검증은 <em>수행사가 맡는</em> 역할 분담</div>
+  </div>
+  <div class="dfoot"><span class="cr">© 2026 ETRIBE Inc. All rights reserved.</span><span class="pg">13</span></div>
+</section>
+
+<!-- 14 · 맺음 — 흰 바탕 점층 문장 + 표지 컨셉어 회수 -->
 <section class="slide close" data-code="맺음" data-chap="맺음">
   <div class="cl">
     <div class="s">{점층 문장 첫 줄 <span class="k">키워드</span>},<br>{둘째 줄 <span class="k">키워드</span>}.</div>

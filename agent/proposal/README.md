@@ -170,7 +170,7 @@ agent/proposal/
 │   └── rfp_report_template.html    # S1 분석 보고서 골격 (문서형 · PART 2단 LNB)
 ├── scripts/
 │   ├── check_style.pl · diff_deck.pl · deck_lib.pl      # 문체 점검 · 변경분 비교 · 공용 함수 (perl)
-│   ├── check_slides.py                                  # 잔존 표기 · 자리표시자 · 쪽 번호 점검
+│   ├── check_slides.py                                  # 잔존 표기 · 자리표시자 · 쪽 · 절 번호 · 제출 전 숨은 잔재 점검
 │   ├── antiai_units.py                                  # im-not-ai 1차 윤문 — 장표 문구 추출 · 줄마다 검증 반영
 │   ├── deckref_tool.py                                  # 제안서 레퍼런스 주간 학습 — 드라이브 읽기 결과 정리 · 상태 · 공개 점검 · 반영
 │   ├── deck_edit.py · codebox_overlay.py · fig2svg.py   # 덱 편집 · 코드박스 통일 · 피그마 벡터 취합
@@ -406,15 +406,15 @@ S5 피드백 대장 ─[GATE ③]─▶ S6 n차 추출 + 변경분 HTML ─▶ �
 
 ### 장표 품질 기준 (`references/slide-quality-bar.md`)
 
-드라이브 최종 제출본 12건에서 장표 유형별로 뽑은 합격선. 초안 자기검증과 qa 검수의 [통과/보완필요] 판정 기준
+드라이브 최종 제출본 12건 + B자산운용 재구축 제출본(2026-11-30 · 150장 · 작업본 3판 대조)에서 장표 유형별로 뽑은 합격선. 초안 자기검증과 qa 검수의 [통과/보완필요] 판정 기준
 
 | <div align="center"><sub>구성</sub></div> | <sub>내용</sub> |
 |:---|:---:|
-| <sub>§1 덱 유형별 골격</sub> | <sub>경쟁입찰(운영 30–40p · 구축 70–160p) · 평가 목차 지정형 · 제언서(RFI 응답형 · 피치형 15–20p) · 견적형 A4 · 발표 요약본, 회사 소개 20% 이하</sub> |
+| <sub>§1 덱 유형별 골격</sub> | <sub>경쟁입찰(운영 30–40p · 구축 70–160p) · 평가 목차 지정형 · 제언서(RFI 응답형 · 피치형 15–20p) · 견적형 A4 · 제안요약서(본문 35%) · 인력 프로필 별책 · 발표 요약본, 회사 소개 20% 이하</sub> |
 | <sub>§2 장표 해부</sub> | <sub>헤더 · 태그라인(전제) · 거버닝(결론) · 리드 · 근거 캡션 · 결론 바 · ※ 단서 · 푸터, 그룹마다 강조 1개</sub> |
 | <sub>§3 유형별 합격선</sub> | <sub>표지 · 실적 · AS-IS 진단 · 여정맵 · 전략 체계 · UI 개선안 · IA · 아키텍처 · 인수인계 · SLA · 정형 관리 장 · 기대효과 · 맺음 등 레이아웃 · 반드시 · 불합격 예</sub> |
 | <sub>§4 문장</sub> | <sub>잘 쓴 형태(동작 하나 · 고객 목소리 ↔ 필요한 것) · 버릴 형태(「~을 통한 ~ 확보」 · 최상급 · 「A가 아닌 B」 남발)</sub> |
-| <sub>§5 완성도 점검표</sub> | <sub>수치 일치 · 수치 기준 · 콜아웃 번호 · 자리표시 · 명칭 통일 · 스토리 회수 · 발표본 문구 대조</sub> |
+| <sub>§5 완성도 점검표</sub> | <sub>수치 일치 · 수치 기준 · 콜아웃 번호 · 자리표시 · 명칭 통일 · 스토리 회수 · 발표본 문구 대조 · RFP 작성 지침 대조 · 절 번호 · 숨은 잔재 · PDF 뷰어(3차 학습)</sub> |
 
 - 새 최종본이 올라오면 「최종본 보고 품질 기준 업데이트해줘」라고 요청 → §0 표에 추가하고 바뀐 합격선만 반영
 - 역할 분담: 문장 규칙 정본 = `writing-style.md`, 장표 도식 · 배치 · 면/선/색 = `slide-layout-guide.md`, 색 토큰 · 서체 = `design-system.md`, 장 구성 = `skeleton-bid.md`. 이 기준과 어긋나면 `writing-style.md` · `slide-layout-guide.md` · `design-system.md` 우선
@@ -432,7 +432,8 @@ A자산운용 ETF 플랫폼 제안서 취합본(2026-11-19 · 91장)에서 사�
 | <sub>§4 면 · 선 · 색</sub> | <sub>플랫 · 직각, 강조선 금지, 강조 면 = 블랙, 청록 = AI 표식 한정, 레드 = 경고 한정, 모든 장 같은 바탕</sub> |
 | <sub>§5 교정표</sub> | <sub>「흐름이 안 읽혀」 · 「너무 지저분」 · 「빈약해 보임」 · 「여백」 · 「너무 블루톤만」에서 나온 고친 방법, 고객이 볼 필요 없는 메모 · 배점 · 절 번호 참조 삭제 목록</sub> |
 
-- HTML 최종본 기본 골격 = `template/deck_1600_lockup_template.html`(같은 규격의 CSS · 견본 장 6종). 디자인파트 코드박스 양식이 있으면 `deck_1600_template.html`
+- HTML 최종본 기본 골격 = `template/deck_1600_lockup_template.html`(같은 규격의 CSS · 견본 장 6종 + 구축형 견본 K01–K08). 디자인파트 코드박스 양식이 있으면 `deck_1600_template.html`
+- **구축 · 재구축형**(2026-11-30): §2-8 도식 27종(5열 연결표 · 수렴표 · 구축 방향 · 구성 지도 · 정보구조 전후 · 3주체 레인 …), 태그 줄 과제 진행 칩, §5-1 AI 초안에서 사람이 바꾼 배치(STEP 칸 + 작은 표 + 체크 줄 틀 폐기 → 실제 화면이 주인공)
 
 ### im-not-ai 1차 윤문 (`references/antiai-pass.md`)
 
@@ -459,8 +460,8 @@ A자산운용 ETF 플랫폼 제안서 취합본(2026-11-19 · 91장)에서 사�
 | <sub>대상</sub> | <sub>지난 실행 뒤 바뀐 제안 덱(PDF · PPTX · HTML · Google Slides) + 대기분, 실행당 최대 12건(최종 · 제출 · 발표본 우선, 같은 건은 1개). RFP · 회의록 · 견적 · 공수 · 이력서 제외</sub> |
 | <sub>결과</sub> | <sub>`expressions` 자리별 문장 · `diagrams` 내용 성격별 도식 · `infographics` 수치 표현 · `design-elements` 색 역할 · 라벨 · 번호 체계, `sources` 학습 대장, README 학습 이력</sub> |
 | <sub>쓰는 곳</sub> | <sub>작업 시작(Phase 0) 때 학습 이력 · 「이번 주 추가」 먼저 → S2 컨셉 카피 · S3 장표별 도식 후보 · S4 레이아웃 줄과 문구 · qa 쏠림 · 버릴 표현 점검</sub> |
-| <sub>공개 원칙</sub> | <sub>공유 리포가 public → 고객사 · 서비스 · 상품명 · 수치 · 금액은 자리 표시, HEX · 이미지 금지, 파일 ID · 제목은 비공개 `_state.json`(공유 미러 제외). 커밋 전 `deckref_tool.py check`가 금지 패턴 차단</sub> |
-| <sub>도구 · 절차</sub> | <sub>`scripts/deckref_tool.py`(extract · state · check · publish) · 절차 정본 `deck-references/ROUTINE.md` — 수동 실행은 claude.ai/code/routines 「지금 실행」</sub> |
+| <sub>공개 원칙</sub> | <sub>공유 리포가 public → 고객사 · 서비스 · 상품명 · 수치 · 금액은 자리 표시, HEX · 이미지 금지, 파일 ID · 제목은 비공개 `_state.json`(공유 미러 제외). 커밋 전 `deckref_tool.py check`가 금지 패턴과 덱 원문을 그대로 옮긴 새 줄(원문 겹침) 차단</sub> |
+| <sub>도구 · 절차</sub> | <sub>`scripts/deckref_tool.py`(extract · state · check · overlap · publish) · 절차 정본 `deck-references/ROUTINE.md` — 수동 실행은 claude.ai/code/routines 「지금 실행」</sub> |
 
 - 규칙 문서(writing-style · slide-layout-guide · slide-quality-bar · design-system)가 우선이고, 같은 패턴의 출처가 3건 이상 쌓이면 「규칙 승격 후보」로 보고 → 사용자 확정 후 규칙 문서에 반영
 - 큰 HTML 덱(이미지 내장 수 MB)은 커넥터가 앞부분만 돌려줘 디자인 토큰만 학습, 본문 문장은 같은 건 PDF 판으로
@@ -489,7 +490,8 @@ perl scripts/check_style.pl "output/…/…-제안서-v0.1-20261117.html"   # HT
 ```
 
 - 읽는 대상 = HTML 덱(`<section class="slide">`) · 콘텐츠 초안(`### [코드] 태그라인` 블록)
-- **[위반]** = 반드시 고칠 것(ㅁ 명사화 어미 · 호칭 「당사 · 저희 · 귀사 · 폐사」 · 본문 대시 · 이모지). 0건이 추출 조건, 위반이 있으면 종료코드 1
+- **[위반]** = 반드시 고칠 것(ㅁ 명사화 어미 · 호칭 「당사 · 저희 · 귀사 · 폐사」 · 본문 대시 · 이모지 · 이름 치환 뒤 조사 불일치). 0건이 추출 조건, 위반이 있으면 종료코드 1
+- 조사 점검 이름은 머리 로고의 alt에서 자동으로 읽고 `--names "고객사,주관사"`로 추가(2026-11-30). 거버닝의 절대 약속(빠짐없이 · 하나도 · n겹)은 [주의]
 - **[주의]** = 한 건씩 읽고 판단할 것(상투어 · 근거 없는 형용사 · 번역투 · 거버닝 40자 초과 · 2문장 · 누락 · 거버닝 「통한」 · 「~으로」 미완결 · 장끼리 같은 거버닝 · 한 장 합니다체 과다 · 인칭 · 띄어쓰기 · 「A가 아닌 B」 덱 4회 이상 · **표현**: 한자어 서술 · ~하여 · ~ 기반의 · 비유어 · 「~로 이어지다」 덱 4회 이상 · 본문 연결어미 뒤 쉼표)
 - [위반] ㅁ 어미에는 「만듦 · 줄어듦 · 다시 씀 · 찾기 어려움」도 포함(2026-11-20)
 - `--quiet` = [주의] 생략, [위반]만 출력
@@ -519,7 +521,7 @@ perl scripts/diff_deck.pl "old/…-v0.1-20261117.html" "…-v0.2-20261120.html" 
 | <sub>`codebox_overlay.py`</sub> | <sub>피그마 벡터 장표 위에 덱 공통 코드박스를 HTML로 덮어 코드 체계 통일</sub> | <sub>`python scripts/codebox_overlay.py deck.html --pages 24-35 --ch 2 --name "핵심 이슈" --start B06`</sub> |
 | <sub>`render_pages.sh`</sub> | <sub>headless Chrome 페이지별 PNG 렌더(검수 · 피그마 백업)</sub> | <sub>`scripts/render_pages.sh deck.html out/ 24 29 1`</sub> |
 | <sub>`deck_toc.py`</sub> | <sub>덱 목차(페이지 · 장 · 절 · 코드 · 태그라인 · 거버닝) → xlsx 시트 · md</sub> | <sub>`python scripts/deck_toc.py deck.html --xlsx 목차.xlsx --sheet 목차_YYMMDD`</sub> |
-| <sub>`check_slides.py`</sub> | <sub>잔존 표기 · 미치환 자리표시자 · (1600 덱) 쪽 번호 연속 · 코드 자리표시자 · SVG id 접두 중복 점검</sub> | <sub>`python scripts/check_slides.py "output/…/<파일>.html"`</sub> |
+| <sub>`check_slides.py`</sub> | <sub>잔존 표기 · 미치환 자리표시자 · (1600 덱) 쪽 번호 연속 · 코드 자리표시자 · SVG id 접두 중복 · 절 번호 역전/중복/건너뜀 · 자리 문구 점검. `--release` = 제출 전 숨은 잔재(앞 건 제목 · 수정 이력 · 빌드 경로 · 다른 고객 이름) · `<title>` 버전, PDF에서 깨지는 배경 [주의]</sub> | <sub>`python scripts/check_slides.py "output/…/<파일>.html" --release --client "고객사"`</sub> |
 | <sub>`build_compressed_pdf.py`</sub> | <sub>피그마 PDF 병합 · 그림자 래스터 치환 · 압축</sub> | <sub>—</sub> |
 
 ## 예시 대화
@@ -682,6 +684,7 @@ python3 -m pip install --user pymupdf pypdf pillow openpyxl
 
 | <div align="center"><sub>요약내용</sub><img width="1" height="1"></div> | <sub>업데이트 일자</sub><img width="1" height="1"> | <sub>소유자</sub><img width="45" height="1"> |
 |:---|:---:|:---:|
+| <sub>제안서 3차 학습 — B자산운용 홈페이지 재구축 최종본 묶음(제안서 150장 · 요약서 52장 · 인력 프로필 26쪽 · 디자인 컨셉 3종)과 작업본 3판을 장표 코드로 대조. 과제가 장을 끌고 가는 구축형 골격 · 컨소시엄 합본 · 제출 묶음(`skeleton-bid` §5-4–5-6), 사람이 고친 헤드라인 7유형 · 두 절 헤드라인(`writing-style` §3-1 · §3-2), 구축형 도식 27종 · 초안에서 사람이 바꾼 배치(`slide-layout-guide` §2-8 · §5-1), 장표 유형 12종 합격선 · 제출 전 점검(`slide-quality-bar`), RFP 작성 지침 대조표(`release-packager` STEP 1-1), 이전 덱 복제 금지 · PDF에서 깨지는 배경 시험 표(`deck-production-playbook` §1-1 · §7). `check_slides.py` 절 번호 · 숨은 잔재(`--release`) · PDF 배경, `check_style.pl` 조사 · 절대 약속 추가, 락업 골격 구축형 견본 K01–K08, `deck-references` 새 줄 89개. 주간 학습에 원문 겹침 검사 추가(`deckref_tool.py check · overlap` — 덱 문장을 그대로 옮긴 새 줄과 원문을 찾지 못한 덱의 새 줄 차단), 기존 줄 약 100곳을 같은 구조의 다른 말로 교체</sub> | <sub>2026.11.30</sub> | <sub>김단영</sub> |
 | <sub>S1 분석 보고서 매거진 타이틀 — PART 구분 면(Primary 짙은 단계 ↔ 밝은 단계 빛 번짐 · PART마다 위치 다르게 · 내용 위아래 가운데 · 큰 로마 숫자), 번호 = PART-섹션 계층(1-1 · 3-1, 머리글 · LNB · 목차 · 본문 참조 §1-4 · 출처 표 일치), 거버닝 근거 불릿(`ul.sub`), 목차 PART 행 강조색 머리글. 골격 「문서 전용」 블록 · `rfp-report-format` §3 · §4 · `rfp-insight-lenses` 넣는 곳 번호 반영</sub> | <sub>2026.11.26</sub> | <sub>김단영</sub> |
 | <sub>S1 중점 과제 표기 변경 — 분석 보고서 · `01_rfp.md`에서 `KT-1` 같은 코드 대신 「과제1 - 과제명」. 골격(목차 · LNB · PART Ⅲ 제목 · §5 표 견본 신설) · `rfp-report-format` §3 · §4 검수 · `rfp-analyst` 원칙 반영</sub> | <sub>2026.11.26</sub> | <sub>김단영</sub> |
 | <sub>S1 분석 시각 확장 — 내부 제안 준비 브리핑 2건(손해보험사 마케팅 플랫폼 운영 · 앱 · 웹 UX전담반 도급)의 사고 틀을 인사이트 렌즈 12로 정리(`references/rfp-insight-lenses.md`): 사업의 본질 · 관문 판정(참가 자격 해석 시나리오 · 계약 상대방 기준 실적) · RFP 문장 ↔ 속뜻 · 점수가 갈리는 곳(가격 순위 ↔ 비가격 배점 환산 · 고정 조건 밖 차별화) · 경쟁 구도 · 이해상충 · 문서 간 불일치 · 일정 역산 · 통보일 시나리오 · 약속의 계약화 · 운영 실무 리스크 · 가격의 숨은 비용 · 현황 관찰 → 할 일 · 결정 · 질의 · 예상 질문. 보고서 양식 · 구성은 그대로, 결과는 기존 섹션 안에 · `01_rfp.md` 머리 블록 추가(사업의 본질 · 관문 판정 · 고객의 속뜻 · 차별화가 생기는 곳 · 오늘 정할 것 · 렌즈 점검). `rfp-analyst` · `ORCHESTRATOR` · `rfp-report-format` §3 · §4 · `concept-planner` 반영</sub> | <sub>2026.11.25</sub> | <sub>김단영</sub> |
