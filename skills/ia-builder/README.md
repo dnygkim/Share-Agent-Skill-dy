@@ -13,7 +13,7 @@
 | <sub>부르는 법</sub> | <sub>`IA 만들어줘` · `사이트맵 만들어줘` · `메뉴 구조 잡아줘` · `이 양식대로 IA 만들어줘` 등 · 슬래시 명령 `/ia-builder`</sub> |
 | <sub>제작</sub> | <sub>신지은 (GitHub [jieun994](https://github.com/jieun994)) · 이 리포 이관 2026.07.21 · 보강 김단영(헤더 양식 가변 · 순차 디벨롭 · 플랫폼형 실전 예시 · 기본형 결과 예시)</sub> |
 | <sub>출처</sub> | <sub>[jieun994/zinis_claude_skills](https://github.com/jieun994/zinis_claude_skills) · 원본 경로 `skills/ia-builder/`</sub> |
-| <sub>연계 하네스</sub> | <sub>[`agent/feature-spec-sb`](../../agent/feature-spec-sb/README.md) 프로젝트 착수 모드 Step 2에서 호출 · 뒤 단계 = [`agent/screen-spec-id`](../../agent/screen-spec-id/README.md)(IA 엑셀 → 화면명세서) · [`requirements-generator`](../requirements-generator/README.md)(IA 엑셀 → 요구사항 정의서)</sub> |
+| <sub>연계 하네스</sub> | <sub>뒤 단계 = [`agent/screen-spec-id`](../../agent/screen-spec-id/README.md)(IA 엑셀 → 화면명세서) · [`requirements-generator`](../requirements-generator/README.md)(IA 엑셀 → 요구사항 정의서)</sub> |
 
 ## 이렇게 요청
 
@@ -133,11 +133,10 @@
 | <div align="center"><sub>스킬 · 하네스</sub></div> | <sub>만드는 것</sub> | <sub>순서</sub> |
 |:---|:---:|:---:|
 | <sub>**ia-builder** (이 스킬)</sub> | <sub>서비스 **구조**(메뉴 · 화면)</sub> | <sub>① 먼저</sub> |
-| <sub>[`agent/feature-spec-sb`](../../agent/feature-spec-sb/README.md)</sub> | <sub>기능 **명세**(PRD) · SB</sub> | <sub>② 다음</sub> |
-| <sub>[`agent/screen-spec-id`](../../agent/screen-spec-id/README.md)</sub> | <sub>**화면명세서**(화면ID 채번)</sub> | <sub>②' IA 확정 후</sub> |
+| <sub>[`agent/screen-spec-id`](../../agent/screen-spec-id/README.md)</sub> | <sub>**화면명세서**(화면ID 채번)</sub> | <sub>② IA 확정 후</sub> |
 | <sub>[`wbs-generator`](../wbs-generator/README.md)</sub> | <sub>작업 **일정**(WBS)</sub> | <sub>③ 마지막</sub> |
 
-- IA로 뼈대 → PRD · 화면명세로 정의 → WBS로 일정 수립 순서 (PRD = 기능 명세 · WBS = 일정 · IA = 구조)
+- IA로 뼈대 → 화면명세로 정의 → WBS로 일정 수립 순서 (WBS = 일정 · IA = 구조)
 
 ## 설치 · 단독 사용
 
@@ -149,11 +148,6 @@ cp -r skills/ia-builder ~/.claude/skills/ia-builder
 - 의존성: Python 3 + `pip install openpyxl`(엑셀 생성) · Windows PowerShell은 `$env:PYTHONUTF8=1` · `python`이 없으면 `py -3`
 - 엑셀 생성이 끝내 안 되는 환경 = 들여쓰기 트리 · 마크다운 표로 대체 제공(엑셀에 붙여넣기 가능)
 - 입력 JSON(`layout` · `labels` · `depth_min` · `roles_style` 등)은 Claude가 작성 · 실행 · 스키마는 SKILL.md 「입력 JSON 구조」
-- 하네스 안에서: [`agent/feature-spec-sb`](../../agent/feature-spec-sb/README.md) 프로젝트 착수 모드(`rules/project-kickoff.md` Step 2)
-  - 하네스가 서비스명 · 개요 · 대상 사용자 · 디바이스를 넘겨 인터뷰 1~3번 생략 → 「헤더 양식 확인」부터 진행
-  - 골격(v0.1) 먼저 → 컬럼별 디벨롭 순서는 하네스 안에서도 동일
-  - 저장 `output/{slug}/01. IA/{서비스명}_IA_v0.1_{YYYYMMDD}.xlsx` · IA 확정 전 다음 단계(플로우차트) 진행 보류
-  - 사전 준비: 리포 루트에서 `./sync-skills.ps1`(또는 `bash ./sync-skills.sh`) 1회 → `agent/feature-spec-sb/.claude/skills/`로 복사
 
 ## 폴더 구성
 

@@ -15,6 +15,7 @@ agents=(proposal feature-spec-sb test-runner)   # 스킬을 받을 agent/<이름
 [ -d "$src" ] || { echo "정본 폴더가 없습니다: $src" >&2; exit 1; }
 
 for a in "${agents[@]}"; do
+  [ -d "$root/agent/$a" ] || continue   # 이 리포에 없는 하네스는 건너뜀(공유 리포)
   dst="$root/agent/$a/.claude/skills"
   rm -rf "$dst"
   mkdir -p "$dst"

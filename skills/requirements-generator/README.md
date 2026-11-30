@@ -104,7 +104,7 @@ cp -r skills/requirements-generator ~/.claude/skills/requirements-generator
 - 리포 루트 기준 명령 · 스킬 일괄 설치는 원본 리포 `bash install-global.sh` · 공유 리포 `share/update.sh`
 - 의존성: Python 3 + `pip install openpyxl`(미설치 시 스크립트가 설치 안내 후 종료) · `python`이 없으면 `py -3`
 - 실행은 Claude 담당 — `python "${CLAUDE_PLUGIN_ROOT}/scripts/build_requirements_xlsx.py" <input.json> <output.xlsx> "프로젝트명"`(Windows PowerShell은 `$env:CLAUDE_PLUGIN_ROOT`) · 입력 JSON 스키마 · 채번 규칙은 [references/template-spec.md](references/template-spec.md)
-- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/feature-spec-sb` · `agent/test-runner`의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
+- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/test-runner` 등 대상 하네스의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
 
 ## 폴더 구성
 

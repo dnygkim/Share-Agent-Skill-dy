@@ -117,7 +117,7 @@ cp -r skills/weekly-report ~/.claude/skills/weekly-report
 - 리포 루트 기준 명령 · 스킬 일괄 설치는 원본 리포 `bash install-global.sh` · 공유 리포 `share/update.sh`
 - 의존성: Python 3 + `python-pptx`(`weekly_report.py`의 PPT 읽기 · 쓰기 · `pip install python-pptx`)
 - 실행은 Claude 담당 — `python scripts/weekly_report.py read <지난주 보고서.pptx>` · `python scripts/weekly_report.py build <data.json>`
-- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/feature-spec-sb` · `agent/test-runner`의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
+- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/test-runner` 등 대상 하네스의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
 
 ## 폴더 구성
 

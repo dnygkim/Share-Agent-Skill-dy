@@ -98,7 +98,7 @@ cp -r skills/dev-reading ~/.claude/skills/dev-reading
 
 - 리포 루트 기준 명령 · 스킬 일괄 설치는 원본 리포 `bash install-global.sh` · 공유 리포 `share/update.sh`
 - 의존성: SKILL.md 기준 추가 패키지 미지정 · 스크립트 미포함(Claude 파일 읽기만 사용)
-- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/feature-spec-sb` · `agent/test-runner`의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
+- 하네스 안에서: 이 스킬을 호출하는 하네스 미지정 · `sync-skills`가 전체 스킬을 `agent/proposal` · `agent/test-runner` 등 대상 하네스의 `.claude/skills/`로 복사하므로 그 폴더 세션에서도 사용 가능
 
 ## 폴더 구성
 
