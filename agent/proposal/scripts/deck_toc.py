@@ -25,6 +25,7 @@ def extract(path, titles):
         crumb = strip(g(r'class="crumb">(.*?)</div>')); ch, _, sec = [x.strip() for x in crumb.partition('—')]
         if not crumb:  # 로고 락업형 헤더(A손보 · ETF 플랫폼 양식): 장 pill + 절 이름
             ch, sec = strip(g(r'class="pill">(.*?)</span>')), strip(g(r'class="sec">(.*?)</span>'))
+        s = re.sub(r'<span class="(?:prog|stg)"[^>]*>\s*(?:<em[^>]*>.*?</em>\s*)+</span>', '', s, flags=re.S)  # 과제 진행 칩(2026-11-30)은 태그라인 문구에서 제외
         chap = g(r'data-chap="([^"]*)"')
         kind = '간지(챕터 표지)' if 'cover' in cls else ('발표용 HTML(iframe)' if 's-emb' in cls else ('피그마 벡터(SVG)' if 's-fig' in cls else 'HTML 장표'))
         code = g(r'class="code">([A-Z]\d+)<') or g(r'data-code="([^"]*)"'); tag = strip(g(r'class="tagline">(.*?)</div>')) or strip(g(r'class="tag(?:\s[^"]*)?">(.*?)</div>')); title = strip(g(r'class="bigtitle">(.*?)</div>')) or strip(g(r'class="gov"[^>]*>(.*?)</h2>')) or strip(g(r'class="ct3"[^>]*>(.*?)</div>'))
