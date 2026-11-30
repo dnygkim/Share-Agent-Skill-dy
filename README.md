@@ -119,8 +119,8 @@ bash share/schedule-weekly-mac.sh
           └ agent/proposal 7단계가 이 스킬들을 단계별로 자동 호출
 
 착수·설계  agent/prd (공수 · 기초 PRD) → ia-builder (IA) → agent/screen-spec-id (화면ID · 화면명세서)
-          → agent/feature-spec-sb (기능 PRD · SB) → requirements-generator · wbs-generator
-          └ 조합 예시, 순서 강제 없음 · feature-spec-sb 착수 모드는 ia-builder 자동 호출
+          → requirements-generator · wbs-generator
+          └ 조합 예시, 순서 강제 없음
 
 QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수행 · 결과 · 증적 기입)
 ```
