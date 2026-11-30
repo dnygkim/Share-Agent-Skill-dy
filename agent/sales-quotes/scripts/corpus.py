@@ -17,7 +17,7 @@ corpus.py는 gitignored `.corpus/`(= corpus 브랜치만 single-branch 클론)�
   deliverables/{id}/report.html + workspace/   # 원본 풀 산출물 + 중간물 미러
   # 커밋: 원자 단위 kb({type}):{id}|… + 태그 kb/{id} (한 덩어리 통커밋 금지)
 
-id 규칙(권장): `{고객slug}-{주제slug}[-vN]` (예: woongjin-direct, snu-sdn). 같은 프로젝트 재작업은
+id 규칙(권장): `{고객slug}-{주제slug}[-vN]` (예: acme-direct, demo-portal). 같은 프로젝트 재작업은
   같은 id로 덮어써 최신화, 완전 별건은 새 id. ORCHESTRATOR가 시작 시 id 확정 → snapshot/save 동일 id 사용.
 
 서브커맨드:

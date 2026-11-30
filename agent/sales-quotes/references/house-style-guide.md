@@ -1,4 +1,6 @@
-# 하우스 스타일 가이드
+# 하우스 스타일 가이드 (검산본 · build_report 구조)
+
+> **최종 산출물의 스타일 정본은 전역 `house-style.css` + 문서형 골격**이다(`agents/builder.md` 「렌더 2경로」). 이 문서는 검산용 `build_report.py`가 쓰는 `template/house-style.css`의 설명이다.
 
 builder가 참조. 전체 CSS는 `template/house-style.css`(1,410줄)에 있고 그대로 `<style>`에 인라인한다. 여기서는 **디자인 토큰과 컴포넌트 클래스 카탈로그**만 정리한다(중복 금지).
 
