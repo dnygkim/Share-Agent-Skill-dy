@@ -205,6 +205,7 @@ sales-quotes/
 ├── scripts/
 │   ├── build_report.py       검산 — JSON 스펙 → 6표 합계 · 인력 정책 [WARN] 확인(03_calc.html)
 │   ├── inline_css.py         전역 정본 CSS를 바이트 그대로 <style>에 주입(중괄호 균형 가드)
+│   ├── eco_names.py          개념도 색 그룹 이름 · 옛 이름 호환(build_report · inline_css 공용)
 │   ├── check_consistency.py  검산본 표 파싱 · 합산 정합 자동 검증
 │   ├── check_classes.py      발명 클래스(정의 0 · 사용 N) 검출 — 렌더 깨짐 가드
 │   ├── check_leak.py         샘플 고객 토큰 잔존 검사(qa 게이트)
@@ -356,6 +357,7 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 
 | <div align="center"><sub>날짜</sub></div> | <sub>변경</sub> | <sub>사유</sub> |
 |:---|:---:|:---:|
+| <sub>2026.11.30</sub> | <sub>개념도 코드 이름 일반화 — 색 그룹 `core` · `partner` · `external` · `infra`, 색 변수 `--eco-black` · `--eco-dark` · `--eco-deep`. 옛 이름을 쓴 spec · 빌더 · HTML은 `eco_names.py`가 자동 변환(모양 변화 없음)</sub> | <sub>특정 사례에서 따온 코드 이름의 일반화(오너 지시)</sub> |
 | <sub>2026.11.30</sub> | <sub>**★ `agent/prd` 통합** — 타입 D 기초 PRD(RRD) · `STATE.md` 업데이트 절차 · 산정 단위 확인(`02a_units.md`) 편입, `references/rrd-spec.md` · `state-template.md` 신설 / 최근 작업 기준 현재 양식 `report-spec.md` §1-2 신설 / 렌더 기본 = 전역 정본 문서형, `build_report.py`는 검산 전용 / 입출력 폴더 `input-{YYMMDD}_{사업명}` · 파일명 `업무명-문서명-버전-작성일자`로 통일</sub> | <sub>공수산정 하네스가 둘(prd · sales-quotes)로 나뉘어 규칙이 서로 다르고, 문서의 렌더 기본값 · 파일명이 최근 실제 작업과 어긋나 생긴 혼동 정리(오너 지시)</sub> |
 | <sub>2026.11.30</sub> | <sub>`report-spec.md` 작성 표기 범위 확대 — 회사명 표기(개인명 미표기)를 타입 C 한정에서 고객 · 주관사 발송본 전체로, 소스 author meta는 유지</sub> | <sub>발송본 헤더의 개인명 표기 수정 지시(오너 확정)</sub> |
 | <sub>2026.11.19</sub> | <sub>이름 변경 — `harness_st-etribe` → **Sales & Quotes**(폴더 `agent/sales-quotes/`), 사용자 가이드 · 연계 하네스(prd · proposal) · 민감자료 정책 경로 갱신</sub> | <sub>하네스 이름을 영업 · 견적 용도로 정리(오너 지시)</sub> |

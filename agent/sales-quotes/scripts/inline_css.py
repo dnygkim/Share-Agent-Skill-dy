@@ -27,6 +27,9 @@ import os
 import re
 import argparse
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eco_names  # 개념도 옛 이름 호환
+
 HOUSE_MARKER = "/*__HOUSE_STYLE_CSS__*/"
 DOC_MARKER = "/*__HOUSE_STYLE_DOC__*/"
 
@@ -96,6 +99,7 @@ def main():
     if DIAGRAMS_MARKER in html:
         with open(diagrams_css, encoding="utf-8") as f:
             html = html.replace(DIAGRAMS_MARKER, f.read())
+        html = eco_names.html(html)  # 본문이 옛 이름을 쓰면 지금 이름으로 (2026-11-30)
         used_diagrams = True
     else:
         used_diagrams = False
