@@ -1,3 +1,15 @@
+/* ===== 도식 색 기본값 (2026-11-30) =====
+   문서형(전역 정본)에는 아래 별칭이 없어 연결선 · 협력 원이 사라졌다 → 여기서 잇는다.
+   :where 라 우선순위 0 — 검산본(template/house-style.css)이나 산출물 :root 에 같은 이름이 있으면 그 값이 이긴다.
+   강조색은 컬러 3종을 따라가고(--brand = --primary), 개념도의 검정 · 금색만 자체 팔레트. */
+  :where(:root) {
+    --brand: var(--primary, #14130F); --brand-dark: var(--primary, #14130F); --brand-soft: var(--paper-2, #E8E3D9);
+    --ink-soft: var(--ink-2, #56534C); --muted: var(--ink-3, #8C887F);
+    --ph-pub: #9A5E72; --ph-designv: #6E5C82;
+    --eco-black: #0a0a0a; --eco-dark: #1a1a1a; --eco-deep: #2a2114;
+    --gold-light: #d4b87c; --gold-pale: #ebd8a7;
+  }
+
 /* ===== 개념도(허브-위성 방사형) — eco-* ===== */
   .eco-hub {
     position: relative;

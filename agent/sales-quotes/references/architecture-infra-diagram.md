@@ -50,8 +50,8 @@ https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/{카�
 - AWS 아이콘은 **외부 PNG**라 렌더에 인터넷이 필요하다. 078은 외부 참조 방식을 썼고 사용자가 이를 선호함 → **기본값: 외부 URL**.
 - 완전 오프라인 전달이 필요하면 아이콘을 로컬에 내려받아 상대경로로 교체(또는 base64 인라인). builder는 사용자가 "오프라인/단일파일 완전체"를 요구할 때만 로컬화한다.
 
-## 추가 :root 변수 (diagrams.css 의존)
-개념도/일부 박스가 다음 색을 참조한다. builder는 `<style>` :root에 추가:
+## 도식 색 — 따로 추가할 변수 없음
+색 변수는 `diagrams.css` 맨 위에 기본값으로 들어 있다(2026-11-30). 강조색은 컬러 3종의 Primary를 따라가고 개념도의 검정 · 금색만 자체 팔레트다. 톤을 바꿀 때만 산출물 `<style>`의 :root에 같은 이름으로 덮는다:
 ```
 --eco-black:#0a0a0a; --eco-dark:#1a1a1a; --eco-deep:#2a2114;
 --gold-light:#d4b87c; --gold-pale:#ebd8a7;
@@ -61,7 +61,7 @@ https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/{카�
 ## builder 작업 절차 (인프라 섹션)
 1. architect의 아키텍처 설계(계층/서비스 목록)를 받는다.
 2. 서비스 → 위 아이콘 매핑으로 `<img>` URL 결정(목록에 없으면 repo에서 탐색).
-3. `template/diagrams.css`를 `<style>`에 인라인 + 필요한 :root 변수 추가.
+3. `<style>`에 `/*__DIAGRAMS_CSS__*/` 마커를 둔다(`inline_css.py`가 주입, 변수 추가 불필요).
 4. `.infra-diagram` 안에 계정/외부 경계 박스(`.aws-box`) → 계층별 `.aws-svc-grid` → 서비스 `.aws-svc` 배치.
 5. 데이터 흐름은 `.aws-flow-list`(번호 단계)로 텍스트 병기.
 6. 개념도가 필요하면 `.eco-hub` 방사형으로 생태계 한 장 요약.
