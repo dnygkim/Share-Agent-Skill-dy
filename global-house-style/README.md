@@ -59,7 +59,7 @@
 
 | <div align="center"><sub>골격</sub></div> | <sub>파일</sub> | <sub>쓰는 곳</sub> |
 |:---|:---:|:---:|
-| <sub>문서형 (롱스크롤 + A4 인쇄)</sub> | <sub>`base_template_doc.html`</sub> | <sub>일반 대화 리포트 · `agent/prd` PRD · `agent/proposal` S1 분석 보고서(문서형 기반 `../agent/proposal/template/rfp_report_template.html`)</sub> |
+| <sub>문서형 (롱스크롤 + A4 인쇄)</sub> | <sub>`base_template_doc.html`</sub> | <sub>일반 대화 리포트 · `agent/sales-quotes` 공수산정 · 기초 PRD · `agent/proposal` S1 분석 보고서(문서형 기반 `../agent/proposal/template/rfp_report_template.html`)</sub> |
 | <sub>슬라이드형 (덱)</sub> | <sub>`../agent/proposal/template/base_template.html`</sub> | <sub>`agent/proposal` · `skills/proposal-slide-builder`</sub> |
 
 - 슬라이드형은 정본의 §1 서체 · §2 토큰만 복제(`../agent/proposal/template/slide-tokens.css`)하고 슬라이드 전용 규칙은 자기 `<style>`에 보관
@@ -113,7 +113,7 @@
 | <div align="center"><sub>대상</sub></div> | <sub>골격</sub> | <sub>스타일 규약 위치</sub> |
 |:---|:---:|:---:|
 | <sub>일반 대화</sub> | <sub>문서형</sub> | <sub>`~/.claude/CLAUDE.md`</sub> |
-| <sub>`agent/prd`</sub> | <sub>문서형</sub> | <sub>`agent/prd/references/master-prompt-v2.0.md` [HTML 산출물 사양] · `CLAUDE.md` 인테이크 ⑥</sub> |
+| <sub>`agent/sales-quotes`</sub> | <sub>문서형</sub> | <sub>`agent/sales-quotes/agents/builder.md` 「렌더 2경로」 · `references/report-spec.md` §1-2 · 타입 D는 `references/rrd-spec.md`</sub> |
 | <sub>`agent/proposal`</sub> | <sub>슬라이드형 + 문서형(S1 보고서)</sub> | <sub>`agent/proposal/references/design-system.md` §2 · `CLAUDE.md` ③ — 고객사 로고 Primary 컬러 기본 적용(이 하네스의 상시 지시)</sub> |
 | <sub>`skills/proposal-slide-builder`</sub> | <sub>슬라이드형</sub> | <sub>`SKILL.md` 3 · `references/design-system.md` §2</sub> |
 

@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="revision" content="20261125">
+<meta name="revision" content="20261130">
 <!-- ═══ 수정 이력 ═══
+[20261130] 김단영 · 수정 페이지: 폴더 구조 표 · 렌더 단계 · 결과 파일 예시 · 인테이크/corpus 예시 · 내역: 결과 폴더와 파일명 규칙을 최근 작업 기준으로 변경, 렌더 설명을 검산 + 문서형으로 변경, 예시에 남은 약칭을 별칭으로 통일
 [20261125] 김단영 · 수정 페이지: 본문 예시 문구 · 내역: 예시에 쓴 고객 · 사업 이름을 별칭으로 일반화(민감정보 정리), 구성 · 수치 변경 없음
 [20261119] 김단영 · 수정 페이지: 상단 헤더 · 인트로 · 내역: 하네스 이름 harness_st → Sales &amp; Quotes, 여는 폴더 agent/sales-quotes 로 변경
 -->
@@ -111,7 +112,7 @@
       <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;">
         <tr style="border-bottom:1px solid #3a3a3a;color:#9ab;"><td style="padding:4px 6px;width:140px;">폴더</td><td style="padding:4px 6px;">용도</td></tr>
         <tr><td style="padding:3px 6px;"><span class="path">input/</span></td><td style="padding:3px 6px;"><b>여기에 자료를 넣습니다</b> — RFP·요건서(.docx/.pdf/.md)·기능목록(.xls)·사이트 URL(.txt) 등. (또는 대화로 경로·URL을 줘도 됩니다.)</td></tr>
-        <tr><td style="padding:3px 6px;"><span class="path">output/</span></td><td style="padding:3px 6px;"><b>결과 HTML이 여기 나옵니다</b> — <code>{NN}_{주제}_v{버전}.html</code>. 더블클릭하거나 Live Server로 브라우저에서 엽니다.</td></tr>
+        <tr><td style="padding:3px 6px;"><span class="path">output/</span></td><td style="padding:3px 6px;"><b>결과 HTML이 여기 나옵니다</b> — <code>output-{착수일}_{사업명}/</code> 안 <code>{업무명}-{문서명}-{버전}-{작성일자}.html</code>. 더블클릭하거나 Live Server로 브라우저에서 엽니다.</td></tr>
         <tr><td style="padding:3px 6px;color:var(--muted);"><span class="path">_workspace/</span></td><td style="padding:3px 6px;color:var(--muted);">(자동) 작업 중간물 — 분석·spec·검수 기록. 보통 신경 안 써도 됩니다.</td></tr>
         <tr><td style="padding:3px 6px;color:var(--muted);">corpus (KB)</td><td style="padding:3px 6px;color:var(--muted);">(자동) 완성본이 git에 누적·버전 저장 → 다음 비슷한 산정에 참고. 여러 사람이 함께 씁니다.</td></tr>
       </table>
@@ -158,9 +159,9 @@
 
       <div class="qcard">
         <div class="qhead"><span class="chip2">범위</span> 선택 · <b class="k">공수 최대 분기</b></div>
-        <div class="qq">기능목록에 GSC 홈페이지(Admin 79+Front 15≈97)와 VAN社 결제계열(승인·결제·정산 174)이 섞여 있습니다. 어디까지 포함?</div>
+        <div class="qq">기능목록에 A정유 홈페이지(Admin 79+Front 15≈97)와 VAN社 결제계열(승인·결제·정산 174)이 섞여 있습니다. 어디까지 포함?</div>
         <div class="qopt sel"><span class="qr">◉</span><span><span class="ql">전체 (VAN 결제계열 포함)</span><span class="qd">≈271 기능 · 대형 SI · 결제/승인 도메인 전환이 핵심 리스크</span></span></div>
-        <div class="qopt"><span class="qr">○</span><span><span class="ql">홈페이지만 (GSC 97)</span><span class="qd">결제계열 제외</span></span></div>
+        <div class="qopt"><span class="qr">○</span><span><span class="ql">홈페이지만 (A정유 97)</span><span class="qd">결제계열 제외</span></span></div>
       </div>
       <div class="msg user">전체로 (VAN社 포함)</div>
 
@@ -176,14 +177,14 @@
           <tr><td style="padding:3px 6px;color:#9ab;">인프라</td><td style="padding:3px 6px;">On-Premise 구성도+Sizing+비용 제시(실구축 별도)·TO-BE 포함</td></tr>
           <tr><td style="padding:3px 6px;color:#9ab;">투입</td><td style="padding:3px 6px;">상주</td></tr>
           <tr><td style="padding:3px 6px;color:#9ab;">기간</td><td style="padding:3px 6px;">추정(60주년 연계)</td></tr>
-          <tr><td style="padding:3px 6px;color:#9ab;">범위</td><td style="padding:3px 6px;"><b>전체 — GSC 97 + VAN社 174 ≈ 271 기능</b></td></tr>
+          <tr><td style="padding:3px 6px;color:#9ab;">범위</td><td style="padding:3px 6px;"><b>전체 — A정유 97 + VAN社 174 ≈ 271 기능</b></td></tr>
           <tr><td style="padding:3px 6px;color:#9ab;">다국어</td><td style="padding:3px 6px;">국·영·중 등 확장</td></tr>
         </table>
       </div>
 
       <div class="msg ai">
         <div class="who">✦ Claude</div>
-        <div class="step"><span class="i">📚</span><span><span class="ag">corpus 검색</span> — 유사 선례 4건 연결(밴드 보정): A상조홈 57·A그룹 75·A상조다이렉트 32(결제계열)·아너 148(대형SI/인프라). <b>VAN 포함 대형 스코프라 단순 앵커링 X — 차이를 근거로 독립 산정</b></span></div>
+        <div class="step"><span class="i">📚</span><span><span class="ag">corpus 검색</span> — 유사 선례 4건 연결(밴드 보정): A상조홈 57·A그룹 75·A상조다이렉트 32(결제계열)·C레저 148(대형SI/인프라). <b>VAN 포함 대형 스코프라 단순 앵커링 X — 차이를 근거로 독립 산정</b></span></div>
         <div class="step"><span class="i">🌐</span><span><span class="ag">site-analyst</span> — 실사이트(a-oil.example) IA 추출: GNB 6(company·future·business·sustainability·IR·recruit)+고객지원, PR룸(보도자료·매거진·홍보영상)·미디어허브·국영문</span></div>
         <div class="step"><span class="i">📋</span><span><span class="ag">analyst</span> — RFI+기능목록(자료 기반) 분석: Front/Admin IA·VAN 결제 도메인·재사용vs신규·데이터갭·케이스 판별 (병렬)</span></div>
         <div class="step"><span class="i">🏗️</span><span><span class="ag">solution-architect</span> — On-Premise <b>AS-IS + TO-BE 2개 인프라 도식</b>(이중화·백업·개발/Staging) delta 제시</span></div>
@@ -237,10 +238,10 @@
 
       <div class="msg ai">
         <div class="who">✦ Claude</div>
-        <div class="step"><span class="i">🎨</span><span><span class="ag">builder</span> — 스크립트 결정적 렌더(IA·공수6표·On-Premise AS-IS/TO-BE 인프라·개념도, A정유 그린 팔레트)</span></div>
+        <div class="step"><span class="i">🎨</span><span><span class="ag">builder</span> — 검산(build_report) 통과 뒤 문서형 렌더(IA·공수6표·On-Premise AS-IS/TO-BE 인프라·개념도, A정유 그린 팔레트)</span></div>
         <div class="step"><span class="i">✅</span><span><span class="ok">qa</span> PASS — 정합 21·발명클래스 0(73종 정의)·간트 28주 정합·VAN 외부표기·인프라비용 제외 확인</span></div>
-        <div class="step"><span class="i">⚡</span><span>최종 persona-review(5b)는 <b>조건부 skip</b>(결정적 렌더+3c 해소+표준 규모) — 불필요한 opus 절약</span></div>
-        <div class="result">📄 <span class="file">output/01_A정유_기업홈페이지리뉴얼_공수산정_v1.0.html</span> &nbsp;|&nbsp; <b>77.0 M/M · 13명 · 7개월</b></div>
+        <div class="step"><span class="i">⚡</span><span>최종 persona-review(5b)는 <b>조건부 skip</b>(검산 통과+3c 해소+표준 규모) — 불필요한 opus 절약</span></div>
+        <div class="result">📄 <span class="file">output/…/A정유홈페이지리뉴얼-투입공수산정-v0.1-20260614.html</span> &nbsp;|&nbsp; <b>77.0 M/M · 13명 · 7개월</b></div>
         <p><b>현재 14시 30분입니다. 작업 완료했습니다.</b> (착수 13:30 → 완료 14:30, 약 1시간) 최종 HTML은 git 자동 버전 저장(태그 <code>kb/a-oil-homepage-renewal</code>), 완성본은 KB에 섹션 원자(estimate·scope·ia·decision…)로 쌓여 다음 유사 산정을 더 정확하게 만듭니다. 실제 공수를 알게 되면 알려주세요 — 누적 보정됩니다. 🙌</p>
       </div>
 
