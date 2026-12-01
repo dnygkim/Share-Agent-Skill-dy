@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(b9f48bb까지): 파싱 불가한 HEX 색상의 ANSI 견본이 빈 값 반환하도록 수정 · 우크라이나어 README 추가 · 한국어 README 번역 갱신 | 2026-12-01 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 1건(8dcc92c까지): MiniMax Code 플랫폼 추가(uipro init --ai minimax) · MiniMax Code 전역 설치 경로(~/.minimax/skills/) 지원 · 한국어 README 번역 갱신 | 2026-11-30 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(968fb31까지): 앰비언트 프리셋의 모션 수동 전환 스위치 연결 수정 · 디자인 시스템 생성 시 AMOLED 명시 질의 인식 수정 | 2026-11-29 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 6건(11ca2b3까지): 모션 스킬에 상시 · 연속 장식 효과 프리셋 추가 · 로고 · CIP · 아이콘 생성기의 .env 파일 UTF-8 읽기 수정 · Tailwind 설정 파일(.cts/.mts) 보호 처리와 다크모드 질의 인식 수정 | 2026-11-27 | 김단영 |
@@ -30,13 +31,14 @@
   <a href="README.id.md">🇮🇩 Bahasa Indonesia</a> |
   <a href="README.ja.md">🇯🇵 日本語</a> |
   <a href="README.ko.md">🇰🇷 한국어(원본판)</a> |
+  <a href="README.uk.md">uk</a> |
   <a href="README.vi.md">🇻🇳 Tiếng Việt</a> |
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`8dcc92c`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/8dcc92c1970fa40d204dcdcce42bda9862371501)(2026-11-30) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`b9f48bb`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/b9f48bb1bfda323a5fc64a9f0fdcb9870183be88)(2026-12-01) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: 8dcc92c1970fa40d204dcdcce42bda9862371501 -->
+<!-- upstream-sha: b9f48bb1bfda323a5fc64a9f0fdcb9870183be88 -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
