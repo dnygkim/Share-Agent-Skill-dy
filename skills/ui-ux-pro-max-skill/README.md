@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 4건(ec59711까지): 디자인 시스템 페이지 유형 키워드를 단어 단위로 매칭하도록 수정 · var로 시작하는 하드코딩 폰트 이름 오탐 수정 · 검색 CLI의 호환되지 않는 옵션 조합 검증 추가 | 2026-12-02 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(b9f48bb까지): 파싱 불가한 HEX 색상의 ANSI 견본이 빈 값 반환하도록 수정 · 우크라이나어 README 추가 · 한국어 README 번역 갱신 | 2026-12-01 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 1건(8dcc92c까지): MiniMax Code 플랫폼 추가(uipro init --ai minimax) · MiniMax Code 전역 설치 경로(~/.minimax/skills/) 지원 · 한국어 README 번역 갱신 | 2026-11-30 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(968fb31까지): 앰비언트 프리셋의 모션 수동 전환 스위치 연결 수정 · 디자인 시스템 생성 시 AMOLED 명시 질의 인식 수정 | 2026-11-29 | 김단영 |
@@ -36,9 +37,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`b9f48bb`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/b9f48bb1bfda323a5fc64a9f0fdcb9870183be88)(2026-12-01) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`ec59711`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/ec5971151a78040215a1611fc019b62cdef9e2da)(2026-12-02) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: b9f48bb1bfda323a5fc64a9f0fdcb9870183be88 -->
+<!-- upstream-sha: ec5971151a78040215a1611fc019b62cdef9e2da -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
