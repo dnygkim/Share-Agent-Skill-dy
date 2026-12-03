@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `527f0e5`(2026.11.30 커밋) · 하네스 5종 · 스킬 18종 · 릴리즈노트 183건(최신 2026.12.02)
+**현재 반영본** — 원본 `527f0e5`(2026.11.30 커밋) · 하네스 5종 · 스킬 18종 · 릴리즈노트 184건(최신 2026.12.03)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 항목만 뺀 나머지를 1:1로 담고, 원본이 바뀌면 매주 함께 갱신
@@ -145,7 +145,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 183건 · 최신 2026.12.02). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 184건 · 최신 2026.12.03). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -164,6 +164,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 
 | <sub>일자</sub> | <sub>공통</sub> | <sub>하네스</sub> | <sub>스킬</sub> |
 |:---:|:---|:---|:---|
+| <sub>2026.12.03</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.02</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.01</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.11.30</sub> |  | <sub>[proposal](agent/proposal/README.md) · [sales-quotes](agent/sales-quotes/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -208,10 +209,11 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 2건</summary>
+<summary><b>2026.12</b> · 3건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
+| <sub>2026.12.03</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(eceaaca까지): 설치 CLI 재시도·부분 실패·버전 업데이트·타임아웃 처리 강화 · 검색에 중국어·일본어 제품 검색 별칭 추가 · 터키어 README 번역 추가 · 한국어 README 번역 갱신</sub> | <sub>김단영</sub> |
 | <sub>2026.12.02</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 4건(ec59711까지): 디자인 시스템 페이지 유형 키워드를 단어 단위로 매칭하도록 수정 · var로 시작하는 하드코딩 폰트 이름 오탐 수정 · 검색 CLI의 호환되지 않는 옵션 조합 검증 추가</sub> | <sub>김단영</sub> |
 | <sub>2026.12.01</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(b9f48bb까지): 파싱 불가한 HEX 색상의 ANSI 견본이 빈 값 반환하도록 수정 · 우크라이나어 README 추가 · 한국어 README 번역 갱신</sub> | <sub>김단영</sub> |
 
