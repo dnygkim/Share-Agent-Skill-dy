@@ -59,7 +59,7 @@
 
 | <div align="center"><sub>골격</sub></div> | <sub>파일</sub> | <sub>쓰는 곳</sub> |
 |:---|:---:|:---:|
-| <sub>문서형 (롱스크롤 + A4 인쇄)</sub> | <sub>`base_template_doc.html`</sub> | <sub>일반 대화 리포트 · `agent/sales-quotes` 공수산정 · 기초 PRD · `agent/proposal` S1 분석 보고서(문서형 기반 `../agent/proposal/template/rfp_report_template.html`)</sub> |
+| <sub>문서형 (롱스크롤 + A4 인쇄)</sub> | <sub>`base_template_doc.html`</sub> | <sub>일반 대화 리포트 · `agent/proposal` 견적 트랙 공수산정 · 기초 PRD · `agent/proposal` 제안 트랙 S1 분석 보고서(문서형 기반 `../agent/proposal/template/rfp_report_template.html`)</sub> |
 | <sub>슬라이드형 (덱)</sub> | <sub>`../agent/proposal/template/base_template.html`</sub> | <sub>`agent/proposal` · `skills/proposal-slide-builder`</sub> |
 
 - 슬라이드형은 정본의 §1 서체 · §2 토큰만 복제(`../agent/proposal/template/slide-tokens.css`)하고 슬라이드 전용 규칙은 자기 `<style>`에 보관
@@ -88,7 +88,7 @@
 | <sub>산출물 파일명</sub> | <sub>공식 `프로젝트코드-단계코드-문서명-버전-작성일자` · 업무 `업무명-문서명-버전-작성일자`, 버전 v0.1~v0.8 작성 · v0.9 PM 검토 · v1.0 고객 확정</sub> |
 | <sub>자동화 창은 서브모니터로</sub> | <sub>브라우저 · 앱 자동화 창은 주 모니터를 가리지 않게 서브모니터 새 창에서 진행</sub> |
 | <sub>HTML 수정 이력 메타정보</sub> | <sub>HTML 갱신 · 배포 때마다 `<head>`에 수정 페이지 · 내역 한 줄 기록</sub> |
-| <sub>Dan Jr. 페르소나</sub> | <sub>승인 게이트 직전 `persona.md` 등급 조회 — 원본 리포 전용, 공유 리포 판본에서는 제외</sub> |
+| <sub>단이 페르소나</sub> | <sub>승인 게이트 직전 `persona.md` 등급 조회 — 원본 리포 전용, 공유 리포 판본에서는 제외</sub> |
 
 ## 설치
 
@@ -113,7 +113,7 @@
 | <div align="center"><sub>대상</sub></div> | <sub>골격</sub> | <sub>스타일 규약 위치</sub> |
 |:---|:---:|:---:|
 | <sub>일반 대화</sub> | <sub>문서형</sub> | <sub>`~/.claude/CLAUDE.md`</sub> |
-| <sub>`agent/sales-quotes`</sub> | <sub>문서형</sub> | <sub>`agent/sales-quotes/agents/builder.md` 「렌더 2경로」 · `references/report-spec.md` §1-2 · 타입 D는 `references/rrd-spec.md`</sub> |
+| <sub>`agent/proposal` 견적 트랙</sub> | <sub>문서형</sub> | <sub>`agent/proposal/agents/builder.md` 「렌더 2경로」 · `references/report-spec.md` §1-2 · 타입 D는 `references/rrd-spec.md`</sub> |
 | <sub>`agent/proposal`</sub> | <sub>슬라이드형 + 문서형(S1 보고서)</sub> | <sub>`agent/proposal/references/design-system.md` §2 · `CLAUDE.md` ③ — 고객사 로고 Primary 컬러 기본 적용(이 하네스의 상시 지시)</sub> |
 | <sub>`skills/proposal-slide-builder`</sub> | <sub>슬라이드형</sub> | <sub>`SKILL.md` 3 · `references/design-system.md` §2</sub> |
 

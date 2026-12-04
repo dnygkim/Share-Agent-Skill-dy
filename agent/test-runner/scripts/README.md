@@ -18,6 +18,7 @@ test-runner 하네스가 TC 엑셀 로드 · 회차 기록 · 결과 엑셀 기�
 | <sub>`write_results.mjs`</sub> | <sub>원본 엑셀 복제 → 실행 컬럼 기입 + 개요 시트 회차 행 추가</sub> | <sub>`write_results.mjs --run <run.json> --src <원본.xlsx> --out <결과.xlsx>`</sub> |
 | <sub>`build_report.mjs`</sub> | <sub>하우스 스타일 HTML 리포트(자기완결 단일 파일) 생성</sub> | <sub>`build_report.mjs --run <run.json> --tc <tc.json> --out <리포트.html> [--embed] [--css …] [--client …] [--author …] [--doc-name …]`</sub> |
 | <sub>`pw_run.mjs`</sub> | <sub>Playwright 플랜 실행(스텝 수행 · 스크린샷 · 콘솔 오류 수집) · `--check` 설치 확인</sub> | <sub>`pw_run.mjs --plan <plan.json> --out <pw.json> --evidence <폴더> [--headed] [--user-data-dir <폴더>] [--monitor sub\|primary\|X,Y] [--timeout 15000] [--slowmo 0] [--keep-open]`</sub> |
+| <sub>`check_all.mjs`</sub> | <sub>회차 마무리 일괄 실행(`--finish`: 종료 시각 → 결과 엑셀 → HTML 리포트) + 자기검증 6항목(범위 대비 결과 · 판정 기록 · 증적 · 비밀값 · 엑셀 기입 수 · 리포트 메타)</sub> | <sub>`check_all.mjs --latest` · `check_all.mjs --run <run.json> --finish --name "<파일명>" [--src <원본.xlsx>] [--secret-file <파일>]`</sub> |
 | <sub>`capture_window.ps1`</sub> | <sub>창 제목으로 Chrome 창 캡처 → PNG(claude-in-chrome 증적)</sub> | <sub>`powershell -NoProfile -File capture_window.ps1 -TitleContains "…" -Out <png> [-ProcessName chrome]`</sub> |
 | <sub>`_common.mjs`</sub> | <sub>인자 파싱 · 셀 텍스트 · 날짜 유틸</sub> | <sub>내부 모듈</sub> |
 | <sub>`package.json`</sub> | <sub>의존성(exceljs · playwright) · npm 스크립트 `check` · `install-browsers`</sub> | <sub>`npm run check` · `npm run install-browsers`</sub> |

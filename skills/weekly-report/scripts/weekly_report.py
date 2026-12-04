@@ -14,6 +14,9 @@
   차주 주간 = 차주 목표 - 이번주 실적
   차주 누적 = 차주 목표
 
+첫 주(빈 양식)에는 data.json 에 service_title · project_title · schedule 을 주면
+표지 · 각 장 머리의 프로젝트명과 전체 일정(간트)표도 이 프로젝트 것으로 채운다.
+
 에러는 stderr로, 결과는 stdout(JSON)으로 출력한다.
 """
 import sys
@@ -74,10 +77,8 @@ def set_cell_text(cell, text):
     text = str(text)
     tf = cell.text_frame
     paras = tf.paragraphs
-    # 첫 단락의 첫 run을 서식 템플릿으로 사용
-    template_run = None
-    if paras and paras[0].runs:
-        template_run = paras[0].runs[0]
+    # 첫 단락의 글자 서식을 본보기로 사용(서식 없는 빈 run 이면 단락 끝 서식에서 가져온다)
+    fmt = _format_source(paras[0]) if paras else None
 
     lines = text.split("\n")
 
@@ -88,20 +89,21 @@ def set_cell_text(cell, text):
             p0._p.remove(child)
     run0 = p0.add_run()
     run0.text = lines[0]
-    if template_run is not None:
-        _copy_run_format(template_run, run0)
+    _apply_rpr(run0, fmt)
 
     # 나머지 단락 제거
     for extra in list(tf.paragraphs[1:]):
         extra._p.getparent().remove(extra._p)
 
-    # 추가 줄
+    # 추가 줄 — 첫 단락의 단락 서식(정렬 · 글머리표 · 들여쓰기)을 그대로 잇는다
+    ppr = p0._p.find(qn("a:pPr"))
     for line in lines[1:]:
         p = tf.add_paragraph()
+        if ppr is not None:
+            p._p.insert(0, copy.deepcopy(ppr))
         r = p.add_run()
         r.text = line
-        if template_run is not None:
-            _copy_run_format(template_run, r)
+        _apply_rpr(r, fmt)
 
 
 def _copy_run_format(src, dst):
@@ -117,6 +119,33 @@ def _copy_run_format(src, dst):
             dst._r.insert(0, new_rpr)
     except Exception:
         pass
+
+
+def _format_source(para):
+    """단락의 글자 서식 본보기(rPr 요소 사본): 첫 run 의 rPr → 거기에 글자 크기가 없으면 단락 끝 서식(endParaRPr).
+    빈 양식에는 서식 없는 빈 run 만 있고 크기는 endParaRPr 에만 적힌 칸이 있다 — 그대로 쓰면 기본 크기(18pt)로 커진다."""
+    from pptx.oxml.ns import qn
+    r = para._p.find(qn("a:r"))
+    rpr = r.find(qn("a:rPr")) if r is not None else None
+    if rpr is not None and rpr.get("sz"):
+        return copy.deepcopy(rpr)
+    end = para._p.find(qn("a:endParaRPr"))
+    if end is not None and end.get("sz"):
+        new = copy.deepcopy(end)
+        new.tag = qn("a:rPr")
+        return new
+    return copy.deepcopy(rpr) if rpr is not None else None
+
+
+def _apply_rpr(run, rpr):
+    """run 에 글자 서식(rPr 요소)을 입힌다. rpr 이 없으면 그대로 둔다."""
+    if rpr is None:
+        return
+    from pptx.oxml.ns import qn
+    old = run._r.find(qn("a:rPr"))
+    if old is not None:
+        run._r.remove(old)
+    run._r.insert(0, copy.deepcopy(rpr))
 
 
 def set_textbox_text(sh, text):
@@ -153,12 +182,29 @@ def fmt_pct(v):
 # ----------------------------------------------------------------------------
 # 진척률 계산 (사용자 공식)
 # ----------------------------------------------------------------------------
+def _num(v):
+    """누적 % 입력을 숫자로. None · 빈 값 · '-' · 숫자가 아닌 글자는 None(그 계산 칸은 '-')."""
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).strip().rstrip("%").replace(",", "").strip()
+    if s in ("", "-", "–", "—"):
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
 def compute_progress(prev_actual, this_plan, this_actual, next_plan):
-    """누적 % 4개 → 표 6칸. 입력 중 하나라도 None이면 해당 계산은 '-'."""
+    """누적 % 4개 → 표 6칸. 입력 중 하나라도 비었거나 '-'(숫자 아님)이면 해당 계산은 '-'.
+    data.json 예시처럼 아직 시작하지 않은 업무를 "-"로 적어도 보고서 생성이 멈추지 않는다."""
     def sub(a, b):
+        a, b = _num(a), _num(b)
         if a is None or b is None:
             return None
-        return round(float(a) - float(b), 1)
+        return round(a - b, 1)
 
     return {
         "주간_계획": sub(this_plan, prev_actual),
@@ -616,6 +662,253 @@ def fill_monthly(prs, monthly):
                     set_cell_text(tbl.cell(r, 2), it.get("action", ""))
 
 
+# ----------------------------------------------------------------------------
+# 첫 주(빈 양식) 보강: 프로젝트명 · 전체 일정
+# ----------------------------------------------------------------------------
+SCHEDULE_HEAD_ROWS = 3      # 월 / 주차 / nW
+SCHEDULE_LABEL_COLS = 2     # 단계 / Task
+SCHEDULE_BAR = "C6D9F1"     # 단계 색을 알 수 없을 때의 막대 색
+SCHEDULE_MARK = "FF0000"    # 주요 일정(오픈 등) 칸
+SCHEDULE_BLANK = ("bg1", "bg2", "FFFFFF")
+THEME_COLORS = ("bg1", "tx1", "bg2", "tx2", "accent1", "accent2", "accent3", "accent4",
+                "accent5", "accent6", "hlink", "folHlink", "dk1", "lt1", "dk2", "lt2")
+
+
+def fill_titles(prs, service_title, project_title):
+    """표지의 서비스명 · 프로젝트명 줄과 각 장 머리의 프로젝트명 교체(값이 있을 때만).
+    첫 주 보고서에 빈 양식의 '〇〇 앱' · '〇〇 프로젝트'가 그대로 남지 않게 한다."""
+    if not service_title and not project_title:
+        return
+    old = base_project_title(prs) if project_title else None
+    for idx, slide, sh in all_shapes(prs):
+        if not sh.has_text_frame:
+            continue
+        tf = sh.text_frame
+        if "보고서 (" in tf.text:
+            paras = list(tf.paragraphs)
+            at = None
+            for i, para in enumerate(paras):
+                if "보고서 (" in "".join(r.text for r in para.runs):
+                    at = i
+                    break
+            if at is None:
+                continue
+            if project_title and at >= 1:
+                _set_para_text(paras[at - 1], project_title)
+            if service_title and at >= 2:
+                _set_para_text(paras[at - 2], service_title)
+            continue
+        if project_title and old and tf.text.strip() == old:
+            set_textbox_text(sh, project_title)
+
+
+def is_schedule_table(tbl):
+    """전체 일정(간트)표: 머리 R0 = ['단계', 'Task', 월 …]."""
+    try:
+        return (len(tbl.columns) > SCHEDULE_LABEL_COLS + 1
+                and "단계" in tbl.cell(0, 0).text and "Task" in tbl.cell(0, 1).text)
+    except Exception:
+        return False
+
+
+def _fill_xml(color):
+    """'C6D9F1'(RGB 6자리) 또는 'accent6' · 'bg1'(테마 색 이름) → <a:solidFill> 요소."""
+    from pptx.oxml import parse_xml
+    color = str(color).strip().lstrip("#")
+    if re.fullmatch(r"[0-9A-Fa-f]{6}", color):
+        inner = '<a:srgbClr val="%s"/>' % color.upper()
+    elif color in THEME_COLORS:
+        inner = '<a:schemeClr val="%s"/>' % color
+    else:
+        raise ValueError("색 표기 오류 '%s' (RGB 6자리 또는 테마 색 이름 %s)" % (color, " · ".join(THEME_COLORS[:10])))
+    return parse_xml('<a:solidFill xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">%s</a:solidFill>' % inner)
+
+
+def _cell_fill(cell):
+    """셀의 채움 요소와 색 표기('C6D9F1' · 'accent6'). 채움이 없으면 (None, None)."""
+    from pptx.oxml.ns import qn
+    tcPr = cell._tc.find(qn("a:tcPr"))
+    sf = tcPr.find(qn("a:solidFill")) if tcPr is not None else None
+    if sf is None or len(sf) == 0:
+        return None, None
+    return sf, sf[0].get("val")
+
+
+def _set_cell_fill(cell, fill):
+    """셀 채움 교체 — tcPr 안에서 테두리 뒤 · headers 앞 자리를 지킨다(순서가 어긋나면 파일이 깨진다)."""
+    from pptx.oxml.ns import qn
+    tcPr = cell._tc.get_or_add_tcPr()
+    new = copy.deepcopy(fill)
+    fills = [qn("a:" + n) for n in ("noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill")]
+    for kid in tcPr:
+        if kid.tag in fills:
+            tcPr.replace(kid, new)
+            return
+    before = [qn("a:" + n) for n in ("lnL", "lnR", "lnT", "lnB", "lnTlToBr", "lnBlToTr", "cell3D")]
+    pos = 0
+    for i, kid in enumerate(tcPr):
+        if kid.tag in before:
+            pos = i + 1
+    tcPr.insert(pos, new)
+
+
+def _first_rpr(cells):
+    """칸들 가운데 처음 나오는 글자의 서식(rPr) 사본 — 글자가 없던 칸에 새로 쓸 때의 본보기."""
+    from pptx.oxml.ns import qn
+    for cell in cells:
+        for para in cell.text_frame.paragraphs:
+            for run in para.runs:
+                rpr = run._r.find(qn("a:rPr"))
+                if rpr is not None:
+                    return copy.deepcopy(rpr)
+    return None
+
+
+def _set_cell_lines(cell, lines, rpr=None):
+    """한 단락 안에서 줄바꿈(<a:br>)으로 여러 줄을 쓴다 — 단락 정렬이 그대로 유지된다.
+    칸에 글자가 있었으면 그 서식을, 없었으면 rpr(본보기 서식)을 쓴다."""
+    from pptx.oxml.ns import qn
+    tf = cell.text_frame
+    p0 = tf.paragraphs[0]
+    fmt = _first_rpr([cell])
+    if fmt is None:
+        fmt = rpr
+    for child in list(p0._p):
+        if child.tag in (qn("a:r"), qn("a:br")):
+            p0._p.remove(child)
+    for extra in list(tf.paragraphs[1:]):
+        extra._p.getparent().remove(extra._p)
+    lines = [str(x) for x in lines if str(x) != ""]
+    for i, line in enumerate(lines):
+        if i:
+            br = p0._p.add_br()
+            if fmt is not None:
+                br.insert(0, copy.deepcopy(fmt))
+        run = p0.add_run()
+        run.text = line
+        if fmt is not None:
+            old = run._r.find(qn("a:rPr"))
+            if old is not None:
+                run._r.remove(old)
+            run._r.insert(0, copy.deepcopy(fmt))
+
+
+def _weeks(spec, n_weeks):
+    """주차 지정 → 주차 번호 집합. 4(그 주) · [1, 3](1 ~ 3주) · [[1, 2], [5, 6]](구간 여럿)."""
+    out = set()
+    if spec is None or spec == "" or spec == []:
+        return out
+    if isinstance(spec, (int, float)):
+        spec = [[spec, spec]]
+    elif not isinstance(spec[0], (list, tuple)):
+        spec = [spec]
+    for pair in spec:
+        if not pair:
+            continue
+        a, b = int(pair[0]), int(pair[-1])
+        for w in range(min(a, b), max(a, b) + 1):
+            if 1 <= w <= n_weeks:
+                out.add(w)
+    return out
+
+
+def fill_schedule(prs, schedule):
+    """전체 일정(간트)표를 schedule 사양대로 다시 채운다 — 첫 주에 빈 양식의 예시 일정을 이 프로젝트 일정으로 바꿀 때.
+      months        [[월 이름, 주 수, 첫 주차 번호(생략 = 1)], …] — 주 수 합계는 표의 주 칸 수 이하
+      weeks         (선택) 주차 이름 목록 — 생략하면 months 에서 'N월 / M주차' 두 줄
+      rows          [{phase, task, weeks, mark, color}, …] — weeks · mark 는 _weeks 표기, color 생략 = 양식에서 그 단계가 쓰던 색
+      current_week  (선택) '진척률' 표시선을 그 주 끝으로 이동 — 이 값만 줘도 된다
+    표의 줄 · 칸 수와 서식은 바꾸지 않는다. 채운 표의 수를 돌려준다."""
+    if not schedule:
+        return 0
+    done = 0
+    for idx, slide, sh, tbl in find_tables(prs, is_schedule_table):
+        n_cols = len(tbl.columns)
+        n_rows = len(tbl.rows)
+        first = SCHEDULE_LABEL_COLS
+        n_weeks = n_cols - first
+
+        # 양식에서 단계마다 쓰던 막대 색을 먼저 기억한다(표를 덮어쓰기 전에)
+        phase_fill = {}
+        for r in range(SCHEDULE_HEAD_ROWS, n_rows):
+            phase = tbl.cell(r, 0).text.strip()
+            if not phase or phase in phase_fill:
+                continue
+            for c in range(first, n_cols):
+                el, val = _cell_fill(tbl.cell(r, c))
+                if val and val not in SCHEDULE_BLANK and val != SCHEDULE_MARK:
+                    phase_fill[phase] = copy.deepcopy(el)
+                    break
+
+        months = schedule.get("months")
+        if months:
+            groups = [(str(m[0]), int(m[1]), int(m[2]) if len(m) > 2 else 1) for m in months if int(m[1]) > 0]
+            total = sum(g[1] for g in groups)
+            if total > n_weeks:
+                raise ValueError("months 의 주 수 합계 %d > 일정표의 주 칸 수 %d" % (total, n_weeks))
+            if total < n_weeks:
+                groups.append(("", n_weeks - total, 0))
+            month_rpr = _first_rpr([tbl.cell(0, k) for k in range(first, n_cols)])
+            week_rpr = _first_rpr([tbl.cell(1, k) for k in range(first, n_cols)])
+            labels = []
+            c = first
+            for name, count, start in groups:
+                for k in range(count):
+                    tc = tbl.cell(0, c + k)._tc
+                    for attr in ("gridSpan", "hMerge"):
+                        if attr in tc.attrib:
+                            del tc.attrib[attr]
+                    if k == 0 and count > 1:
+                        tc.set("gridSpan", str(count))
+                    elif k > 0:
+                        tc.set("hMerge", "1")
+                    _set_cell_lines(tbl.cell(0, c + k), [name] if k == 0 else [], month_rpr)
+                    labels.append("%s\n%d주차" % (name, start + k) if name else "")
+                c += count
+            names = schedule.get("weeks") or labels
+            for k in range(n_weeks):
+                label = str(names[k]) if k < len(names) else ""
+                _set_cell_lines(tbl.cell(1, first + k), label.split("\n"), week_rpr)
+
+        rows = schedule.get("rows")
+        if rows is not None:
+            room = n_rows - SCHEDULE_HEAD_ROWS
+            if len(rows) > room:
+                raise ValueError("rows %d줄 > 일정표의 작업 줄 수 %d" % (len(rows), room))
+            blank = _fill_xml("bg1")
+            mark_fill = _fill_xml(SCHEDULE_MARK)
+            for i in range(room):
+                spec = rows[i] if i < len(rows) else {}
+                r = SCHEDULE_HEAD_ROWS + i
+                phase = str(spec.get("phase", "")).strip()
+                set_cell_text(tbl.cell(r, 0), phase)
+                set_cell_text(tbl.cell(r, 1), str(spec.get("task", "")))
+                if spec.get("color"):
+                    bar = _fill_xml(spec["color"])
+                else:
+                    bar = phase_fill.get(phase)
+                    if bar is None:
+                        bar = _fill_xml(SCHEDULE_BAR)
+                on = _weeks(spec.get("weeks"), n_weeks)
+                marks = _weeks(spec.get("mark"), n_weeks)
+                for w in range(1, n_weeks + 1):
+                    _set_cell_fill(tbl.cell(r, first + w - 1),
+                                   mark_fill if w in marks else bar if w in on else blank)
+
+        cur = schedule.get("current_week")
+        if cur not in (None, ""):
+            cur = int(cur)
+            if 1 <= cur <= n_weeks:
+                edge = sh.left + sum(col.width for col in list(tbl.columns)[:first + cur])
+                for g in slide.shapes:
+                    if g.shape_type != 6:
+                        continue
+                    if any(s.has_text_frame and "진척률" in s.text_frame.text for s in g.shapes):
+                        g.left = int(edge - g.width / 2)
+        done += 1
+    return done
+
+
 def cmd_build(data_path):
     if not os.path.isfile(data_path):
         err("data.json을 찾을 수 없습니다: %s" % data_path)
@@ -634,6 +927,9 @@ def cmd_build(data_path):
 
     prs = Presentation(base)
     mode = data.get("mode", "W1")
+
+    # 첫 주(빈 양식): 표지 · 각 장 머리의 프로젝트명. 월간 결산 장을 덧붙이기 전에 바꿔야 그 장에도 같은 이름이 들어간다
+    fill_titles(prs, data.get("service_title"), data.get("project_title"))
 
     # W2인데 베이스에 월간 결산 섹션이 없으면 4개 슬라이드 추가
     added_monthly = False
@@ -658,6 +954,11 @@ def cmd_build(data_path):
                      data.get("next_week_range"))
     fill_issue_table(prs, data.get("issues"))
     fill_delay_table(prs, data.get("delay"))
+    try:
+        fill_schedule(prs, data.get("schedule"))
+    except (ValueError, TypeError, IndexError, KeyError, AttributeError) as e:
+        err("schedule 입력 오류: %s" % e)
+        return 2
     if mode == "W2":
         fill_monthly(prs, data.get("monthly"))
 

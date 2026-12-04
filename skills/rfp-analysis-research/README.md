@@ -71,12 +71,13 @@ cp -r skills/rfp-analysis-research ~/.claude/skills/rfp-analysis-research
 - 표기 — `[보완 필요]` RFP에 없지만 일반적으로 필요한 항목 · `[미검증]` 검증 불가 정보 · `[S번호]` 출처 표 번호 태그
 - HTML 링크 범위 — 요약 스탯 라벨 · 표 캡션 · 출처 표 「자료」 열 제목까지 포함 · 고유명사 링크는 제목 · 표지 · 목차 · 거버닝 문장 · 출처 표 · 존재하지 않는 도메인 제외 · 링크 스타일은 정본 CSS 담당(산출물 `<style>` 재작성 금지)
 - 링크 규칙 출처 — 전역 규칙 「출처 외부링크」(2026.10.19) · 본문 고유명사 링크(2026.11.10, agent/proposal `CLAUDE.md` 5a)
-- 하네스 S1 원칙 — RFP · 입찰 조건의 검색어 · 외부 서비스 입력 금지(`agents/rfp-analyst.md` · Dan Jr. W-12)
+- 하네스 S1 원칙 — RFP · 입찰 조건의 검색어 · 외부 서비스 입력 금지(`agents/rfp-analyst.md` · 단이 W-12)
 
 ## 릴리즈노트
 
 | <div align="center"><sub>요약내용</sub><img width="1" height="1"></div> | <sub>업데이트 일자</sub><img width="1" height="1"> | <sub>소유자</sub><img width="45" height="1"> |
 |:---|:---:|:---:|
+| <sub>표시 이름 변경 반영 — 하네스 S1 원칙 근거 표기 Dan Jr. → 단이</sub> | <sub>2026.12.03</sub> | <sub>김단영</sub> |
 | <sub>README 전면 개편 — 목적 · 넣는 것 · 산출물 형태 · 요청 예시 · 진행 단계 순으로 재구성, 릴리즈노트 맨 아래로 이동</sub> | <sub>2026.11.13</sub> | <sub>김단영</sub> |
 | <sub>본문 고유명사(사이트 · 서비스 · 기관 · 도구) 링크 규칙 추가 — 섹션당 첫 등장 `a.ext` 연결, 아이콘은 우측 끝 블랙 라인(정본 §22). `SKILL.md` [HTML 산출 시 출처 링크] 절 보강</sub> | <sub>2026.11.10</sub> | <sub>김단영</sub> |
 | <sub>HTML 산출 시 출처 링크 규칙 추가 — 출처 URL을 [S번호]·출처 표에만 두지 않고 본문 항목 타이틀·구절에 `a.ext`로 연결, 스타일은 하우스 스타일 정본 §22</sub> | <sub>2026.10.19</sub> | <sub>김단영</sub> |

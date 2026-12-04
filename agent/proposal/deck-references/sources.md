@@ -29,3 +29,4 @@
 | R-0023 | 2026-11-28 | 2026-10 | 은행(기업금융) | 기업 전자구매 · 공급망금융 플랫폼 통합 재구축(SI · 경쟁입찰, 타사 작성본) | PDF 약 104쪽 중 앞 70쪽 | expressions · diagrams · infographics · design-elements |
 | R-0024 | 2026-11-30 | 2026-11 | 자산운용 | 홈페이지 재구축 제안요약서(R-0016의 요약 · 발표 기준, 컨소시엄) | HTML · PDF 52쪽 — 글 · 쪽 이미지 전체(수동) | expressions · diagrams · infographics · design-elements |
 | R-0025 | 2026-11-30 | 2026-11 | 자산운용 | 홈페이지 재구축 디자인 컨셉(풀버전 · 제안서 삽입본 · 요약 삽입본) | PDF 37 · 19 · 10쪽 — 글 · 쪽 이미지(수동) | expressions · design-elements |
+| R-0026 | 2026-12-03 | 2026-11 | 건설(주택) | 입주민 서비스 플랫폼 사전제언(RFP 이전 · 시장 브리핑 + 수행 역량 + 방향) | HTML 발표본 33장(본문 29 + 별첨 4) — 글 · CSS · 스크립트 · 쪽 이미지 전체(수동 · 로컬 파일) | expressions · diagrams · infographics · design-elements (+ 골격 D · 스타일 기록) |

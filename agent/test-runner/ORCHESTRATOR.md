@@ -22,7 +22,7 @@ device-checker → tc-loader ─[GATE: 실행 계획 승인]─▶ runner ─▶
 
 ## Phase 1: 인테이크 (CLAUDE.md §2 순서 — 하나씩)
 ① 업무명 → ② TC 엑셀 확정(없으면 qa-master 모드 1 추출 → 사용자 확인) → ③ 디바이스 1개 → ④ 엔진 → ⑤ TC 범위 → ⑥ 접속정보(세션 내 보관) → ⑦ 수동 개입 모드(기본 유인) → ⑧ 스타일 확인(HTML 리포트).
-- Dan Jr. 등급을 먼저 본다 — ① 처음 쓰는 업무명 F-02(C) · ⑧ D-01(A·하네스는 한 번 묻기) · 그 외는 persona.md에 없으므로 묻는다.
+- 단이 등급을 먼저 본다 — ① 처음 쓰는 업무명 F-02(C) · ⑧ D-01(A·하네스는 한 번 묻기) · 그 외는 persona.md에 없으므로 묻는다.
 
 ## Phase 2~5: 단계 실행 — `{ws}` = `_workspace/{slug}/`, `{run}` = `{ws}/runs/{run_id}/`
 
@@ -63,7 +63,7 @@ device-checker → tc-loader ─[GATE: 실행 계획 승인]─▶ runner ─▶
 ### Phase 5 — reporter
 1. `node scripts/write_results.mjs --run {run}/run.json --src <원본 엑셀> --out output/{slug}/<파일명>.xlsx` — 원본을 복제해 「테스트케이스」 시트 실행 컬럼(실행결과 · 실제 결과 · 재현 절차 · 발견 환경 · 상태 · 비고)을 TC ID 기준으로 채우고, 「개요」 시트 끝에 회차 정보·집계 행을 추가. 범위 밖 TC는 `미실행` 유지.
 2. `node scripts/build_report.mjs --run {run}/run.json --tc {ws}/tc.json --out output/{slug}/<파일명>.html [--css <경로>] [--embed]` — 하우스 스타일 문서형 HTML. 구성: 표지 → 목차 → 1 실행 개요(스탯) → 2 시나리오별 결과 → 3 오류(Fail) 목록·증적 → 4 보류(Block) 목록·사유 → 5 수동 확인 목록 → 6 전체 TC 결과 표 → 출처. 섹션 헤드라인은 거버닝 메시지 문체(명사형 상태 묘사).
-3. 자기검증: run.json results 수 = 엑셀에 기입된 수, evidence 파일 수 ≥ Pass+Fail 수, 비밀값 패턴(비밀번호 입력값) 잔존 0건.
+3. 자기검증: run.json results 수 = 엑셀에 기입된 수, evidence 파일 수 ≥ Pass+Fail 수, 비밀값 패턴(비밀번호 입력값) 잔존 0건. 1 ~ 3의 일괄 실행 = `node scripts/check_all.mjs --run {run}/run.json --finish --name "<파일명>" [--secret-file <파일>]`(종료 시각 기록 → 결과 엑셀 → HTML 리포트 → 자기검증 6항목), 수행 도중 점검은 `node scripts/check_all.mjs --latest`.
 4. 완료 보고(CLAUDE.md §10) + 시각 표시.
 
 ## ★ 파일 네이밍 표준 (정본 — 모든 단계가 따른다)

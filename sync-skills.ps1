@@ -23,3 +23,24 @@ foreach ($a in $agents) {
   Write-Host "Synced skills -> agent/$a/.claude/skills/"
   Get-ChildItem $dst -Directory | ForEach-Object { Write-Host "  - $($_.Name)" }
 }
+
+# mod(Claude Code hooks module 플러그인)도 하네스 폴더에 다시 설치한다 — 위에서 .claude/skills/ 를 비웠기 때문 (mods/README.md · mods/install.sh 와 같은 동작)
+$mods = Join-Path $root 'mods'
+$modAgents = @('proposal', 'test-runner', 'screen-spec-id')
+$claudeHome = if ($env:CLAUDE_HOME) { $env:CLAUDE_HOME } else { Join-Path $HOME '.claude' }
+if (Test-Path $mods) {
+  Get-ChildItem $mods -Directory | Where-Object { Test-Path (Join-Path $_.FullName '.claude-plugin/plugin.json') } | ForEach-Object {
+    $m = $_
+    if (Test-Path (Join-Path $claudeHome "skills/$($m.Name)")) { Write-Host "mod $($m.Name): 전역 설치본 있음 -> 하네스 폴더 설치 생략"; return }
+    foreach ($a in $modAgents) {
+      if (-not (Test-Path (Join-Path $root "agent/$a"))) { continue }
+      $t = Join-Path $root "agent/$a/.claude/skills/$($m.Name)"
+      if (Test-Path $t) { Remove-Item -Recurse -Force $t }
+      New-Item -ItemType Directory -Force -Path (Split-Path $t) | Out-Null
+      Copy-Item -Recurse -Force $m.FullName $t
+      $types = Join-Path $t '.claude-plugin/types'
+      if (Test-Path $types) { Remove-Item -Recurse -Force $types }
+      Write-Host "mod $($m.Name) -> agent/$a/.claude/skills/$($m.Name)"
+    }
+  }
+}

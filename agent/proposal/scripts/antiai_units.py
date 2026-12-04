@@ -9,6 +9,8 @@
              [--out 다른파일] [--dry-run] [--force]
          → 원본 제자리 갱신(직전본 *_prev.* 백업) · diff.tsv · diff.md(장표 · 전 · 후 표) · apply.json
            덱 HTML 은 <head> 수정 이력 한 줄 + revision 메타 날짜 자동 갱신
+  견적:  문서형 HTML(슬라이드 없음)은 <section> 단위 · 코드 = h2 id(§n), md에 `### [코드]`가 없으면 ##/### 제목 단위.
+         apply --src 02_spec.json,build_doc.py → 교정 줄을 렌더 원천에도 반영(한 곳일 때만 · 나머지 diff.md 보고)
   점검:  python -X utf8 scripts/antiai_units.py doctor [--skill-root <im-not-ai 폴더>]
          → im-not-ai 쪽 파일 · 인자 · 플러그인 이름이 이 스크립트 기대와 맞는지(원본 주간 동기화가 자동 실행)
 
@@ -39,10 +41,14 @@ VOID = {'br', 'img', 'input', 'meta', 'hr', 'source', 'wbr', 'link', 'col', 'are
 SKIP_TREE = {'header', 'footer', 'nav', 'script', 'style', 'svg', 'head'}
 SKIP_CODES = {'표지', '목차'}
 SKIP_SLIDE_CLASS = re.compile(r'\b(?:cover|divd|divider|toc)\b')
+# 문서형 HTML(견적 트랙 공수산정 리포트 · 공수산정안 · 기초 PRD) — 슬라이드가 없으면 <section> 단위 · 코드 = 안쪽 h2 id(§n)
+# 이 class 아래는 윤문 대상이 아니다: 탐색 · 표지 · 목차 · IA 트리 · 간트 · 출처 · 경로 · 질의 번호
+DOC_SKIP_CLASS = re.compile(r'\b(?:lnb|toc|cover|tree|ia-tree|ia|gantt|src|path|eyebrow|qid|totop|jump|topbar)\b')
 MEMO_LABELS = {'레이아웃', '레퍼런스', '근거', '비고', '자기검증', '출처', '메모', '작업 메모', '도식'}
 HANG = re.compile(r'[가-힣]')
 MARK = re.compile(r'⟦(/?)(\d+)(/?)⟧')
 NUM = re.compile(r'\d+(?:[.,]\d+)*')
+SYM = re.compile(r'[→↔⇄「」]| · ')   # 흐름 화살표 · 인용 따옴표 · 구분자 — 하우스 표기, 윤문으로 바꾸지 않는다
 LAT = re.compile(r'[A-Za-z][A-Za-z0-9+&\-]*')
 # 새로 생기면 되돌리는 ㅁ 명사형 어미(하우스 문체 금지). 명사로 굳은 말은 예외
 BAD_END = re.compile(r'(?:함|됨|임|둠|씀|듦|짐|움|않음|없음|있음|같음|많음|적음|좁음|넓음|높음|낮음|늦음|짧음|작음|따름)$')
@@ -75,9 +81,20 @@ def _attr(tag, name):
     return m.group(1) if m else ''
 
 
-def extract_html(s, codes, skip_codes):
+def extract_html(s, codes, skip_codes, skip_cls=None):
     m = _mask(s)
     secs = [(x.start(), x.group(0)) for x in re.finditer(r'<section\b[^>]*class="[^"]*\bslide\b[^"]*"[^>]*>', s)]
+    doc = not secs
+    if doc:
+        for x in re.finditer(r'<section\b[^>]*>', s):
+            end = s.find('</section>', x.end())
+            h = re.search(r'<h2\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>', s[x.end():end if end > 0 else len(s)], re.S)
+            code = ''
+            if h and '목차' not in h.group(2) and '개정이력' not in re.sub(r'\s', '', h.group(2)):
+                sid = h.group(1)
+                code = '§' + sid[1:] if re.fullmatch(r's\d+', sid) else sid
+            secs.append((x.start(), f'<section data-code="{code}">' if code else '<section class="toc">'))
+    doc_skip = re.compile(DOC_SKIP_CLASS.pattern + (f'|{skip_cls}' if skip_cls else '')) if doc else None
     toks = [(x.start(), x.end(), x.group(0)) for x in re.finditer(r'<[^>]+>', m)]
     root = {'name': '#root', 'kids': [], 'parent': None}
     cur, nodes, pos = root, [], 0
@@ -129,6 +146,8 @@ def extract_html(s, codes, skip_codes):
         p = el
         while p is not None and p is not root:
             if p['name'] in SKIP_TREE:
+                return True
+            if doc and (p['name'] == 'aside' or doc_skip.search(_attr(p['tag'], 'class'))):
                 return True
             p = p['parent']
         return False
@@ -282,6 +301,8 @@ LABEL = re.compile(r'^(\*{0,2}([^:：*\[\]`]{1,12}?)\*{0,2}\s*[:：]\s*)')
 def extract_md(s, codes, skip_codes):
     lines = s.split('\n')
     units = []
+    # `### [코드]` 장표가 없으면 문서형 md(02e_rrd.md 등) — ## · ### 제목마다 한 구역, 코드 = 제목 앞 번호(§n) 또는 제목 앞 12자
+    docmd = not re.search(r'^#{3,6}\s+\[', s, re.M)
     slide_no, code, active = 0, None, False
     fence = comment = False
     for li, raw in enumerate(lines):
@@ -308,6 +329,13 @@ def extract_md(s, codes, skip_codes):
                 title = hm.group(2)
                 active = not (code in skip_codes or re.fullmatch(r'D\d+', code)
                               or re.search(r'표지|목차|간지', code + ' ' + title)
+                              or (codes and code not in codes))
+            elif docmd and len(h.group(1)) >= 2:
+                slide_no += 1
+                title = re.sub(r'[*`]', '', h.group(2)).strip()
+                num = re.match(r'^§?\s*(\d+(?:[-.]\d+)*)', title)
+                code = ('§' + num.group(1)) if num else title[:12]
+                active = not (code in skip_codes or re.search(r'표지|목차|개정\s*이력|자기검증|판정표', title)
                               or (codes and code not in codes))
             elif len(h.group(1)) <= 2:
                 active = False
@@ -386,6 +414,8 @@ def check(before, after, keep):
         return '수치'
     if Counter(LAT.findall(plain(before))) != Counter(LAT.findall(plain(after))):
         return '영문 토큰'
+    if Counter(SYM.findall(plain(before))) != Counter(SYM.findall(plain(after))):
+        return '기호'
     if endings(after) > endings(before):
         return 'ㅁ 명사형 어미'
     if not plain(after).strip():
@@ -414,7 +444,7 @@ def cmd_extract(a):
     kind = 'html' if src.suffix.lower() in ('.html', '.htm') else 'md'
     codes = split_codes(a.codes)
     skip = SKIP_CODES | split_codes(a.skip_codes)
-    units = (extract_html if kind == 'html' else extract_md)(s, codes, skip)
+    units = (extract_html(s, codes, skip, a.skip_class) if kind == 'html' else extract_md(s, codes, skip))
     for k, u in enumerate(units):
         u['id'] = k + 1
     run = new_run_dir(a.project)
@@ -511,6 +541,8 @@ def cmd_apply(a):
             prev.write_bytes(src.read_bytes())
         out.write_text(s, encoding='utf-8', newline='')
 
+    synced = sync_src(a.src, changed, kind, a.dry_run) if a.src else []
+
     with open(run / 'diff.tsv', 'w', encoding='utf-8', newline='\n') as f:
         f.write('id\tslide\tcode\tbefore\tafter\tresult\n')
         for u, nt, why in sorted([(c[0], c[1], '') for c in changed] + held, key=lambda c: c[0]['id']):
@@ -528,16 +560,57 @@ def cmd_apply(a):
         md += [f"| {u['code']} | {u['id']:04d} | {why} | {show(u, u['text'], kind)} | {show(u, nt, kind) if why != '표식 순서' else plain(nt).replace('|', '/')} |"
                for u, nt, why in held]
         md.append('')
+    if synced:
+        md += ['## 원천 반영 (렌더 원천 파일 — 다시 렌더해도 윤문이 남게)', '',
+               f"- 대상: {' · '.join('`' + Path(p).name + '`' for p in split_codes(a.src))}", '',
+               '| ID | 결과 | 파일 |', '|---|---|---|']
+        md += [f"| {u['id']:04d} | {res} | {fn} |" for u, res, fn in synced]
+        md.append('')
     (run / 'diff.md').write_text('\n'.join(md), encoding='utf-8', newline='\n')
     summary = {'source': str(src), 'out': str(Path(a.out) if a.out else src), 'dry_run': a.dry_run,
                'units': len(units), 'changed': len(changed),
-               'held': Counter(w for _, _, w in held), 'missing_in_final': len(missing), 'extra_ids': extra}
+               'held': Counter(w for _, _, w in held), 'missing_in_final': len(missing), 'extra_ids': extra,
+               'src_sync': Counter(r for _, r, _ in synced)}
     (run / 'apply.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"changed {len(changed)} of {len(units)} · 원문 유지 {len(held)} {dict(summary['held'])}"
           + (f" · final 에 없는 ID {len(missing)}" if missing else '')
           + (f" · 모르는 ID {extra[:5]}" if extra else '')
           + (' · dry-run' if a.dry_run else ''))
+    if synced:
+        print('원천 반영 ' + ' · '.join(f'{k} {v}' for k, v in summary['src_sync'].items()))
     print(f"report: {run / 'diff.md'}")
+
+
+def sync_src(src_arg, changed, kind, dry):
+    """교정 줄을 렌더 원천(02_spec.json · build_*.py · 02e_rrd.md 등)에도 반영.
+    원문 조각이 원천 파일 전체에서 정확히 한 곳일 때만 바꾸고, 없거나 여러 곳이면 보고만(수동 반영)."""
+    files = [Path(p) for p in split_codes(src_arg)]
+    texts = {p: p.read_text(encoding='utf-8', newline='') for p in files if p.is_file()}
+    res = []
+    for u, _, new in changed:
+        pairs = [(u['orig'], new)]
+        if kind == 'html':
+            pairs.append((H.unescape(u['orig']), H.unescape(new)))
+        done = None
+        for old, nw in pairs:
+            forms = [(old, nw), (json.dumps(old, ensure_ascii=False)[1:-1], json.dumps(nw, ensure_ascii=False)[1:-1])]
+            hits = [(p, o, n) for p in texts for o, n in dict(forms).items() if o and texts[p].count(o)]
+            cnt = sum(texts[p].count(o) for p, o, _ in hits)
+            if cnt == 1:
+                p, o, n = hits[0]
+                texts[p] = texts[p].replace(o, n)
+                done = ('반영', p.name)
+                break
+            if cnt > 1:
+                done = ('여러 곳 — 수동 반영', ', '.join(sorted({p.name for p, _, _ in hits})))
+                break
+        res.append((u,) + (done or ('못 찾음 — 수동 반영', '')))
+    if not dry:
+        for p, t in texts.items():
+            if t != p.read_text(encoding='utf-8', newline=''):
+                p.with_name(p.stem + '_prev' + p.suffix).write_bytes(p.read_bytes())
+                p.write_text(t, encoding='utf-8', newline='')
+    return res
 
 
 # ───────────────────────── doctor — im-not-ai 쪽 계약 점검 ─────────────────────────
@@ -622,6 +695,7 @@ def main():
     e.add_argument('--project', required=True, help='_workspace/{프로젝트} — run 폴더가 그 아래 antiai/ 에 생김')
     e.add_argument('--codes', help='이 장표 코드만(쉼표) — S6 변경 장표')
     e.add_argument('--skip-codes', help='더 뺄 장표 코드(쉼표) — 조견표 등')
+    e.add_argument('--skip-class', help='문서형 HTML에서 더 뺄 class 정규식(예 "monthly|unit-table")')
     p = sub.add_parser('apply')
     p.add_argument('run_dir')
     p.add_argument('--keep', help='원문 유지할 ID(쉼표) — 사용자 확정 · 컨셉 문장')
@@ -629,6 +703,7 @@ def main():
     p.add_argument('--out', help='원본 대신 쓸 파일')
     p.add_argument('--dry-run', action='store_true', help='원본은 그대로, 보고서만')
     p.add_argument('--force', action='store_true', help='추출 뒤 원본이 바뀌어도 진행(바뀐 줄은 원문 유지)')
+    p.add_argument('--src', help='렌더 원천 파일(쉼표) — 견적 트랙 02_spec.json · build_*.py · 02e_rrd.md. 교정 줄을 같이 바꿈')
     a = ap.parse_args()
     {'extract': cmd_extract, 'apply': cmd_apply, 'doctor': cmd_doctor}[a.cmd](a)
 
