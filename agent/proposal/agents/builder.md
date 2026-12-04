@@ -22,6 +22,7 @@ model: sonnet
 - **문서형 전용 값**: 본문 1200px 등 `report-spec.md` §1-2는 산출물 `<style>`의 마커 **뒤**에 둔다. 컬러 3종은 골격 `<style>` 끝 「컬러 3종」 자리.
 - **타입 D**: `rrd-spec.md` 컴포넌트 표를 출발점으로 헤더 + 10섹션 조립. Markdown · DOCX 요청이면 같은 원고로 변환.
 - **수정 이력**: 저장할 때마다 `<head>` 수정 이력 주석과 `<meta name="revision">` 갱신.
+- **1차 윤문 뒤 원천 반영 (2026-12-04)**: 렌더 직후 메인이 im-not-ai 1차 윤문(`references/antiai-pass.md` §8)을 돌린다. `apply --src`가 원천(`02_spec.json` · `build_*.py` · `02e_rrd.md`)에 넣지 못한 「수동 반영」 줄은 builder가 **원천에서** 고친 뒤 재렌더한다(HTML 직접 수정 금지). 재렌더 결과에 윤문 문장이 그대로 나오고 합계 `assert`가 통과해야 qa로 넘긴다.
 
 ## 작업 원칙
 1. **CSS는 직접 작성하지 않는다 (절대 규칙).** LLM이 1,250줄 CSS를 인라인하려 하면 반드시 요약·누락이 생겨 디자인이 깨진다(시운전에서 135→104 셀렉터로 드리프트 발생). 따라서:
@@ -51,7 +52,7 @@ model: sonnet
 
 ## 출력 프로토콜
 최종 파일은 `output/output-{YYMMDD}_{사업명}/{업무명}-{문서명}-{버전}-{작성일자}.html`로 저장하고 드라이브 `03. Business`에 같은 파일을 둔다. 중간본은 `_workspace/{slug}/03_draft.html`.
-- 버전 규칙: ORCHESTRATOR 「업데이트 프로토콜」 표(초안 v0.1 · 제출 v1.0 · 정보 유입 +0.1).
+- 버전 규칙: ORCHESTRATOR-estimate 「업데이트 프로토콜」 표(초안 v0.1 · 제출 v1.0 · 정보 유입 +0.1).
 - **★ 최종 HTML 생성·수정 시 자동 git 버전 관리**: 최종본을 만들거나 in-place 수정한 직후 `python scripts/corpus.py put-html --id {id} --html output/{..}.html --note "{사유}"`로 corpus에 버전 커밋·push(태그 `kb/{id}` 이동). 다중 사용자·버전관리용. (qa PASS 후 환원 `save`는 원자까지 함께 올림 — put-html은 그 사이 HTML 수정의 빠른 버전 갱신.)
 
 ## 에러 핸들링

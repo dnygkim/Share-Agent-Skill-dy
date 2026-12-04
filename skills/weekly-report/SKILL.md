@@ -29,6 +29,8 @@ description: This skill should be used when the user asks to create a weekly wor
 - W1: `assets/W1_blank.pptx`
 - W2: `assets/W2_blank.pptx`
 
+첫 주(빈 양식)에는 **프로젝트명**(표지 · 각 장 머리)과 **전체 일정**(월 · 주차, 단계별 작업과 기간)도 함께 받는다 — `data.json`의 `service_title` · `project_title` · `schedule`로 넣는다(Step 6). 받지 못한 것은 양식의 예시(`〇〇 프로젝트` · 6월 ~ 10월 일정)가 그대로 남으므로 그 사실을 알린다. 일정을 추정해 넣지 않는다.
+
 ### Step 3 — 지난주 값 읽기 (이어받기)
 **타입**: script
 
@@ -94,6 +96,13 @@ python "scripts/weekly_report.py" build "<data.json>"
   "actual_basis": "06월 26일",
   "week_no": 2, "this_week_range": "6/22~6/26",
   "next_week_no": 3, "next_week_range": "6/29~7/3",
+  "service_title": "<서비스명 — 표지 첫 줄>", "project_title": "<프로젝트명 — 표지 둘째 줄 · 각 장 머리>",
+  "schedule": {
+    "months": [["6월", 2, 3], ["7월", 5], ["8월", 4], ["9월", 4], ["10월", 3]],
+    "rows": [{"phase": "기획", "task": "요구사항 분석 및 확정", "weeks": [1, 2]},
+             {"phase": "오픈", "task": "통합 오픈", "weeks": [16, 16], "mark": 17}],
+    "current_week": 2
+  },
   "progress": {
     "전체": {"prev_actual": 2.1, "this_plan": 7.3, "this_actual": 6.9, "next_plan": 11.8},
     "기획": {"prev_actual": 3.7, "this_plan": 6.5, "this_actual": 7.0, "next_plan": 19.0},
@@ -117,6 +126,9 @@ python "scripts/weekly_report.py" build "<data.json>"
 - `progress`/`tasks`의 구분 키는 베이스 표의 구분명과 느슨하게 매칭된다(괄호·공백 차이 허용). `read`의 `task_units`를 그대로 쓰면 안전하다.
 - `mode`가 `W2`인데 베이스에 월간 결산이 없으면(예: 지난주 W1 파일) `assets/w2_monthly.pptx`의 4장을 자동으로 #Appendix 앞에 추가한 뒤 `monthly` 값을 채운다.
 - `monthly.progress`의 6개 값은 월간표 컬럼 순서(당월계획/당월실적/누적계획/누적실적/익월계획/익월누적) 그대로 들어간다.
+- `service_title` · `project_title` · `schedule`은 **첫 주(빈 양식)** 용이다 — 빈 양식의 `〇〇 앱` · `〇〇 프로젝트`와 예시 일정(6월 ~ 10월)을 이 프로젝트 것으로 바꾼다. 지난주 보고서를 베이스로 쓰는 주에는 생략한다(이미 들어 있다).
+- `schedule.months` = `[월 이름, 주 수, 첫 주차 번호(생략하면 1)]`의 목록(주 수 합계는 일정표의 주 칸 수 18 이하). `schedule.rows` = 단계(`phase`) · 작업(`task`) · 기간(`weeks` — `[시작 주, 끝 주]`, 구간이 여럿이면 `[[1, 2], [5, 6]]`) · 주요 일정 칸(`mark` — 빨간 칸) · 막대 색(`color` — RGB 6자리나 테마 색 이름, 생략하면 양식에서 그 단계가 쓰던 색). 일정표는 15줄까지이고 줄 · 칸 수와 서식은 바꾸지 않는다.
+- `schedule.current_week`는 일정표의 「진척률」 표시선을 그 주 끝으로 옮긴다. 이 값만 넣어도 된다(매주 옮길 때).
 
 빌드 후 출력 경로와 "이번주 누적 진척률 N%"를 안내한다.
 
@@ -124,7 +136,7 @@ python "scripts/weekly_report.py" build "<data.json>"
 
 - **항목 일부 누락**: 빈 칸으로 두고 "○○ 칸이 비었어요. 채워서 다시 만들까요?"라고 안내한다. 임의로 지어내지 않는다.
 - **진척률 입력이 숫자가 아니거나 비어 있음**: 해당 칸을 `-`로 두고 "진척률은 직접 확인이 필요해요"라고 알린다.
-- **첫 주(지난주 파일 없음)**: 빈 템플릿을 베이스로 쓰고 지난주 실적은 `0`으로 둔다. "첫 주라 빈 양식으로 시작했다"고 안내한다.
+- **첫 주(지난주 파일 없음)**: 빈 템플릿을 베이스로 쓰고 지난주 실적은 `0`으로 둔다. 프로젝트명과 전체 일정을 받아 `project_title` · `service_title` · `schedule`로 채운다(받지 못한 것은 양식의 예시가 남으니 "이 칸은 직접 고쳐야 한다"고 알린다). "첫 주라 빈 양식으로 시작했다"고 안내한다.
 - **같은 주차 파일이 이미 있음**: 덮어쓰기 전에 확인한다. 기본은 파일명에 주차/날짜가 들어가 있어 충돌이 적다.
 - **양식/템플릿을 못 찾음**: 경로를 다시 확인받고, 수집한 입력은 잃지 않게 `data.json`을 보존한다.
 
@@ -138,7 +150,7 @@ python "scripts/weekly_report.py" build "<data.json>"
 | 진척률 표기 | 소수 첫째자리(예: 5.2%) | 스크립트 고정 |
 
 ## Scripts
-- **`scripts/weekly_report.py`** — `read`(지난주 값 추출) / `build`(보고서 생성·진척률 계산·W2 월간 결산 추가).
+- **`scripts/weekly_report.py`** — `read`(지난주 값 추출) / `build`(보고서 생성·진척률 계산·W2 월간 결산 추가·첫 주의 프로젝트명과 전체 일정 채우기).
 
 ## Assets
 - **`assets/W1_blank.pptx`** — W1 빈 시작 템플릿(8장).
@@ -147,6 +159,6 @@ python "scripts/weekly_report.py" build "<data.json>"
 
 ## 핵심 원칙
 
-- **양식을 건드리지 않는다**: 베이스 PPT의 서식·레이아웃·간트는 그대로 두고, 값이 바뀌는 셀만 교체한다.
+- **양식을 건드리지 않는다**: 베이스 PPT의 서식·레이아웃·간트는 그대로 두고, 값이 바뀌는 셀만 교체한다. 간트(전체 일정)는 `schedule`을 줄 때만 바뀐다(첫 주에 예시 일정을 프로젝트 일정으로 · 줄과 칸 수, 서식은 그대로).
 - **계산은 스크립트에 맡긴다**: 진척률 6칸은 `build`가 계산한다. 직접 암산해 넣지 않는다(불일치 방지).
 - **모르면 비운다**: 입력이 없는 칸은 지어내지 말고 비운 채로 두고 사용자에게 알린다.

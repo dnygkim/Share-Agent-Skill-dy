@@ -1,4 +1,4 @@
-# ORCHESTRATOR — IA · 공수산정 · 기초 PRD 생성 · 갱신 파이프라인
+# ORCHESTRATOR-estimate — IA · 공수산정 · 기초 PRD 생성 · 갱신 파이프라인
 
 > 이 하네스는 `.claude/`가 아닌 `works/` 안에 있어 **자동 트리거되지 않는다**. 메인 에이전트(나)가 이 문서를 읽고 직접 실행한다: 각 단계에서 해당 역할 정의(`agents/*.md`)의 내용을 **프롬프트로 주입**해 `Agent(subagent_type: "general-purpose", model: "opus")`로 스폰한다.
 
@@ -79,6 +79,7 @@ analyst → architect → builder → qa ──(FAIL)──▶ builder 보정 �
 | 3b | solution-architect | opus | 01의 연동/API/경계 (SSOT 불요) | `{ws}/02b_solution.json` (+`02b_solution.md`) | **★ 조건부: infra/concept가 스코프일 때만**. 인프라 구축/구성도·생태계 도식이 불필요한 단순건(정적 소개형 등)은 **skip**(opus 1회 절감) |
 | **3c** | **persona-review (estimate)** | **opus** | 01 + 02_spec(공수·인사이트·인프라) | `{ws}/02c_persona_review.md` (페르소나별 코멘트·P0/P1·결론) | 공수 타당성 + **콘텐츠 발전도(RFP 나열↔고도화)** 정면 검토 |
 | 4 | builder | **sonnet** | 02_spec.json + prose (타입 D는 + 02e) | `{ws}/03_draft.html` (문서형) |
+| **4b** | **1차 윤문(im-not-ai)** | 스킬 | 03_draft.html + 원천(02_spec.json · build_*.py · 02e) | `{ws}/antiai/{run}/` diff.md → 원천 반영 → 재렌더 | 타입 B · C · D. 정본 `references/antiai-pass.md` §8 — 서술 문장의 AI 티만 걷고 수치 · 단위 · 역할명 · 플래그는 자동 원문 유지. 「윤문 빼고」면 생략 + 보고 한 줄 |
 | 5 | qa | **sonnet** | 03 (검증은 스크립트) | `{ws}/04_qa.md` |
 | **5b** | **persona-review (final)** | **opus** | 03_draft.html(qa PASS 후) | `{ws}/04b_persona_review.md` (콘텐츠 관점) | **★ 조건부: 3c가 콘텐츠 실질 변경 P0/P1 / 빌더에 없던 새 섹션 직접 작성 / 대형·고위험 때만**. 평시(검산 통과+3c 깨끗+표준규모)는 **skip**(opus 1회 절감) |
 
@@ -86,6 +87,8 @@ analyst → architect → builder → qa ──(FAIL)──▶ builder 보정 �
 - **★ 렌더 2경로 (2026-11-30 정리 — 기본 = 문서형)**: 정본 `agents/builder.md`.
   - **기본 = 문서형**: 최근 실제 산출물의 양식(전역 정본 house-style + 문서형 골격). 건별 빌더 `{ws}/build_*.py`가 `02_spec.json`을 읽어 HTML을 만들고 → `inline_css.py`로 CSS 주입 → `check_classes.py` · `check_leak.py`. 합계는 빌더 안 `assert`로 막는다.
   - **검산 = `build_report.py`**: 6표 산정이면 `python scripts/build_report.py {ws}/02_spec.json -o {ws}/03_calc.html`을 먼저 돌려 `[WARN]` 0 + `check_consistency.py` 통과를 확인한다. `03_calc.html`은 구세대 양식이라 **내부 검산용이며 배포하지 않는다.**
+  - **일괄 점검 = `check_all.py`**: 렌더 뒤 `python scripts/check_all.py <최종 HTML> --allow {이번 고객명} --ws {ws}` 한 번으로 파일명 · 수정 이력 · 발명 클래스 · 샘플 유출 · 스타일 주입(마커 미치환 · 정의 없는 CSS 변수 · 중괄호 균형 · 물결표) 확인. `--calc`를 붙이면 검산(build_report `[WARN]` 0 + check_consistency)까지, `--old "옛 총량,옛 개월수"`를 붙이면 수정 전 수치 잔존까지. 의미 판단 항목은 qa 담당.
+- **★ 1차 윤문 (4b · 2026-12-04)**: 렌더 직후 · qa 전에 `antiai_units.py extract {ws}/03_draft.html` → `humanize-korean`(견적 보존 지침) → `apply {run} --src {ws}/02_spec.json,{ws}/build_*.py` → 재렌더. HTML만 고치지 않고 원천까지 바꿔 다음 렌더에도 남게 한다. 「수동 반영」 줄은 builder가 원천에서 고친다. 업데이트 프로토콜의 부분 반영은 바뀐 §만 `--codes`, 「가볍게」. 제출본(v1.0) 동결 뒤에는 돌리지 않는다.
 - **★ 출력 위치 고정(흩어짐 금지)**: 모든 입출력 경로는 **harness 폴더 기준**으로 항상 적는다 — 중간물 `_workspace/{slug}/`, 최종 `output/output-{YYMMDD}_{사업명}/{업무명}-{문서명}-{버전}-{작성일자}.html`. **temp·홈 디렉토리·cwd 임의 경로 금지**(산출물이 흩어지면 KB 누적·추적·스냅샷이 깨진다). build_report는 `-o`가 `_workspace/`·`output/` 밖이면 `[WARN]`을 낸다 → 그 경고가 보이면 경로를 바로잡고 재실행. 명령 실행 디렉토리는 harness 루트로 고정.
 - **2a∥2b 병렬**(사이트 있을 때): site-analyst 크롤 ∥ analyst 요건분석 → 병합해 `01` 확정. 사이트 없으면 2a 스킵.
 - **3a∥3b 병렬**: 둘 다 01만 소비. solution-architect는 `02b_solution.json`(infra/concept 섹션)을 내고 → **architect가 `02_spec.json`의 §4 위치로 합류** → builder는 합쳐진 `02_spec.json` 하나만 소비. **★ 3b는 infra/concept가 스코프일 때만 스폰**(인프라 구축/구성도·생태계 도식 불요 단순건은 3a만, opus 1회 절감). 3b 스킵 시 architect가 §4를 생략하거나 텍스트로 처리.
@@ -121,8 +124,8 @@ analyst → architect → builder → qa ──(FAIL)──▶ builder 보정 �
 1. **분류**: 자료를 `input/input-{YYMMDD}_{사업명}/`에 두고 나눈다 — 질문 답변 / 새 확정 / 새 확인 필요 / 전제 성립 · 붕괴 / 범위 변경 / 공수 원본(투입표 · 견적서) / 표현 · 디자인 지적.
 2. **STATE.md 먼저**: Q `OPEN → ANSWERED` · DEC 등록 · PRE 상태 변경(붕괴면 재산정 여부 판단) · 공수 원본이 오면 1장 출처 교체.
 3. **영향 위치 결정**: DEC · Q · PRE의 「영향 위치」 열 기준. 단위 변경 → 02a + 02 · 범위 변경 → 01(02e) + 02 · 공수 원본 교체 → 02 역산 · 답변만 → 해당 본문 + 확인 질문.
-4. **그 부분만 다시 작성 → 재렌더**: 반영한 Q는 `반영완료`.
-5. **정합 재검증 + 버전**: 수치 등장 위치 전수 일치 확인 → 파일 갱신 → STATE.md 7장 1줄(날짜 · 트리거 · 변경 요지 · 공수 전후) → HTML `<head>` 수정 이력 1줄.
+4. **그 부분만 다시 작성 → 재렌더**: 반영한 Q는 `반영완료`. 새로 쓴 서술 문장이 있으면 그 §만 1차 윤문(4b · `--codes`).
+5. **정합 재검증 + 버전**: 수치 등장 위치 전수 일치 확인 → 파일 갱신 → STATE.md 7장 1줄(날짜 · 트리거 · 변경 요지 · 공수 전후) → HTML `<head>` 수정 이력 1줄. 기계 점검의 일괄 실행 = `python scripts/check_all.py <갱신 HTML> --allow {이번 고객명} --ws {ws} --old "{옛 총량},{옛 개월수}"`.
 
 | 변경 | 버전 |
 |------|------|

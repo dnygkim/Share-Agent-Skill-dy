@@ -1,3 +1,4 @@
+# 영업 대응 · 사업제안 통합 하네스(2026-12-03 sales-quotes 통합 · 이 파일은 옛 sales-quotes .gitignore)
 # 런타임 산출물은 추적하지 않되, 폴더 구조는 유지
 _workspace/*
 !_workspace/.gitkeep
@@ -34,3 +35,4 @@ __pycache__/
 examples/*
 !examples/INDEX.md
 !examples/.gitkeep
+# 제안 트랙 샘플 2개(가견적 RRD html · 와이어프레임 png)는 사용자 지시(2026-11-26)로 이미 추적 중 — 추적 파일은 위 규칙과 무관하게 계속 추적되고, 가드 샘플 예외로 관리(`python .githooks/guard.py exempt`)
