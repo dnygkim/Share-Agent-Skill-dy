@@ -38,6 +38,12 @@
 |:---|:---:|:---:|
 | <sub>[`Slack-Bot`](Slack-Bot/README.md)</sub> | <sub>슬랙 봇 만들기 — 채널 자동 게시(Incoming Webhook) · @멘션 질문에 정해 둔 자료로 스레드 답변(Socket Mode + Claude) · 스레드 맥락 · 다른 사람에게 멘션 전달, 6단계 진행 · 비밀값 저장 · 자동 시작 등록 (호출 이름 `slack-bot`)</sub> | <sub>`슬랙 봇 만들어줘` · `봇 멘션하면 답하게 해줘`</sub> |
 
+### 콘텐츠 · 음성 — 제작: dykim
+
+| <div align="center"><sub>스킬</sub></div> | <sub>용도</sub> | <sub>이렇게 요청</sub> |
+|:---|:---:|:---:|
+| <sub>[`script-tts`](script-tts/README.md)</sub> | <sub>한국어 스크립트(발표 대본 · 내레이션) → MP3 음성 변환 — edge-tts 음성 3종 · 장표별 분할 · 문장 단위 자막(.srt) · 영문 약어 발음 사전, 플러그인 매니페스트 포함</sub> | <sub>`스크립트 음성으로 바꿔줘` · `장표별로 음성 나눠줘`</sub> |
+
 ### 기획 실무 스킬 — 제작: 신지은
 
 출처 [jieun994/zinis_claude_skills](https://github.com/jieun994/zinis_claude_skills) · **제작자 신지은**([@jieun994](https://github.com/jieun994)) · 모두 독립 스킬

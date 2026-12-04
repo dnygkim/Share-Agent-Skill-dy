@@ -18,7 +18,7 @@
    뽑아줘" 류로 바로 요청받았을 때, 골격 = base_template_doc.html(같은 폴더),
    스타일 = 이 파일을 쓴다. 사용법·적용 조건은 ~/.claude/CLAUDE.md 참조.
 
-   (참고: agent/proposal·agent/sales-quotes 특정 하네스를 쓰는 세션은 각 하네스 자체
+   (참고: agent/proposal(제안 · 견적 트랙) 특정 하네스를 쓰는 세션은 각 하네스 자체
    CLAUDE.md/design-system.md 규칙을 따른다 — 이 전역 파일과 무관하게 매
    프로젝트 스타일을 먼저 확인한다. 이 파일을 그쪽 하네스에 재적용하지 않는다.)
 
@@ -574,7 +574,7 @@ pre.mermaid.mm-fail::before{
 }
 
 
-/* ===== 20. 요약 스탯 — 큰 숫자 + 헤어라인 열 (Executive Header · sales-quotes 하네스) =====
+/* ===== 20. 요약 스탯 — 큰 숫자 + 헤어라인 열 (Executive Header · proposal 견적 트랙) =====
    섹션 0 "퀵 스탯" 등 핵심 수치를 한 줄로 보여줄 때 쓴다.
    2026-11-26 매거진 타이틀: 카드 격자 → 강조선 아래 큰 숫자(Primary) 열, 열 사이는 헤어라인(--line).
    열 왼쪽 선은 box-shadow — 줄의 첫 열 선은 overflow:hidden 으로 잘려 보이지 않는다
@@ -590,7 +590,7 @@ pre.mermaid.mm-fail::before{
 @media print{.stat .v{font-size:18pt;}}
 
 
-/* ===== 21. 간트 · 타임라인 (WBS 시각화 · sales-quotes 하네스) ===================
+/* ===== 21. 간트 · 타임라인 (WBS 시각화 · proposal 견적 트랙) ===================
    직군·단계는 색상이 아니라 --ink 명도 단계(.t2~.t4)로 구분한다.
    게이트·마일스톤만 .key 로 반전해 강조 — 다른 컴포넌트와 동일 규칙.
    ========================================================================= */

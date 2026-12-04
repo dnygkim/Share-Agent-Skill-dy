@@ -1,0 +1,6 @@
+{
+  "name": "dy-harness",
+  "version": "0.1.0",
+  "description": "원본 리포 하네스(agent/*) 보조 — 산출물 저장 점검(경고만) · 단계 표시 줄 · /harness-check",
+  "types": "./types/index.d.ts"
+}

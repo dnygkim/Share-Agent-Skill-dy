@@ -297,6 +297,7 @@ Claude: 현재 15시 20분입니다. 작업 완료했습니다.
 
 | <div align="center"><sub>요약내용</sub><img width="1" height="1"></div> | <sub>업데이트 일자</sub><img width="1" height="1"> | <sub>소유자</sub><img width="45" height="1"> |
 |:---|:---:|:---:|
+| <sub>회차 마무리 일괄 스크립트 `scripts/check_all.mjs` 신설 — `--finish`로 종료 시각 기록 → 결과 엑셀 → HTML 리포트를 이어서 실행하고 자기검증 6항목(범위 대비 결과 · 판정 기록 · 증적 · 비밀값 · 엑셀 기입 수 · 리포트 메타)을 한 표로 출력, `--latest`로 수행 도중 점검. `ORCHESTRATOR.md` Phase 5 · `agents/reporter.md` · `scripts/README.md` 반영. 리포 `mods/dy-harness` 설치 대상에 포함</sub> | <sub>2026.12.03</sub> | <sub>김단영</sub> |
 | <sub>README 전면 개편 — 목적 · 넣는 것 · 산출물 형태 · 요청 예시 · 진행 단계 순으로 재구성, 릴리즈노트 맨 아래로 이동</sub> | <sub>2026.11.13</sub> | <sub>김단영</sub> |
 | <sub>README 전면 보강 — 처음 쓰는 사람 기준 단계별 동작 설명(사전 준비 → 인테이크 8문항 → device-checker · tc-loader · GATE · runner · reporter → 산출물), 보류 사유 코드 · 예시 대화 · 자주 묻는 질문 추가, 명사형 종결 · 리포 README 표 표기 규칙 적용, scripts/README 설치 명령 보정(PATH 선행)</sub> | <sub>2026.11.04</sub> | <sub>김단영</sub> |
 | <sub>최초 등록 — qa-master TC 엑셀을 브라우저(claude-in-chrome · Playwright)에서 직접 수행하고 Pass/Fail/Block·전수 증적을 기입하는 실행 하네스. 회차(디바이스 1개)별 결과 엑셀 사본 + 하우스 스타일 HTML 리포트. Node 스크립트 7종</sub> | <sub>2026.11.04</sub> | <sub>김단영</sub> |

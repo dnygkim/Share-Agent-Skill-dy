@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="revision" content="20261130">
+<meta name="revision" content="20261203">
 <!-- ═══ 수정 이력 ═══
+[20261203] 김단영 · 수정 페이지: 상단 헤더 · 인트로 · 폴더 안내 · 내역: agent/sales-quotes → agent/proposal 견적 트랙 통합에 맞춰 여는 폴더 · 실행 문서 경로(ORCHESTRATOR-estimate.md) 변경, 구성 · 예시 변경 없음
 [20261130] 김단영 · 수정 페이지: 폴더 구조 표 · 렌더 단계 · 결과 파일 예시 · 인테이크/corpus 예시 · 내역: 결과 폴더와 파일명 규칙을 최근 작업 기준으로 변경, 렌더 설명을 검산 + 문서형으로 변경, 예시에 남은 약칭을 별칭으로 통일
 [20261125] 김단영 · 수정 페이지: 본문 예시 문구 · 내역: 예시에 쓴 고객 · 사업 이름을 별칭으로 일반화(민감정보 정리), 구성 · 수치 변경 없음
 [20261119] 김단영 · 수정 페이지: 상단 헤더 · 인트로 · 내역: 하네스 이름 harness_st → Sales &amp; Quotes, 여는 폴더 agent/sales-quotes 로 변경
@@ -98,7 +99,7 @@
 
     <!-- Intro -->
     <div class="intro">
-      <b>이렇게 쓰면 됩니다.</b> VSCode에서 <code>agent/sales-quotes</code> 폴더를 열고(자동으로 규칙이 로딩됩니다), 좌측 <b>✦ Claude Code</b> 패널에서 아래처럼 대화하세요. 아래는 실제 사용 흐름을 단계별로 보여주는 예시입니다.
+      <b>이렇게 쓰면 됩니다.</b> VSCode에서 <code>agent/proposal</code> 폴더를 열고(자동으로 규칙이 로딩됩니다), 좌측 <b>✦ Claude Code</b> 패널에서 아래처럼 대화하세요. 아래는 실제 사용 흐름을 단계별로 보여주는 예시입니다.
       <div class="row">
         <span class="chip">① 폴더 열기 <kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>O</kbd></span>
         <span class="chip">② input/에 자료 드롭</span>
@@ -295,7 +296,7 @@
   <div class="foot">
     <b>준비물</b> — VSCode · Claude Code 확장 · 사내 GitLab 접근 권한 &nbsp;|&nbsp;
     <b>보안</b> — corpus는 사내 전용(고객 단가 포함), 토큰은 <code>.env</code>에만(커밋 금지)<br>
-    상세 규칙은 <code>README.md</code> · <code>ORCHESTRATOR.md</code> 참고
+    상세 규칙은 <code>README.md</code> · <code>ORCHESTRATOR-estimate.md</code> 참고
   </div>
 </body>
 </html>

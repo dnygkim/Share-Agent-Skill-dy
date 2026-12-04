@@ -26,3 +26,6 @@ for a in "${agents[@]}"; do
   echo "Synced skills -> agent/$a/.claude/skills/"
   ls -1 "$dst"
 done
+
+# mod(Claude Code hooks module 플러그인)도 하네스 폴더에 다시 설치한다 — 위에서 .claude/skills/ 를 비웠기 때문 (mods/README.md)
+if [ -f "$root/mods/install.sh" ]; then bash "$root/mods/install.sh"; fi
