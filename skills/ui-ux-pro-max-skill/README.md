@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 4건(0cc7527까지): 미리보기 UI 방향 분리 옵션(--ui-direction) 추가 · 사내 대시보드 디자인 시스템에 앱 셸 패턴 적용, 블러 스타일 제외 · 갤러리 시대 필터 크기 축소 개선 · 한국어 README 번역 갱신 | 2026-12-04 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(eceaaca까지): 설치 CLI 재시도·부분 실패·버전 업데이트·타임아웃 처리 강화 · 검색에 중국어·일본어 제품 검색 별칭 추가 · 터키어 README 번역 추가 · 한국어 README 번역 갱신 | 2026-12-03 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 4건(ec59711까지): 디자인 시스템 페이지 유형 키워드를 단어 단위로 매칭하도록 수정 · var로 시작하는 하드코딩 폰트 이름 오탐 수정 · 검색 CLI의 호환되지 않는 옵션 조합 검증 추가 | 2026-12-02 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(b9f48bb까지): 파싱 불가한 HEX 색상의 ANSI 견본이 빈 값 반환하도록 수정 · 우크라이나어 README 추가 · 한국어 README 번역 갱신 | 2026-12-01 | 김단영 |
@@ -39,9 +40,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`eceaaca`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/eceaaca451febd5d6928f7edde90809ad20d7831)(2026-12-03) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`0cc7527`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/0cc7527f7ab6308c7049d548f4e12e4ab58c09bb)(2026-12-04) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: eceaaca451febd5d6928f7edde90809ad20d7831 -->
+<!-- upstream-sha: 0cc7527f7ab6308c7049d548f4e12e4ab58c09bb -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
@@ -559,10 +560,11 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design
 
 `--preview`를 사용하려면 `--design-system`이 필요합니다. `--persist`와 함께 사용하면 `MASTER.md` 옆에 `preview.html`을 생성합니다. `--persist` 없이 사용할 때는 `--output-dir`을 지정하면 해당 위치에 `preview.html`을 생성하고, 생략하면 임시 파일을 만들고 그 경로를 출력합니다. 기존 파일은 `--force`를 함께 지정하지 않으면 건너뜁니다.
 
-미리보기는 쿼리에서 RTL 문자를 찾으면 RTL 레이아웃을 사용하고, 쿼리에 없으면 프로젝트 이름에서 찾습니다. 앞에 라틴 문자 브랜드나 약어가 있어도 RTL 추론은 막히지 않으며, 숫자만 있으면 RTL로 판단하지 않습니다. `--lang`으로 HTML 언어 태그를, `--direction rtl` 또는 `--direction ltr`로 레이아웃 방향을 명시적으로 지정할 수 있습니다. 아랍 문자 텍스트는 기본적으로 `ar`로 설정됩니다. 페르시아어나 우르두어 미리보기에서는 `--lang fa` 또는 `--lang ur`를 전달해 RTL 레이아웃을 유지한 채 언어를 설정하세요.
+미리보기는 쿼리에서 RTL 문자를 찾으면 RTL 레이아웃을 사용하고, 쿼리에 없으면 프로젝트 이름에서 찾습니다. 앞에 라틴 문자 브랜드나 약어가 있어도 RTL 추론은 막히지 않으며, 숫자만 있으면 RTL로 판단하지 않습니다. `--lang`으로 HTML 언어 태그를, `--direction rtl` 또는 `--direction ltr`로 레이아웃 방향을 명시적으로 지정하고, 여러 문자가 섞인 제목을 쓸 때는 `--ui-direction ltr`(또는 `rtl`)로 미리보기 UI 크롬의 방향을 따로 제어할 수 있습니다(프로젝트 제목은 유니코드 양방향 격리와 함께 `dir="auto"`를 사용합니다). 아랍 문자 텍스트는 기본적으로 `ar`로 설정됩니다. 페르시아어나 우르두어 미리보기에서는 `--lang fa` 또는 `--lang ur`를 전달해 RTL 레이아웃을 유지한 채 언어를 설정하세요.
 
 ```bash
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "clinic" --design-system --preview -p "Clinic" --lang ar --direction rtl
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "analytics dashboard" --design-system --preview -p "Dashboard — العربية" --ui-direction ltr
 ```
 
 `--tokens dtcg`는 W3C 디자인 토큰 JSON을 출력하고, `--tokens css`는 `cli/assets/skills/design-system/scripts/generate-tokens.cjs`와 같은 방식으로 이름 붙인 `:root` CSS 변수를 출력합니다. 두 옵션 모두 `--design-system`이 필요합니다. `--persist`와 함께 사용하면 `MASTER.md` 옆에 `tokens.json`을 생성합니다(`--tokens css`일 때는 `tokens.css`도 생성). `--page` 오버라이드는 토큰 파일을 생성하지 않습니다.
