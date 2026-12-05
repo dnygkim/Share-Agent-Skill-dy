@@ -30,3 +30,11 @@
 | R-0024 | 2026-11-30 | 2026-11 | 자산운용 | 홈페이지 재구축 제안요약서(R-0016의 요약 · 발표 기준, 컨소시엄) | HTML · PDF 52쪽 — 글 · 쪽 이미지 전체(수동) | expressions · diagrams · infographics · design-elements |
 | R-0025 | 2026-11-30 | 2026-11 | 자산운용 | 홈페이지 재구축 디자인 컨셉(풀버전 · 제안서 삽입본 · 요약 삽입본) | PDF 37 · 19 · 10쪽 — 글 · 쪽 이미지(수동) | expressions · design-elements |
 | R-0026 | 2026-12-03 | 2026-11 | 건설(주택) | 입주민 서비스 플랫폼 사전제언(RFP 이전 · 시장 브리핑 + 수행 역량 + 방향) | HTML 발표본 33장(본문 29 + 별첨 4) — 글 · CSS · 스크립트 · 쪽 이미지 전체(수동 · 로컬 파일) | expressions · diagrams · infographics · design-elements (+ 골격 D · 스타일 기록) |
+| R-0027 | 2026-12-05 | 2026-11 | 손해보험(TM · 다이렉트) | 마케팅 플랫폼 운영 위탁 발표본 — R-0005와 같은 건 | HTML 발표자 콘솔(장표 = 쪽 이미지) — 콘솔 껍데기 · 토큰만(대본 · 문답 잘림) | expressions · design-elements |
+| R-0028 | 2026-12-05 | 2026-07 | 외식 프랜차이즈 그룹 | 가맹점주용 관리 시스템 모바일 앱 전환 제언(3개안 · 비입찰) | PDF 약 10장 | expressions · diagrams · infographics · design-elements |
+| R-0029 | 2026-12-05 | 2026-01 | 손해보험 | 디지털채널 현황분석(제안 전 사전 분석) — R-0018과 같은 고객 | PDF 19장 | expressions · diagrams · infographics · design-elements |
+| R-0030 | 2026-12-05 | 2026-04 | 그룹 지주사(다계열사) | 브랜드 · 디자인 자산관리 플랫폼 구축 제언(컨설팅 → 1단계 구축 → 2단계 고도화) | PDF 가로 약 20장 | expressions · diagrams · infographics · design-elements |
+| R-0031 | 2026-12-05 | 2026-04 | 여행 · 레저(예약 중개) | 예약 플랫폼 재구축 제언(두 안) | PDF 세로 A4 문서형 8쪽 | expressions · diagrams · infographics · design-elements |
+| R-0032 | 2026-12-05 | 2026-01 | 건설(주택) | 입주 고객 앱 경험 설계(여정 · 서비스 블루프린트) | PDF(생성 도구 슬라이드) 약 15장 | expressions · diagrams · infographics · design-elements |
+| R-0033 | 2026-12-05 | 2026-01 | 건설(주택) | 입주 앱 챗봇 구축 방식 선택(2안 결정 덱) | PDF 약 10장 | expressions · diagrams · infographics · design-elements |
+| R-0034 | 2026-12-05 | 2026-12 | 자산운용(상품 정보 플랫폼) | 운영 · 유지보수 재입찰(경쟁입찰 · 결과 전) 제출본 — R-0001 · R-0017과 같은 건 | PDF 제출본 약 115쪽 중 앞 57쪽(뒤 잘림) + HTML 발표자 콘솔 토큰 | expressions · diagrams · infographics · design-elements |
