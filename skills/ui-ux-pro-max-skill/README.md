@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(d13dcbe까지): 디자인 시스템 생성 시 라이트 모드 명시 요청 반영 수정 · 검색에 번체 중국어 별칭과 CJK 타이포그래피 처리 추가 · 아랍어 README 번역 추가 · 한국어 README 번역 갱신 | 2026-12-05 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 4건(0cc7527까지): 미리보기 UI 방향 분리 옵션(--ui-direction) 추가 · 사내 대시보드 디자인 시스템에 앱 셸 패턴 적용, 블러 스타일 제외 · 갤러리 시대 필터 크기 축소 개선 · 한국어 README 번역 갱신 | 2026-12-04 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(eceaaca까지): 설치 CLI 재시도·부분 실패·버전 업데이트·타임아웃 처리 강화 · 검색에 중국어·일본어 제품 검색 별칭 추가 · 터키어 README 번역 추가 · 한국어 README 번역 갱신 | 2026-12-03 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 4건(ec59711까지): 디자인 시스템 페이지 유형 키워드를 단어 단위로 매칭하도록 수정 · var로 시작하는 하드코딩 폰트 이름 오탐 수정 · 검색 CLI의 호환되지 않는 옵션 조합 검증 추가 | 2026-12-02 | 김단영 |
@@ -28,6 +29,7 @@
 <p align="center">
   🇰🇷 한국어 |
   <a href="README.en.md">🇺🇸 English</a> |
+  <a href="README.ar.md">ar</a> |
   <a href="README.az.md">🇦🇿 Azərbaycanca</a> |
   <a href="README.fa.md">🇮🇷 فارسی</a> |
   <a href="README.fr.md">🇫🇷 Français</a> |
@@ -40,9 +42,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`0cc7527`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/0cc7527f7ab6308c7049d548f4e12e4ab58c09bb)(2026-12-04) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`d13dcbe`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f)(2026-12-05) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: 0cc7527f7ab6308c7049d548f4e12e4ab58c09bb -->
+<!-- upstream-sha: d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
