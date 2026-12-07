@@ -79,6 +79,12 @@ echo "house-style -> $dest/house-style/"
 
 # 4) 하네스용 스킬 사본
 bash "$repo/sync-skills.sh" >/dev/null && echo "agent/*/.claude/skills 재생성"
+# PJT-SI-Lifecycle 하네스는 자기 사본 도구(sync-linked.sh)로 .claude/skills 7종 준비 — 추적 파일(LINKED.md · 사본 폴더)은 리포 상태로 되돌려 다음 업데이트를 막지 않게 함
+if [ -f "$repo/agent/PJT-SI-Lifecycle/sync-linked.sh" ]; then
+  bash "$repo/agent/PJT-SI-Lifecycle/sync-linked.sh" "$repo" >/dev/null && echo "agent/PJT-SI-Lifecycle/.claude/skills 재생성"
+  git -C "$repo" checkout -- agent/PJT-SI-Lifecycle 2>/dev/null || true
+  git -C "$repo" clean -fdq -- agent/PJT-SI-Lifecycle/screen-spec-id agent/PJT-SI-Lifecycle/test-runner 2>/dev/null || true
+fi
 
 printf '%s' "$new" > "$stamp"
 echo "$(date '+%F %T') 반영 완료 ($(git -C "$repo" log -1 --format='%h %ad' --date=short))"

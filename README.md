@@ -11,17 +11,17 @@
 **현재 반영본** — 원본 `e65404b`(2026.12.07 커밋) · 하네스 5종 · 스킬 20종 · 릴리즈노트 226건(최신 2026.12.06)
 <!-- SYNC-STATUS:END -->
 
-김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 항목만 뺀 나머지를 1:1로 담고, 원본이 바뀌면 매주 함께 갱신
+김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
 
 - **받기 전용** — 여기서 고친 내용은 다음 업데이트 때 원본 내용으로 복귀. 고칠 점은 관리자에게 전달
-- **빠진 것**: 단이bot(`agent/danibot`) · 개인 전용 스킬 · 판단 기준 파일 · 개인 메모리 · PC 동기화 스크립트
+- **빠진 것**: 단이bot(`agent/danibot`) · 개인 전용 스킬 · 판단 기준 파일 · 개인 메모리 · PC 동기화 스크립트 · 외부 디자인 스킬 원본 백업(impeccable · taste-skill · hallmark · frontend-design · web-design-guidelines · toss-design-skill — 각 원본에서 직접 설치) · 민감정보 가드 거부 목록 · 구판 하네스
 
 ## 한눈에 보기
 
 | <div align="center"><sub>구분</sub></div> | <sub>무엇</sub> | <sub>쓰는 법</sub> | <sub>예</sub> |
 |:---|:---:|:---:|:---:|
 | <sub>**스킬** `skills/`</sub> | <sub>한 가지 일을 끝내는 단독 도구</sub> | <sub>`share/update.sh`가 `~/.claude/skills/`에 설치 → 어느 폴더에서든 요청 한 줄</sub> | <sub>`회의록 작성해줘` · `이 프로젝트 WBS 짜줘`</sub> |
-| <sub>**하네스** `agent/`</sub> | <sub>여러 단계 · 승인 게이트(GATE)를 거치는 업무 파이프라인</sub> | <sub>이 리포의 `agent/<이름>/` 폴더에서 Claude Code 실행 → 요청</sub> | <sub>`이 RFP로 제안서 만들어줘` · `이 IA로 화면명세서 만들어줘`</sub> |
+| <sub>**하네스** `agent/`</sub> | <sub>여러 단계 · 승인 게이트(GATE)를 거치는 업무 파이프라인</sub> | <sub>이 리포의 `agent/<이름>/` 폴더에서 Claude Code 실행 → 요청</sub> | <sub>`이 RFP로 제안서 만들어줘` · `테스트커머스 서비스 기획해줘`</sub> |
 | <sub>**공유 규칙** `global-house-style/`</sub> | <sub>HTML 하우스 스타일 · 거버닝 메시지 문체 · 산출물 파일명 · 자동화 창 위치 · HTML 수정 이력</sub> | <sub>`share/update.sh`가 `~/.claude/house-style/`에 설치 → `~/.claude/CLAUDE.md`에서 불러오기</sub> | <sub>모든 HTML 산출물의 기본 스타일</sub> |
 
 - 하네스 · 스킬마다 폴더 안 `README.md`가 사용 설명서 — 한눈에 보기 → 이렇게 요청 → 진행 단계 → 산출물 → 준비 · 설치 → 릴리즈노트 순
@@ -29,7 +29,7 @@
 
 ## 처음 설치 (1회)
 
-준비물: Git · Claude Code. Windows는 [Git for Windows](https://git-scm.com/download/win)에 포함된 **Git Bash**에서 실행(PowerShell의 `bash`는 WSL일 수 있어 사용 금지)
+준비물: Git · Claude Code · Python 3(하네스 스크립트용). Windows는 [Git for Windows](https://git-scm.com/download/win)에 포함된 **Git Bash**에서 실행(PowerShell의 `bash`는 WSL일 수 있어 사용 금지)
 
 ```bash
 # 1) 받기 — 처음 한 번 GitHub 로그인 창 표시
@@ -62,10 +62,16 @@ bash share/schedule-weekly-mac.sh
    회의록 작성해줘              → 녹취록 · 메모를 붙이면 표준 회의록 엑셀
    이 프로젝트 WBS 짜줘          → WBS 엑셀(작업 계층 · 일정 · 진척률 · 간트)
 
-② 하네스 — 이 리포의 하네스 폴더에서 Claude Code 실행 후 요청
+② 제안 하네스 — 하네스 폴더에서 Claude Code 실행 후 요청
    cd ~/Documents/Share-Agent-Skill-dy/agent/proposal
    claude
    이 RFP로 제안서 만들어줘      → 인테이크 질문(하나씩) → GATE 승인 → 단계별 산출물
+
+③ SI 프로젝트 하네스 — 요구사항부터 검수까지
+   cd ~/Documents/Share-Agent-Skill-dy/agent/PJT-SI-Lifecycle
+   claude
+   테스트커머스 서비스 기획해줘  → 산출물 규정 안내 → A 요구사항 → B PRD → … → G 검수
+   이 IA로 화면명세서부터 만들어줘 → 중간 단계부터 · 단계 하나만 요청도 가능
 ```
 
 - 하네스 입력 자료는 `agent/<이름>/input/{프로젝트}/`, 산출물은 `agent/<이름>/output/{프로젝트}/` — 둘 다 Git 업로드 제외
@@ -109,16 +115,35 @@ bash share/schedule-weekly-mac.sh
 스킬 = `share/update.sh` 가 `~/.claude/skills/` 에 설치 → 어느 폴더에서든 요청 한 줄. 사용법은 각 스킬 폴더 `README.md`, 제작자 · 설치 상세는 [`skills/README.md`](skills/README.md). 신지은 제작 스킬 출처 [jieun994/zinis_claude_skills](https://github.com/jieun994/zinis_claude_skills) · `skills/ui-ux-pro-max-skill/` · `skills/im-not-ai/`은 외부 스킬(MIT) 리포 백업으로 자동 설치 대상 제외(폴더 맨 위 `SKILL.md` 없음) — 원본 깃허브 변경을 자동으로 따라가며(ui-ux 매일 · im-not-ai 매주), 그 폴더에서 Claude Code 실행 또는 폴더 README 「설치」의 플러그인 설치로 사용
 <!-- CONTENTS:END -->
 
+## SI 프로젝트 하네스 준비 (`agent/PJT-SI-Lifecycle`)
+
+A ~ H 단계 대부분은 추가 설치 없이 동작. 아래 단계만 도구 연결 · 설치 필요. 처음 쓰는 사람은 폴더 안 [`GUIDE.md`](agent/PJT-SI-Lifecycle/GUIDE.md)부터
+
+| <div align="center"><sub>단계</sub></div> | <sub>필요한 것</sub> | <sub>없을 때</sub> |
+|:---|:---|:---|
+| <sub>A · B · D-1 · D-2 · G-1 · G-2 · H</sub> | <sub>Python 3 · 하네스용 스킬 사본(`share/update.sh`가 자동 준비)</sub> | <sub>—</sub> |
+| <sub>C 플로우차트 · D-3 화면설계서의 Figma 파일</sub> | <sub>Claude Code에 Figma MCP 연결</sub> | <sub>Mermaid · HTML 산출물만 생성</sub> |
+| <sub>E 디자인</sub> | <sub>디자인 스킬 6종 — ui-ux-pro-max(이 리포 `skills/ui-ux-pro-max-skill` 안내) · impeccable · taste-skill(Node.js 22 이상 · Chrome) · hallmark · frontend-design · web-design-guidelines. 설치 상태 확인 = 하네스 폴더에서 `python scripts/design_track.py skills`</sub> | <sub>설치된 스킬로 대체 진행 · 빠진 검사는 리포트에 표시</sub> |
+| <sub>G-3 테스트 실행</sub> | <sub>Node.js · Playwright(`test-runner/README.md`)</sub> | <sub>테스트 실행 생략</sub> |
+| <sub>G-4 SEO · GEO 점검</sub> | <sub>(선택) 외부 SEO · GEO 스킬 7종 — 목록 `python scripts/seo_geo.py skills`</sub> | <sub>하네스 자체 점검(12항목)으로 진행</sub> |
+
+- 견본 `samples/pipeline/` = 가상 서비스 「테스트커머스」로 A ~ H 전 단계를 돌린 결과물(실제 고객 자료 없음)
+- 하네스용 스킬 사본(`.claude/skills/` 7종 · `screen-spec-id/` · `test-runner/`) 출처와 갱신은 [`LINKED.md`](agent/PJT-SI-Lifecycle/LINKED.md)
+
 ## 업무 흐름으로 잇기
 
 하네스 · 스킬은 단독으로도 쓰지만, 앞 단계 산출물을 다음 단계 입력으로 넘기면 한 업무 흐름으로 연결
 
 ```
 제안      rfp-analysis-research → ux-journey-insight → proposal-structure-validation → proposal-slide-builder
-          └ agent/proposal 7단계가 이 스킬들을 단계별로 자동 호출
+          └ agent/proposal 제안 트랙이 이 스킬들을 단계별 자동 호출 · 공수 · 가견적은 같은 하네스의 견적 트랙
 
-착수·설계  agent/sales-quotes (공수 · 기초 PRD) → ia-builder (IA) → agent/screen-spec-id (화면ID · 화면명세서)
-          → requirements-generator · wbs-generator
+SI 구축   agent/PJT-SI-Lifecycle
+          A 요구사항 → B PRD → C 플로우 → D IA · 화면코드 · 화면설계 → E 디자인 → F 퍼블리싱 → G 검수
+          └ requirements-generator · flowchart-defense · ia-builder · screen-spec-id · qa-master · test-runner를 단계별 호출
+          └ H 커뮤니케이션(산출물 규정 · 회의록 · 정기보고 · WBS · 통합관리대장)은 수시
+
+단독 조합  ia-builder (IA) → agent/screen-spec-id (화면ID · 화면명세서) → requirements-generator · wbs-generator
           └ 조합 예시, 순서 강제 없음
 
 QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수행 · 결과 · 증적 기입)
@@ -131,7 +156,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 | <sub>`~/.claude/skills/<스킬>`</sub> | <sub>이 리포의 스킬 설치 · 교체. 리포에서 빠진 스킬은 이 리포가 설치했던 것만 삭제. 원래 있던 같은 이름 스킬은 처음 한 번 `~/.claude/skills-backup-날짜시각/`으로 이동</sub> |
 | <sub>`~/.claude/house-style/`</sub> | <sub>HTML 산출물 기본 스타일(`house-style.css` · `base_template_doc.html`)과 공유 규칙(`global-rules.md`) 교체</sub> |
 | <sub>`~/.claude/CLAUDE.md`</sub> | <sub>기존 내용 유지, 맨 끝에 공유 규칙 불러오기 한 줄(`@~/.claude/house-style/global-rules.md`)만 1회 추가. 공유 규칙을 끄려면 이 줄 삭제</sub> |
-| <sub>`agent/*/.claude/skills/`</sub> | <sub>하네스가 쓰는 스킬 사본 재생성(`sync-skills.sh`)</sub> |
+| <sub>`agent/*/.claude/skills/`</sub> | <sub>하네스가 쓰는 스킬 사본 재생성(`sync-skills.sh` · PJT-SI-Lifecycle은 폴더 안 `sync-linked.sh`)</sub> |
 
 - 지금 바로 받기 `bash share/update.sh` · 변경이 없어도 다시 반영 `bash share/update.sh --force`
 - 자동 업데이트 해제: Windows `Unregister-ScheduledTask -TaskName 'dykim-share-update' -Confirm:$false` · Mac은 `share/schedule-weekly-mac.sh` 머리말 참고
@@ -141,7 +166,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 - `agent/*/input/` · `output/`에 넣은 고객 자료는 Git 업로드 제외(`.gitignore`)
 - `agent/*/examples/`의 완성본은 형식 참고용 — 고객명 · 수치 · 문장을 다른 문서에 재사용 금지
 - `agent/proposal/deck-references/`는 관리자 클라우드 예약 작업이 매주 토요일 드라이브 제안서를 학습해 갱신하는 사례 모음(문장 · 도식 · 인포그래픽 · 디자인 요소) — 고객 고유명사 · 수치는 자리 표시로만 남고 학습 상태 파일은 공유 제외. 받는 PC는 읽기만 하면 되고, proposal 하네스가 작업 시작 때 자동으로 참고
-- 업데이트 소식은 공유 리포 반영 직후 슬랙 채널에 자동 게시 — 항목별 변경 요약 불릿
+- 업데이트 소식은 슬랙 채널에 **매일 09:10 전일분을 한 건으로** 게시 — 항목별 변경 요약 불릿 · 업데이트 없는 날은 생략
 
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
