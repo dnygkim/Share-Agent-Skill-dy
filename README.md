@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `e65404b`(2026.12.07 커밋) · 하네스 5종 · 스킬 20종 · 릴리즈노트 226건(최신 2026.12.06)
+**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 20종 · 릴리즈노트 226건(최신 2026.12.06)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -84,9 +84,9 @@ bash share/schedule-weekly-mac.sh
 |:---|:---|:---|
 | <sub>[`agent/proposal/`](agent/proposal/)</sub> | <sub>영업 대응 · 사업제안 통합 하네스(2026.12.03 견적 트랙 통합 — 가견적 → 제안 연계 · 라우터 `ORCHESTRATOR.md`) · 제안 트랙 = 제안서 작성 7단계 파이프라인 (RFP 분석 · 리서치 → 컨셉 · 스토리 GATE → 목차 GATE → 1차 추출 → 피드백 대장 GATE → n차 추출 + 변경분 HTML → 최종본) · 매주 드라이브 제안서를 학습한 레퍼런스(`deck-references/` — 문장 · 도식 · 인포그래픽 · 디자인 요소)를 작업 시작 때 참고</sub> | <sub>`이 RFP로 제안서 만들어줘` · `표지만 만들어줘`</sub> |
 | <sub>[`agent/screen-spec-id/`](agent/screen-spec-id/)</sub> | <sub>메뉴구조도(IA) 엑셀 → 화면ID 채번 → 화면명세서 v0.x 자동 생성</sub> | <sub>`이 IA로 화면명세서 만들어줘`</sub> |
+| <sub>[`agent/PJT-SI-Lifecycle/`](agent/PJT-SI-Lifecycle/)</sub> | <sub>SI 프로젝트 산출물 하네스 — A 요구사항 정의 → B PRD → C Service Flow → D IA · 화면코드 · 화면설계 → E 디자인 → F 퍼블리싱 → G 검수(문서 검수 · 테스트케이스 · 테스트 실행 · SEO · GEO 점검) 한 흐름 · H 커뮤니케이션(산출물 규정 · 회의록 · 정기보고 · WBS · 통합관리대장)은 수시 · 단계 하나만 요청 가능 · 기능 ID 단위 PRD · SB 작성 모드 포함 · 가상 서비스 견본 전 단계 수록</sub> | <sub>`테스트커머스 서비스 기획해줘` · `A-02 PRD 만들어줘` · `이 IA로 화면명세서부터 만들어줘`</sub> |
 | <sub>[`agent/test-runner/`](agent/test-runner/)</sub> | <sub>qa-master TC 엑셀을 브라우저(claude-in-chrome · Playwright)에서 직접 수행 → Pass/Fail/Block·전수 증적 기입 → 회차별 결과 엑셀 + HTML 리포트. qa-master(설계)의 짝(실행)</sub> | <sub>`PC에서 이 TC 돌려줘` · `어제 Fail 난 것만 다시 확인해줘`</sub> |
 | <sub>[`agent/worker/`](agent/worker/)</sub> | <sub>단순작업 위임 로컬 서브에이전트(`~/.claude/agents/worker.md`)의 백업</sub> | <sub>요청 불필요 — 단순 작업이면 자동 위임</sub> |
-| <sub>[`agent/PJT-SI-Lifecycle/`](agent/PJT-SI-Lifecycle/)</sub> | <sub>기능 ID(예 `A-02`)나 신규 서비스명을 말로 요청하면 PC/모바일 B2C 웹사이트의 PRD(명세서 `.md`)와 SB(화면설계서 · 와이어프레임 HTML)를 만드는 에이전트 하네스. 신규 서비스는 A 요구사항 정의 → B PRD(추적형 · HTML 한 파일) → C Service Flow(플로우차트 · Mermaid + Figma) → D IA & 화면코드 & 화면설계(IA → 화면명세서 → 화면설계서 HTML + Figma) → E 디자인(방향 수립 → 시안 제작 → 전체 화면 상세 디자인) → F 퍼블리싱(마크업 환경 확인 → 전체 화면 퍼블리싱 → 코딩리스트) → G 검수(문서 검수 → 테스트케이스 생성 → 테스트 실행)를 한 흐름으로 진행 · H 커뮤니케이션(산출물 관리계획서 · 회의록 · 정기보고)은 수시 · 프로젝트 시작 때 산출물 규정(H-1)을 먼저 정할지 안내 · 단계 이름을 몰라도 자연어 요청에서 단계와 스킬을 제시한 뒤 진행 · 단계 하나만 따로 요청 가능 · 모든 단계에서 산출물 형태(기존 규격 문서 / HTML / 내 양식 · 제작 사이즈)를 먼저 확인(양식이 없으면 기본 규격 + 샘플 제시), 토큰 · 계정 설정 없이 동작</sub> | <sub>—</sub> |
 
 하네스 = 해당 폴더에서 Claude Code 실행 → 요청 한 줄. 단계 · 산출물 상세는 각 폴더 `README.md`
 
