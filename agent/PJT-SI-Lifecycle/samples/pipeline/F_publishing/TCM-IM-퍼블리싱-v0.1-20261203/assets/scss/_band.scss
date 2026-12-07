@@ -1,0 +1,9 @@
+/* 알림 띠(공통 오류)와 버튼 */
+.band { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius); background: var(--color-strong); color: var(--color-on-strong); font-weight: 500; }
+.band :focus-visible { outline-color: var(--color-on-strong); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hit); padding: 0 var(--space-4); border: 1px solid transparent; border-radius: var(--radius); background: var(--color-strong); color: var(--color-on-strong); font-weight: 600; white-space: nowrap; cursor: pointer; transition: transform var(--time-quick) var(--ease-out); }
+.btn:hover { background: var(--color-text-sub); }
+.btn:active { transform: translateY(1px); }
+.btn--quiet { border-color: currentColor; background: none; color: inherit; }
+.btn--quiet:hover { background: var(--color-text-sub); }
+.btn:disabled, .hero__dot:disabled, .hero__toggle:disabled { cursor: not-allowed; opacity: 0.45; }

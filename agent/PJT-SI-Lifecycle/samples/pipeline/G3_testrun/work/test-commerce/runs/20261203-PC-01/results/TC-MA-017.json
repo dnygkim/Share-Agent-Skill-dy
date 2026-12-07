@@ -1,0 +1,20 @@
+{
+  "tc_id": "TC-MA-017",
+  "scenario_id": "TS-MA-003",
+  "result": "Block",
+  "hold_code": "EXPECT",
+  "repro": "",
+  "env": "PC · Chrome 158.0.8127.88(headless) · Windows 11 Pro · 360×900",
+  "actual": "360px 접속: 상단 · 추천 상품 · 푸터 전 구간 표시 · 화면 밖으로 잘린 내용 미발견\n추천 상품 2열 · 상품명 8개 모두 한 줄 표시 · 푸터 사업자 정보 자리 2줄 표시\n가로 스크롤 미발생(보조 측정: 문서 폭 360px = 창 폭 360px)",
+  "note": "기대결과 미정(「지원」 판정 기준 — QA-25) · 참고: 화면 CSS가 가로 넘침을 잘라 내는 구조(overflow-x: clip)라 잘린 내용 유무가 판정 기준 후보 · 가로 스크롤 값은 실행 도구 밖 보조 측정",
+  "evidence": [
+    "evidence/20261203-PC-01/TC-MA-017.png",
+    "evidence/20261203-PC-01/TC-MA-017_top.png",
+    "evidence/20261203-PC-01/TC-MA-017_mid.png"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "started": "2026-12-03T19:14:39+09:00",
+  "finished": "2026-12-03T19:14:41+09:00"
+}

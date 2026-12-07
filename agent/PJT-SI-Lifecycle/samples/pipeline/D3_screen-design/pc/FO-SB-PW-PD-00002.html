@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="20261204">
+<!-- ═══ 수정 이력 ═══
+    [20261204] 김기획 · 수정 페이지: FO 화면 7장 · 내역: 검색 · AI 노출 정의 추가(SEO · GEO 적용 대상) — 색인 대상 3장(메인 · 상품 목록 · 상품 상세)의 대표 질의 · 제목 · 설명 · 큰 제목 · 답 문장 자리 · 구조화 데이터, 색인 제외 4장(주문 · 마이)
+    [20261203] 김기획 · 수정 페이지: FO-SB-PW-OR-00003 · 내역: 문서 판 맞춤(관리자 화면 개정으로 화면설계서 v0.3) · 주문 완료의 배송지 예시를 가상 주소로 교체
+    [20261203] 김기획 · 수정 페이지: FO-SB-PW-OR-00002 5-2 · FO-SB-PW-MY-00001P1 3-7 · FO-SB-PW-PD-00002 3 · 3-2 · 4 · 7 · 내역: G-1 검수 반영 — 승인 뒤 재고 부족 안내에 결제 취소 병기(QA-02) · 결제 취소 실패 상태 추가(QA-01) · 상품 설명 미입력 문구와 배송 안내 기준(QA-05) · 옵션값 단위 품절과 수량 상한(재검토 R-01)
+    [20261201] 김기획 · 수정 페이지: 전체 · 내역: 하위 번호를 부모 번호-순번(4-1 · 4-2)으로 변경 · 화면 플로우 적용(화면 사이 연결 14곳 · 흐름 묶음 3개)
+    [20261201] 김기획 · 수정 페이지: 전체 · 내역: FO 화면설계서 7장 신규 작성(가이드 양식)
+-->
+<title>FO-SB-PW-PD-00002 상품 상세</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Poppins:wght@700&display=swap">
+<style>
+/* 화면설계서(FRD) 시트 — ETRIBE 화면설계 가이드 「FRD doc. sample」 · 「요소정의 참고」 값 그대로
+   시트 3840 × 2173(아래로 늘어남) · Page Index 160 · ++Wireframe 2625 · Desc.Section 1054 */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --line:#616161; --line2:#7f7f7f; --lab:#e5e5e5; --lab2:#f1f1f1; --ink:#000; --num:#060606;
+  --mark:#9747ff; --mark-bg:rgba(151,71,255,.2); --area:rgba(197,70,0,.1);
+  --ref:#2843ca; --warn:#df2f41; --no2:#a1a1a1; --no2-ink:#c72124;
+  --font:Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-head:'Noto Sans','Noto Sans KR',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-no:Poppins,Pretendard,sans-serif;
+}
+html{background:#c9c9c9}
+body{min-width:3840px;background:#c9c9c9;font-family:var(--font);color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.frd{width:3840px;min-height:2173px;margin:0 auto;padding:80px;background:#fff;border:1px solid #3d3d3d;display:flex;flex-direction:column}
+.frd-in{width:3680px;flex:1;display:flex;flex-direction:column;border:1.5px solid var(--line)}
+
+/* Page Index */
+.pi{display:grid;grid-template-columns:225px 2400px 200px 200px 300px 130px 1fr;grid-auto-rows:80px;border-bottom:1.5px solid var(--line)}
+.pi>div{display:flex;align-items:center;padding:0 12px;font:400 24px/1.3 var(--font-head);letter-spacing:-.03em;border-right:1px solid #b9b9b9;overflow:hidden}
+.pi>div:nth-child(7n){border-right:0}
+.pi>.l{background:var(--lab);font-weight:700}
+.pi>.r1{border-bottom:1.5px solid var(--line)}
+
+/* 본문 2단 */
+.bd{flex:1;display:grid;grid-template-columns:2625px 1fr}
+.wf{position:relative;min-height:1852px;padding:108px 24px 90px 113px;display:flex;align-items:flex-start;gap:94px}
+.wf>.main{flex:none;display:flex;flex-direction:column;gap:64px}
+.wf>.side{flex:none;display:flex;flex-direction:column;gap:56px}
+.wf.row{gap:150px}
+
+/* Desc.Section */
+.ds{border-left:1.5px solid var(--line);font-family:var(--font)}
+.ds-req{height:63px;padding:16px 10px;background:var(--lab);border-bottom:1px solid var(--line);font-size:24px;font-weight:700;line-height:31px}
+.ds-txt{padding:10px 12px 10px 10px}
+.ds-txt p{font-size:24px;line-height:31px}
+.ds-fix{height:49px;padding:0 10px;display:flex;align-items:center;background:var(--lab2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:24px;font-weight:700}
+.ds-item+.ds-fix{border-top:0}
+.ds-com{padding:16px 10px;border-bottom:1px solid var(--line)}
+.ds-com p{font-size:24px;line-height:24px;letter-spacing:-.03em;margin-bottom:10px}
+.ds-com p:last-child{margin-bottom:0}
+.ds-seo p{line-height:30px;margin-bottom:6px}                       /* 검색 · AI 노출 정의 — 줄이 길어 두 줄로 넘어가는 칸(설명 · 그 밖)이 있다 */
+.ds-item{display:grid;grid-template-columns:var(--no-w,54px) 1fr;border-bottom:1px solid var(--line)}
+.ds-no{background:var(--lab2);border-right:1px solid #b9b9b9;padding:10px 0;text-align:center;font-size:24px;font-weight:700;line-height:29px;color:var(--num);white-space:nowrap}
+.ds-body{padding:10px}
+.ln{display:block;font-size:24px;line-height:29px;letter-spacing:-.03em;margin-bottom:10px;min-height:29px}
+.ln:last-child{margin-bottom:0}
+.ln.b{font-weight:700}
+.ln.ul{position:relative;padding-left:36px;margin-bottom:0}
+.ln.ul::before{content:"";position:absolute;left:18px;top:13px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.ln.ul+.ln:not(.ul){margin-top:10px}
+.ln.ref{color:var(--ref)}
+.ln.warn{color:var(--warn)}
+
+/* 번호 · 영역 · 연결선 — 「요소정의 참고」
+   번호는 두 단계 — N(보라 알약) · N-k(하위 번호 · 회색 알약에 빨강 글자). 알약 너비는 글자 수에 맞춰 늘어난다 */
+.mk{position:relative}
+.mk::after{content:"";position:absolute;inset:-9px;border:3px solid var(--mark);border-radius:6px;pointer-events:none;z-index:5}
+.mk[data-area="dash"]::after{border-style:dashed}
+.mk[data-area="fill"]::after{background:var(--area)}
+.mk[data-area="none"]::after{display:none}
+.mk[data-no]::before{content:attr(data-no);position:absolute;right:calc(100% + 24px);top:-9px;min-width:70px;height:50px;padding:0 14px;border-radius:100px;background:var(--mark);color:#fff;
+  font:700 32px/50px var(--font-no);text-align:center;letter-spacing:0;white-space:nowrap;z-index:6}
+.mk[data-no*="-"]::before{min-width:50px;padding:0 13px;background:var(--no2);color:var(--no2-ink);font-size:28px}
+.mk[data-at="tl"]::before{right:auto;left:-44px;top:-34px}
+.mk[data-at="tr"]::before{right:-44px;top:-34px}
+.mk[data-at="r"]::before{right:auto;left:calc(100% + 24px);top:-9px}
+.mk[data-at="t"]::before{right:auto;left:-9px;top:-68px}
+.mk[data-at="b"]::before{right:auto;left:50%;top:auto;bottom:-68px;transform:translateX(-50%)}
+.sj{display:flex;align-items:center;gap:18px;width:max-content;max-width:474px;height:64px;padding:7px 27px 7px 10px;border-radius:40px;background:var(--mark-bg)}
+.sj b{flex:none;min-width:70px;height:50px;padding:0 14px;border-radius:40px;background:var(--mark);color:#fff;font:700 30px/50px var(--font-no);text-align:center;white-space:nowrap}
+.sj span{font-size:28px;font-weight:700;line-height:36px;color:var(--num);white-space:nowrap}
+.sj-id{margin-top:10px;font-size:20px;line-height:26px;color:#616161}
+.pop{display:flex;flex-direction:column;gap:20px}
+svg.links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4}
+svg.links path{fill:none;stroke:var(--mark);stroke-width:3}
+svg.links circle{fill:#fff;stroke:var(--mark);stroke-width:3}
+
+/* 화면 사이 연결 — 누르면 그 시트로 이동 */
+.ds a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+[data-link]{cursor:pointer}
+[data-link]:hover{box-shadow:0 0 0 6px rgba(151,71,255,.28);border-radius:8px}
+
+/* 보기 도구 — 인쇄 · Figma 변환에는 나오지 않음 */
+.tool{position:fixed;right:20px;bottom:20px;display:flex;gap:8px;z-index:99}
+.tool button,.tool a{height:38px;padding:0 16px;border:1px solid #3d3d3d;border-radius:999px;background:#fff;color:#000;font:600 14px/36px var(--font);text-decoration:none;cursor:pointer}
+@media print{.tool{display:none}html,body{background:#fff}.frd{zoom:1!important}@page{size:3840px 2173px;margin:0}}
+
+/* 와이어프레임 키트 — ETRIBE 화면설계 가이드 컴포넌트 톤(검정 외곽선 · 알약 버튼 · X 이미지 자리)
+   화면 하나 = .cv.pc(1920) 또는 .cv.mo(360). 색은 검정 · 회색 · 활성(#4130df) · 오류(#df2f41)만 쓴다. */
+.cv{position:relative;flex:none;background:#fcfcfc;border:1px solid #a1a1a1;border-radius:4px;color:#060606;font-size:18px;line-height:26px}
+.cv.pc{width:1920px;min-height:997px;display:flex;flex-direction:column}
+.cv.mo{width:360px;min-height:680px;font-size:14px;line-height:20px}
+.cx{width:1320px;margin:0 auto}
+.col{display:flex;flex-direction:column}
+.row{display:flex;flex-direction:row}
+.ac{align-items:center}.ae{align-items:flex-end}.sb{justify-content:space-between}.jc{justify-content:center}.je{justify-content:flex-end}
+.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}.g32{gap:32px}.g40{gap:40px}.g48{gap:48px}.g64{gap:64px}
+.f1{flex:1;min-width:0}
+.pt24{padding-top:24px}.pt40{padding-top:40px}.pt56{padding-top:56px}.pb56{padding-bottom:56px}.pb80{padding-bottom:80px}
+.w100{width:100%}
+.ic{display:inline-block;width:24px;height:24px;flex:none;vertical-align:top}
+.ic.s30{width:30px;height:30px}.ic.s20{width:20px;height:20px}.ic.s16{width:16px;height:16px}.ic.s64{width:64px;height:64px}
+
+/* 글자 */
+.t32{font-size:32px;line-height:42px;font-weight:700}
+.t28{font-size:28px;line-height:38px;font-weight:700}
+.t25{font-size:25px;line-height:32px;font-weight:500}
+.t20{font-size:20px;line-height:30px;font-weight:500}
+.t18{font-size:18px;line-height:26px}
+.t16{font-size:16px;line-height:24px}
+.t14{font-size:14px;line-height:20px}
+.b{font-weight:700}.m{font-weight:500}
+.gray{color:#7f7f7f}.lgray{color:#a1a1a1}.red{color:#df2f41}.act{color:#4130df}
+.tc{text-align:center}.tr{text-align:right}.ud{text-decoration:underline}.st{text-decoration:line-through}
+.hr{height:1px;background:#dadada}.hr.bk{height:2px;background:#060606}
+
+/* GNB · 푸터 */
+.gnb{height:140px;padding:24px 300px 0;background:#fff;border-bottom:1px solid #dadada}
+.gnb .logo{font-size:30px;line-height:30px;font-weight:700}
+.gnb .u{height:30px;display:flex;align-items:center;justify-content:space-between}
+.gnb .d{height:48px;margin-top:14px;display:flex;align-items:center;justify-content:space-between}
+.gnb .menu{display:flex;align-items:center;gap:34px;font-size:18px;line-height:26px;font-weight:500}
+.srch{width:320px;height:48px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid #060606;border-radius:8px;background:#fff;color:#a1a1a1;font-size:14px;line-height:24px}
+.foot{flex:none;height:88px;margin-top:auto;padding:0 300px;display:flex;align-items:center;justify-content:space-between;background:#f1f1f1;color:#7f7f7f;font-size:16px;line-height:24px}
+.mtop{height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #dadada;font-size:16px;line-height:24px;font-weight:500}
+
+/* 버튼 */
+.btn{display:flex;align-items:center;justify-content:center;height:50px;padding:0 24px;border-radius:999px;border:1px solid #060606;background:#fff;color:#060606;font-size:16px;line-height:20px;font-weight:700;white-space:nowrap}
+.btn.solid{background:#060606;color:#fff}
+.btn.active{background:#4130df;color:#fff}
+.btn.ghost{background:#a1a1a1;border-color:#a1a1a1;color:#3d3d3d}
+.btn.lg{height:60px;font-size:20px;line-height:26px}
+.btn.sm{height:40px;padding:0 16px;font-size:15px}
+.btn.sq{height:44px;padding:0 20px;border-radius:4px;border:0;background:#dadada;font-weight:500}
+.btn.sq.active{background:#4130df}
+.btn.line{border-radius:6px;font-weight:500}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-size:16px;line-height:24px;font-weight:700}
+
+/* 입력 */
+.fld{display:flex;flex-direction:column;gap:8px}
+.lab{font-size:18px;line-height:24px;font-weight:500}
+.lab i{font-style:normal;color:#df2f41}
+.in{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 18px;border:1px solid #060606;border-radius:8px;background:#fff;font-size:18px;line-height:24px;color:#060606}
+.in.ph{color:#a1a1a1}
+.in.dis{background:#dadada;color:#7f7f7f}
+.in.err{border-color:#df2f41}
+.in.sm{height:44px;padding:0 14px;font-size:16px}
+.msg{font-size:16px;line-height:22px;color:#df2f41}
+.chk{flex:none;width:22px;height:22px;border:2px solid #a1a1a1;border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:center}
+.chk.on{background:#060606;border-color:#060606;color:#fff}
+.rdo{flex:none;width:22px;height:22px;border:2px solid #a1a1a1;border-radius:50%;background:#fff}
+.rdo.on{border:7px solid #060606}
+.qty{display:flex;align-items:center;height:44px;border:1px solid #060606;border-radius:8px;background:#fff}
+.qty span{width:44px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:24px}
+.qty span.n{width:56px;border-left:1px solid #dadada;border-right:1px solid #dadada}
+
+/* 상자 · 목록 */
+.box{padding:28px;border:1px solid #060606;border-radius:8px;background:#fff}
+.box.gr{border-color:#dadada}
+.img{position:relative;flex:none;background:#fff;border:1.5px solid #060606;overflow:hidden}
+.img svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid #060606;border-radius:4px;background:#dadada;font-size:14px;line-height:18px;font-weight:500}
+.tag.red{background:#fff;border-color:#df2f41;color:#df2f41}
+.tag.bk{background:#060606;color:#fff}
+.chip{display:flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border:1px solid #060606;border-radius:999px;background:#fff;font-size:16px;line-height:22px;font-weight:500;white-space:nowrap}
+.chip.on{background:#4130df;color:#fff}
+.card{display:flex;flex-direction:column;gap:18px}
+.tb{border-top:2px solid #060606;border-bottom:1px solid #060606;background:#fff}
+.tb .tr{display:flex;align-items:stretch;border-bottom:1px solid #dadada;text-align:left}
+.tb .tr:last-child{border-bottom:0}
+.tb .th{background:#f1f1f1;font-weight:700}
+.tb .td{display:flex;align-items:center;flex:none;min-height:56px;padding:10px 14px;font-size:16px;line-height:24px}
+.tb .td.f1{flex:1}
+.tb .td.c{justify-content:center;text-align:center}.tb .td.r{justify-content:flex-end;text-align:right}
+.pg{display:flex;align-items:center;justify-content:center;gap:22px;font-size:20px;line-height:28px;font-weight:700}
+.tabs{display:flex;border-bottom:1px solid #060606}
+.tabs span{display:flex;align-items:center;justify-content:center;height:54px;padding:0 28px;font-size:18px;line-height:26px;font-weight:500;color:#7f7f7f}
+.tabs span.on{color:#060606;font-weight:700;border-bottom:3px solid #060606}
+
+/* 팝업 · 안내 */
+.dlg{width:474px;padding:25px;border:1.75px solid #060606;border-radius:7px;background:#fff;color:#19191b}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 16px;border:1px solid #060606;border-radius:8px;background:#fff;font-size:16px;line-height:22px}
+.state{width:474px;border:1px dashed #7f7f7f;border-radius:6px;background:#fcfcfc}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:44px 24px;text-align:center}
+
+/* 관리자 — 종전 회색 와이어 틀. 관리자 화면은 관리자 템플릿 부품(.admin-canvas · .adm-*)으로 그린다(guides/frd-writing.md §4.1).
+   아래는 템플릿을 쓰지 않기로 정한 프로젝트("admin_template": "none")용으로만 남긴다 */
+.adm{flex:1;display:grid;grid-template-columns:240px 1fr}
+.lnb{background:#f1f1f1;border-right:1px solid #dadada;padding:28px 0}
+.lnb .logo{padding:0 28px 24px;font-size:24px;line-height:30px;font-weight:700}
+.lnb span{display:flex;align-items:center;height:52px;padding:0 28px;font-size:18px;line-height:26px}
+.lnb span.on{background:#060606;color:#fff;font-weight:700}
+.abar{height:64px;padding:0 40px;display:flex;align-items:center;justify-content:flex-end;background:#fff;border-bottom:1px solid #dadada;font-size:16px;line-height:24px}
+.amain{padding:36px 40px 56px 112px}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 C5 15 3 11.5 3 8.5 C3 6 5 4 7.5 4 C9.5 4 11 5 12 6.5 C13 5 14.5 4 16.5 4 C19 4 21 6 21 8.5 C21 11.5 19 15 12 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4 L6 4 L8 15 L18 15 L20.5 7 L6.6 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21 C4 16.5 7.5 14.5 12 14.5 C16.5 14.5 20 16.5 20 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 7.5 L12 3.5 L20 7.5 L20 16.5 L12 20.5 L4 16.5 Z M4 7.5 L12 11.5 L20 7.5 M12 11.5 L12 20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6 L21 6 M3 12 L21 12 M3 18 L21 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9 L12 15 L18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6 L15 12 L9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6 L9 12 L15 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5 L12 19 M5 12 L19 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12 L19 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 L21.5 20 L2.5 20 Z M12 10 L12 14.5 M12 17 L12 17.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6 L20 6 L20 20 L4 20 Z M4 10 L20 10 M8 3.5 L8 7.5 M16 3.5 L16 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="frd">
+<div class="frd-in">
+<header class="pi"><div class="l r1">Page Name</div><div class="r1">상품 상세</div><div class="l r1">Local</div><div class="r1">KO</div><div class="l r1">Page Code</div><div class="l r1">Author</div><div class="l r1">Date (Ver.)</div><div class="l">Route</div><div class="">쇼핑몰 &gt; 상품 &gt; 상품 상세</div><div class="l">Channel</div><div class="">PC WEB</div><div class="">FO-SB-PW-PD-00002</div><div class="">김기획</div><div class="">261204 (v0.4)</div></header>
+<div class="bd">
+<section class="wf">
+<div class="main">
+<div class="cv pc">
+  <div class="gnb"><div class="u"><div class="logo">TEST COMMERCE</div><div class="row g24 ac"><svg class="ic s30"><use href="#i-cart"/></svg><svg class="ic s30"><use href="#i-box"/></svg><svg class="ic s30"><use href="#i-user"/></svg></div></div>
+<div class="d"><div class="menu"><svg class="ic"><use href="#i-menu"/></svg><span>전체</span><span>의류</span><span>잡화</span><span>생활</span></div><div class="srch"><span>상품명 검색</span><svg class="ic"><use href="#i-search"/></svg></div></div></div>
+  <div class="cx pt40 pb56">
+    <div class="row" style="gap:130px">
+      <div class="mk" data-no="1"><div class="img" style="width:600px;height:600px"></div><div class="row g16" style="padding-top:16px"><div class="img" style="width:138px;height:138px"></div><div class="img" style="width:138px;height:138px"></div><div class="img" style="width:138px;height:138px"></div></div></div>
+      <div class="col f1" style="gap:34px">
+        <div class="mk col g12" data-no="2"><div class="t28">린넨 셔츠 네이비</div><div class="t32">45,000원</div></div>
+        <div class="hr"></div>
+        <div class="mk fld" data-no="3"><div class="lab">옵션</div><div class="in ph"><span>사이즈 선택</span><svg class="ic"><use href="#i-down"/></svg></div></div>
+        <div class="mk row sb ac" data-no="4"><div class="lab">수량</div><div class="qty"><span><svg class="ic s20"><use href="#i-minus"/></svg></span><span class="n">1</span><span><svg class="ic s20"><use href="#i-plus"/></svg></span></div></div>
+        <div class="row sb ae"><div class="t18">총 상품 금액</div><div class="t28">45,000원</div></div>
+        <div class="row g16"><div class="mk f1" data-no="5" data-go="#s1" data-from="b"><div class="btn lg">장바구니 담기</div></div><div class="mk f1" data-no="6" data-at="b" data-link="FO-SB-PW-OR-00002" data-label="바로 구매" data-pass="상품 · 옵션 · 수량"><div class="btn lg solid">바로 구매</div></div></div>
+      </div>
+    </div>
+    <div class="mk" data-no="7" style="margin-top:72px">
+      <div class="tabs"><span class="on">상품 설명</span><span>배송 안내</span></div>
+      <div class="col g16 pt24"><div class="img" style="width:1320px;height:260px"></div><div class="t18 gray">소재 · 크기 · 세탁 방법 등 관리자가 등록한 상품 설명</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>이용약관 · 개인정보처리방침 · 고객센터</span><span>© TEST COMMERCE</span></div>
+</div>
+</div>
+<div class="side">
+  <div class="pop" id="s3">
+    <div class="sj"><b>3-1</b><span>옵션 미선택</span></div>
+    <div class="state"><div class="col g8" style="padding:24px"><div class="in ph err"><span>사이즈 선택</span><svg class="ic"><use href="#i-down"/></svg></div><div class="msg">옵션을 선택해 주세요</div></div></div>
+  </div>
+  <div class="pop" id="s4">
+    <div class="sj"><b>3-2</b><span>품절 상품</span></div>
+    <div class="state"><div class="col g16" style="padding:24px"><div class="row g8 ac"><span class="tag">품절</span><span class="t20">린넨 셔츠 네이비</span></div><div class="row g12"><div class="btn ghost f1">장바구니 담기</div><div class="btn ghost f1">바로 구매</div></div></div></div>
+  </div>
+  <div class="pop" id="s5">
+    <div class="sj"><b>4-1</b><span>재고 초과 수량</span></div>
+    <div class="toast" style="width:474px"><span>구매 가능한 수량은 3개입니다</span></div>
+  </div>
+  <div class="pop" id="s1">
+    <div class="sj"><b>5-1</b><span>담기 완료 안내</span></div>
+    <div class="toast" style="width:474px"><span>장바구니에 담았습니다</span><span class="btn sm" data-link="FO-SB-PW-OR-00001">장바구니로 이동</span></div>
+  </div>
+</div>
+
+</section>
+<aside class="ds">
+<div class="ds-req">REQ. ID</div>
+<div class="ds-txt"><p>REQ-FO-002 상품 상세<br>REQ-FO-003 장바구니<br>목적: 상품 정보 확인 후 장바구니 담기 또는 바로 구매<br>권한: 누구나. 바로 구매는 로그인 필요<br>진입: 상품 목록 / 메인 추천 상품<br>이동: 장바구니(<a href="FO-SB-PW-OR-00001.html">FO-SB-PW-OR-00001</a>) / 주문서(<a href="FO-SB-PW-OR-00002.html">FO-SB-PW-OR-00002</a>)<br>데이터: 장바구니 생성</p></div>
+<div class="ds-fix">Description</div>
+<div class="ds-com"><p><b>공통정책 및 정의</b></p><p>POL-STK-01 재고 0 상품은 「품절」 표시와 구매 차단</p><p>CF-ALL-01 금액은 천 단위 쉼표와 「원」 표기</p></div>
+<div class="ds-com ds-seo"><p><b>검색 · AI 노출</b></p><p>색인: 대상</p><p>대표 질의: {상품명} / {상품명} 가격</p><p>제목: {상품명} — 테스트커머스</p><p>설명: {상품명}의 판매가와 옵션, 재고 상태, 소재 · 크기 · 세탁 방법 안내. 옵션과 수량을 고른 뒤 장바구니 담기와 바로 구매 제공</p><p>큰 제목: {상품명}</p><p>답 문장 자리: 2</p><p>구조화 데이터: Product · BreadcrumbList</p><p>그 밖: 배송 안내는 누르기 전에도 본문에 포함 · 품절 상품도 색인 유지(재고 상태만 갱신) · 상품 이미지마다 대체 글 「{상품명} + 순서」</p></div>
+<div class="ds-item"><div class="ds-no">1</div><div class="ds-body"><span class="ln b">상품 이미지</span><span class="ln">- 대표 이미지와 추가 이미지, 작은 이미지 선택 시 큰 이미지 교체</span></div></div>
+<div class="ds-item"><div class="ds-no">2</div><div class="ds-body"><span class="ln b">상품명 · 판매가</span><span class="ln">- 상품명과 판매가 표시</span><span class="ln ul ref">CF-ALL-01</span></div></div>
+<div class="ds-item"><div class="ds-no">3</div><div class="ds-body"><span class="ln b">옵션 선택</span><span class="ln b">선택</span><span class="ln">- 옵션이 있는 상품만 노출, 하나 선택</span><span class="ln">- 재고 0인 옵션값은 「품절」 표기와 선택 불가</span><span class="ln b">버튼 조건</span><span class="ln">- 옵션 선택 전 「장바구니 담기」 「바로 구매」 비활성</span></div></div>
+<div class="ds-item"><div class="ds-no">3-1</div><div class="ds-body"><span class="ln b">옵션 미선택</span><span class="ln warn">* 미선택 상태에서 버튼 선택: 「옵션을 선택해 주세요」 표시</span></div></div>
+<div class="ds-item"><div class="ds-no">3-2</div><div class="ds-body"><span class="ln b">품절 상품</span><span class="ln warn">* 재고 0(옵션이 있는 상품은 모든 옵션값의 재고 0): 「품절」 표시와 「장바구니 담기」 「바로 구매」 비활성</span><span class="ln ul ref">POL-STK-01</span></div></div>
+<div class="ds-item"><div class="ds-no">4</div><div class="ds-body"><span class="ln b">수량</span><span class="ln">- 1 이상 재고 이하(옵션이 있으면 선택한 옵션값의 재고), 변경 즉시 「총 상품 금액」 갱신</span></div></div>
+<div class="ds-item"><div class="ds-no">4-1</div><div class="ds-body"><span class="ln b">재고 초과 수량</span><span class="ln warn">* 재고보다 많은 수량: 「구매 가능한 수량은 3개입니다」 표시(숫자는 현재 재고)</span></div></div>
+<div class="ds-item"><div class="ds-no">5</div><div class="ds-body"><span class="ln b">장바구니 담기</span><span class="ln">- 같은 상품 · 옵션이 이미 있으면 수량 합산</span><span class="ln">- 담은 뒤 담기 완료 안내(5-1) 표시</span></div></div>
+<div class="ds-item"><div class="ds-no">5-1</div><div class="ds-body"><span class="ln b">담기 완료 안내</span><span class="ln">- 「장바구니에 담았습니다」 안내와 「장바구니로 이동」 버튼 표시</span><span class="ln">- 「장바구니로 이동」: 장바구니(<a href="FO-SB-PW-OR-00001.html">FO-SB-PW-OR-00001</a>)로 이동</span></div></div>
+<div class="ds-item"><div class="ds-no">6</div><div class="ds-body"><span class="ln b">바로 구매</span><span class="ln">- 로그인 상태: 선택한 상품 · 옵션 · 수량을 들고 주문서(<a href="FO-SB-PW-OR-00002.html">FO-SB-PW-OR-00002</a>)로 이동</span><span class="ln">- 비로그인: 로그인 후 주문서로 복귀</span><span class="ln ul ref">FL-01</span></div></div>
+<div class="ds-item"><div class="ds-no">7</div><div class="ds-body"><span class="ln b">상품 설명</span><span class="ln">- 「상품 설명」(기본) · 「배송 안내」 전환</span><span class="ln">- 「상품 설명」: 관리자가 상품 등록에서 입력한 소재 · 크기 · 세탁 방법 표시</span><span class="ln">- 「배송 안내」: 전 상품 공통 문구 표시</span><span class="ln warn">* 상품 설명 미입력: 「등록된 설명이 없습니다」 표시</span><span class="ln ul ref">N-004 배송 안내 문구(내부 정의)</span></div></div>
+</aside>
+</div>
+</div>
+</div>
+<div class="tool"><a href="FO-SB-PW-PD-00001.html">이전</a><a href="index.html">목록</a><a href="flowmap.html#FO-SB-PW-PD-00002">화면 플로우맵</a><a href="FO-SB-PW-OR-00001.html">다음</a><button id="fit" type="button">100%로 보기</button></div>
+<script>
+/* 화면설계서(FRD) 보기 — 이미지 자리 X 표시 · 트리거 연결선 · 화면 맞춤 */
+/*link*/
+window.frdLink = function (a, b, base, i) {
+  /* 트리거 요소 a 에서 대상 b 의 왼쪽 위(주제 알약 높이)까지 직각으로 꺾는 선 */
+  var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), from = a.getAttribute('data-from') || 'r';
+  var x1 = (from === 'b' ? ra.left + ra.width / 2 : ra.right + 9) - base.left, y1 = (from === 'b' ? ra.bottom + 9 : ra.top + ra.height / 2) - base.top;
+  var x2 = rb.left - base.left - 10, y2 = rb.top - base.top + Math.min(32, rb.height / 2), mx = x2 - 72 + (i % 2) * 10, pts;
+  if (Math.abs(y1 - y2) < 2 && from !== 'b') pts = [[x1, y2], [x2, y2]];
+  else if (from === 'b') pts = y2 > y1 + 20 ? [[x1, y1], [x1, y2], [x2, y2]] : [[x1, y1], [x1, y1 + 24], [mx, y1 + 24], [mx, y2], [x2, y2]];
+  else pts = [[x1, y1], [mx, y1], [mx, y2], [x2, y2]];
+  var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+  for (var k = 1; k < pts.length; k++) {
+    var q = pts[k], o = pts[k - 1], n = pts[k + 1];
+    if (!n) { d += ' L' + q[0] + ' ' + q[1]; break; }
+    var l1 = Math.abs(q[0] - o[0]) + Math.abs(q[1] - o[1]), l2 = Math.abs(n[0] - q[0]) + Math.abs(n[1] - q[1]), r = Math.min(20, l1 / 2, l2 / 2);
+    var ax = q[0] - (q[0] - o[0]) / l1 * r, ay = q[1] - (q[1] - o[1]) / l1 * r, bx = q[0] + (n[0] - q[0]) / l2 * r, by = q[1] + (n[1] - q[1]) / l2 * r;
+    d += ' L' + ax + ' ' + ay + ' Q' + q[0] + ' ' + q[1] + ' ' + bx + ' ' + by;
+  }
+  return { pts: pts, d: d, x1: x1, y1: y1, x2: x2, y2: y2 };
+};
+/*link-end*/
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  // 이미지 자리 X
+  [].forEach.call(document.querySelectorAll('.img'), function (d) {
+    var w = d.clientWidth, h = d.clientHeight; if (!w || !h) return;
+    var s = el('svg', { viewBox: '0 0 ' + w + ' ' + h });
+    s.appendChild(el('path', { d: 'M0 0 L' + w + ' ' + h + ' M' + w + ' 0 L0 ' + h, stroke: '#060606', 'stroke-width': 1, fill: 'none' }));
+    d.insertBefore(s, d.firstChild);
+  });
+  // 트리거 → 팝업 · 상태 연결선: data-go="#대상" (data-from="b" 면 아래에서 출발). 글꼴이 다 온 뒤 잰다
+  function links() { [].forEach.call(document.querySelectorAll('.wf'), function (wf) {
+    var go = wf.querySelectorAll('[data-go]'); if (!go.length) return;
+    var base = wf.getBoundingClientRect(), svg = el('svg', { 'class': 'links', width: 1, height: 1 });
+    [].forEach.call(go, function (a, i) {
+      var b = wf.querySelector(a.getAttribute('data-go')); if (!b) return;
+      var p = window.frdLink(a, b, base, i);
+      svg.appendChild(el('path', { d: p.d }));
+      svg.appendChild(el('path', { d: 'M' + (p.x2 - 14) + ' ' + (p.y2 - 9) + ' L' + p.x2 + ' ' + p.y2 + ' L' + (p.x2 - 14) + ' ' + (p.y2 + 9) }));
+      svg.appendChild(el('circle', { cx: p.x1, cy: p.y1, r: 6 }));
+    });
+    wf.appendChild(svg);
+  }); }
+  // 화면 사이 연결 — 누르면 그 시트로 (플로우맵에서는 flowmap.js 가 맡는다)
+  if (!window.frdMap) [].forEach.call(document.querySelectorAll('.frd [data-link]'), function (a) {
+    a.title = (a.getAttribute('data-label') || a.textContent.trim().replace(/\s+/g, ' ').slice(0, 30)) + ' → ' + a.getAttribute('data-link');
+    a.addEventListener('click', function (ev) { ev.stopPropagation(); location.href = a.getAttribute('data-link') + '.html'; });
+  });
+  // 화면 맞춤
+  var frd = document.querySelector('.frd'), fit = document.getElementById('fit');
+  function ready() {
+    links();
+    if (!frd || !fit) return;
+    var on = true, set = function () { frd.style.zoom = on ? Math.min(1, window.innerWidth / 3840) : 1; document.body.style.minWidth = on ? '0' : ''; fit.textContent = on ? '100%로 보기' : '화면에 맞추기'; };
+    fit.onclick = function () { on = !on; set(); };
+    window.addEventListener('resize', set); set();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready); else ready();
+})();
+
+</script>
+</body>
+</html>

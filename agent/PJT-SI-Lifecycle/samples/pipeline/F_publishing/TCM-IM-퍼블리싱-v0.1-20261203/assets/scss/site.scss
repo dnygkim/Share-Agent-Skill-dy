@@ -1,0 +1,13 @@
+// 테스트커머스 퍼블리싱 — 진입 파일. 순서: 토큰 → 기본 → 컴포넌트 → 화면 대응
+// 컴파일: python scripts/publish_track.py sass --ws "{퍼블리싱 폴더}"  → assets/css/site.css
+@use "tokens";
+@use "base";
+@use "index";
+@use "mast";
+@use "mat";
+@use "hero";
+@use "board";
+@use "band";
+@use "foot";
+@use "states";
+@use "responsive";

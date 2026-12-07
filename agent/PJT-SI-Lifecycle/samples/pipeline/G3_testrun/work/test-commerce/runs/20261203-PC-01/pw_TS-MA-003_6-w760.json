@@ -1,0 +1,88 @@
+{
+  "plan": "../samples/pipeline/G3_testrun/work/test-commerce/runs/20261203-PC-01/plan_TS-MA-003_6-w760.json",
+  "browser": "chromium",
+  "device": null,
+  "headed": false,
+  "monitor": "",
+  "results": [
+    {
+      "tc_id": "TC-MA-016",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 95
+        },
+        {
+          "i": 2,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 3,
+          "action": "expect_hidden",
+          "ok": true,
+          "error": null,
+          "ms": 74
+        },
+        {
+          "i": 4,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 4
+        },
+        {
+          "i": 5,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 6,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 202
+        },
+        {
+          "i": 7,
+          "action": "scroll",
+          "ok": true,
+          "error": null,
+          "ms": 16
+        },
+        {
+          "i": 8,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 516
+        },
+        {
+          "i": 9,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 57
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-016_w760.png",
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-016.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "started": "2026-12-03T19:14:36+09:00",
+      "finished": "2026-12-03T19:14:37+09:00"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+@use "tokens" as *;
+
+/* 폭이 좁을 때 */
+@media (max-width: $bp-md) {
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero__slide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero__slide .mat { grid-column: span 2; }
+  .hero__say { font-size: var(--text-2xl); }
+}
+@media (max-width: $bp-sm) {
+  :root { --gutter: max(var(--space-4), env(safe-area-inset-left), env(safe-area-inset-right)); --board-gap: var(--space-2); --mat-pad: var(--space-3); --cell-pad: var(--space-2); --page-end: var(--space-8); }
+  .mast__index { flex-direction: column; align-items: stretch; }
+  .find { width: 100%; }
+  .wordmark { font-size: var(--text-lg); }
+  .util a span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__slide { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero__slide .mat { grid-column: auto; border-radius: var(--radius) var(--radius) 0 0; }
+  .hero__slide .photo { aspect-ratio: 2 / 1; }
+  .hero__label { border-radius: 0 0 var(--radius) var(--radius); padding: var(--space-4) var(--space-4) calc(var(--space-3) + var(--hit) + var(--space-2)); }
+  .slot--pc { display: none; }
+  .slot--mo { display: block; }
+  .shelf { margin-top: var(--space-7); }
+  .price { font-size: var(--text-lg); }
+  .state__pad { padding: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-live .hero__slide, .hero.is-live .hero__slide:not(.is-on) { transition: none; }
+  .mat, .cell, .btn, .hero__go { transition: none; }
+  .hero__slide:hover .mat, .hero__slide:focus-visible .mat, .hero__slide:hover .hero__go, .hero__slide:focus-visible .hero__go, .cell:hover, .cell:focus-visible, .btn:active { transform: none; }
+  .cell:hover, .hero__slide:hover { outline: 2px solid var(--color-focus); outline-offset: var(--space-1); }
+}

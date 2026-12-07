@@ -1,0 +1,6 @@
+/* 받침과 사진 자리: 메인 비주얼과 상품 칸이 함께 쓴다 */
+.mat { display: block; padding: var(--mat-pad); border-radius: var(--radius); background: var(--mat, var(--color-bg-sunk)); transition: transform var(--time-quick) var(--ease-out); }
+.photo { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: var(--radius-inset); background: var(--slot, var(--color-bg-bare)); }
+.slot { position: absolute; left: var(--space-3); bottom: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text-sub); font-size: var(--text-xs); font-weight: 500; line-height: 1.4; }
+.slot--mo { display: none; }
+.slot--flat { position: static; display: inline-block; }

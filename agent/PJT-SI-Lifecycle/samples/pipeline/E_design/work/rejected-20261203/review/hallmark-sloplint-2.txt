@@ -1,0 +1,9 @@
+assets\site.css
+  FAIL 20 :1 no Hallmark stamp on the first non-empty line of any CSS | fix: The stamp comment is line 1 of the CSS; only @charset may precede it
+  WARN F6 :161 numeric selector .states-top h1 at display size without tabular figures | fix: Add font-variant-numeric: tabular-nums
+assets\tokens.css
+  FAIL 20 :1 no Hallmark stamp on the first non-empty line of any CSS
+pc\FO-SB-PW-MA-00001.html
+  FAIL 67 :35 "TEST COMMERCE" typed in capitals at 14px (<a>) | fix: Sentence case in the body face; capitals survive only as a wordmark or as the display voice
+  FAIL 67 :109 "© TEST COMMERCE" typed in capitals at 14px (<p>)
+sloplint: 4 FAIL, 1 WARN across 3 file(s).

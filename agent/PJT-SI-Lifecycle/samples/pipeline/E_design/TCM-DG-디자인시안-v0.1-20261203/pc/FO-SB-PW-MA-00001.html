@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="20261203">
+<!-- ═══ 수정 이력 ═══
+  [20261203] 김기획 · 수정 페이지: 요소 3 · 내역: 레퍼런스 대조 반영 — 메인 비주얼을 화면 폭 전체 · 높이 640으로 확대(사진이 첫 화면에서 차지하는 비중 확대)
+  [20261203] 김기획 · 수정 페이지: 전체 · 내역: 사용자 반려로 방향 교체 — 색 받침 견본 판 철회, 사진이 먼저 보이는 모노톤 구성으로 다시 제작(시안용 대체 사진 11장 · 메인 비주얼을 글 판 + 사진 구성으로 변경)
+  [20261203] 김기획 · 수정 페이지: 전체 · 내역: 대표 화면(메인) 디자인 시안 신규 작성, 마감 검토와 시안 검사 지적 반영
+-->
+<meta name="robots" content="noindex, nofollow">
+<title>FO-SB-PW-MA-00001 메인 (테스트커머스 디자인 시안)</title>
+<meta name="description" content="테스트커머스 쇼핑몰 메인의 디자인 시안. 카테고리와 검색, 메인 비주얼 세 장, 추천 상품 여덟 개를 사진 중심의 모노톤 구성으로 보여 주는 화면">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-screen="FO-SB-PW-MA-00001">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.2l2-7.5H6.6"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.8 12 3.5l8.5 4.3v8.4L12 20.5l-8.5-4.3z"/><path d="M3.5 7.8 12 12l8.5-4.2M12 12v8.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2v.1"/></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap mast__in">
+    <h1 class="wordmark" translate="no"><a href="FO-SB-PW-MA-00001.html">TEST COMMERCE</a></h1>
+    <nav class="gnb" aria-label="카테고리" data-sb="1">
+      <ul class="tabs">
+        <li><a href="FO-SB-PW-PD-00001.html" data-link="FO-SB-PW-PD-00001">전체</a></li>
+        <li><a href="FO-SB-PW-PD-00001.html?category=apparel" data-link="FO-SB-PW-PD-00001">의류</a></li>
+        <li><a href="FO-SB-PW-PD-00001.html?category=goods" data-link="FO-SB-PW-PD-00001">잡화</a></li>
+        <li><a href="FO-SB-PW-PD-00001.html?category=living" data-link="FO-SB-PW-PD-00001">생활</a></li>
+      </ul>
+    </nav>
+    <div class="mast__side">
+      <a class="find" href="FO-SB-PW-PD-00001.html?focus=search" data-sb="2" data-link="FO-SB-PW-PD-00001"><span>상품명 검색</span><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></a>
+      <nav aria-label="내 메뉴">
+        <ul class="util">
+          <li><a href="FO-SB-PW-OR-00001.html"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span>장바구니</span></a></li>
+          <li><a href="FO-SB-PW-MY-00001.html"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>주문 조회</span></a></li>
+          <li><a href="FO-SB-PW-MY-00001.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>마이</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+    <section class="hero" data-sb="3" data-hero data-tone="light" aria-roledescription="캐러셀" aria-label="메인 비주얼">
+      <div class="hero__stage" data-hero-stage aria-live="off">
+        <a class="hero__slide t-sand is-on" data-tone="light" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002" aria-label="새로 들어온 생활 소품. 메인 비주얼 3장 중 1번째, 연결된 상품 상세로 이동">
+          <span class="hero__text">
+            <span class="hero__eyebrow">생활</span>
+            <span class="hero__say">새로 들어온<br>생활 소품</span>
+            <span class="hero__sub">수건부터 수납까지, 매일 손이 가는 물건</span>
+            <span class="hero__go">보러 가기<svg class="ico ico--sm" aria-hidden="true"><use href="#i-right"/></svg></span>
+          </span>
+          <span class="hero__photo"><img src="../assets/img/hero-living.jpg" alt="" width="960" height="640" style="--focus:50% 55%" fetchpriority="high" decoding="async"></span>
+        </a>
+        <a class="hero__slide t-stone" data-tone="light" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002" aria-label="매일 입는 기본 의류. 메인 비주얼 3장 중 2번째, 연결된 상품 상세로 이동" inert>
+          <span class="hero__text">
+            <span class="hero__eyebrow">의류</span>
+            <span class="hero__say">매일 입는<br>기본 의류</span>
+            <span class="hero__sub">꺼내 입기 편한 색과 소재로 고른 옷</span>
+            <span class="hero__go">보러 가기<svg class="ico ico--sm" aria-hidden="true"><use href="#i-right"/></svg></span>
+          </span>
+          <span class="hero__photo"><img src="../assets/img/hero-apparel.jpg" alt="" width="1024" height="683" style="--focus:50% 62%" loading="lazy" decoding="async"></span>
+        </a>
+        <a class="hero__slide t-navy" data-tone="dark" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002" aria-label="들고 다니는 잡화. 메인 비주얼 3장 중 3번째, 연결된 상품 상세로 이동" inert>
+          <span class="hero__text">
+            <span class="hero__eyebrow">잡화</span>
+            <span class="hero__say">들고 다니는<br>잡화</span>
+            <span class="hero__sub">가방 하나에 가볍게 담기는 물건</span>
+            <span class="hero__go">보러 가기<svg class="ico ico--sm" aria-hidden="true"><use href="#i-right"/></svg></span>
+          </span>
+          <span class="hero__photo"><img src="../assets/img/hero-goods.jpg" alt="" width="1024" height="683" style="--focus:50% 60%" loading="lazy" decoding="async"></span>
+        </a>
+      </div>
+      <div class="hero__ctrl">
+        <span class="hero__count" aria-hidden="true"><span data-hero-now>01</span><i>/</i>03</span>
+        <span class="hero__dots">
+          <button class="hero__dot" type="button" aria-label="1번째 비주얼 보기" aria-current="true"><span class="hero__fill"></span></button>
+          <button class="hero__dot" type="button" aria-label="2번째 비주얼 보기"><span class="hero__fill"></span></button>
+          <button class="hero__dot" type="button" aria-label="3번째 비주얼 보기"><span class="hero__fill"></span></button>
+        </span>
+        <button class="hero__toggle" type="button" data-paused="false" aria-label="자동 전환 일시정지"><svg class="ico ico--pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ico ico--play" aria-hidden="true"><use href="#i-play"/></svg></button>
+      </div>
+    </section>
+
+  <div class="wrap">
+    <section class="shelf" data-sb="4" aria-labelledby="rec-title">
+      <div class="shelf__head">
+        <h2 class="shelf__title" id="rec-title">추천 상품</h2>
+        <a class="more" href="FO-SB-PW-PD-00001.html" data-link="FO-SB-PW-PD-00001">전체 보기<svg class="ico ico--sm" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+      <ul class="grid">
+        <li><a class="card" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="card__photo card__photo--cut"><img src="../assets/img/p-tee.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__cat">의류</span><span class="card__name"><span class="card__name-text">기본 티셔츠 화이트</span></span><span class="card__price">19,900<small>원</small></span></span></a></li>
+        <li><a class="card" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="card__photo"><img src="../assets/img/p-tote.jpg" alt="" width="960" height="640" style="--focus:62% 50%" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__cat">잡화</span><span class="card__name"><span class="card__name-text">캔버스 토트백</span></span><span class="card__price">32,000<small>원</small></span></span></a></li>
+        <li><a class="card is-soldout" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="card__photo"><img src="../assets/img/p-mug.jpg" alt="" width="960" height="640" style="--focus:58% 50%" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__cat">생활</span><span class="card__name"><span class="card__name-text"><span class="chip" data-sb="4-1">품절</span>무지 머그컵</span></span><span class="card__price">12,000<small>원</small></span></span></a></li>
+        <li><a class="card" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="card__photo"><img src="../assets/img/p-shirt.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__cat">의류</span><span class="card__name"><span class="card__name-text">린넨 셔츠 네이비</span></span><span class="card__price">45,000<small>원</small></span></span></a></li>
+        <li><a class="card" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="card__photo"><img src="../assets/img/p-socks.jpg" alt="" width="960" height="640" style="--focus:30% 50%" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__cat">의류</span><span class="card__name"><span class="card__name-text">데일리 양말 3켤레</span></span><span class="card__price">9,900<small>원</small></span></span></a></li>
+        <li><a class="card" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="card__photo"><img src="../assets/img/p-tray.jpg" alt="" width="1024" height="768" style="--focus:50% 50%" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__cat">생활</span><span class="card__name"><span class="card__name-text">우드 트레이</span></span><span class="card__price">18,000<small>원</small></span></span></a></li>
+        <li><a class="card" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="card__photo"><img src="../assets/img/p-ecobag.jpg" alt="" width="1024" height="683" style="--focus:72% 50%" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__cat">잡화</span><span class="card__name"><span class="card__name-text">코튼 에코백</span></span><span class="card__price">15,000<small>원</small></span></span></a></li>
+        <li><a class="card" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="card__photo"><img src="../assets/img/p-lamp.jpg" alt="" width="960" height="1222" style="--focus:50% 88%" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__cat">생활</span><span class="card__name"><span class="card__name-text">스탠드 조명</span></span><span class="card__price">59,000<small>원</small></span></span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <ul class="foot__links">
+      <li>이용약관</li>
+      <li>개인정보처리방침</li>
+      <li>고객센터</li>
+    </ul>
+    <ul class="foot__biz">
+      <li><b>상호</b>테스트커머스</li>
+      <li><b>대표</b>홍길동</li>
+      <li><b>사업자등록번호</b>000-00-00000</li>
+      <li><b>통신판매업 신고</b>제0000-견본-0000호</li>
+      <li><b>주소</b>서울특별시 견본구 견본로 1</li>
+      <li><b>고객센터</b>0000-0000</li>
+    </ul>
+    <p class="foot__copy" translate="no">© TEST COMMERCE</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

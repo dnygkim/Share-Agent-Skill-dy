@@ -1,0 +1,66 @@
+{
+  "plan": "../samples/pipeline/G3_testrun/work/test-commerce/runs/20261203-PC-01/plan_TS-MA-003_4-w1080.json",
+  "browser": "chromium",
+  "device": null,
+  "headed": false,
+  "monitor": "",
+  "results": [
+    {
+      "tc_id": "TC-MA-016",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 139
+        },
+        {
+          "i": 2,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 3,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 45
+        },
+        {
+          "i": 4,
+          "action": "expect_hidden",
+          "ok": true,
+          "error": null,
+          "ms": 6
+        },
+        {
+          "i": 5,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 4
+        },
+        {
+          "i": 6,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 269
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-016_w1080.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "started": "2026-12-03T19:14:29+09:00",
+      "finished": "2026-12-03T19:14:30+09:00"
+    }
+  ]
+}

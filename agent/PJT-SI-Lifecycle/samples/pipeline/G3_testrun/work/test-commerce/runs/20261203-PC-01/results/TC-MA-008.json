@@ -1,0 +1,19 @@
+{
+  "tc_id": "TC-MA-008",
+  "scenario_id": "TS-MA-001",
+  "result": "Block",
+  "hold_code": "ACCESS",
+  "repro": "",
+  "env": "PC · Chrome 158.0.8127.88(headless) · Windows 11 Pro · 1440×900",
+  "actual": "추천 상품 1번째 카드(기본 티셔츠 화이트) 선택 시 /FO-SB-PW-PD-00002.html 이동 확인 · 「전체 보기」 선택 시 /FO-SB-PW-PD-00001.html 이동 확인\n두 도착 화면 모두 HTTP 404 「Error code: 404」 표시 — 상품 상세 · 상품 목록 표시 판정 불가",
+  "note": "404 — 도착 화면 FO-SB-PW-PD-00002(상품 상세) · FO-SB-PW-PD-00001(상품 목록) 미제작 · 퍼블리싱 뒤 재실행 대상",
+  "evidence": [
+    "evidence/20261203-PC-01/TC-MA-008.png"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "started": "2026-12-03T19:08:55+09:00",
+  "finished": "2026-12-03T19:08:55+09:00"
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="20261204">
+<!-- ═══ 수정 이력 ═══
+    [20261204] 김기획 · 수정 페이지: FO 화면 7장 · 내역: 검색 · AI 노출 정의 추가(SEO · GEO 적용 대상) — 색인 대상 3장(메인 · 상품 목록 · 상품 상세)의 대표 질의 · 제목 · 설명 · 큰 제목 · 답 문장 자리 · 구조화 데이터, 색인 제외 4장(주문 · 마이)
+    [20261203] 김기획 · 수정 페이지: FO-SB-PW-OR-00003 · 내역: 문서 판 맞춤(관리자 화면 개정으로 화면설계서 v0.3) · 주문 완료의 배송지 예시를 가상 주소로 교체
+    [20261203] 김기획 · 수정 페이지: FO-SB-PW-OR-00002 5-2 · FO-SB-PW-MY-00001P1 3-7 · FO-SB-PW-PD-00002 3 · 3-2 · 4 · 7 · 내역: G-1 검수 반영 — 승인 뒤 재고 부족 안내에 결제 취소 병기(QA-02) · 결제 취소 실패 상태 추가(QA-01) · 상품 설명 미입력 문구와 배송 안내 기준(QA-05) · 옵션값 단위 품절과 수량 상한(재검토 R-01)
+    [20261201] 김기획 · 수정 페이지: 전체 · 내역: 하위 번호를 부모 번호-순번(4-1 · 4-2)으로 변경 · 화면 플로우 적용(화면 사이 연결 14곳 · 흐름 묶음 3개)
+    [20261201] 김기획 · 수정 페이지: 전체 · 내역: FO 화면설계서 7장 신규 작성(가이드 양식)
+-->
+<title>테스트커머스 화면설계서 목록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#14130f;background:#f1ede5;word-break:keep-all}
+main{max-width:1120px;margin:0 auto;padding:56px 24px 80px}h1{font-size:28px;line-height:1.4;margin-bottom:6px}h2{font-size:18px;line-height:1.5;margin:32px 0 10px}p{font-size:15px;line-height:1.6;color:#5c574c}
+.tw{overflow-x:auto}table{width:100%;min-width:760px;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.5}th,td{padding:12px 14px;border:1px solid #d9d2c3;text-align:left;vertical-align:top}th{background:#e5e5e5}a{color:inherit}</style>
+</head>
+<body><main>
+<h1>테스트커머스 화면설계서</h1>
+<p>261204 (v0.4) · 작성자 김기획 · 화면 9장 · <a href="flowmap.html">화면 플로우맵 보기</a></p>
+<h2>PC WEB</h2><div class="tw"><table><thead><tr><th>Page Code</th><th>Page Name</th><th>Route</th><th>항목</th><th>함께 있는 화면</th></tr></thead><tbody><tr><td><a href="FO-SB-PW-MA-00001.html">FO-SB-PW-MA-00001</a></td><td>메인</td><td>쇼핑몰 &gt; 메인</td><td>7</td><td>-</td></tr><tr><td><a href="FO-SB-PW-PD-00001.html">FO-SB-PW-PD-00001</a></td><td>상품 목록</td><td>쇼핑몰 &gt; 상품 &gt; 상품 목록</td><td>7</td><td>-</td></tr><tr><td><a href="FO-SB-PW-PD-00002.html">FO-SB-PW-PD-00002</a></td><td>상품 상세</td><td>쇼핑몰 &gt; 상품 &gt; 상품 상세</td><td>11</td><td>-</td></tr><tr><td><a href="FO-SB-PW-OR-00001.html">FO-SB-PW-OR-00001</a></td><td>장바구니</td><td>쇼핑몰 &gt; 주문 &gt; 장바구니</td><td>8</td><td>-</td></tr><tr><td><a href="FO-SB-PW-OR-00002.html">FO-SB-PW-OR-00002</a></td><td>주문서</td><td>쇼핑몰 &gt; 주문 &gt; 주문서</td><td>8</td><td>-</td></tr><tr><td><a href="FO-SB-PW-OR-00003.html">FO-SB-PW-OR-00003</a></td><td>주문 완료</td><td>쇼핑몰 &gt; 주문 &gt; 주문 완료</td><td>4</td><td>-</td></tr><tr><td><a href="FO-SB-PW-MY-00001.html">FO-SB-PW-MY-00001</a></td><td>주문 조회</td><td>쇼핑몰 &gt; 마이 &gt; 주문 조회</td><td>11</td><td>FO-SB-PW-MY-00001P1 주문 취소 확인</td></tr></tbody></table></div><h2>PC ADMIN</h2><div class="tw"><table><thead><tr><th>Page Code</th><th>Page Name</th><th>Route</th><th>항목</th><th>함께 있는 화면</th></tr></thead><tbody><tr><td><a href="BO-SB-PW-PD-00001.html">BO-SB-PW-PD-00001</a></td><td>상품 관리</td><td>관리자 &gt; 상품 관리</td><td>13</td><td>-</td></tr><tr><td><a href="BO-SB-PW-OR-00001.html">BO-SB-PW-OR-00001</a></td><td>주문 관리</td><td>관리자 &gt; 주문 관리</td><td>15</td><td>BO-SB-PW-OR-00001P1 주문 상세</td></tr></tbody></table></div>
+</main></body>
+</html>

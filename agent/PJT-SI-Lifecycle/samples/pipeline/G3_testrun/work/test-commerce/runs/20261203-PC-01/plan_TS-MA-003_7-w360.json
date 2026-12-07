@@ -1,0 +1,77 @@
+{
+  "browser": "chromium",
+  "channel": "chrome",
+  "launch_args": [
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"
+  ],
+  "viewport": {
+    "width": 360,
+    "height": 900
+  },
+  "base_url": "http://127.0.0.1:52433",
+  "tcs": [
+    {
+      "tc_id": "TC-MA-017",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "절차 1 — 창 폭 360px 접속"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-MA-00001.html"
+        },
+        {
+          "action": "expect_visible",
+          "selector": "a.find",
+          "memo": "검색 칸 표시"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__slide.is-on",
+          "memo": "메인 비주얼 표시"
+        },
+        {
+          "action": "expect_count",
+          "selector": ".board .cell",
+          "value": 8
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-017_top"
+        },
+        {
+          "action": "scroll",
+          "dy": 633,
+          "memo": "절차 2 — 추천 상품 영역 관찰"
+        },
+        {
+          "action": "wait",
+          "ms": 500
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-017_mid"
+        },
+        {
+          "action": "scroll",
+          "dy": 1200,
+          "memo": "절차 2 — 화면 끝(푸터) 관찰"
+        },
+        {
+          "action": "wait",
+          "ms": 500
+        },
+        {
+          "action": "expect_visible",
+          "selector": "footer"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-017"
+        }
+      ]
+    }
+  ]
+}

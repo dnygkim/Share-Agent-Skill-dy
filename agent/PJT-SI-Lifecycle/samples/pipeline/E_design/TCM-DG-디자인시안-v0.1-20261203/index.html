@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="20261203">
+<!-- ═══ 수정 이력 ═══
+  [20261203] 김기획 · 수정 페이지: contract.json · 시안 보드 · 내역: 화면 계약을 화면설계서 v0.3 기준으로 갱신(와이어 글자 수록 · 상품 상세 · 주문서 · 주문 조회의 바뀐 번호 반영) · 좁은 폭 첫 화면 이미지 추가, 메인 시안 화면 변동 0건
+  [20261203] 김기획 · 수정 페이지: FO-SB-PW-MA-00001 · 내역: 레퍼런스 대조 반영 — 메인 비주얼을 화면 폭 전체 · 높이 640으로 확대(사진이 첫 화면에서 차지하는 비중 확대)
+  [20261203] 김기획 · 수정 페이지: FO-SB-PW-MA-00001 · 내역: 사용자 반려로 방향 교체 — 색 받침 견본 판 철회, 사진이 먼저 보이는 모노톤 구성으로 다시 제작(시안용 대체 사진 11장 · 메인 비주얼을 글 판 + 사진 구성으로 변경)
+  [20261203] 김기획 · 수정 페이지: FO-SB-PW-MA-00001 · 내역: 대표 화면(메인)과 상태 시안 신규 작성, 마감 검토와 시안 검사 지적 반영
+-->
+<meta name="robots" content="noindex, nofollow">
+<title>테스트커머스 디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+/* 시안 보드 — scripts/design_track.py export 가 index.html 에 넣는다. 시안 자체의 스타일이 아니라 목록 화면용 중립 스타일. */
+:root{--bg:#f5f6f7;--card:#fff;--line:#e4e6ea;--ink:#16181d;--ink2:#565c66;--ink3:#868c97;--chip:#eef0f3;--dark:#16181d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.top{max-width:1320px;margin:0 auto;padding:56px 32px 24px}
+.top h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.3;text-wrap:balance}
+.sub{margin:8px 0 0;color:var(--ink2)}
+.stat{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.stat div{min-width:132px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stat dt{font-size:13px;color:var(--ink3)}
+.stat dd{margin:2px 0 0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.dir{margin:20px 0 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink2)}
+.dir b{margin-right:8px;color:var(--ink);font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:8px 32px 56px}
+.grp h2{margin:40px 0 16px;font-size:18px;font-weight:700}
+.cnt{margin-left:6px;color:var(--ink3);font-size:15px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot{display:block;position:relative;overflow:hidden;background:#fafbfc;border-bottom:1px solid var(--line)}
+.shot.pc{aspect-ratio:1440/900}
+.shot.mobile{aspect-ratio:390/600}
+.shot iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+.shot.none{display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:14px}
+.meta{padding:16px 18px 18px}
+.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ttl strong{font-size:16px;font-weight:700}
+.tag{padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink2);font-size:12px}
+.sid{margin-top:2px;color:var(--ink3);font-size:13px;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{padding:3px 10px;border-radius:8px;background:var(--chip);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.chip.bad{background:var(--dark);color:#fff}
+.chip.off{color:var(--ink3);font-weight:500}
+.lnk{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px}
+.lnk a{text-underline-offset:3px}
+.lnk a:hover{text-decoration-thickness:2px}
+.foot{max-width:1320px;margin:0 auto;padding:0 32px 48px;color:var(--ink3);font-size:13px}
+@media (max-width:640px){
+  .top{padding:36px 16px 16px}.top h1{font-size:24px}
+  main{padding:8px 16px 40px}.foot{padding:0 16px 32px}
+  .stat div{min-width:calc(50% - 6px)}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>테스트커머스 디자인 시안</h1>
+  <p class="sub">테스트커머스 · 출처 화면설계서 (frd-fo.json · frd-bo.json) · 2026-12-03</p>
+  <dl class="stat">
+    <div><dt>화면</dt><dd>9</dd></div>
+    <div><dt>시안</dt><dd>1</dd></div>
+    <div><dt>요소 추적</dt><dd>7/7</dd></div>
+    <div><dt>누락</dt><dd>0</dd></div>
+    <div><dt>합의한 변경</dt><dd>0</dd></div>
+  </dl>
+  <p class="dir"><b>디자인 방향</b> 사진이 먼저 보이는 모노톤 편집숍 — 흰 바탕 · 먹색 글자 · 1px 옅은 선, 색은 사진이 낸다 (2026-12-03 사용자 반려 뒤 다시 제작 · 사용자 확정 전)</p>
+</header>
+<main>
+<section class="grp"><h2>쇼핑몰 <span class="cnt">7</span></h2><div class="grid">
+<article class="card"><a class="shot pc" href="pc/FO-SB-PW-MA-00001.html" aria-label="메인 열기"><iframe src="pc/FO-SB-PW-MA-00001.html" title="메인 미리보기" loading="lazy" tabindex="-1" style="width:1440px;height:900px"></iframe></a><div class="meta"><div class="ttl"><strong>메인</strong><span class="tag">대표 화면</span><span class="tag">설득</span></div><div class="sid">FO-SB-PW-MA-00001</div><div class="row"><span class="chip">추적 7/7</span></div><div class="lnk"><a href="pc/FO-SB-PW-MA-00001.html">화면 열기</a><a href="pc/FO-SB-PW-MA-00001.states.html">상태 시안</a><a href="shots/pc/FO-SB-PW-MA-00001.jpg">이미지</a><a href="shots/pc-390/FO-SB-PW-MA-00001.jpg">이미지(폭 390)</a></div></div></article>
+<article class="card"><div class="shot pc none"><span>시안 미제작</span></div><div class="meta"><div class="ttl"><strong>상품 목록</strong><span class="tag">작업</span></div><div class="sid">FO-SB-PW-PD-00001</div><div class="row"><span class="chip off">미제작</span></div><div class="lnk"></div></div></article>
+<article class="card"><div class="shot pc none"><span>시안 미제작</span></div><div class="meta"><div class="ttl"><strong>상품 상세</strong><span class="tag">작업</span></div><div class="sid">FO-SB-PW-PD-00002</div><div class="row"><span class="chip off">미제작</span></div><div class="lnk"></div></div></article>
+<article class="card"><div class="shot pc none"><span>시안 미제작</span></div><div class="meta"><div class="ttl"><strong>장바구니</strong><span class="tag">작업</span></div><div class="sid">FO-SB-PW-OR-00001</div><div class="row"><span class="chip off">미제작</span></div><div class="lnk"></div></div></article>
+<article class="card"><div class="shot pc none"><span>시안 미제작</span></div><div class="meta"><div class="ttl"><strong>주문서</strong><span class="tag">작업</span></div><div class="sid">FO-SB-PW-OR-00002</div><div class="row"><span class="chip off">미제작</span></div><div class="lnk"></div></div></article>
+<article class="card"><div class="shot pc none"><span>시안 미제작</span></div><div class="meta"><div class="ttl"><strong>주문 완료</strong><span class="tag">작업</span></div><div class="sid">FO-SB-PW-OR-00003</div><div class="row"><span class="chip off">미제작</span></div><div class="lnk"></div></div></article>
+<article class="card"><div class="shot pc none"><span>시안 미제작</span></div><div class="meta"><div class="ttl"><strong>주문 조회</strong><span class="tag">작업</span></div><div class="sid">FO-SB-PW-MY-00001</div><div class="row"><span class="chip off">미제작</span></div><div class="lnk"></div></div></article>
+</div></section>
+<section class="grp"><h2>관리자 <span class="cnt">2</span></h2><div class="grid">
+<article class="card"><div class="shot pc none"><span>시안 미제작</span></div><div class="meta"><div class="ttl"><strong>상품 관리</strong><span class="tag">작업</span></div><div class="sid">BO-SB-PW-PD-00001</div><div class="row"><span class="chip off">미제작</span></div><div class="lnk"></div></div></article>
+<article class="card"><div class="shot pc none"><span>시안 미제작</span></div><div class="meta"><div class="ttl"><strong>주문 관리</strong><span class="tag">작업</span></div><div class="sid">BO-SB-PW-OR-00001</div><div class="row"><span class="chip off">미제작</span></div><div class="lnk"></div></div></article>
+</div></section>
+</main>
+<footer class="foot">시안 보드 · 추적 점검일 2026-12-03 · 화면 계약의 요소 번호와 시안 요소(data-sb)의 대조 결과 통과</footer>
+<script>
+(function(){function fit(){var fs=document.querySelectorAll(".shot iframe");for(var i=0;i<fs.length;i++){var f=fs[i];f.style.transform="scale("+(f.parentElement.clientWidth/parseFloat(f.style.width))+")"}}
+addEventListener("resize",fit);fit()})();
+</script>
+</body>
+</html>

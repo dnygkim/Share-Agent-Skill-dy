@@ -1,0 +1,191 @@
+{
+  "source": "samples/pipeline/D1_ia/ia-input.json",
+  "numbered": true,
+  "screens": [
+    {
+      "id": "FO-SB-PW-MA-00001",
+      "name": "메인",
+      "label": "메인",
+      "type": "Page",
+      "channel": "FO",
+      "sheet": "Front",
+      "no": "1",
+      "path": [
+        "메인"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "FO-SB-PW-MA-00001"
+      }
+    },
+    {
+      "id": "FO-SB-PW-PD-00001",
+      "name": "상품 목록",
+      "label": "상품 목록",
+      "type": "Page",
+      "channel": "FO",
+      "sheet": "Front",
+      "no": "2.1",
+      "path": [
+        "상품",
+        "상품 목록"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "FO-SB-PW-PD-00001"
+      }
+    },
+    {
+      "id": "FO-SB-PW-PD-00002",
+      "name": "상품 상세",
+      "label": "상품 상세",
+      "type": "Page",
+      "channel": "FO",
+      "sheet": "Front",
+      "no": "2.2",
+      "path": [
+        "상품",
+        "상품 상세"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "FO-SB-PW-PD-00002"
+      }
+    },
+    {
+      "id": "FO-SB-PW-OR-00001",
+      "name": "장바구니",
+      "label": "장바구니",
+      "type": "Page",
+      "channel": "FO",
+      "sheet": "Front",
+      "no": "3.1",
+      "path": [
+        "주문",
+        "장바구니"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "FO-SB-PW-OR-00001"
+      }
+    },
+    {
+      "id": "FO-SB-PW-OR-00002",
+      "name": "주문서",
+      "label": "주문서",
+      "type": "Page",
+      "channel": "FO",
+      "sheet": "Front",
+      "no": "3.2",
+      "path": [
+        "주문",
+        "주문서"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "FO-SB-PW-OR-00002"
+      }
+    },
+    {
+      "id": "FO-SB-PW-OR-00003",
+      "name": "주문 완료",
+      "label": "주문 완료",
+      "type": "Page",
+      "channel": "FO",
+      "sheet": "Front",
+      "no": "3.3",
+      "path": [
+        "주문",
+        "주문 완료"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "FO-SB-PW-OR-00003"
+      }
+    },
+    {
+      "id": "FO-SB-PW-MY-00001",
+      "name": "주문 조회",
+      "label": "주문 조회",
+      "type": "Page",
+      "channel": "FO",
+      "sheet": "Front",
+      "no": "4.1",
+      "path": [
+        "마이",
+        "주문 조회"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "FO-SB-PW-MY-00001"
+      }
+    },
+    {
+      "id": "FO-SB-PW-MY-00001P1",
+      "name": "주문 취소 확인",
+      "label": "주문 조회 > 주문 취소 확인(Popup)",
+      "type": "Popup",
+      "channel": "FO",
+      "sheet": "Front",
+      "no": "4.1.1",
+      "path": [
+        "마이",
+        "주문 조회",
+        "주문 취소 확인"
+      ],
+      "parent": "FO-SB-PW-MY-00001",
+      "ids": {
+        "PW": "FO-SB-PW-MY-00001P1"
+      }
+    },
+    {
+      "id": "BO-SB-PW-PD-00001",
+      "name": "상품 관리",
+      "label": "상품 관리",
+      "type": "Page",
+      "channel": "BO",
+      "sheet": "Admin",
+      "no": "1",
+      "path": [
+        "상품 관리"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "BO-SB-PW-PD-00001"
+      }
+    },
+    {
+      "id": "BO-SB-PW-OR-00001",
+      "name": "주문 관리",
+      "label": "주문 관리",
+      "type": "Page",
+      "channel": "BO",
+      "sheet": "Admin",
+      "no": "2",
+      "path": [
+        "주문 관리"
+      ],
+      "parent": "",
+      "ids": {
+        "PW": "BO-SB-PW-OR-00001"
+      }
+    },
+    {
+      "id": "BO-SB-PW-OR-00001P1",
+      "name": "주문 상세",
+      "label": "주문 관리 > 주문 상세(Popup)",
+      "type": "Popup",
+      "channel": "BO",
+      "sheet": "Admin",
+      "no": "2.1",
+      "path": [
+        "주문 관리",
+        "주문 상세"
+      ],
+      "parent": "BO-SB-PW-OR-00001",
+      "ids": {
+        "PW": "BO-SB-PW-OR-00001P1"
+      }
+    }
+  ]
+}

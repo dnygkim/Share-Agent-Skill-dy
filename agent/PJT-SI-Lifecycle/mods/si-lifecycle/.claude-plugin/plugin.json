@@ -1,0 +1,6 @@
+{
+  "name": "si-lifecycle",
+  "version": "0.1.0",
+  "description": "PJT-SI-Lifecycle 하네스 보조 — 저장 직후 규칙 점검(경고만) + 단계 표시 줄",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="20261203">
+<!-- ═══ 수정 이력 ═══
+  [20261203] 김기획 · 수정 페이지: 전체 · 내역: v0.2 심각도 상 6건을 앞 단계 산출물에 반영한 뒤의 재검토 결과 추가(7장) · 4장 반영 판정과 5장 등록 번호 갱신 · 총평 판정 변경
+  [20261203] 김기획 · 수정 페이지: 전체 · 내역: v0.1 QA 검토 리포트 최초 작성(지적 39건 · 확인 필요 15건)
+-->
+<meta name="robots" content="noindex, nofollow">
+<meta name="generator" content="PJT-SI-Lifecycle build_doc.py">
+<title>QA 검토 리포트 — 테스트커머스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  
+  --paper:#FFFFFF;--ink:#141414;--ink-2:#4D4D4D;--ink-3:#737373;
+  --line:#E6E6E6;--line-2:#C9C9C9;--hover:#F5F5F5;
+  --band:#F0F0F0;--band-line:#D6D6D6;
+  --black:#111111;--on-black:#FFFFFF;--on-black-2:#A3A3A3;--on-black-line:rgba(255,255,255,.2);
+  
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  
+  --t-display:52px;--l-display:60px;   
+  --t-num:96px;                        
+  --t-stat:40px;--l-stat:44px;         
+  --t-h2:28px;--l-h2:36px;             
+  --t-h3:18px;--l-h3:28px;             
+  --t-body:16px;--l-body:28px;         
+  --t-sm:14px;--l-sm:24px;             
+  --t-xs:12px;--l-xs:16px;             
+  --w-thin:200;--w-r:400;--w-b:600;
+  
+  --wrap:1280px;--gutter:48px;--toc:200px;--tab-h:56px;--read:720px;
+  --head-h:calc(var(--tab-h) + 1px);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:var(--t-body);line-height:var(--l-body);font-weight:var(--w-r);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,h4,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+b,strong{font-weight:var(--w-b)}
+.num{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+[id]{scroll-margin-top:calc(var(--head-h) + var(--s5))}
+.in{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.mark{display:block;width:40px;height:4px;background:currentColor}
+
+
+.cover{background:var(--black);color:var(--on-black)}
+.cover .in{padding-bottom:var(--s7)}
+.run{padding:var(--s5) 0;border-bottom:1px solid var(--on-black-line);font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b)}
+.cover h1{margin-top:var(--s8);font-size:var(--t-display);line-height:var(--l-display);font-weight:var(--w-b);letter-spacing:-0.03em}
+.cover .mark{margin:var(--s5) 0}
+.lead{max-width:600px;color:var(--on-black-2)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:var(--s5);margin-top:var(--s8);padding-top:var(--s4);border-top:1px solid var(--on-black-line)}
+.meta dt{font-size:var(--t-xs);line-height:var(--l-xs);color:var(--on-black-2);margin-bottom:var(--s1)}
+.meta dd{font-size:var(--t-sm);line-height:var(--l-sm)}
+
+
+.bar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:var(--s6);height:var(--tab-h);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+.tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);mask-image:linear-gradient(90deg,transparent,#000 64px)}
+.tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.tab{display:flex;align-items:center;gap:var(--s2);flex:none;height:100%;font-size:var(--t-body);line-height:var(--l-sm);color:var(--ink-3);white-space:nowrap;box-shadow:inset 0 -2px 0 transparent}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.tab-n{font-size:var(--t-xs);line-height:var(--l-xs)}
+
+
+.page{display:grid;grid-template-columns:minmax(0,1fr) var(--toc);gap:var(--s8);align-items:start}
+.doc{min-width:0;padding-bottom:var(--s9)}
+.sec{padding:var(--s9) 0 var(--s8)}
+.sec:not(.band)+.sec:not(.band){border-top:1px solid var(--line)}
+.band{background:var(--band);margin-left:calc(-1*var(--gutter));padding:var(--s8) var(--s7) var(--s8) var(--gutter)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s6);align-items:start;margin-bottom:var(--s7)}
+.sec-head h2{font-size:var(--t-h2);line-height:var(--l-h2);font-weight:var(--w-b);letter-spacing:-0.02em}
+.sec-head .mark{width:32px;height:3px;margin-top:var(--s4)}
+.sec-note{margin-top:var(--s4);max-width:600px;font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-2)}
+.sec-num{font-size:var(--t-num);line-height:.8;font-weight:var(--w-thin);letter-spacing:-0.05em}
+
+.toc{position:sticky;top:calc(var(--head-h) + var(--s7));margin-top:var(--s9)}
+.toc-h{font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);margin-bottom:var(--s3)}
+.toc-l{border-left:1px solid var(--line)}
+.toc-l:empty{display:none}
+.toc-l a{display:block;padding:var(--s1) 0 var(--s1) var(--s4);font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-3)}
+.toc-l a:hover{color:var(--ink)}
+.toc-l a[aria-current="true"]{color:var(--ink);box-shadow:inset 2px 0 0 var(--ink)}
+
+
+
+.body>*+*{margin-top:var(--s4)}
+.body>*+:is(.tbl,.flow,.kpis,.callout),.body>:is(.tbl,.flow,.kpis,.callout)+*{margin-top:var(--s5)}
+.body>h3{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b);letter-spacing:-0.01em}
+.body>*+h3,.body>:is(.tbl,.flow,.kpis,.callout)+h3{margin-top:var(--s8)}
+.body>h3+*,.body>h3+:is(.tbl,.flow,.kpis,.callout){margin-top:var(--s3)}
+.body>p{max-width:var(--read)}
+.body>ul>li{position:relative;max-width:var(--read);padding-left:var(--s5)}
+.body>ul>li+li{margin-top:var(--s2)}
+.body>ul>li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:2px;background:var(--ink)}
+.src{font-size:var(--t-sm);color:var(--ink-3)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:var(--t-xs);color:var(--ink)}
+.tbl code{white-space:nowrap}
+p.src{line-height:var(--l-sm)}
+
+
+.callout{max-width:var(--read);background:var(--band);padding:var(--s5);font-size:var(--t-sm);line-height:var(--l-sm)}
+.callout.warn,.callout.risk{box-shadow:inset 0 2px 0 var(--ink)}
+.band .callout{background:var(--paper)}
+
+
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:var(--s3) var(--s4) var(--s3) 0;text-align:left;vertical-align:top;font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-r)}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+
+.tbl thead th,.tbl tbody:first-child>tr:first-child>th{padding-top:0;font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);border-bottom:1px solid var(--ink)}
+.tbl td{color:var(--ink-2);border-top:1px solid var(--line)}
+.tbl tbody:first-child>tr:first-child+tr>td,.tbl thead+tbody>tr:first-child>td{border-top:0}
+.tbl td:first-child{color:var(--ink)}
+.tbl .num{text-align:right}
+.tbl+.tbl{margin-top:var(--s6)}
+
+
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:var(--s6) var(--s4)}
+.step{padding-top:var(--s3);border-top:1px solid var(--ink);font-size:var(--t-sm);line-height:var(--l-sm)}
+.step .n{margin-bottom:var(--s2);font-size:32px;line-height:var(--l-h2);font-weight:var(--w-thin)}
+.step .s{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+
+
+.kpis,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--s5);padding-top:var(--s4);border-top:1px solid var(--ink)}
+.kpi .v{font-size:var(--t-h2);line-height:var(--l-h2);font-weight:var(--w-b);letter-spacing:-0.02em}
+.kpi .l{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));margin-bottom:var(--s8)}
+.st-n{font-size:var(--t-stat);line-height:var(--l-stat);font-weight:var(--w-b);letter-spacing:-0.02em}
+.st-k{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-b)}
+.st-d{margin-top:var(--s1);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+
+
+.mk{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.kd{display:inline-flex;align-items:center;gap:var(--s2);white-space:nowrap;color:var(--ink)}
+.kd-y .mk{background:var(--ink)}
+.kd-p .mk{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.kd-n{font-weight:var(--w-b)}
+.kd-n .mk{background:linear-gradient(135deg,transparent 43%,var(--ink) 43%,var(--ink) 57%,transparent 57%)}
+.badge{display:inline-flex;align-items:center;gap:var(--s2);margin-right:var(--s1);white-space:nowrap;color:var(--ink)}
+.badge::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b-done::before{background:var(--ink)}
+.b-ok::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.b-risk{font-weight:var(--w-b)}
+.b-risk::before{background:linear-gradient(135deg,transparent 43%,var(--ink) 43%,var(--ink) 57%,transparent 57%)}
+.chip{color:var(--ink-3)}
+.small{font-size:var(--t-xs)}
+.muted{color:var(--ink-3)}
+
+
+.concept{max-width:var(--read)}
+.concept p{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b)}
+.concept .sub{margin-top:var(--s2);font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-r);color:var(--ink-2)}
+
+.stat .v{font-size:var(--t-stat);line-height:var(--l-stat);font-weight:var(--w-b);letter-spacing:-0.02em}
+.stat .u{margin-left:2px;font-size:var(--t-body);font-weight:var(--w-r);color:var(--ink-3)}
+.stat .l{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+
+.req td.rid{width:148px;color:var(--ink)}
+.req td.rid b{display:block;margin-bottom:var(--s1);font-size:28px;line-height:32px;font-weight:var(--w-thin)}
+.req td:last-child{color:var(--ink)}
+
+.cell li{position:relative;padding-left:var(--s4)}
+.cell li+li{margin-top:var(--s2)}
+ul.cell li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:2px;background:currentColor}
+ol.cell{counter-reset:c}
+ol.cell li{counter-increment:c}
+ol.cell li::before{content:counter(c);position:absolute;left:0;top:0;font-size:var(--t-xs);color:var(--ink-3)}
+
+.body pre{margin:0;max-width:var(--read);padding:var(--s5);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-family:ui-monospace,Consolas,monospace;font-size:var(--t-xs);line-height:var(--l-sm);white-space:pre-wrap}
+.body>*+pre{margin-top:var(--s5)}
+
+
+.tl-scroll{overflow-x:auto}
+.tl-scroll>.tl{min-width:696px}
+.tl-head,.tl-row{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:center}
+.tl-head{height:28px}
+.tl-track{position:relative;display:block}
+.tl-head .tl-track{height:28px}
+.tl-month{position:absolute;bottom:6px;font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);padding-left:var(--s1)}
+.tl-month.tl-end{transform:translateX(-100%);padding:0 var(--s1) 0 0}
+.tl-body{position:relative}
+.tl-grid{position:absolute;inset:0 0 0 240px;pointer-events:none}
+.tl-mline{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.tl-mline.tl-end{transform:translateX(-1px)}
+.tl-today{position:absolute;top:-8px;bottom:0;border-left:1px dashed var(--ink)}
+.tl-row{height:44px}
+.tl-row:hover{background:var(--hover)}
+.tl-row .tl-track{height:44px}
+.tl-lab{display:flex;gap:var(--s2);align-items:baseline;font-size:var(--t-sm);line-height:var(--l-sm)}
+.tl-lab b{font-weight:var(--w-b)}
+.tl-lab .num{font-size:var(--t-sm);color:var(--ink)}
+.tl-bar{position:absolute;top:19px;height:6px;background:var(--ink)}
+.tl-n{position:absolute;top:10px;padding-left:var(--s2);font-size:var(--t-xs);line-height:var(--l-sm);color:var(--ink-2);white-space:nowrap}
+.tl-n-before{transform:translateX(-100%);padding:0 var(--s2) 0 0}
+.tl-foot{display:flex;justify-content:space-between;gap:var(--s4);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--ink);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+.dec li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--band-line)}
+.dec li:first-child{border-top-color:var(--ink)}
+.dec-k{font-size:var(--t-sm);line-height:var(--l-h3);font-weight:var(--w-b)}
+.dec h3,.dec h4{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b);letter-spacing:-0.01em}
+.body>.tl-foot+.dl{margin-top:var(--s8)}
+.dec p{margin-top:var(--s2);max-width:640px;font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-2)}
+.dl{width:100%;border-collapse:collapse;table-layout:fixed}
+.dl thead th{font-size:var(--t-xs);line-height:var(--l-xs);font-weight:var(--w-r);color:var(--ink-3);text-align:left;padding:0 var(--s4) var(--s3) 0;border-bottom:1px solid var(--ink)}
+.dl td,.dl tbody th{font-size:var(--t-sm);line-height:var(--l-sm);padding:var(--s4) var(--s4) var(--s4) 0;vertical-align:top;text-align:left;font-weight:var(--w-r);color:var(--ink-2);border-top:1px solid var(--line)}
+.dl tr.g td,.dl tr.g th{border-top-color:var(--line-2)}
+.dl tbody tr:first-child td,.dl tbody tr:first-child th{border-top:0}
+.dl th.c-period b{display:block;font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b);color:var(--ink)}
+.dl th.c-period .num{font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink)}
+.dl td.c-name{font-size:var(--t-body);color:var(--ink)}
+.c-period{width:19%}.c-name{width:23%}.c-inner{width:44%}.c-kind{width:14%}
+.dl .c-kind{padding-right:0}
+
+
+.foot{padding:var(--s5) 0 var(--s7);border-top:1px solid var(--line);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+
+@media (max-width:1080px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+}
+@media (max-width:720px){
+  :root{--gutter:20px;--t-display:36px;--l-display:44px;--t-num:56px;--t-h2:24px;--l-h2:32px}
+  .tabs{gap:var(--s5)}
+  .cover .in{padding-bottom:var(--s6)}
+  .run{padding:var(--s4) 0}
+  .cover h1{margin-top:var(--s7)}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s7)}
+  .sec{padding:var(--s8) 0 var(--s7)}
+  .band{margin-right:calc(-1*var(--gutter));padding:var(--s7) var(--gutter)}
+  .sec-head{gap:var(--s4)}
+  .tbl table{min-width:560px}
+  
+  .tbl table.stack{min-width:0}
+  .stack thead,.stack .th-row{display:none}
+  .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto}
+  .stack tbody tr{padding:var(--s4) 0;border-top:1px solid var(--line)}
+  .stack tbody tr:first-child,.stack .th-row+tr{border-top:1px solid var(--ink)}
+  .stack td,.stack tbody:first-child>tr:first-child+tr>td,.stack thead+tbody>tr:first-child>td{border:0;padding:0}
+  .stack td+td{margin-top:var(--s3)}
+  .stack td[data-label]::before{content:attr(data-label);display:block;margin-bottom:var(--s1);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+  .stack td:first-child{font-weight:var(--w-b)}
+  .stack td:first-child::before{content:none}
+  .req td.rid{width:auto;font-size:var(--t-body)}
+  .req td.rid b{display:inline;margin:0 var(--s2) 0 0;font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b)}
+  .req td.rid br{display:none}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dec li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+  .stats{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+  .stats>div{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line)}
+  .stats>div:first-child{border-top:0}
+  .st-n{grid-row:1/span 2;font-size:32px;line-height:var(--l-h2)}
+  .st-k{margin-top:0}
+  .dl thead{display:none}
+  .dl,.dl tbody,.dl tr,.dl td,.dl tbody th{display:block;width:auto}
+  .dl tr{padding:var(--s3) 0;border-top:1px solid var(--line)}
+  .dl tr.g{border-top:1px solid var(--line-2);padding-top:var(--s5)}
+  .dl tbody tr:first-child{border-top:0;padding-top:0}
+  .dl td,.dl tbody th,.dl tr.g td,.dl tr.g th{border:0;padding:0}
+  .dl tbody th.c-period{display:flex;gap:var(--s2);align-items:baseline;padding-bottom:var(--s3)}
+  .dl th.c-period b{display:inline}
+  .dl td.c-inner{padding-top:var(--s1)}
+  .dl td.c-kind{padding-top:var(--s2)}
+  .dl td.empty{display:none}
+}
+@media print{
+  html{scroll-behavior:auto}
+  .bar,.toc,.tl-today,.k-today{display:none}
+  .page{display:block}
+  .cover{background:none;color:var(--ink);border-bottom:2px solid var(--ink)}
+  .run{border-bottom-color:var(--line-2)}
+  .lead,.meta dt{color:var(--ink-2)}
+  .meta{border-top-color:var(--line-2)}
+  .band,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl{overflow:visible}
+  .dec li,.dl tr,.tbl tr,.callout,.step{break-inside:avoid}
+}
+#IA .ia-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin:var(--s4) 0 var(--s7)}
+#IA .ia-col{border:1px solid var(--line-2);padding:var(--s4) var(--s4) var(--s5)}
+#IA .ia-h{margin:0 0 var(--s3);padding-bottom:var(--s2);border-bottom:2px solid var(--ink);font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b)}
+#IA .ia-c{font-size:var(--t-xs);color:var(--ink-3);font-weight:var(--w-r)}
+#IA .ia-tree,#IA .ia-tree ul{list-style:none;margin:0;padding:0}
+#IA .ia-tree ul{margin:2px 0 var(--s1) 5px;padding-left:var(--s3);border-left:1px solid var(--line-2)}
+#IA .ia-tree li{font-size:var(--t-sm);line-height:var(--l-sm)}
+#IA .ia-tree>li{margin-top:var(--s3)}
+#IA .ia-tree>li>.ia-n{font-weight:var(--w-b)}
+#IA .ia-id{margin-left:6px;font-size:var(--t-xs);color:var(--ink-3);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+#IA .ia-id:hover{color:var(--ink);text-decoration:underline}
+#IA .ia-t{margin-left:6px;padding:0 4px;border:1px solid var(--line-2);border-radius:3px;font-size:11px;line-height:16px;color:var(--ink-2)}
+#IA .ia-tb .ia-d1{font-weight:var(--w-b);background:var(--hover)}
+@media (max-width:1100px){#IA .ia-grid{grid-template-columns:1fr}}
+
+
+/* ===== 문서형 보정 — 장을 탭으로 나누지 않고 한 화면에 이어 보여 준다 ===== */
+.sec-head h2{text-wrap:balance}
+.tbl table{width:100%}
+.tbl td b{color:var(--ink)}
+.body pre{max-width:100%;overflow-x:auto;padding:var(--s4);background:var(--band);font-size:var(--t-xs);line-height:20px}
+.body pre.mermaid{background:none;padding:0;text-align:center}
+.body ol{padding-left:var(--s5)}
+.step .n.t{font-size:20px;line-height:36px;font-weight:var(--w-b);word-break:keep-all}
+@media (max-width:1100px){.page{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media print{.bar{position:static}.toc{display:none}.page{display:block}.sec{break-inside:auto}tr{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="in">
+    <p class="run">테스트커머스 · 쇼핑몰 구축(가상 서비스 견본)</p>
+    <h1>QA 검토 리포트</h1>
+    <i class="mark" aria-hidden="true"></i>
+    <p class="lead">PRD · Service Flow · 화면설계를 디자인 · 개발 전에 한 번 훑어 빠진 정의와 어긋난 규칙을 모은 문서. 지적은 이 리포트가 아니라 앞 단계 산출물에서 수정</p>
+    <dl class="meta"><div><dt>버전·상태</dt><dd>v0.2 · 작성</dd></div><div><dt>기준</dt><dd>1차 검토 = PRD v0.1 · 플로우차트 v0.1 · 화면설계서 v0.1 / 재검토 = 각 v0.2 · qa-master QA 검토(모드 2)</dd></div><div><dt>작성</dt><dd>김기획 · <span class="nw">2026-12-03</span></dd></div><div><dt>공유 범위</dt><dd>하네스 견본(가상 서비스)</dd></div></dl>
+  </div>
+</header>
+
+<nav class="bar" aria-label="장">
+  <div class="in tabs"><a class="tab" href="#history"><span class="tab-n num">01</span>개정 이력</a><a class="tab" href="#s2"><span class="tab-n num">02</span>검토 대상 · 기준</a><a class="tab" href="#s3"><span class="tab-n num">03</span>검토 범위</a><a class="tab" href="#s4"><span class="tab-n num">04</span>지적사항</a><a class="tab" href="#s5"><span class="tab-n num">05</span>방어설계 보강 분기 반영</a><a class="tab" href="#s6"><span class="tab-n num">06</span>확인 필요</a><a class="tab" href="#s7"><span class="tab-n num">07</span>되돌릴 곳</a><a class="tab" href="#s8"><span class="tab-n num">08</span>재검토</a><a class="tab" href="#s9"><span class="tab-n num">09</span>총평</a></div>
+</nav>
+
+<div class="in page">
+<main class="doc">
+
+<section class="sec" id="history">
+<header class="sec-head"><div><h2>개정 이력</h2><i class="mark" aria-hidden="true"></i></div><span class="sec-num num" aria-hidden="true">01</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>버전</th><th>개정일자</th><th>구분</th><th>개정 내용</th><th>작성자</th></tr></thead>
+<tbody>
+<tr><td class="nw">v0.2</td><td class="nw"><span class="nw">2026-12-03</span></td><td class="nw">수정</td><td>심각도 상 6건을 앞 단계 산출물에 반영한 뒤의 재검토 결과 추가(7장) · 4장 반영 판정과 5장 등록 번호 갱신 · 총평 판정 변경</td><td class="nw">김기획</td></tr>
+<tr><td class="nw">v0.1</td><td class="nw"><span class="nw">2026-12-03</span></td><td class="nw">최초작성</td><td>QA 검토 리포트 최초 작성(지적 39건 · 확인 필요 15건)</td><td class="nw">김기획</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s2">
+<header class="sec-head"><div><h2>설계 산출물 세 묶음을 세 렌즈로 훑은 검수</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">검토 대상 · 검토 기준 · 심각도 기준</p></div><span class="sec-num num" aria-hidden="true">02</span></header>
+<div class="body">
+  <div class="stats"><div class="stat"><div class="v num">39</div><div class="l">지적사항</div></div><div class="stat"><div class="v num">6</div><div class="l">심각도 상</div></div><div class="stat"><div class="v num">22</div><div class="l">심각도 중</div></div><div class="stat"><div class="v num">11</div><div class="l">심각도 하</div></div><div class="stat"><div class="v num">15</div><div class="l">확인 필요</div></div></div>
+  <h3>검토 대상</h3>
+  <div class="tbl"><table>
+<thead><tr><th>산출물</th><th>파일 · 버전</th><th>본 것</th></tr></thead>
+<tbody>
+<tr><td class="nw">PRD</td><td><code>TCM-AN-PRD-v0.1-20261130</code> 원고 8종</td><td>본문 10절 · 요구사항 11건 · 정책 5건 · 공통 기능 3건 · 데이터 모델 · 프로젝트 스펙 · IA · 화면 상세(FO 8 · BO 2)</td></tr>
+<tr><td class="nw">플로우차트</td><td><code>TCM-AN-플로우차트-v0.1-20261130</code></td><td>플로우 2개(<span class="nw">FL-01</span> 주문 · 결제 · <span class="nw">FL-02</span> 주문 취소) · 방어설계 점검 표 · 화면 연결 표 · 확인 항목</td></tr>
+<tr><td class="nw">화면설계서</td><td>FRD 시트 v0.1 — <code>frd-fo.json</code> · <code>frd-bo.json</code> · <code>wire/</code></td><td>FO 7장(창 1개 포함) · BO 2장 · 항목정의 74행 · 화면 사이 연결 14개</td></tr>
+</tbody></table></div>
+  <h3>검토 기준</h3>
+  <div class="tbl"><table>
+<thead><tr><th>렌즈</th><th>본 것</th><th>참조</th></tr></thead>
+<tbody>
+<tr><td>완전성</td><td>입력 칸 정의 · 예외와 오류 처리 · 빈 결과 화면 · 취소와 이탈 경로 · 권한별 분기 · 상태 정의</td><td>qa-master 02 6.4 기획서 QA 질문 목록</td></tr>
+<tr><td>일관성</td><td>문서 안 · 문서 사이 모순, 용어, 플로우와 화면 정의의 불일치</td><td>qa-master 01 5.2 정적 테스팅 결함 유형</td></tr>
+<tr><td>테스트 가능성</td><td>기대결과가 하나의 해석만 허용하는 문장인지</td><td>qa-master 02 6.3 관점 기반 읽기</td></tr>
+<tr><td>이 하네스에서 더 본 것</td><td>PRD 화면 상세와 화면설계서 설명의 차이 · 방어설계 보강 분기의 화면 반영 · 미결과 가정이 확정처럼 그려진 곳</td><td><code>rules/project-kickoff.md</code> <span class="nw">G-1</span></td></tr>
+</tbody></table></div>
+  <ul><li>심각도 <b>상</b> = 구현하면 장애나 재작업이 생기는 지적 / 중 = 읽는 사람마다 해석이 갈릴 수 있는 지적 / 하 = 표현 · 표기 개선</li><li>유형 = 누락 · 모순 · 모호 · 테스트불가</li><li>1 ~ 3장의 건수와 지적 표 = 1차 검토(v0.1 산출물) 시점의 기록 / 「상」 6건을 고친 뒤의 결과 = 7장 재검토</li><li>앞 단계 점검이 이미 본 것은 다시 세지 않고 결과만 확인 — <code>build_prd.py --check</code> 없는 ID 0건 · 연결 없는 요구사항 0건, <code>build_frd.py --check</code> 화면 9장 · 연결 14개 · 지적 0건</li></ul>
+</div>
+</section>
+<section class="sec" id="s3">
+<header class="sec-head"><div><h2>지적이 없는 영역까지 남긴 검토 범위</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">영역별 지적 번호 · 특이사항 없는 영역</p></div><span class="sec-num num" aria-hidden="true">03</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>영역</th><th>대상</th><th>지적 번호</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>PRD 본문</td><td>개요 · 사용자 · 흐름 · 성공 기준 · 범위 제외 · 디자인 방향</td><td><span class="nw">QA-06</span> · <span class="nw">QA-25</span> · <span class="nw">QA-39</span></td><td></td></tr>
+<tr><td>요구사항</td><td>REQ 11건이 화면에 반영됐는지</td><td><span class="nw">QA-04</span> · <span class="nw">QA-05</span> · <span class="nw">QA-15</span></td><td><span class="nw">REQ-FO-006</span>(비수용)은 화면 미반영 확인 — 특이사항 0건</td></tr>
+<tr><td>정책 · 공통 기능</td><td>POL 5건 · CF 3건 · 용어 5건</td><td><span class="nw">QA-02</span> · <span class="nw">QA-16</span> · <span class="nw">QA-29</span> · <span class="nw">QA-30</span></td><td>주문 상태 값 5종의 표기는 전 문서 일치 — 특이사항 0건</td></tr>
+<tr><td>데이터 모델</td><td>엔티티 6개 · 상태와 전이</td><td><span class="nw">QA-03</span> · <span class="nw">QA-20</span> · <span class="nw">QA-23</span> · <span class="nw">QA-36</span></td><td></td></tr>
+<tr><td>프로젝트 스펙</td><td>화면 대응 방식 · 금지와 필수 사항 · 테스트 시나리오</td><td><span class="nw">QA-25</span></td><td>금지 · 필수 사항, 테스트 시나리오 3건은 검토 결과 특이사항 0건</td></tr>
+<tr><td>플로우차트</td><td><span class="nw">FL-01</span> · <span class="nw">FL-02</span> · 화면 연결 표</td><td><span class="nw">QA-01</span> · <span class="nw">QA-02</span> · <span class="nw">QA-08</span> ~ <span class="nw">QA-11</span></td><td>보강 분기별 반영 여부는 4장</td></tr>
+<tr><td>FO 메인</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td><span class="nw">QA-21</span> · <span class="nw">QA-22</span> · <span class="nw">QA-29</span></td><td></td></tr>
+<tr><td>FO 상품 목록</td><td><span class="nw">FO-SB-PW-PD-00001</span></td><td><span class="nw">QA-27</span> · <span class="nw">QA-30</span></td><td></td></tr>
+<tr><td>FO 상품 상세</td><td><span class="nw">FO-SB-PW-PD-00002</span></td><td><span class="nw">QA-23</span> · <span class="nw">QA-24</span> · <span class="nw">QA-28</span></td><td></td></tr>
+<tr><td>FO 장바구니</td><td><span class="nw">FO-SB-PW-OR-00001</span></td><td><span class="nw">QA-24</span></td><td>삭제 · 품절 상품 · 0건 처리는 검토 결과 특이사항 0건</td></tr>
+<tr><td>FO 주문서</td><td><span class="nw">FO-SB-PW-OR-00002</span></td><td><span class="nw">QA-02</span> · <span class="nw">QA-08</span> · <span class="nw">QA-09</span> · <span class="nw">QA-12</span> · <span class="nw">QA-14</span> · <span class="nw">QA-19</span> · <span class="nw">QA-20</span></td><td></td></tr>
+<tr><td>FO 주문 완료</td><td><span class="nw">FO-SB-PW-OR-00003</span></td><td><span class="nw">QA-12</span> · <span class="nw">QA-32</span></td><td>재진입 · 타인 주문번호 접근은 정의 확인 — 특이사항 0건</td></tr>
+<tr><td>FO 주문 조회 · 주문 취소 확인</td><td><span class="nw">FO-SB-PW-MY-00001</span> · <span class="nw">FO-SB-PW-MY-00001P1</span></td><td><span class="nw">QA-01</span> · <span class="nw">QA-12</span> · <span class="nw">QA-26</span> · <span class="nw">QA-35</span> · <span class="nw">QA-37</span> · <span class="nw">QA-38</span></td><td></td></tr>
+<tr><td>BO 상품 관리</td><td><span class="nw">BO-SB-PW-PD-00001</span></td><td><span class="nw">QA-05</span> · <span class="nw">QA-14</span> · <span class="nw">QA-15</span> · <span class="nw">QA-18</span> · <span class="nw">QA-33</span> · <span class="nw">QA-34</span></td><td></td></tr>
+<tr><td>BO 주문 관리</td><td><span class="nw">BO-SB-PW-OR-00001</span></td><td><span class="nw">QA-03</span> · <span class="nw">QA-04</span> · <span class="nw">QA-13</span> · <span class="nw">QA-14</span> · <span class="nw">QA-17</span> · <span class="nw">QA-34</span></td><td></td></tr>
+<tr><td>화면 상세 ↔ 화면설계서</td><td>화면 10개의 기능 행과 항목정의</td><td><span class="nw">QA-07</span></td><td>화면설계서에서 더한 항목의 PRD 미반영</td></tr>
+<tr><td>미결 · 가정 표기</td><td><span class="nw">Q-002</span> · <span class="nw">N-001</span> · <span class="nw">N-002</span> · <span class="nw">A-001</span> · <span class="nw">A-003</span></td><td>-</td><td>화면설계서 설명에 미결 · 가정 표기 유지 — 확정처럼 그려진 곳 0건</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s4">
+<header class="sec-head"><div><h2>화면 하나보다 화면 사이 규칙에 몰린 지적</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">지적 39건 · 심각도순 · 위치는 문서 ID 기준</p></div><span class="sec-num num" aria-hidden="true">04</span></header>
+<div class="body">
+  <div class="concept"><p>「상」 6건은 결제 · 재고 · 주문 상태 · 관리자 화면처럼 여러 문서에 걸친 규칙의 빈칸</p><p class="sub">한 문서에는 적혀 있고 짝이 되는 문서에는 빠진 정의가 대부분</p></div>
+  <ul><li><span class="nw">QA-01</span> ~ <span class="nw">QA-06</span>(상)과 <span class="nw">QA-09</span>(중) = 재검토에서 해소 판정(7장). 아래 표는 1차 검토 시점의 기록</li></ul>
+  <div class="tbl"><table>
+<thead><tr><th>번호</th><th>심각도</th><th>위치</th><th>유형</th><th>내용</th><th>개선 제안</th><th>근거(ISTQB 관점)</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">QA-01</span></td><td class="nw"><b>상</b></td><td>플로우 <span class="nw">FL-02</span> J1<br><span class="nw">FO-SB-PW-MY-00001P1</span> <span class="nw">3-3</span><br>PRD <span class="nw">9-1</span></td><td class="nw">누락</td><td>구매자 취소에서 결제 취소 요청이 실패한 경우의 처리 부재. 플로우는 추정 노드(취소 실패 안내 · 주문 상태 유지 → 고객센터 안내)로 그렸으나 화면 상세와 화면설계서 3-3에 해당 상태 · 문구 누락. 플로우 확인 항목 2가 「미결로 올릴 항목」인데 PRD 9-1에 미등록</td><td>PRD 9-1에 미결 등록 → 결론 뒤 주문 취소 확인 창에 취소 실패 상태(문구 · 주문 상태 유지 · 다음 행동)와 고객센터 연결 대상 추가</td><td>외부 연동 실패 시 동작 정의(02 6.4 시나리오 관점) · 누락된 예외 처리(02 6.2 동작 모델)</td></tr>
+<tr><td class="nw"><span class="nw">QA-02</span></td><td class="nw"><b>상</b></td><td>플로우 <span class="nw">FL-01</span> J1<br><span class="nw">FO-SB-PW-OR-00002</span> <span class="nw">5-2</span><br><span class="nw">POL-PAY-01</span> · <span class="nw">POL-STK-01</span></td><td class="nw">누락</td><td>결제 승인 뒤 재고 차감에 실패한 경우(동시 결제에서 밀린 쪽) 승인된 결제를 취소하는 규칙 부재. 플로우 보강 노드는 「결제 취소 · 재고 부족 안내」인데 화면설계서 5-2와 화면 상세는 재고 부족 문구와 장바구니 이동만 정의. 구매자에게 결제 취소 사실을 알리는 문구와 그 취소가 실패할 때의 처리도 미정</td><td>POL-PAY-01에 「승인 뒤 주문 생성 실패 시 승인 즉시 취소」 추가, <span class="nw">5-2</span> 문구에 결제 취소 사실 병기, 취소 실패 처리는 I-01에 포함</td><td>외부 연동 실패 · 막다른 상태 점검(02 6.4) · 성공 기준 2번의 기대결과 판정 근거</td></tr>
+<tr><td class="nw"><span class="nw">QA-03</span></td><td class="nw"><b>상</b></td><td><span class="nw">POL-ORD-01</span><br>데이터 모델 3<br><span class="nw">BO-SB-PW-OR-00001</span> 2</td><td class="nw">누락</td><td>배송중 → 배송완료 전이 수단 부재. 정책과 본문 4-1은 전이를 정의하나 데이터 모델 「상태와 전이」 표에 해당 행이 빠져 있고 주문 관리의 상태 변경 버튼은 상품준비 · 배송중 · 관리자 취소 3개뿐. 누가 언제 배송완료로 바꾸는지 미정</td><td>전이 주체 결정(운영자 수동 버튼 / 택배 조회 연동 자동) → 데이터 모델 전이 표와 화면설계서 2번에 추가</td><td>상태 전이 모델의 도달 불가능한 상태 · 누락된 전이(02 6.2)</td></tr>
+<tr><td class="nw"><span class="nw">QA-04</span></td><td class="nw"><b>상</b></td><td><span class="nw">POL-PRV-01</span><br><span class="nw">REQ-BO-002</span> · <span class="nw">REQ-COM-002</span><br><span class="nw">BO-SB-PW-OR-00001</span> <span class="nw">3-1</span><br>IA(BO)</td><td class="nw">누락</td><td>관리자 주문 상세 화면 부재. 정책과 화면설계서 3-1은 「원문은 주문 상세에서 권한 계정만 조회」라 적었으나 IA와 화면 목록에 주문 상세가 빠져 있고 목록에서 여는 수단도 미정. 목록 열에 주소가 빠져 운영자가 배송지 주소를 볼 화면 부재. 「권한 계정」의 정의(운영자 권한 구분)도 미정</td><td>주문 상세를 IA · 화면코드에 추가 → 표시 항목(주문 상품 · 배송지 · 결제 · 취소 사유) · 원문 보기 조건 · 조회 기록 정의, 사용자 표에 권한 구분 추가</td><td>요구사항 대비 커버리지 공백(01 5.2) · 권한별 분기 누락(완전성 렌즈)</td></tr>
+<tr><td class="nw"><span class="nw">QA-05</span></td><td class="nw"><b>상</b></td><td><span class="nw">REQ-BO-001</span> · <span class="nw">REQ-FO-001</span><br>데이터 모델 <span class="nw">2-1</span><br><span class="nw">BO-SB-PW-PD-00001</span> <span class="nw">3-2</span> ~ <span class="nw">3-4</span><br><span class="nw">FO-SB-PW-PD-00002</span> 3 · 7</td><td class="nw">누락</td><td>상품 등록 · 수정의 입력 항목이 쇼핑몰 표시 항목을 채우지 못하는 구성. 옵션과 옵션별 재고(요구사항 · 데이터 모델에 기재) · 카테고리(목록과 메인의 분류 기준) · 추가 이미지 · 상품 설명 · 배송 안내의 입력 칸 누락. 데이터 모델의 상품에도 카테고리 필드 누락</td><td>등록 · 수정 항목과 데이터 모델에 카테고리 · 옵션(옵션명 · 옵션별 재고) · 추가 이미지 · 상품 설명 추가, 카테고리 값 목록의 관리 주체 결정</td><td>조회되는 값의 생성 경로 부재(02 6.2 CRUD 매트릭스) · 요구사항 누락(01 5.2)</td></tr>
+<tr><td class="nw"><span class="nw">QA-06</span></td><td class="nw"><b>상</b></td><td>PRD 본문 6절 성공 기준 1<br><span class="nw">CF-BO-01</span></td><td class="nw">모순</td><td>성공 기준 「결제 승인 후 5초 안에 관리자 주문 목록 표시」와 그 근거로 든 <span class="nw">CF-BO-01</span> 「30초마다 목록 갱신」의 충돌. 30초 주기면 최대 30초 지연이라 기준 충족 불가</td><td>한쪽으로 통일 — 갱신 주기를 5초 이하로 줄이거나 성공 기준을 「다음 갱신 주기(30초) 안」으로 변경. 구현 방식(주기 조회 / 실시간 알림)이 달라지므로 개발 확인</td><td>문서 내 상호 모순(01 5.2) · 판정 가능한 기대결과(02 6.4 표현 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-07</span></td><td class="nw">중</td><td>PRD 화면 상세(FO · BO)<br>화면설계서 전체</td><td class="nw">모순</td><td>화면설계서에서 더한 항목이 PRD 화면 상세에 미반영. 메인 카테고리 메뉴와 「전체 보기」 · 상품 목록 결과 수 표기와 불러오는 중 문구 · 상품 상세 상품 이미지와 수량, 상품 설명 / 배송 안내 전환 · 장바구니 0건과 「주문 불가」 표시 · 주문 완료 「쇼핑 계속하기」 · 주문 조회 「외 N건」과 배송 조회 새 창 · 주문 관리 주문일 기본값</td><td><code>sb_to_prd.py</code>로 화면 상세 초안을 다시 만들어 차이를 반영하고 PRD 재빌드</td><td>단일 기준 문서와 화면 정의의 불일치(01 5.2)</td></tr>
+<tr><td class="nw"><span class="nw">QA-08</span></td><td class="nw">중</td><td>플로우 <span class="nw">FL-01</span> F1 · 화면 연결 표<br><span class="nw">FO-SB-PW-OR-00002</span></td><td class="nw">누락</td><td>주문서 뒤로 가기 보강 분기의 화면 미반영. 플로우 보강 노드(장바구니 복귀 · 입력값 유지)가 화면설계서와 화면 상세에 누락. 바로 구매로 들어온 경우의 복귀 화면도 플로우 안에서 불일치(F1은 장바구니, 화면 연결 표 첫 행은 상품 상세)</td><td>주문서에 「뒤로 가기」 항목 추가 — 진입 경로별 복귀 화면(장바구니 / 상품 상세)과 입력값 유지 범위 명시, 플로우 F1 문구 수정</td><td>진행 중 취소 · 뒤로 가기 동작 정의(02 6.4 흐름 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-09</span></td><td class="nw">중</td><td><span class="nw">FO-SB-PW-OR-00002</span> <span class="nw">5-2</span><br>화면 상세 주문서 2<br>플로우 화면 연결 표</td><td class="nw">모순</td><td>재고 부족 뒤 장바구니로 가는 조작이 문서마다 상이 — 화면설계서 「장바구니로 이동」 버튼, 플로우 「확인」, 화면 상세는 버튼 언급 없이 「장바구니 이동」</td><td>버튼 이름 하나로 통일(화면설계서 기준 권장)</td><td>조작 명칭 불일치(02 6.4 표현 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-10</span></td><td class="nw">중</td><td>플로우 <span class="nw">FL-01</span><br>PRD 본문 <span class="nw">4-1</span></td><td class="nw">모순</td><td>FL-01이 「바로 구매」 경로만 표현. 본문 4-1의 상품 상세 → 장바구니 → 주문서 경로가 플로우 노드에 빠져 있고 장바구니는 종료 노드 「장바구니로 이동」으로만 등장(화면 후보 목록에는 포함)</td><td>FL-01에 장바구니 담기 → 장바구니 → 주문하기 경로 추가 또는 장바구니 플로우 분리</td><td>시나리오 모델의 대체 흐름 누락(02 6.2 · 6.4)</td></tr>
+<tr><td class="nw"><span class="nw">QA-11</span></td><td class="nw">중</td><td>플로우 목록<br><span class="nw">BO-SB-PW-OR-00001</span></td><td class="nw">누락</td><td>관리자 주문 처리 흐름(상품준비 → 배송중 → 관리자 취소)의 플로우차트 부재. 본문 3절에서 복잡도 「복잡」으로 분류한 묶음인데 방어설계 점검 미실시</td><td>관리자 주문 관리 플로우 추가 후 방어설계 점검</td><td>리스크 높은 영역의 동작 모델 부재(02 6.2)</td></tr>
+<tr><td class="nw"><span class="nw">QA-12</span></td><td class="nw">중</td><td><span class="nw">FO-SB-PW-OR-00002</span><br><span class="nw">FO-SB-PW-OR-00003</span><br><span class="nw">FO-SB-PW-MY-00001</span></td><td class="nw">누락</td><td>로그인이 필요한 화면에 비로그인으로 들어온 경우(주소 직접 입력 · GNB 주문 조회)와 주문 대상 없이 주문서를 연 경우의 동작 미정. 로그인 도중 취소 · 실패 때 돌아갈 화면도 미정</td><td>공통 기능(<span class="nw">CF-FO</span>)에 「로그인 필요 화면 접근」 규칙 추가 — 로그인 이동 · 복귀 주소 · 취소 시 복귀 화면</td><td>권한별 분기 누락 · 진입 전제 검증(완전성 렌즈)</td></tr>
+<tr><td class="nw"><span class="nw">QA-13</span></td><td class="nw">중</td><td><span class="nw">BO-SB-PW-OR-00001</span> 2 · <span class="nw">2-1</span> · <span class="nw">2-5</span></td><td class="nw">모호</td><td>상태 변경의 선택 단위와 예외 미정. 목록에 체크박스가 있으나 여러 건 선택 허용 여부와 상태가 섞인 선택의 처리 미정(송장 번호는 주문마다 다른 값). 변경 불가 안내는 「상품준비」 버튼만 정의 — 「배송중」(상품준비가 아닌 주문) · 「관리자 취소」(배송중 이후 · 취소 주문) · 선택 0건은 누락</td><td>선택 단위(단건 / 다건) 결정 → 버튼별 허용 상태와 불가 안내 문구를 표로 정리</td><td>결정 테이블의 조합 누락 · 「그 외의 경우」 액션(02 6.4 규칙 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-14</span></td><td class="nw">중</td><td><span class="nw">BO-SB-PW-PD-00001</span> <span class="nw">3-2</span> · <span class="nw">3-3</span><br><span class="nw">BO-SB-PW-OR-00001</span> <span class="nw">2-2</span> · <span class="nw">2-4</span><br><span class="nw">FO-SB-PW-OR-00002</span> 2</td><td class="nw">누락</td><td>입력 칸의 형식과 범위 미정. 판매가 상한과 소수 · 재고 상한 · 상품명 50자 초과 때 동작(입력 차단 / 안내) · 대표 이미지 형식과 용량 · 택배사 값 목록 · 송장 번호 자릿수 · 관리자 취소 사유 글자 수 · 받는 사람 글자 수 · 연락처 자릿수 · 주소와 상세 주소의 필수 여부</td><td>화면별 입력 정의 표(형식 · 최소 · 최대 · 필수 · 오류 문구) 추가</td><td>입력 칸 유효 범위와 경계값 정의(02 6.4 입력 관점) — 경계값 분석 · 동등 분할의 전제</td></tr>
+<tr><td class="nw"><span class="nw">QA-15</span></td><td class="nw">중</td><td><span class="nw">REQ-BO-003</span><br><span class="nw">BO-SB-PW-PD-00001</span> <span class="nw">2-1</span><br>화면 상세 BO 1</td><td class="nw">모순</td><td>재고 부족 표시의 경계 불일치 — 요구사항은 「기준 수량 아래로 내려가면」(미만), 화면은 「기준 수량 이하」. 기준 5개에서 재고 5개의 표시 여부가 달라지는 차이. 재고 0(품절)의 표기와 검색 조건 「재고 상태」의 값 목록도 미정</td><td>「이하」로 통일하고 재고 상태 값(정상 · 부족 · 품절) 정의</td><td>경계값의 「이상 / 초과」 명확성(02 6.4 입력 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-16</span></td><td class="nw">중</td><td>화면 상세 BO 범위 블록<br><span class="nw">CF-BO-01</span></td><td class="nw">모순</td><td>화면 상세 BO 머리에 「엑셀 내려받기는 공통 기능(<span class="nw">CF-BO-01</span>)」이라 적혀 있으나 CF-BO-01과 화면설계서에는 엑셀 내려받기 누락</td><td>범위 밖이면 문구 삭제, 제공하면 CF-BO-01과 화면에 추가(개인정보 열의 마스킹 여부 포함)</td><td>문서 내 불일치(01 5.2)</td></tr>
+<tr><td class="nw"><span class="nw">QA-17</span></td><td class="nw">중</td><td><span class="nw">CF-BO-01</span><br><span class="nw">BO-SB-PW-OR-00001</span> 3</td><td class="nw">누락</td><td>30초 자동 갱신 때 선택한 행 · 검색 조건 · 쪽 위치 · 열려 있는 창(송장 입력 · 관리자 취소)의 유지 여부 미정. 갱신으로 선택이 풀리면 다른 주문에 상태 변경이 걸릴 위험</td><td>갱신 때 유지할 항목 명시(검색 조건 · 쪽 · 선택 유지, 창이 열린 동안 갱신 보류)</td><td>진행 중 중단 · 갱신 시 동작 정의(02 6.4 흐름 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-18</span></td><td class="nw">중</td><td><span class="nw">BO-SB-PW-PD-00001</span> <span class="nw">3-3</span><br><span class="nw">POL-STK-01</span> · <span class="nw">I-02</span></td><td class="nw">누락</td><td>운영자가 수정 창을 연 사이 결제로 재고가 줄어든 경우의 저장 규칙 부재. 입력값으로 덮어쓰면 판매분 유실</td><td>저장 방식 결정(값 저장 + 변경 감지 안내 / 증감 입력) 후 I-02에 포함</td><td>동시 변경 충돌 — 오류 추정(02 4장 경험 기반 기법)</td></tr>
+<tr><td class="nw"><span class="nw">QA-19</span></td><td class="nw">중</td><td><span class="nw">FO-SB-PW-OR-00002</span> 5<br><span class="nw">POL-PAY-01</span><br>플로우 확인 항목 1 · <span class="nw">I-01</span></td><td class="nw">누락</td><td>결제 진행 중 동작 미정 — 「결제하기」 중복 선택 방지 · 결제창을 닫거나 중단한 경우 · 승인 응답 지연. 플로우 확인 항목 1은 「I-01에 포함」이라 했으나 <span class="nw">I-01</span> 문구(승인 · 취소 · 부분 실패 응답)에 지연과 재시도 누락. 계좌이체 방식(실시간 이체 / 입금 대기)도 미정 — 입금 대기형이면 주문 상태 5종과 충돌</td><td>5번에 처리 중 상태(버튼 비활성 · 진행 표시)와 결제창 닫기 처리 추가, <span class="nw">I-01</span> 문구에 응답 지연 포함, 계좌이체 방식은 Q-002와 함께 고객 확인</td><td>중복 요청 · 외부 연동 지연과 무응답(02 6.4 흐름 · 시나리오 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-20</span></td><td class="nw">중</td><td>데이터 모델 <span class="nw">2-6</span><br><span class="nw">FO-SB-PW-OR-00002</span> 2</td><td class="nw">모순</td><td>데이터 모델은 회원의 기본 배송지를 「주문서 초기값」이라 했으나 주문서 배송지에 초기값과 기본 배송지 저장 규칙 누락. 기본 배송지가 만들어지는 경로 부재</td><td>주문서 2번에 초기값(기본 배송지, 없으면 빈 값)과 저장 규칙 추가 또는 데이터 모델에서 삭제</td><td>엔티티 수명주기의 생성 경로 누락(02 6.2 CRUD 매트릭스)</td></tr>
+<tr><td class="nw"><span class="nw">QA-21</span></td><td class="nw">중</td><td><span class="nw">FO-SB-PW-MA-00001</span> 3<br>IA(BO)</td><td class="nw">누락</td><td>메인 비주얼 이미지(최대 3장 · 연결 상품)를 올리는 관리자 화면 부재. 이미지 0장일 때의 메인 표시도 미정. E 디자인 시안 검사에서도 같은 빈칸 보고(문구 · 연결 상품 등록)</td><td>등록 방식 결정(관리자 화면 추가 / 개발 배포로 교체) → 0장 처리 정의</td><td>조회되는 데이터의 생성 경로 부재(02 6.2)</td></tr>
+<tr><td class="nw"><span class="nw">QA-22</span></td><td class="nw">중</td><td>화면설계서 공통 영역(GNB · 푸터 · 관리자 상단)</td><td class="nw">누락</td><td>공통 영역의 항목정의 부재. GNB 아이콘 3개(장바구니 · 주문 조회 · 사람 아이콘)의 이름과 도착 화면, 로그인 / 로그아웃 위치, 푸터 「이용약관 · 개인정보처리방침 · 고객센터」의 도착 화면, 사업자 정보 표시 항목, 관리자 상단 「로그아웃」 동작 미정</td><td>공통 영역에 번호를 달아 항목정의 추가, 약관 · 고객센터는 IA에 추가</td><td>화면 간 이동 경로 정의 누락(완전성 렌즈)</td></tr>
+<tr><td class="nw"><span class="nw">QA-23</span></td><td class="nw">중</td><td><span class="nw">FO-SB-PW-PD-00002</span> 3 · <span class="nw">3-2</span><br>데이터 모델 <span class="nw">2-1</span></td><td class="nw">모호</td><td>품절 판정 단위 불명. 데이터 모델은 옵션별 재고인데 화면은 「재고 0: 품절」로만 적어 상품 전체 기준인지 옵션 기준인지 해석 차이 발생. 일부 옵션만 품절일 때의 옵션 목록 표시와 목록 카드의 「품절」 조건도 미정</td><td>품절 = 모든 옵션 재고 0, 옵션 단위 품절은 옵션 목록에서 선택 불가 표시로 정의(안)</td><td>하나의 해석만 허용하는 기대결과(02 6.4 표현 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-24</span></td><td class="nw">중</td><td><span class="nw">FO-SB-PW-PD-00002</span> 5<br><span class="nw">FO-SB-PW-OR-00001</span><br><span class="nw">A-003</span></td><td class="nw">누락</td><td>수량 합산이 재고를 넘는 경우의 처리 부재 — 이미 담긴 수량 + 새로 담는 수량, 로그인 때 비로그인 장바구니와 합산한 수량, 합산 대상에 품절 상품이 섞인 경우</td><td>합산 결과가 재고를 넘으면 최대 수량으로 맞추고 안내(장바구니 2-4와 같은 규칙) 명시</td><td>조건 조합의 누락(02 6.4 규칙 관점) · 경계값</td></tr>
+<tr><td class="nw"><span class="nw">QA-25</span></td><td class="nw">중</td><td><span class="nw">REQ-COM-001</span><br>프로젝트 스펙 1<br>PRD 본문 8절<br>화면설계서</td><td class="nw">모순</td><td>화면 폭 기준이 문서마다 상이 — 요구사항 「최소 가로 360px」, 스펙 「모바일 390 · 분기점 1080 · 760」, 본문 8절 관리자 「PC 가로 1280px 기준」(스펙의 PC 기준 폭은 1440, 관리자 적용 여부 미표기). 화면설계서는 PC 캔버스뿐이라 좁은 폭의 배치 규칙 부재</td><td>스펙에 채널별 기준 폭과 최소 지원 폭 명시, 좁은 폭에서 배치가 바뀌는 화면은 모바일 캔버스 또는 배치 규칙 추가</td><td>문서 내 불일치(01 5.2) · 측정 가능한 기준</td></tr>
+<tr><td class="nw"><span class="nw">QA-26</span></td><td class="nw">중</td><td><span class="nw">FO-SB-PW-MY-00001</span><br><span class="nw">REQ-FO-005</span></td><td class="nw">누락</td><td>구매자 주문 상세 부재. 목록은 대표 상품명 「외 N건」만 보여 주어 나머지 상품 · 배송지 · 결제 수단 · 취소 사유를 볼 화면 부재. 와이어에 쪽 번호가 있으나 한 쪽 건수와 조회 기간 규칙 미정</td><td>주문 상세(Page 또는 목록 행 펼침) 추가 여부 결정, 목록 쪽 나눔 규칙 명시</td><td>요구사항(주문 내역 조회) 대비 커버리지(01 5.2)</td></tr>
+<tr><td class="nw"><span class="nw">QA-27</span></td><td class="nw">중</td><td><span class="nw">FO-SB-PW-PD-00001</span> 2 · <span class="nw">1-1</span></td><td class="nw">누락</td><td>카테고리 결과 0건의 화면 미정. 0건 안내는 검색 결과에만 정의</td><td>카테고리 0건 문구와 다음 행동 추가(검색 0건과 같은 구성)</td><td>빈 결과 화면(완전성 렌즈)</td></tr>
+<tr><td class="nw"><span class="nw">QA-28</span></td><td class="nw">중</td><td><span class="nw">BO-SB-PW-PD-00001</span> <span class="nw">3-4</span><br><span class="nw">FO-SB-PW-PD-00002</span></td><td class="nw">누락</td><td>노출 OFF 상품의 상세 주소로 직접 들어온 경우(즐겨찾기 · 공유 링크)의 동작 미정. 정책은 「쇼핑몰 어디에도 미노출」</td><td>「판매하지 않는 상품」 안내와 상품 목록 이동 정의</td><td>상태별 진입 전제 검증(02 6.4 흐름 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-29</span></td><td class="nw">하</td><td><span class="nw">CF-FO-01</span><br><span class="nw">FO-SB-PW-MA-00001</span> <span class="nw">4-3</span></td><td class="nw">모순</td><td>오류 띠 기본 문구 「요청을 처리하지 못했습니다」가 화면설계서에만 있고 CF-FO-01에는 3회 실패 문구만 기재. 다시 시도 중 표시와 3회 실패 뒤 「다시 시도」 유지 여부도 미정</td><td>CF-FO-01에 기본 문구 · 재시도 중 · 3회 실패 뒤 상태 추가</td><td>공통 규칙과 화면 문구의 일치</td></tr>
+<tr><td class="nw"><span class="nw">QA-30</span></td><td class="nw">하</td><td><span class="nw">POL-STK-01</span> 적용 화면<br>정책 <span class="nw">3-5</span></td><td class="nw">모순</td><td>적용 화면 표기 누락 — 상품 목록(<span class="nw">FO-SB-PW-PD-00001</span>)은 품절 표시에 POL-STK-01을 쓰는데 정책 행과 <span class="nw">3-5</span> 대응표에서 누락. FO-SB-PW-MY-00001P1은 3-5에는 있고 <span class="nw">POL-STK-01</span> 행의 적용 화면에서는 누락</td><td>두 표 보정</td><td>양방향 추적성 유지</td></tr>
+<tr><td class="nw"><span class="nw">QA-31</span></td><td class="nw">하</td><td>PRD · 화면설계서 전체</td><td class="nw">모호</td><td>「관리자」를 채널(관리자 화면)과 사람(「관리자가 올린 이미지」 · 「관리자가 등록한」) 양쪽 뜻으로 혼용. 사용자 정의의 이름은 「운영자」</td><td>사람은 「운영자」로 통일</td><td>용어 일관성(02 6.4 표현 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-32</span></td><td class="nw">하</td><td><span class="nw">FO-SB-PW-OR-00003</span> 3<br><span class="nw">FO-SB-PW-MY-00001</span> <span class="nw">1-1</span></td><td class="nw">모호</td><td>화면명 「주문 조회」와 버튼 「주문 내역 보기」 · 문구 「주문 내역이 없습니다」의 용어 혼용</td><td>화면명 기준으로 정리하거나 용어 정의에 같은 뜻으로 등록</td><td>용어 일관성(02 6.4 표현 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-33</span></td><td class="nw">하</td><td><span class="nw">BO-SB-PW-PD-00001</span> <span class="nw">3-3</span><br>화면 상세 BO 2</td><td class="nw">테스트불가</td><td>「저장 즉시 쇼핑몰에 반영」의 「즉시」에 판정 기준 부재</td><td>「저장 뒤 다음 조회부터」 또는 초 단위 기준 명시</td><td>측정 불가 표현(테스트 가능성 렌즈)</td></tr>
+<tr><td class="nw"><span class="nw">QA-34</span></td><td class="nw">하</td><td><span class="nw">BO-SB-PW-OR-00001</span> <span class="nw">2-4</span><br><span class="nw">BO-SB-PW-PD-00001</span> <span class="nw">3-3</span></td><td class="nw">테스트불가</td><td>관리자 취소 실패의 「오류 안내」와 재고 「음수 입력: 저장 불가」에 안내 문구 미지정</td><td>문구 지정</td><td>기대결과의 판정 가능성(테스트 가능성 렌즈)</td></tr>
+<tr><td class="nw"><span class="nw">QA-35</span></td><td class="nw">하</td><td><span class="nw">FO-SB-PW-MY-00001</span> 항목정의</td><td class="nw">모호</td><td>번호 순서 — 4(배송 조회)가 <span class="nw">3-2</span> ~ <span class="nw">3-6</span> 앞에 배치. 3번 설명이 가리키는 <span class="nw">3-1</span>(주문 취소 확인 창)은 조각 제목뿐이고 항목정의 행 누락(다른 화면의 창은 행 보유)</td><td><span class="nw">3-2</span> ~ 3-6을 3 바로 뒤로 옮기고 <span class="nw">3-1</span> 행 추가</td><td>표기 일관성</td></tr>
+<tr><td class="nw"><span class="nw">QA-36</span></td><td class="nw">하</td><td>데이터 모델 4</td><td class="nw">누락</td><td>「화면과 엔티티」 표에 장바구니 · 주문 상품 · 회원 엔티티와 조회 화면(주문 조회 · 주문 완료 · 상품 목록) 행 누락</td><td>표 보완</td><td>CRUD 매트릭스 완전성(02 6.2)</td></tr>
+<tr><td class="nw"><span class="nw">QA-37</span></td><td class="nw">하</td><td><span class="nw">FO-SB-PW-MY-00001P1</span> <span class="nw">3-2</span><br><span class="nw">BO-SB-PW-OR-00001</span> <span class="nw">2-4</span><br>데이터 모델 <span class="nw">2-3</span></td><td class="nw">모호</td><td>구매자 취소 사유 「기타」의 직접 입력 여부 미정. 구매자는 선택형, 운영자는 입력형이라 「취소 사유」 필드의 형식이 두 가지</td><td>「기타」 입력 칸 여부 결정, 취소 주체(구매자 / 운영자) 구분 저장 명시</td><td>입력 정의 누락(02 6.4 입력 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-38</span></td><td class="nw">하</td><td><span class="nw">FO-SB-PW-MY-00001</span> 4</td><td class="nw">누락</td><td>「배송 조회」가 여는 택배사 조회 주소 규칙 미정(택배사별 주소 · 송장 번호 전달)</td><td>택배사 값 목록과 함께 정의(<span class="nw">QA-14</span>)</td><td>외부 연동 정의(02 6.4 시나리오 관점)</td></tr>
+<tr><td class="nw"><span class="nw">QA-39</span></td><td class="nw">하</td><td>PRD 본문 7절</td><td class="nw">모호</td><td>「비회원 주문」 제외의 근거가 <span class="nw">REQ-FO-005</span>(주문 조회 · 취소)로 적혀 있으나 그 요구사항에 비회원 내용 부재</td><td>근거를 결정 기록(회의 · 합의)으로 교체</td><td>근거 추적성</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s5">
+<header class="sec-head"><div><h2>플로우에는 있지만 화면에는 없는 실패 분기</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">C Service Flow의 보강 노드 · 화면설계서 반영 여부</p></div><span class="sec-num num" aria-hidden="true">05</span></header>
+<div class="body">
+  <div class="stats"><div class="stat"><div class="v num">9</div><div class="l">보강 · 추정 노드</div></div><div class="stat"><div class="v num">8</div><div class="l">반영</div></div><div class="stat"><div class="v num">0</div><div class="l">일부 반영</div></div><div class="stat"><div class="v num">1</div><div class="l">미반영</div></div></div>
+  <div class="tbl"><table>
+<thead><tr><th>플로우</th><th>노드</th><th>구분</th><th>화면설계서</th><th>판정</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">FL-01</span></td><td>G1 미입력 칸 안내</td><td class="nw">추가</td><td><span class="nw">FO-SB-PW-OR-00002</span> <span class="nw">2-1</span></td><td>반영</td></tr>
+<tr><td class="nw"><span class="nw">FL-01</span></td><td>J1 결제 취소 · 재고 부족 안내</td><td class="nw">추가</td><td><span class="nw">FO-SB-PW-OR-00002</span> <span class="nw">5-2</span></td><td>반영(재검토) — <span class="nw">5-2</span> 문구에 결제 취소 병기 · <span class="nw">POL-PAY-01</span></td></tr>
+<tr><td class="nw"><span class="nw">FL-01</span></td><td>F1 장바구니 복귀 · 입력값 유지</td><td class="nw">추가</td><td>-</td><td><b>미반영</b>(<span class="nw">QA-08</span>)</td></tr>
+<tr><td class="nw"><span class="nw">FL-02</span></td><td>B1 주문 0건 안내</td><td class="nw">추가</td><td><span class="nw">FO-SB-PW-MY-00001</span> <span class="nw">1-1</span></td><td>반영</td></tr>
+<tr><td class="nw"><span class="nw">FL-02</span></td><td>G1 사유 선택 안내</td><td class="nw">추가</td><td><span class="nw">FO-SB-PW-MY-00001P1</span> <span class="nw">3-5</span></td><td>반영</td></tr>
+<tr><td class="nw"><span class="nw">FL-02</span></td><td>H 상품준비 변경 재확인</td><td class="nw">추가</td><td><span class="nw">FO-SB-PW-MY-00001P1</span> <span class="nw">3-6</span></td><td>반영</td></tr>
+<tr><td class="nw"><span class="nw">FL-02</span></td><td>H1 취소 불가 안내</td><td class="nw">추가</td><td><span class="nw">FO-SB-PW-MY-00001P1</span> <span class="nw">3-6</span></td><td>반영</td></tr>
+<tr><td class="nw"><span class="nw">FL-02</span></td><td>F1 창 닫기 · 주문 유지</td><td class="nw">추가</td><td><span class="nw">FO-SB-PW-MY-00001P1</span> <span class="nw">3-4</span></td><td>반영</td></tr>
+<tr><td class="nw"><span class="nw">FL-02</span></td><td>J1 취소 실패 안내 · 주문 상태 유지</td><td class="nw">추정</td><td><span class="nw">FO-SB-PW-MY-00001P1</span> <span class="nw">3-7</span></td><td>반영(재검토) — 미결 <span class="nw">Q-003</span> 답 전까지 추정 유지</td></tr>
+</tbody></table></div>
+  <div class="callout"><b>읽는 법</b> 1차 검토에서 반영 6 · 일부 1 · 미반영 2. 빠졌던 3개는 결제대행사 응답과 화면 이동이 얽힌 분기였고, 재검토에서 결제대행사 쪽 2개 반영 확인. 남은 1개 = 주문서 뒤로 가기(<span class="nw">QA-08</span>)</div>
+</div>
+</section>
+<section class="sec" id="s6">
+<header class="sec-head"><div><h2>화면을 고치기 전에 답이 필요한 질문</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">질문 15건 · PRD 9절 미결과 10절 가정에 올릴 자리</p></div><span class="sec-num num" aria-hidden="true">06</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>번호</th><th>관련 지적</th><th>확인할 내용</th><th>제안</th><th>올릴 곳</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">C-01</span></td><td class="nw"><span class="nw">QA-01</span></td><td>구매자 취소에서 결제 취소가 실패한 경우의 주문 상태와 안내 방법</td><td>주문 상태 유지 · 고객센터 안내 · 운영자가 관리자 취소로 재처리</td><td>PRD <span class="nw">9-1</span> <b><span class="nw">Q-003</span></b> 등록 완료 — 플로우 확인 항목 2</td></tr>
+<tr><td class="nw"><span class="nw">C-02</span></td><td class="nw"><span class="nw">QA-03</span></td><td>배송완료로 바꾸는 주체와 시점</td><td>운영자 수동 변경, 택배 조회 연동은 2차</td><td>PRD <span class="nw">9-1</span> <b><span class="nw">Q-004</span></b> 등록 완료</td></tr>
+<tr><td class="nw"><span class="nw">C-03</span></td><td class="nw"><span class="nw">QA-04</span></td><td>운영자 권한 구분(개인정보 원문을 볼 수 있는 계정)</td><td>권한 2종(일반 · 개인정보 조회)</td><td>PRD <span class="nw">9-1</span> <b><span class="nw">Q-005</span></b> 등록 완료</td></tr>
+<tr><td class="nw"><span class="nw">C-04</span></td><td class="nw"><span class="nw">QA-05</span></td><td>카테고리 값이 고정인지 운영자가 관리하는지</td><td>1차는 고정 3종(의류 · 잡화 · 생활), 상품 등록에서 선택</td><td>PRD <span class="nw">9-2</span> <b><span class="nw">N-003</span></b> 등록 완료</td></tr>
+<tr><td class="nw"><span class="nw">C-05</span></td><td class="nw"><span class="nw">QA-06</span></td><td>관리자 주문 목록에 새 주문이 보이기까지의 기준 시간</td><td>성공 기준을 30초로 맞춤(주기 조회 유지)</td><td>PRD <span class="nw">9-3</span> <b><span class="nw">I-03</span></b> 등록 완료</td></tr>
+<tr><td class="nw"><span class="nw">C-06</span></td><td class="nw"><span class="nw">QA-19</span></td><td>계좌이체가 실시간 이체인지 입금 대기형인지</td><td>실시간 이체만 제공(입금 대기 상태 미도입)</td><td>Q-002에 병합</td></tr>
+<tr><td class="nw"><span class="nw">C-07</span></td><td class="nw"><span class="nw">QA-19</span></td><td>결제 승인 응답이 늦을 때의 대기 시간과 재시도</td><td>재시도 없이 실패 안내 · 입력값 유지</td><td><span class="nw">I-01</span> 문구 보완</td></tr>
+<tr><td class="nw"><span class="nw">C-08</span></td><td class="nw"><span class="nw">QA-21</span></td><td>메인 비주얼 이미지의 교체 주체와 방법</td><td>1차는 개발 배포로 교체, 관리자 화면은 2차</td><td>PRD <span class="nw">9-1</span> 신규(고객 확인)</td></tr>
+<tr><td class="nw"><span class="nw">C-09</span></td><td class="nw"><span class="nw">QA-22</span></td><td>푸터 사업자 정보 표시 항목과 약관 · 고객센터의 연결 대상</td><td>법정 표시 항목은 고객 법무 확인</td><td>PRD <span class="nw">9-1</span> 신규(고객 확인)</td></tr>
+<tr><td class="nw"><span class="nw">C-10</span></td><td class="nw"><span class="nw">QA-13</span></td><td>주문 상태를 여러 건 한 번에 바꾸는지</td><td>상품준비 · 관리자 취소는 다건, 배송중은 단건(송장 번호)</td><td>PRD <span class="nw">9-2</span> 신규(내부 정의)</td></tr>
+<tr><td class="nw"><span class="nw">C-11</span></td><td class="nw"><span class="nw">QA-26</span></td><td>구매자 주문 상세 화면의 1차 범위 포함 여부</td><td>목록 행 펼침으로 상품 · 배송지 표시</td><td>PRD <span class="nw">9-1</span> 신규(고객 확인)</td></tr>
+<tr><td class="nw"><span class="nw">C-12</span></td><td class="nw"><span class="nw">QA-18</span></td><td>재고 수정 중 판매가 일어난 경우의 저장 방식</td><td>변경 감지 안내 후 다시 입력</td><td>I-02에 포함</td></tr>
+<tr><td class="nw"><span class="nw">C-13</span></td><td class="nw"><span class="nw">QA-24</span></td><td>한 번에 주문할 수 있는 최대 수량 제한 여부</td><td>제한 없이 재고 이하</td><td>PRD 10절 가정 신규</td></tr>
+<tr><td class="nw"><span class="nw">C-14</span></td><td class="nw"><span class="nw">QA-12</span></td><td>통합 로그인 도중 취소한 경우 돌아오는 화면</td><td>직전 화면</td><td>A-002에 병합</td></tr>
+<tr><td class="nw"><span class="nw">C-15</span></td><td class="nw"><span class="nw">QA-16</span></td><td>관리자 목록의 엑셀 내려받기 제공 여부</td><td>1차 미제공</td><td>PRD <span class="nw">9-1</span> 신규(고객 확인)</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s7">
+<header class="sec-head"><div><h2>리포트가 아니라 앞 단계 산출물에서 고치는 지적</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">산출물별 수정 대상 · 처리 기준</p></div><span class="sec-num num" aria-hidden="true">07</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>산출물</th><th>고칠 지적</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td>PRD 본문 · 정책 · 데이터 모델 · 스펙</td><td><span class="nw">QA-02</span> · 03 · 05 · 06 · 12 · 15 · 16 · 17 · 20 · 25 · 29 · 30 · 31 · 36 · 39</td><td>원고 수정 → PRD 재빌드</td></tr>
+<tr><td>PRD 9절 미결 · 10절 가정</td><td><span class="nw">QA-01</span> · 확인 필요 <span class="nw">C-01</span> ~ <span class="nw">C-15</span></td><td>미결 · 내부 정의 · 가정 등록, 기존 번호(<span class="nw">Q-002</span> · <span class="nw">I-01</span> · <span class="nw">I-02</span> · <span class="nw">A-002</span>)는 문구 보완</td></tr>
+<tr><td>플로우차트</td><td><span class="nw">QA-08</span> · 09 · 10 · 11</td><td><span class="nw">FL-01</span> 수정 · 관리자 주문 관리 플로우 추가 → 방어설계 점검 → Figma 갱신</td></tr>
+<tr><td>IA · 화면코드</td><td><span class="nw">QA-04</span>(관리자 주문 상세) · 결정에 따라 <span class="nw">QA-21</span> · 22 · 26</td><td>화면 추가 → 화면ID 채번</td></tr>
+<tr><td>화면설계서</td><td><span class="nw">QA-01</span> ~ 05 · 08 · 09 · 12 ~ 14 · 17 ~ 24 · 26 ~ 28 · 32 ~ 35 · 37 · 38</td><td>입력(<code>frd-*.json</code> · 와이어) 수정 → HTML · Figma 갱신</td></tr>
+<tr><td>PRD 화면 상세</td><td><span class="nw">QA-07</span></td><td>화면설계서 수정이 끝난 뒤 <code>sb_to_prd.py</code>로 다시 반영</td></tr>
+</tbody></table></div>
+  <ul><li>심각도 <b>상</b> = 해당 산출물을 고치고 그 항목만 다시 검토, 남아 있으면 검수 미완료</li><li>심각도 중 = 반영이 기본안 / 하 = 표기만 수정이 기본안 — 반영 범위는 확인 뒤 결정</li><li>재검토 시점 처리 현황 = 「상」 6건은 위 표의 산출물 전부에 반영 완료(7장) · 중과 하는 대기</li><li>E 디자인 시안 검사가 먼저 되돌린 항목과 겹치는 지적 = <span class="nw">QA-05</span>(상품의 카테고리 값) · <span class="nw">QA-21</span>(메인 비주얼 등록) · <span class="nw">QA-22</span>(GNB · 푸터) · <span class="nw">QA-29</span>(오류 뒤 상태)</li></ul>
+</div>
+</section>
+<section class="sec" id="s8">
+<header class="sec-head"><div><h2>「상」을 앞 단계에서 고친 뒤 그 항목만 다시 본 검수</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">재검토 대상 · 지적별 조치와 판정 · 새로 나온 지적 · 남은 일</p></div><span class="sec-num num" aria-hidden="true">08</span></header>
+<div class="body">
+  <div class="stats"><div class="stat"><div class="v num">6</div><div class="l">재검토한 심각도 상</div></div><div class="stat"><div class="v num">6</div><div class="l">해소</div></div><div class="stat"><div class="v num">3</div><div class="l">재검토에서 나온 지적</div></div><div class="stat"><div class="v num">0</div><div class="l">남은 심각도 상</div></div><div class="stat"><div class="v num">7</div><div class="l">새로 등록한 미결 · 가정</div></div></div>
+  <h3>재검토 대상</h3>
+  <div class="tbl"><table>
+<thead><tr><th>산출물</th><th>파일 · 버전</th><th>바뀐 곳</th></tr></thead>
+<tbody>
+<tr><td class="nw">PRD</td><td><code>TCM-AN-PRD-v0.2-20261203</code></td><td>본문 2절 · 3절 · <span class="nw">4-1</span> · 6절 · <span class="nw">9-3</span> / 정책 4건(<span class="nw">POL-ORD-01</span> · <span class="nw">POL-PAY-01</span> · <span class="nw">POL-PRV-01</span> · <span class="nw">POL-STK-01</span>)과 용어 2건 / 데이터 모델(상품 필드 · 개인정보 조회 기록 · 전이 표) / 스펙 / 화면 상세 5개 화면</td></tr>
+<tr><td class="nw">플로우차트</td><td><code>TCM-AN-플로우차트-v0.2-20261203</code></td><td>방어설계 점검 표 · 화면 연결 표 · 확인 항목. 도식 변동 0건</td></tr>
+<tr><td class="nw">IA · 화면코드</td><td><code>TCM-DG-IA-v0.2-20261203</code> · <code>TCM-DG-화면명세서-v0.2-20261203</code></td><td>관리자 주문 상세(Popup) 추가 · 화면 ID <code>BO-SB-PW-OR-00001P1</code> 채번. 화면 10개 → 11개</td></tr>
+<tr><td class="nw">화면설계서</td><td>FRD 시트 v0.2 — <code>frd-fo.json</code> · <code>frd-bo.json</code> · <code>wire/</code></td><td>주문 관리 · 상품 관리 · 주문 조회 · 주문서 · 상품 상세 5장. 항목정의 74행 → 84행</td></tr>
+</tbody></table></div>
+  <ul><li>고친 순서 = IA → 화면코드(채번) → PRD 원고 → 플로우차트 → 화면설계서 → PRD · 화면설계서 재생성</li><li>앞 단계 점검 재실행 — <code>build_prd.py --check</code> 없는 ID 0건 · 연결 없는 요구사항 0건 · 요구사항 연결 없는 화면 0건, <code>build_frd.py --check</code> 화면 9장 · 연결 14개 · 지적 0건</li><li>바뀐 시트 4장(주문 관리 · 상품 관리 · 주문 조회 · 주문서)은 화면으로 확인 — 번호 겹침 · 잘린 글자 · 요소를 가로지르는 연결선 0건</li></ul>
+  <h3>지적별 조치와 판정</h3>
+  <div class="tbl"><table>
+<thead><tr><th>번호</th><th>조치</th><th>다시 본 것</th><th>판정</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">QA-01</span></td><td>화면 상세(주문 취소 확인)에 결제 취소 실패 행과 미결 <span class="nw">Q-003</span> 등록<br>화면설계서 <span class="nw">FO-SB-PW-MY-00001P1</span> <span class="nw">3-7</span> 상태 조각 추가<br>플로우 확인 항목 2에 <span class="nw">Q-003</span> 표기</td><td>실패 뒤 주문 상태(유지) · 안내 문구 · 다음 행동(「확인」 → 창 닫기 · 목록 유지)이 세 문서에서 일치</td><td><b>해소</b> — <span class="nw">Q-003</span> 답 전까지 추정 표기 유지. 고객센터 연락 수단은 C-09에 병합</td></tr>
+<tr><td class="nw"><span class="nw">QA-02</span></td><td>POL-PAY-01에 승인 뒤 주문 생성 실패 시 결제 즉시 취소 추가<br>본문 <span class="nw">4-1</span> 흐름 · 스펙 필수 사항 보완<br>화면설계서 <span class="nw">FO-SB-PW-OR-00002</span> <span class="nw">5-2</span> 문구에 결제 취소 병기<br>개발 확인 I-01에 취소 실패 처리 포함 · 플로우 확인 항목 3 추가</td><td>정책 ↔ 화면 문구 ↔ 플로우 J1 일치. 성공 기준 2의 밀린 쪽 기대결과(결제 취소 + 안내 + 장바구니 이동) 판정 가능</td><td><b>해소</b> — 남은 것 <span class="nw">R-02</span></td></tr>
+<tr><td class="nw"><span class="nw">QA-03</span></td><td>POL-ORD-01에 전이 주체(운영자) 명시<br>데이터 모델 전이 표에 배송중 → 배송완료 행 추가<br>주문 관리 2번에 「배송완료」와 변경 불가 문구(<span class="nw">2-5</span>) 추가 · 미결 <span class="nw">Q-004</span> 등록</td><td>전이 4개가 정책 · 데이터 모델 · 화면에 같은 주체로 기재. 도달 수단이 빠진 상태 0건</td><td><b>해소</b> — 여러 건 선택 허용 여부는 <span class="nw">C-10</span>(<span class="nw">QA-13</span>)에 포함</td></tr>
+<tr><td class="nw"><span class="nw">QA-04</span></td><td>IA · 화면코드에 주문 상세(Popup) 추가<br>화면 상세 신규(주문 정보 · 개인정보 원문 조회) · 용어 「개인정보 조회 권한」 · 사용자 표 권한 행<br>데이터 모델에 개인정보 조회 기록 추가<br>화면설계서 주문 관리 <span class="nw">3-1</span> 주문번호 → <span class="nw">3-3</span> 주문 상세 창(<span class="nw">3-4</span> ~ <span class="nw">3-8</span>) · 미결 <span class="nw">Q-005</span> 등록</td><td>새 화면을 3중 렌즈로 검토 — 표시 항목 · 원문 보기 조건 · 권한 없는 계정 처리 · 닫은 뒤 상태 정의 확인. IA ↔ 화면 목록 ↔ 화면설계서의 화면 ID 일치</td><td><b>해소</b> — 남은 것 <span class="nw">R-03</span></td></tr>
+<tr><td class="nw"><span class="nw">QA-05</span></td><td>데이터 모델 상품에 카테고리 · 대표 / 추가 이미지 · 옵션값별 재고 · 상품 설명 추가<br>상품 등록 · 수정을 <span class="nw">3-2</span> ~ 3-8로 재구성(기본 정보 · 이미지 · 옵션 · 재고 · 상품 설명 · 노출 여부 · 저장)<br>상품 상세 7번에 설명의 출처와 미입력 문구 추가 · <span class="nw">N-003</span> · <span class="nw">N-004</span> · <span class="nw">A-004</span> 등록</td><td>쇼핑몰에 보이는 값(카테고리 · 이미지 · 옵션 · 설명)마다 입력 칸 대응 확인. 이 과정에서 <span class="nw">R-01</span> 발견 → 같은 차수에 반영</td><td><b>해소</b></td></tr>
+<tr><td class="nw"><span class="nw">QA-06</span></td><td>성공 기준 1을 「다음 목록 갱신(30초) 안」으로 변경<br>개발 확인 <span class="nw">I-03</span>(반영 방식) 추가 · 스펙 확인 필요 항목 추가</td><td>성공 기준 ↔ <span class="nw">CF-BO-01</span> ↔ 화면설계서 주문 목록(30초 갱신) 일치. 하나의 해석만 남는 문장</td><td><b>해소</b></td></tr>
+</tbody></table></div>
+  <ul><li>함께 해소 = <span class="nw">QA-09</span>(중) — 재고 부족 뒤 조작 이름을 PRD 화면 상세 · 플로우 화면 연결 표 · 화면설계서 모두 「장바구니로 이동」으로 통일</li></ul>
+  <h3>재검토에서 나온 지적</h3>
+  <p>고친 내용이 다른 문서와 맞지 않는 곳 위주로 확인</p>
+  <div class="tbl"><table>
+<thead><tr><th>번호</th><th>심각도</th><th>위치</th><th>유형</th><th>지적</th><th>처리</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">R-01</span></td><td class="nw"><b>상</b></td><td><span class="nw">POL-STK-01</span><br><span class="nw">FO-SB-PW-PD-00002</span> 3 · <span class="nw">3-2</span> · 4</td><td class="nw">모순</td><td><span class="nw">QA-05</span> 반영으로 옵션값별 재고가 생겼으나 정책과 상품 상세는 상품 단위 재고만 기준. 옵션값 하나만 재고 0인 경우의 표시 · 수량 상한 · 차감 대상 미정</td><td><b>같은 차수에 반영 → 해소</b> — POL-STK-01에 옵션값 단위 차감 · 복원 · 품절 판정 추가, 상품 상세 3 · <span class="nw">3-2</span> · 4와 화면 상세 문구 수정</td></tr>
+<tr><td class="nw"><span class="nw">R-02</span></td><td class="nw">중</td><td><span class="nw">POL-PAY-01</span><br>데이터 모델 1 · <span class="nw">2-5</span></td><td class="nw">누락</td><td>승인 뒤 재고 부족으로 취소한 결제는 주문이 생기지 않는데 결제가 주문에 딸린 구조라 승인 · 취소 기록을 남길 자리 부재. 구매자 문의와 정산 대조의 근거 공백</td><td>개발 확인 I-01에 포함 — 답 대기</td></tr>
+<tr><td class="nw"><span class="nw">R-03</span></td><td class="nw">하</td><td>데이터 모델 <span class="nw">2-7</span><br><span class="nw">POL-PRV-01</span></td><td class="nw">누락</td><td>개인정보 조회 기록을 확인하는 수단(화면 · 추출) 미정</td><td>1차 범위 문장 추가 여부 확인 — 대기</td></tr>
+</tbody></table></div>
+  <h3>남은 일</h3>
+  <div class="tbl"><table>
+<thead><tr><th>구분</th><th>내용</th><th>다음 행동</th></tr></thead>
+<tbody>
+<tr><td>심각도 중 22건 · 하 12건</td><td>1차 지적의 중 21건(<span class="nw">QA-09</span> 제외) · 하 11건 + <span class="nw">R-02</span> · <span class="nw">R-03</span></td><td>반영 범위 확인(기본안: 중 반영 · 하 표기만 수정)</td></tr>
+<tr><td>PRD 화면 상세 다시 반영</td><td><span class="nw">QA-07</span> — 이번에 바꾼 5개 화면은 화면 상세와 화면설계서를 함께 수정, 그 밖의 차이는 그대로</td><td>중 반영 때 <code>sb_to_prd.py</code>로 정리</td></tr>
+<tr><td>Figma</td><td>화면설계서 5장과 주문 상세 창 미갱신(v0.1 기준). 플로우차트는 도식 변동이 0건이라 대상 제외</td><td>화면설계서 Figma 갱신</td></tr>
+<tr><td>뒤 단계</td><td>E 디자인 시안 · F 퍼블리싱 코딩리스트는 v0.1 화면 기준 — 주문 상세 창 · 상품 등록 항목 · 「배송완료」 · 취소 실패 안내 · 재고 부족 문구 미반영</td><td>바뀐 화면만 시안 · 퍼블리싱 화면 수정</td></tr>
+<tr><td>미결 답</td><td><span class="nw">Q-003</span> · <span class="nw">Q-004</span> · <span class="nw">Q-005</span>(고객) / <span class="nw">N-003</span> · <span class="nw">N-004</span>(내부) / <span class="nw">I-01</span> · <span class="nw">I-03</span>(개발) / <span class="nw">A-004</span>(가정)</td><td>답에 따라 추정 · 가정 표기 해제</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s9">
+<header class="sec-head"><div><h2>「상」은 모두 닫히고 반영 범위 확인만 남은 검수</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">판정 · 지적의 경향 · 권고 순서</p></div><span class="sec-num num" aria-hidden="true">09</span></header>
+<div class="body">
+  <div class="concept"><p>판정 = 심각도 상 0건, 검수 종료 조건 충족</p><p class="sub">1차 검토의 상 6건과 재검토에서 나온 상 1건을 앞 단계 산출물에서 해소. 중 22건 · 하 12건은 반영 범위 확인 대기</p></div>
+  <ul><li><b>잘 된 곳</b>: 화면별 빈 결과 · 입력 누락 · 닫기 처리와 안내 문구가 화면설계서에 구체적으로 기재. 미결과 가정이 화면에서도 표기 유지. 주문 상태 값과 취소 가능 시점이 전 문서에서 일치</li><li><b>몰렸던 곳</b>: 결제대행사 응답이 얽힌 실패 분기(<span class="nw">QA-01</span> · 02 · 19), 관리자 화면이 쇼핑몰에 보이는 값을 만들지 못하는 구조(<span class="nw">QA-04</span> · 05 · 21), 상태 전이의 빈칸(<span class="nw">QA-03</span>). <span class="nw">QA-19</span> · 21을 뺀 나머지는 재검토에서 해소</li><li><b>되돌리기에서 본 것</b>: 한 곳을 고치면 옆 문서가 다시 어긋나는 경향 — 옵션값별 재고를 더하자 재고 정책과 상품 상세가 상품 단위로 남은 사례(<span class="nw">R-01</span>). 고친 항목마다 정책 · 데이터 모델 · 화면을 한 줄로 이어 확인 필요</li><li><b>테스트 설계에 미치는 영향</b>: 상태 전이(<span class="nw">QA-03</span>)와 결제 실패 분기(<span class="nw">QA-01</span> · 02)는 기대결과 작성 가능. 입력 정의 표(<span class="nw">QA-14</span>)와 변경 불가 조합(<span class="nw">QA-13</span>)은 미정이라 경계값 · 결정 테이블 케이스에는 「확인 필요」 표기가 남는 상태</li><li><b>권고 순서</b>: 중 · 하 반영 범위 확인 → 화면설계서 Figma와 뒤 단계 화면 갱신 → <span class="nw">G-2</span> 테스트케이스 생성</li></ul>
+</div>
+</section>
+
+<footer class="foot">테스트커머스 · QA 검토 리포트 — 김기획, 2026-12-03</footer>
+</main>
+
+<aside class="toc" aria-label="이 문서">
+  <p class="toc-h">이 문서</p>
+  <nav class="toc-l"><a href="#history">개정 이력</a><a href="#s2">검토 대상 · 기준</a><a href="#s3">검토 범위</a><a href="#s4">지적사항</a><a href="#s5">방어설계 보강 분기 반영</a><a href="#s6">확인 필요</a><a href="#s7">되돌릴 곳</a><a href="#s8">재검토</a><a href="#s9">총평</a></nav>
+</aside>
+</div>
+
+</body>
+</html>

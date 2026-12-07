@@ -1,0 +1,107 @@
+/* 와이어프레임 키트 — ETRIBE 화면설계 가이드 컴포넌트 톤(검정 외곽선 · 알약 버튼 · X 이미지 자리)
+   화면 하나 = .cv.pc(1920) 또는 .cv.mo(360). 색은 검정 · 회색 · 활성(#4130df) · 오류(#df2f41)만 쓴다. */
+.cv{position:relative;flex:none;background:#fcfcfc;border:1px solid #a1a1a1;border-radius:4px;color:#060606;font-size:18px;line-height:26px}
+.cv.pc{width:1920px;min-height:997px;display:flex;flex-direction:column}
+.cv.mo{width:360px;min-height:680px;font-size:14px;line-height:20px}
+.cx{width:1320px;margin:0 auto}
+.col{display:flex;flex-direction:column}
+.row{display:flex;flex-direction:row}
+.ac{align-items:center}.ae{align-items:flex-end}.sb{justify-content:space-between}.jc{justify-content:center}.je{justify-content:flex-end}
+.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}.g32{gap:32px}.g40{gap:40px}.g48{gap:48px}.g64{gap:64px}
+.f1{flex:1;min-width:0}
+.pt24{padding-top:24px}.pt40{padding-top:40px}.pt56{padding-top:56px}.pb56{padding-bottom:56px}.pb80{padding-bottom:80px}
+.w100{width:100%}
+.ic{display:inline-block;width:24px;height:24px;flex:none;vertical-align:top}
+.ic.s30{width:30px;height:30px}.ic.s20{width:20px;height:20px}.ic.s16{width:16px;height:16px}.ic.s64{width:64px;height:64px}
+
+/* 글자 */
+.t32{font-size:32px;line-height:42px;font-weight:700}
+.t28{font-size:28px;line-height:38px;font-weight:700}
+.t25{font-size:25px;line-height:32px;font-weight:500}
+.t20{font-size:20px;line-height:30px;font-weight:500}
+.t18{font-size:18px;line-height:26px}
+.t16{font-size:16px;line-height:24px}
+.t14{font-size:14px;line-height:20px}
+.b{font-weight:700}.m{font-weight:500}
+.gray{color:#7f7f7f}.lgray{color:#a1a1a1}.red{color:#df2f41}.act{color:#4130df}
+.tc{text-align:center}.tr{text-align:right}.ud{text-decoration:underline}.st{text-decoration:line-through}
+.hr{height:1px;background:#dadada}.hr.bk{height:2px;background:#060606}
+
+/* GNB · 푸터 */
+.gnb{height:140px;padding:24px 300px 0;background:#fff;border-bottom:1px solid #dadada}
+.gnb .logo{font-size:30px;line-height:30px;font-weight:700}
+.gnb .u{height:30px;display:flex;align-items:center;justify-content:space-between}
+.gnb .d{height:48px;margin-top:14px;display:flex;align-items:center;justify-content:space-between}
+.gnb .menu{display:flex;align-items:center;gap:34px;font-size:18px;line-height:26px;font-weight:500}
+.srch{width:320px;height:48px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid #060606;border-radius:8px;background:#fff;color:#a1a1a1;font-size:14px;line-height:24px}
+.foot{flex:none;height:88px;margin-top:auto;padding:0 300px;display:flex;align-items:center;justify-content:space-between;background:#f1f1f1;color:#7f7f7f;font-size:16px;line-height:24px}
+.mtop{height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #dadada;font-size:16px;line-height:24px;font-weight:500}
+
+/* 버튼 */
+.btn{display:flex;align-items:center;justify-content:center;height:50px;padding:0 24px;border-radius:999px;border:1px solid #060606;background:#fff;color:#060606;font-size:16px;line-height:20px;font-weight:700;white-space:nowrap}
+.btn.solid{background:#060606;color:#fff}
+.btn.active{background:#4130df;color:#fff}
+.btn.ghost{background:#a1a1a1;border-color:#a1a1a1;color:#3d3d3d}
+.btn.lg{height:60px;font-size:20px;line-height:26px}
+.btn.sm{height:40px;padding:0 16px;font-size:15px}
+.btn.sq{height:44px;padding:0 20px;border-radius:4px;border:0;background:#dadada;font-weight:500}
+.btn.sq.active{background:#4130df}
+.btn.line{border-radius:6px;font-weight:500}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-size:16px;line-height:24px;font-weight:700}
+
+/* 입력 */
+.fld{display:flex;flex-direction:column;gap:8px}
+.lab{font-size:18px;line-height:24px;font-weight:500}
+.lab i{font-style:normal;color:#df2f41}
+.in{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 18px;border:1px solid #060606;border-radius:8px;background:#fff;font-size:18px;line-height:24px;color:#060606}
+.in.ph{color:#a1a1a1}
+.in.dis{background:#dadada;color:#7f7f7f}
+.in.err{border-color:#df2f41}
+.in.sm{height:44px;padding:0 14px;font-size:16px}
+.msg{font-size:16px;line-height:22px;color:#df2f41}
+.chk{flex:none;width:22px;height:22px;border:2px solid #a1a1a1;border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:center}
+.chk.on{background:#060606;border-color:#060606;color:#fff}
+.rdo{flex:none;width:22px;height:22px;border:2px solid #a1a1a1;border-radius:50%;background:#fff}
+.rdo.on{border:7px solid #060606}
+.qty{display:flex;align-items:center;height:44px;border:1px solid #060606;border-radius:8px;background:#fff}
+.qty span{width:44px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:24px}
+.qty span.n{width:56px;border-left:1px solid #dadada;border-right:1px solid #dadada}
+
+/* 상자 · 목록 */
+.box{padding:28px;border:1px solid #060606;border-radius:8px;background:#fff}
+.box.gr{border-color:#dadada}
+.img{position:relative;flex:none;background:#fff;border:1.5px solid #060606;overflow:hidden}
+.img svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid #060606;border-radius:4px;background:#dadada;font-size:14px;line-height:18px;font-weight:500}
+.tag.red{background:#fff;border-color:#df2f41;color:#df2f41}
+.tag.bk{background:#060606;color:#fff}
+.chip{display:flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border:1px solid #060606;border-radius:999px;background:#fff;font-size:16px;line-height:22px;font-weight:500;white-space:nowrap}
+.chip.on{background:#4130df;color:#fff}
+.card{display:flex;flex-direction:column;gap:18px}
+.tb{border-top:2px solid #060606;border-bottom:1px solid #060606;background:#fff}
+.tb .tr{display:flex;align-items:stretch;border-bottom:1px solid #dadada;text-align:left}
+.tb .tr:last-child{border-bottom:0}
+.tb .th{background:#f1f1f1;font-weight:700}
+.tb .td{display:flex;align-items:center;flex:none;min-height:56px;padding:10px 14px;font-size:16px;line-height:24px}
+.tb .td.f1{flex:1}
+.tb .td.c{justify-content:center;text-align:center}.tb .td.r{justify-content:flex-end;text-align:right}
+.pg{display:flex;align-items:center;justify-content:center;gap:22px;font-size:20px;line-height:28px;font-weight:700}
+.tabs{display:flex;border-bottom:1px solid #060606}
+.tabs span{display:flex;align-items:center;justify-content:center;height:54px;padding:0 28px;font-size:18px;line-height:26px;font-weight:500;color:#7f7f7f}
+.tabs span.on{color:#060606;font-weight:700;border-bottom:3px solid #060606}
+
+/* 팝업 · 안내 */
+.dlg{width:474px;padding:25px;border:1.75px solid #060606;border-radius:7px;background:#fff;color:#19191b}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 16px;border:1px solid #060606;border-radius:8px;background:#fff;font-size:16px;line-height:22px}
+.state{width:474px;border:1px dashed #7f7f7f;border-radius:6px;background:#fcfcfc}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:44px 24px;text-align:center}
+
+/* 관리자 — 종전 회색 와이어 틀. 관리자 화면은 관리자 템플릿 부품(.admin-canvas · .adm-*)으로 그린다(guides/frd-writing.md §4.1).
+   아래는 템플릿을 쓰지 않기로 정한 프로젝트("admin_template": "none")용으로만 남긴다 */
+.adm{flex:1;display:grid;grid-template-columns:240px 1fr}
+.lnb{background:#f1f1f1;border-right:1px solid #dadada;padding:28px 0}
+.lnb .logo{padding:0 28px 24px;font-size:24px;line-height:30px;font-weight:700}
+.lnb span{display:flex;align-items:center;height:52px;padding:0 28px;font-size:18px;line-height:26px}
+.lnb span.on{background:#060606;color:#fff;font-weight:700}
+.abar{height:64px;padding:0 40px;display:flex;align-items:center;justify-content:flex-end;background:#fff;border-bottom:1px solid #dadada;font-size:16px;line-height:24px}
+.amain{padding:36px 40px 56px 112px}
