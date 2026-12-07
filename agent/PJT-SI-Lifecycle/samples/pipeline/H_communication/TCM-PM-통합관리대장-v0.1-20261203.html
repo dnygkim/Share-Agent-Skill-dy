@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="20261203">
+<!-- ═══ 수정 이력 ═══
+  [20261203] 김기획 · 수정 페이지: 전체 · 내역: v0.1 값 이름 변경(상 · 중 · 하) · 상위 상태 수식 · 표지 문서 이름
+  [20261203] 김기획 · 수정 페이지: 전체 · 내역: v0.1 통합관리대장 최초 작성
+-->
+<meta name="robots" content="noindex, nofollow">
+<meta name="generator" content="PJT-SI-Lifecycle pm_ledger_html.py">
+<title>통합관리대장 — 테스트커머스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  
+  --paper:#FFFFFF;--ink:#141414;--ink-2:#4D4D4D;--ink-3:#737373;
+  --line:#E6E6E6;--line-2:#C9C9C9;--hover:#F5F5F5;
+  --band:#F0F0F0;--band-line:#D6D6D6;
+  --black:#111111;--on-black:#FFFFFF;--on-black-2:#A3A3A3;--on-black-line:rgba(255,255,255,.2);
+  
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  
+  --t-display:52px;--l-display:60px;   
+  --t-num:96px;                        
+  --t-stat:40px;--l-stat:44px;         
+  --t-h2:28px;--l-h2:36px;             
+  --t-h3:18px;--l-h3:28px;             
+  --t-body:16px;--l-body:28px;         
+  --t-sm:14px;--l-sm:24px;             
+  --t-xs:12px;--l-xs:16px;             
+  --w-thin:200;--w-r:400;--w-b:600;
+  
+  --wrap:1280px;--gutter:48px;--toc:200px;--tab-h:56px;--read:720px;
+  --head-h:calc(var(--tab-h) + 1px);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:var(--t-body);line-height:var(--l-body);font-weight:var(--w-r);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,h4,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+b,strong{font-weight:var(--w-b)}
+.num{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+[id]{scroll-margin-top:calc(var(--head-h) + var(--s5))}
+.in{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.mark{display:block;width:40px;height:4px;background:currentColor}
+
+
+.cover{background:var(--black);color:var(--on-black)}
+.cover .in{padding-bottom:var(--s7)}
+.run{padding:var(--s5) 0;border-bottom:1px solid var(--on-black-line);font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b)}
+.cover h1{margin-top:var(--s8);font-size:var(--t-display);line-height:var(--l-display);font-weight:var(--w-b);letter-spacing:-0.03em}
+.cover .mark{margin:var(--s5) 0}
+.lead{max-width:600px;color:var(--on-black-2)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:var(--s5);margin-top:var(--s8);padding-top:var(--s4);border-top:1px solid var(--on-black-line)}
+.meta dt{font-size:var(--t-xs);line-height:var(--l-xs);color:var(--on-black-2);margin-bottom:var(--s1)}
+.meta dd{font-size:var(--t-sm);line-height:var(--l-sm)}
+
+
+.bar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:var(--s6);height:var(--tab-h);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+.tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);mask-image:linear-gradient(90deg,transparent,#000 64px)}
+.tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.tab{display:flex;align-items:center;gap:var(--s2);flex:none;height:100%;font-size:var(--t-body);line-height:var(--l-sm);color:var(--ink-3);white-space:nowrap;box-shadow:inset 0 -2px 0 transparent}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.tab-n{font-size:var(--t-xs);line-height:var(--l-xs)}
+
+
+.page{display:grid;grid-template-columns:minmax(0,1fr) var(--toc);gap:var(--s8);align-items:start}
+.doc{min-width:0;padding-bottom:var(--s9)}
+.sec{padding:var(--s9) 0 var(--s8)}
+.sec:not(.band)+.sec:not(.band){border-top:1px solid var(--line)}
+.band{background:var(--band);margin-left:calc(-1*var(--gutter));padding:var(--s8) var(--s7) var(--s8) var(--gutter)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s6);align-items:start;margin-bottom:var(--s7)}
+.sec-head h2{font-size:var(--t-h2);line-height:var(--l-h2);font-weight:var(--w-b);letter-spacing:-0.02em}
+.sec-head .mark{width:32px;height:3px;margin-top:var(--s4)}
+.sec-note{margin-top:var(--s4);max-width:600px;font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-2)}
+.sec-num{font-size:var(--t-num);line-height:.8;font-weight:var(--w-thin);letter-spacing:-0.05em}
+
+.toc{position:sticky;top:calc(var(--head-h) + var(--s7));margin-top:var(--s9)}
+.toc-h{font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);margin-bottom:var(--s3)}
+.toc-l{border-left:1px solid var(--line)}
+.toc-l:empty{display:none}
+.toc-l a{display:block;padding:var(--s1) 0 var(--s1) var(--s4);font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-3)}
+.toc-l a:hover{color:var(--ink)}
+.toc-l a[aria-current="true"]{color:var(--ink);box-shadow:inset 2px 0 0 var(--ink)}
+
+
+
+.body>*+*{margin-top:var(--s4)}
+.body>*+:is(.tbl,.flow,.kpis,.callout),.body>:is(.tbl,.flow,.kpis,.callout)+*{margin-top:var(--s5)}
+.body>h3{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b);letter-spacing:-0.01em}
+.body>*+h3,.body>:is(.tbl,.flow,.kpis,.callout)+h3{margin-top:var(--s8)}
+.body>h3+*,.body>h3+:is(.tbl,.flow,.kpis,.callout){margin-top:var(--s3)}
+.body>p{max-width:var(--read)}
+.body>ul>li{position:relative;max-width:var(--read);padding-left:var(--s5)}
+.body>ul>li+li{margin-top:var(--s2)}
+.body>ul>li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:2px;background:var(--ink)}
+.src{font-size:var(--t-sm);color:var(--ink-3)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:var(--t-xs);color:var(--ink)}
+.tbl code{white-space:nowrap}
+p.src{line-height:var(--l-sm)}
+
+
+.callout{max-width:var(--read);background:var(--band);padding:var(--s5);font-size:var(--t-sm);line-height:var(--l-sm)}
+.callout.warn,.callout.risk{box-shadow:inset 0 2px 0 var(--ink)}
+.band .callout{background:var(--paper)}
+
+
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:var(--s3) var(--s4) var(--s3) 0;text-align:left;vertical-align:top;font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-r)}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+
+.tbl thead th,.tbl tbody:first-child>tr:first-child>th{padding-top:0;font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);border-bottom:1px solid var(--ink)}
+.tbl td{color:var(--ink-2);border-top:1px solid var(--line)}
+.tbl tbody:first-child>tr:first-child+tr>td,.tbl thead+tbody>tr:first-child>td{border-top:0}
+.tbl td:first-child{color:var(--ink)}
+.tbl .num{text-align:right}
+.tbl+.tbl{margin-top:var(--s6)}
+
+
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:var(--s6) var(--s4)}
+.step{padding-top:var(--s3);border-top:1px solid var(--ink);font-size:var(--t-sm);line-height:var(--l-sm)}
+.step .n{margin-bottom:var(--s2);font-size:32px;line-height:var(--l-h2);font-weight:var(--w-thin)}
+.step .s{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+
+
+.kpis,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--s5);padding-top:var(--s4);border-top:1px solid var(--ink)}
+.kpi .v{font-size:var(--t-h2);line-height:var(--l-h2);font-weight:var(--w-b);letter-spacing:-0.02em}
+.kpi .l{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));margin-bottom:var(--s8)}
+.st-n{font-size:var(--t-stat);line-height:var(--l-stat);font-weight:var(--w-b);letter-spacing:-0.02em}
+.st-k{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-b)}
+.st-d{margin-top:var(--s1);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+
+
+.mk{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.kd{display:inline-flex;align-items:center;gap:var(--s2);white-space:nowrap;color:var(--ink)}
+.kd-y .mk{background:var(--ink)}
+.kd-p .mk{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.kd-n{font-weight:var(--w-b)}
+.kd-n .mk{background:linear-gradient(135deg,transparent 43%,var(--ink) 43%,var(--ink) 57%,transparent 57%)}
+.badge{display:inline-flex;align-items:center;gap:var(--s2);margin-right:var(--s1);white-space:nowrap;color:var(--ink)}
+.badge::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b-done::before{background:var(--ink)}
+.b-ok::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.b-risk{font-weight:var(--w-b)}
+.b-risk::before{background:linear-gradient(135deg,transparent 43%,var(--ink) 43%,var(--ink) 57%,transparent 57%)}
+.chip{color:var(--ink-3)}
+.small{font-size:var(--t-xs)}
+.muted{color:var(--ink-3)}
+
+
+.concept{max-width:var(--read)}
+.concept p{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b)}
+.concept .sub{margin-top:var(--s2);font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-r);color:var(--ink-2)}
+
+.stat .v{font-size:var(--t-stat);line-height:var(--l-stat);font-weight:var(--w-b);letter-spacing:-0.02em}
+.stat .u{margin-left:2px;font-size:var(--t-body);font-weight:var(--w-r);color:var(--ink-3)}
+.stat .l{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+
+.req td.rid{width:148px;color:var(--ink)}
+.req td.rid b{display:block;margin-bottom:var(--s1);font-size:28px;line-height:32px;font-weight:var(--w-thin)}
+.req td:last-child{color:var(--ink)}
+
+.cell li{position:relative;padding-left:var(--s4)}
+.cell li+li{margin-top:var(--s2)}
+ul.cell li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:2px;background:currentColor}
+ol.cell{counter-reset:c}
+ol.cell li{counter-increment:c}
+ol.cell li::before{content:counter(c);position:absolute;left:0;top:0;font-size:var(--t-xs);color:var(--ink-3)}
+
+.body pre{margin:0;max-width:var(--read);padding:var(--s5);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-family:ui-monospace,Consolas,monospace;font-size:var(--t-xs);line-height:var(--l-sm);white-space:pre-wrap}
+.body>*+pre{margin-top:var(--s5)}
+
+
+.tl-scroll{overflow-x:auto}
+.tl-scroll>.tl{min-width:696px}
+.tl-head,.tl-row{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:center}
+.tl-head{height:28px}
+.tl-track{position:relative;display:block}
+.tl-head .tl-track{height:28px}
+.tl-month{position:absolute;bottom:6px;font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);padding-left:var(--s1)}
+.tl-month.tl-end{transform:translateX(-100%);padding:0 var(--s1) 0 0}
+.tl-body{position:relative}
+.tl-grid{position:absolute;inset:0 0 0 240px;pointer-events:none}
+.tl-mline{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.tl-mline.tl-end{transform:translateX(-1px)}
+.tl-today{position:absolute;top:-8px;bottom:0;border-left:1px dashed var(--ink)}
+.tl-row{height:44px}
+.tl-row:hover{background:var(--hover)}
+.tl-row .tl-track{height:44px}
+.tl-lab{display:flex;gap:var(--s2);align-items:baseline;font-size:var(--t-sm);line-height:var(--l-sm)}
+.tl-lab b{font-weight:var(--w-b)}
+.tl-lab .num{font-size:var(--t-sm);color:var(--ink)}
+.tl-bar{position:absolute;top:19px;height:6px;background:var(--ink)}
+.tl-n{position:absolute;top:10px;padding-left:var(--s2);font-size:var(--t-xs);line-height:var(--l-sm);color:var(--ink-2);white-space:nowrap}
+.tl-n-before{transform:translateX(-100%);padding:0 var(--s2) 0 0}
+.tl-foot{display:flex;justify-content:space-between;gap:var(--s4);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--ink);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+.dec li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--band-line)}
+.dec li:first-child{border-top-color:var(--ink)}
+.dec-k{font-size:var(--t-sm);line-height:var(--l-h3);font-weight:var(--w-b)}
+.dec h3,.dec h4{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b);letter-spacing:-0.01em}
+.body>.tl-foot+.dl{margin-top:var(--s8)}
+.dec p{margin-top:var(--s2);max-width:640px;font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-2)}
+.dl{width:100%;border-collapse:collapse;table-layout:fixed}
+.dl thead th{font-size:var(--t-xs);line-height:var(--l-xs);font-weight:var(--w-r);color:var(--ink-3);text-align:left;padding:0 var(--s4) var(--s3) 0;border-bottom:1px solid var(--ink)}
+.dl td,.dl tbody th{font-size:var(--t-sm);line-height:var(--l-sm);padding:var(--s4) var(--s4) var(--s4) 0;vertical-align:top;text-align:left;font-weight:var(--w-r);color:var(--ink-2);border-top:1px solid var(--line)}
+.dl tr.g td,.dl tr.g th{border-top-color:var(--line-2)}
+.dl tbody tr:first-child td,.dl tbody tr:first-child th{border-top:0}
+.dl th.c-period b{display:block;font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b);color:var(--ink)}
+.dl th.c-period .num{font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink)}
+.dl td.c-name{font-size:var(--t-body);color:var(--ink)}
+.c-period{width:19%}.c-name{width:23%}.c-inner{width:44%}.c-kind{width:14%}
+.dl .c-kind{padding-right:0}
+
+
+.foot{padding:var(--s5) 0 var(--s7);border-top:1px solid var(--line);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+
+@media (max-width:1080px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+}
+@media (max-width:720px){
+  :root{--gutter:20px;--t-display:36px;--l-display:44px;--t-num:56px;--t-h2:24px;--l-h2:32px}
+  .tabs{gap:var(--s5)}
+  .cover .in{padding-bottom:var(--s6)}
+  .run{padding:var(--s4) 0}
+  .cover h1{margin-top:var(--s7)}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s7)}
+  .sec{padding:var(--s8) 0 var(--s7)}
+  .band{margin-right:calc(-1*var(--gutter));padding:var(--s7) var(--gutter)}
+  .sec-head{gap:var(--s4)}
+  .tbl table{min-width:560px}
+  
+  .tbl table.stack{min-width:0}
+  .stack thead,.stack .th-row{display:none}
+  .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto}
+  .stack tbody tr{padding:var(--s4) 0;border-top:1px solid var(--line)}
+  .stack tbody tr:first-child,.stack .th-row+tr{border-top:1px solid var(--ink)}
+  .stack td,.stack tbody:first-child>tr:first-child+tr>td,.stack thead+tbody>tr:first-child>td{border:0;padding:0}
+  .stack td+td{margin-top:var(--s3)}
+  .stack td[data-label]::before{content:attr(data-label);display:block;margin-bottom:var(--s1);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+  .stack td:first-child{font-weight:var(--w-b)}
+  .stack td:first-child::before{content:none}
+  .req td.rid{width:auto;font-size:var(--t-body)}
+  .req td.rid b{display:inline;margin:0 var(--s2) 0 0;font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b)}
+  .req td.rid br{display:none}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dec li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+  .stats{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+  .stats>div{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line)}
+  .stats>div:first-child{border-top:0}
+  .st-n{grid-row:1/span 2;font-size:32px;line-height:var(--l-h2)}
+  .st-k{margin-top:0}
+  .dl thead{display:none}
+  .dl,.dl tbody,.dl tr,.dl td,.dl tbody th{display:block;width:auto}
+  .dl tr{padding:var(--s3) 0;border-top:1px solid var(--line)}
+  .dl tr.g{border-top:1px solid var(--line-2);padding-top:var(--s5)}
+  .dl tbody tr:first-child{border-top:0;padding-top:0}
+  .dl td,.dl tbody th,.dl tr.g td,.dl tr.g th{border:0;padding:0}
+  .dl tbody th.c-period{display:flex;gap:var(--s2);align-items:baseline;padding-bottom:var(--s3)}
+  .dl th.c-period b{display:inline}
+  .dl td.c-inner{padding-top:var(--s1)}
+  .dl td.c-kind{padding-top:var(--s2)}
+  .dl td.empty{display:none}
+}
+@media print{
+  html{scroll-behavior:auto}
+  .bar,.toc,.tl-today,.k-today{display:none}
+  .page{display:block}
+  .cover{background:none;color:var(--ink);border-bottom:2px solid var(--ink)}
+  .run{border-bottom-color:var(--line-2)}
+  .lead,.meta dt{color:var(--ink-2)}
+  .meta{border-top-color:var(--line-2)}
+  .band,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl{overflow:visible}
+  .dec li,.dl tr,.tbl tr,.callout,.step{break-inside:avoid}
+}
+#IA .ia-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin:var(--s4) 0 var(--s7)}
+#IA .ia-col{border:1px solid var(--line-2);padding:var(--s4) var(--s4) var(--s5)}
+#IA .ia-h{margin:0 0 var(--s3);padding-bottom:var(--s2);border-bottom:2px solid var(--ink);font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b)}
+#IA .ia-c{font-size:var(--t-xs);color:var(--ink-3);font-weight:var(--w-r)}
+#IA .ia-tree,#IA .ia-tree ul{list-style:none;margin:0;padding:0}
+#IA .ia-tree ul{margin:2px 0 var(--s1) 5px;padding-left:var(--s3);border-left:1px solid var(--line-2)}
+#IA .ia-tree li{font-size:var(--t-sm);line-height:var(--l-sm)}
+#IA .ia-tree>li{margin-top:var(--s3)}
+#IA .ia-tree>li>.ia-n{font-weight:var(--w-b)}
+#IA .ia-id{margin-left:6px;font-size:var(--t-xs);color:var(--ink-3);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+#IA .ia-id:hover{color:var(--ink);text-decoration:underline}
+#IA .ia-t{margin-left:6px;padding:0 4px;border:1px solid var(--line-2);border-radius:3px;font-size:11px;line-height:16px;color:var(--ink-2)}
+#IA .ia-tb .ia-d1{font-weight:var(--w-b);background:var(--hover)}
+@media (max-width:1100px){#IA .ia-grid{grid-template-columns:1fr}}
+
+
+/* ===== 문서형 보정 — 장을 탭으로 나누지 않고 한 화면에 이어 보여 준다 ===== */
+.sec-head h2{text-wrap:balance}
+.tbl table{width:100%}
+.tbl td b{color:var(--ink)}
+.body pre{max-width:100%;overflow-x:auto;padding:var(--s4);background:var(--band);font-size:var(--t-xs);line-height:20px}
+.body pre.mermaid{background:none;padding:0;text-align:center}
+.body ol{padding-left:var(--s5)}
+.step .n.t{font-size:20px;line-height:36px;font-weight:var(--w-b);word-break:keep-all}
+@media (max-width:1100px){.page{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media print{.bar{position:static}.toc{display:none}.page{display:block}.sec{break-inside:auto}tr{break-inside:avoid}}
+
+/* ============================================================================
+   ledger.css — H-4 WBS · H-5 통합관리대장 HTML 판 전용 부품
+   scripts/pm_ledger_html.py 가 base.css · 문서형 보정 뒤에 인라인 (자기완결 단일 HTML)
+   색 · 글자 크기 · 간격 = base.css 토큰(var(--…)) · 강조 = 잉크색 면 · 굵기 · 명도 단계
+   주의색 = 지연 표시 전용. base.css 에 --warn 토큰이 없을 때의 값 = PRD(trace.css)와 같은 값
+   ============================================================================ */
+:root{--pl-warn:var(--warn,#8A5A12)}
+.pl-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pl-d{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-sub{display:block;margin-top:2px;font-size:var(--t-xs);line-height:calc(var(--l-xs) + var(--s1));font-weight:var(--w-r);color:var(--ink-3)}
+.pl-late{color:var(--pl-warn);font-weight:var(--w-b);white-space:nowrap}
+.body>p.pl-note{max-width:none}
+
+/* ===== 큰 숫자 줄 — 좁은 화면에서 숫자가 라벨을 덮지 않는 칸 폭 ===== */
+@media (max-width:720px){
+  .stats.pl-stats>div{grid-template-columns:minmax(calc(var(--s9) + var(--s3)),max-content) minmax(0,1fr);align-items:baseline}
+  .pl-stats .stat .v{font-size:var(--t-h2);line-height:var(--l-h2)}
+  .pl-stats .stat .l{margin-top:0}
+}
+
+/* ===== 표 — 촘촘한 대장 표 · 넓은 표는 표 폭 유지 + 바깥 가로 스크롤 ===== */
+.tbl.pl-wide table{min-width:var(--pl-w,880px)}
+.pl-t th{white-space:nowrap}
+.pl-t th,.pl-t td{padding-right:var(--s3)}
+.pl-t th:first-child,.pl-t td:first-child{padding-left:var(--s2)}
+.pl-t .num+th:not(.num),.pl-t .num+td:not(.num){padding-left:var(--s3)}
+.pl-t tr.pl-l1 td{background:var(--hover);color:var(--ink);font-weight:var(--w-b)}
+.pl-t tr.pl-l2 td.pl-nm{color:var(--ink)}
+.pl-t td.pl-nm{color:var(--ink-2)}
+.pl-task th,.pl-task td{padding-right:var(--s2)}
+.pl-task .pl-nm{width:21%;min-width:calc(var(--s9) * 2)}
+.pl-task .pl-c-memo{min-width:calc(var(--s8) + var(--s5))}
+.pl-task .pl-st .pl-late{display:block;padding-left:calc(var(--s4) + var(--s1) / 2)}   /* 지연 표시 = 상태 글자 아래 줄 · 상태 표시 원 + 간격만큼 들여쓰기(표 폭 절약) */
+.pl-t td.pl-x{font-size:var(--t-xs);line-height:var(--l-sm)}
+.pl-in2{display:block;padding-left:var(--s4)}
+.pl-in3{display:block;padding-left:var(--s6)}
+.pl-t tr.pl-sum td{border-top:1px solid var(--ink);color:var(--ink);font-weight:var(--w-b)}
+.pl-t tr.pl-done td,.pl-t tr.pl-done .pl-ttl,.pl-t tr.pl-done .pl-who,.pl-t tr.pl-done .kd{color:var(--ink-3)}
+.pl-t tr.pl-done .mk{background:var(--ink-3);box-shadow:none}
+.pl-t tr.pl-done .pl-pri-h{color:var(--ink-3)}
+.pl-t tr.pl-done .pl-pri-u{background:var(--ink-3)}
+.pl-t tr.pl-late-row td:first-child{box-shadow:inset 3px 0 0 var(--pl-warn)}
+.pl-t tr.pl-empty td{padding:var(--s5) 0;text-align:center;color:var(--ink-3)}
+.pl-ttl{display:block;font-weight:var(--w-b);color:var(--ink)}
+.pl-who{display:block;color:var(--ink)}
+.pl-who+.pl-sub{white-space:nowrap}
+.pl-pri-u{display:inline-block;padding:0 var(--s2);background:var(--black);color:var(--on-black);font-weight:var(--w-b)}
+.pl-pri-h{color:var(--ink);font-weight:var(--w-b)}
+.pl-hold .mk{box-shadow:none;border:1.5px dashed var(--ink-2)}
+.pl-on{color:var(--ink);font-weight:var(--w-b)}
+.pl-off{color:var(--ink-3)}
+.pl-issue th:first-child,.pl-issue td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:1px 0 0 var(--line)}
+.pl-issue tr.pl-late-row td:first-child{box-shadow:inset 3px 0 0 var(--pl-warn),1px 0 0 var(--line)}
+.pl-issue .pl-c-ttl{min-width:calc(var(--s9) * 2 + var(--s6))}
+.pl-issue .pl-c-act{min-width:calc(var(--s9) * 2)}
+.pl-issue .pl-c-memo{min-width:var(--s9)}
+.pl-people th,.pl-people td{padding-right:var(--s2)}
+.pl-people .pl-c-role{min-width:calc(var(--s9) - var(--s2))}
+
+/* ===== 계획 · 실적 막대(단계별 표) ===== */
+.pl-rate{white-space:nowrap}
+.pl-m{display:inline-block;vertical-align:middle;width:var(--s8);height:var(--s1);margin-right:var(--s2);background:var(--line)}
+.pl-m>i{display:block;height:100%;background:var(--ink)}
+.pl-m-t>i{background:var(--ink-3)}
+.pl-p{display:inline-block;min-width:calc(var(--s7) + var(--s1));text-align:right}
+
+/* ===== 일정표 — 작업 기간 막대 · 주 눈금 · 기준일 선 ===== */
+.body>*+.gt-wrap,.body>.gt-wrap+*{margin-top:var(--s5)}
+.gt{--gt-lab:280px;--gt-pct:56px;width:100%;min-width:760px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.gt th,.gt td{padding:0;text-align:left;vertical-align:middle;font-weight:var(--w-r)}
+.gt thead th{position:sticky;top:var(--head-h);z-index:3;vertical-align:bottom;background:var(--paper);box-shadow:inset 0 -1px 0 var(--ink);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+.gt-h-lab{width:var(--gt-lab)}
+.gt .gt-h-lab{padding:0 var(--s3) var(--s2) var(--s2)}
+.gt-h-pct{width:var(--gt-pct)}
+.gt .gt-h-pct{padding:0 0 var(--s2);text-align:right}
+.gt-axis{height:calc(var(--s8) + var(--s2))}
+.gt-mo,.gt-wk,.gt-flag{position:absolute;white-space:nowrap}
+.gt-mo{top:0;height:var(--s5);padding-left:var(--s1);border-left:1px solid var(--line-2);line-height:var(--s5);color:var(--ink-2);overflow:hidden}
+.gt-wk{top:var(--s5);bottom:0;padding-left:var(--s1);border-left:1px solid var(--line-2);line-height:var(--s5)}
+.gt-wk-t{top:auto;height:var(--s2);padding:0}
+.gt-flag{bottom:0;z-index:1;height:calc(var(--s4) + 2px);padding:0 var(--s2);background:var(--black);color:var(--on-black);line-height:calc(var(--s4) + 2px)}
+.gt-flag-r{transform:translateX(calc(1px - 100%))}
+.gt tbody th,.gt tbody td{height:var(--s6);border-top:1px solid var(--line)}
+.gt-lab{font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-2)}
+.gt .gt-lab{padding:var(--s1) var(--s3) var(--s1) var(--s2)}
+.gt-lab>span{display:flex;align-items:baseline;gap:var(--s2)}
+.gt-nm{flex:1;min-width:0}
+.gt-ow{flex:none;width:var(--s8);font-size:var(--t-xs);color:var(--ink-3)}
+.gt-l2 .gt-nm{padding-left:var(--s4);color:var(--ink)}
+.gt-l3 .gt-nm{padding-left:var(--s6)}
+.gt tr.gt-l1>*{background:var(--hover);border-top-color:var(--line-2)}
+.gt-l1 .gt-nm{font-weight:var(--w-b);color:var(--ink)}
+.gt-track{position:relative}
+.gt-g{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;grid-template-columns:var(--gt-cols);border-right:1px solid var(--line)}
+.gt-g>i{border-left:1px solid var(--line)}
+.gt-now{position:absolute;top:0;bottom:0;left:var(--gt-now);z-index:2;border-left:1px solid var(--ink)}
+.gt-bar{position:absolute;top:50%;z-index:1;height:var(--s3);margin-top:calc(var(--s3) / -2);min-width:2px;background:var(--line-2)}
+.gt-bar>i{display:block;height:100%;background:var(--ink)}
+.gt-l1 .gt-bar,.gt-l2 .gt-bar{height:calc(var(--s3) / 2);margin-top:calc(var(--s3) / -4)}
+.gt-done{background:var(--ink)}
+.gt-hold{background:var(--paper);outline:1px dashed var(--ink-2);outline-offset:0}
+.gt-late{outline:2px solid var(--pl-warn);outline-offset:1px}
+.gt-hold.gt-late{outline-style:dashed}
+.gt-none{position:relative;z-index:1;padding-left:var(--s2);font-size:var(--t-xs);color:var(--ink-3)}
+.gt-pct{font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink)}
+.gt td.gt-pct{text-align:right}
+.gt-l1 .gt-pct{font-weight:var(--w-b)}
+.gt-legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:var(--t-xs);line-height:calc(var(--l-xs) + var(--s1));color:var(--ink-2)}
+.gt-k{display:inline-flex;align-items:center;gap:var(--s2);white-space:nowrap}
+.gt-k .gt-bar{position:static;flex:none;width:var(--s6);margin:0}
+.gt-k .gt-thin{height:calc(var(--s3) / 2)}
+.gt-k .gt-line{flex:none;width:0;height:var(--s4);border-left:1px solid var(--ink)}
+@media (max-width:880px){
+  .pl-m{width:var(--s7)}
+  .gt-wrap{overflow-x:auto}
+  .gt thead th{position:relative;top:auto}
+}
+@media (max-width:720px){
+  .gt{--gt-lab:176px}
+  .gt-ow{display:none}
+  .gt-l2 .gt-nm{padding-left:var(--s2)}
+  .gt-l3 .gt-nm{padding-left:var(--s4)}
+  .gt .gt-lab,.gt .gt-h-lab{position:sticky;left:0;z-index:4;background:var(--paper)}
+  .gt tr.gt-l1 .gt-lab{background:var(--hover)}
+}
+
+/* ===== 인쇄 — A4 가로 · 넓은 표는 축소 · 면 색 유지 ===== */
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  .pl-screen{display:none}
+  .sec-head,.body>h3{break-after:avoid}
+  .sec-head,.stats{break-inside:avoid}
+  .doc{padding-bottom:0}
+  .sec:last-of-type{padding-bottom:var(--s5)}
+  .foot{break-before:avoid;padding-bottom:0}
+  .pl-who+.pl-sub{white-space:normal}
+  .gt-wrap{overflow:visible}
+  .gt{min-width:0}
+  .gt thead th{position:relative;top:auto}
+  .gt tr,.pl-t tr{break-inside:avoid}
+  .pl-t tfoot{display:table-row-group}
+  .pl-issue th:first-child,.pl-issue td:first-child{position:static;box-shadow:none}
+  .pl-issue tr.pl-late-row td:first-child{box-shadow:inset 3px 0 0 var(--pl-warn)}
+  .tbl.pl-wide{zoom:var(--pl-z,1)}
+  .gt-bar,.gt-bar>i,.gt-flag,.gt tr.gt-l1>*,.pl-m,.pl-m>i,.pl-pri-u,.pl-t tr.pl-l1 td,.pl-late-row td:first-child,.mk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="in">
+    <p class="run">테스트커머스 · 쇼핑몰 구축</p>
+    <h1>통합관리대장</h1>
+    <i class="mark" aria-hidden="true"></i>
+    <p class="lead">테스트커머스 쇼핑몰 구축 일정 · 이슈 · 인력 현황</p>
+    <dl class="meta"><div><dt>버전·상태</dt><dd>v0.1 · 작성</dd></div><div><dt>기준</dt><dd>기준일 <span class="nw">2026-12-03</span> · 사업 기간 <span class="nw">2026-11-30</span> ~ <span class="nw">2027-04-02</span></dd></div><div><dt>작성</dt><dd>김기획 · <span class="nw">2026-12-03</span></dd></div><div><dt>공유 범위</dt><dd>내부</dd></div></dl>
+  </div>
+</header>
+
+<nav class="bar" aria-label="장">
+  <div class="in tabs"><a class="tab" href="#history"><span class="tab-n num">01</span>개정 이력</a><a class="tab" href="#s2"><span class="tab-n num">02</span>현황 요약</a><a class="tab" href="#s3"><span class="tab-n num">03</span>WBS</a><a class="tab" href="#s4"><span class="tab-n num">04</span>이슈 관리 대장</a><a class="tab" href="#s5"><span class="tab-n num">05</span>인력 현황</a></div>
+</nav>
+
+<div class="in page">
+<main class="doc">
+
+<section class="sec" id="history">
+<header class="sec-head"><div><h2>개정 이력</h2><i class="mark" aria-hidden="true"></i></div><span class="sec-num num" aria-hidden="true">01</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>버전</th><th>개정일자</th><th>구분</th><th>개정 내용</th><th>작성자</th></tr></thead>
+<tbody>
+<tr><td class="nw">v0.1</td><td class="nw"><span class="nw">2026-12-03</span></td><td class="nw">수정</td><td>값 이름 변경(상 · 중 · 하) · 상위 상태 수식 · 표지 문서 이름</td><td class="nw">김기획</td></tr>
+<tr><td class="nw">v0.1</td><td class="nw"><span class="nw">2026-12-03</span></td><td class="nw">최초작성</td><td>통합관리대장 최초 작성</td><td class="nw">김기획</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s2">
+<header class="sec-head"><div><h2>일정 · 이슈 · 인력을 한 화면에서 보는 프로젝트 현황</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">WBS · 이슈 관리 대장 · 인력 현황 · 기준일 <span class="nw">2026-12-03</span></p></div><span class="sec-num num" aria-hidden="true">02</span></header>
+<div class="body">
+  <div class="stats pl-stats"><div class="stat"><div class="v num">7.2<span class="u">%</span></div><div class="l">전체 진척률</div></div><div class="stat"><div class="v num">7<span class="u">건</span></div><div class="l">미완료 이슈</div></div><div class="stat"><div class="v num">1<span class="u">건</span></div><div class="l">지연 이슈</div></div><div class="stat"><div class="v num">3<span class="u">명</span></div><div class="l">투입 중 인원</div></div></div>
+  <div class="concept"><p>일정은 계획보다 3.1%p 앞선 상태 · 미완료 이슈 7건 가운데 지연 1건</p><p class="sub">목표 4.1% 대비 실적 7.2% · 지연 작업 0건 · 우선순위 상 이상 미완료 이슈 3건 · 투입 중 3명 · 총 17.0 M/M</p></div>
+</div>
+</section>
+<section class="sec" id="s3">
+<header class="sec-head"><div><h2>작업 기간 위에 진행분을 겹쳐 보는 일정표</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">단계별 진척 · 일정표 · 작업 목록 · 주말과 공휴일 제외 계산</p></div><span class="sec-num num" aria-hidden="true">03</span></header>
+<div class="body">
+  <h3>단계별 진척</h3>
+  <div class="tbl pl-wide" style="--pl-w:640px;--pl-z:1"><table class="pl-t">
+<thead><tr><th>단계</th><th>기간</th><th class="num">진행일</th><th class="num">목표 진척률</th><th class="num">진척률</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td class="nw"><b>프로젝트 관리</b></td><td><span class="pl-d">2026-11-30 ~ 2027-04-02</span></td><td class="num">85</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:4.706%"></i></span><span class="pl-p">4.7%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:6.207%"></i></span><span class="pl-p">6.2%</span></span></td><td class="nw"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td></tr>
+<tr><td class="nw"><b>기획</b></td><td><span class="pl-d">2026-11-30 ~ 2027-02-05</span></td><td class="num">48</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:8.333%"></i></span><span class="pl-p">8.3%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:35.263%"></i></span><span class="pl-p">35.3%</span></span></td><td class="nw"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td></tr>
+<tr><td class="nw"><b>디자인</b></td><td><span class="pl-d">2026-11-30 ~ 2026-12-31</span></td><td class="num">23</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:17.391%"></i></span><span class="pl-p">17.4%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:18.421%"></i></span><span class="pl-p">18.4%</span></span></td><td class="nw"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td></tr>
+<tr><td class="nw"><b>퍼블리싱</b></td><td><span class="pl-d">2026-12-21 ~ 2027-01-22</span></td><td class="num">23</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="nw"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td></tr>
+<tr><td class="nw"><b>개발</b></td><td><span class="pl-d">2026-12-07 ~ 2027-02-19</span></td><td class="num">51</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="nw"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td></tr>
+<tr><td class="nw"><b>테스트</b></td><td><span class="pl-d">2027-02-22 ~ 2027-03-12</span></td><td class="num">14</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="nw"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td></tr>
+<tr><td class="nw"><b>오픈</b></td><td><span class="pl-d">2027-03-15 ~ 2027-03-19</span></td><td class="num">5</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="nw"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td></tr>
+<tr><td class="nw"><b>안정화</b></td><td><span class="pl-d">2027-03-22 ~ 2027-04-02</span></td><td class="num">10</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:0%"></i></span><span class="pl-p">0.0%</span></span></td><td class="nw"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td></tr>
+</tbody>
+<tfoot>
+<tr class="pl-sum"><td class="nw">전체</td><td><span class="pl-d">2026-11-30 ~ 2027-04-02</span></td><td class="num">85</td><td class="num"><span class="pl-rate"><span class="pl-m pl-m-t" aria-hidden="true"><i style="width:4.12%"></i></span><span class="pl-p">4.1%</span></span></td><td class="num"><span class="pl-rate"><span class="pl-m" aria-hidden="true"><i style="width:7.156%"></i></span><span class="pl-p">7.2%</span></span></td><td class="nw"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td></tr>
+</tfoot></table></div>
+  <p class="src pl-note">목표 진척률 = 기준일까지의 계획 작업량 ÷ 총 작업량 · 진척률 = 실 작업량 ÷ 총 작업량 · 막대 눈금 = 0 ~ 100%</p>
+  <h3>일정표</h3>
+  <div class="gt-wrap"><table class="gt" style="--gt-cols:minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,7fr) minmax(0,5fr);--gt-now:3.226%">
+<caption class="pl-vh">일정표 · 가로축 2026-11-30 ~ 2027-04-02 · 기준일 2026-12-03</caption>
+<thead><tr><th scope="col" class="gt-h-lab">작업 · 담당자</th><th scope="col" class="gt-axis"><span class="pl-vh">기간 2026-11-30 ~ 2027-04-02</span><span class="gt-mo" style="left:0%;width:0.806%"></span><span class="gt-mo" style="left:0.806%;width:25%">2026.12</span><span class="gt-mo" style="left:25.806%;width:25%">2027.01</span><span class="gt-mo" style="left:50.806%;width:22.581%">2027.02</span><span class="gt-mo" style="left:73.387%;width:25%">2027.03</span><span class="gt-mo" style="left:98.387%;width:1.613%"></span><span class="gt-wk" style="left:0%">11/30</span><span class="gt-wk gt-wk-t" style="left:5.645%"></span><span class="gt-wk" style="left:11.29%">12/14</span><span class="gt-wk gt-wk-t" style="left:16.935%"></span><span class="gt-wk" style="left:22.581%">12/28</span><span class="gt-wk gt-wk-t" style="left:28.226%"></span><span class="gt-wk" style="left:33.871%">1/11</span><span class="gt-wk gt-wk-t" style="left:39.516%"></span><span class="gt-wk" style="left:45.161%">1/25</span><span class="gt-wk gt-wk-t" style="left:50.806%"></span><span class="gt-wk" style="left:56.452%">2/8</span><span class="gt-wk gt-wk-t" style="left:62.097%"></span><span class="gt-wk" style="left:67.742%">2/22</span><span class="gt-wk gt-wk-t" style="left:73.387%"></span><span class="gt-wk" style="left:79.032%">3/8</span><span class="gt-wk gt-wk-t" style="left:84.677%"></span><span class="gt-wk" style="left:90.323%">3/22</span><span class="gt-wk gt-wk-t" style="left:95.968%"></span><span class="gt-flag" style="left:3.226%">기준일 12/3</span></th><th scope="col" class="gt-h-pct">진척률</th></tr></thead>
+<tbody>
+<tr class="gt-l1"><th scope="row" class="gt-lab"><span><span class="gt-nm">프로젝트 관리</span><span class="gt-ow"></span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0%;width:100%" title="프로젝트 관리 · 2026-11-30 ~ 2027-04-02 · 진행중 · 진행일 85일 · 진척률 6.2%"><i style="width:6.207%"></i></span><span class="pl-vh">2026-11-30 ~ 2027-04-02 · 진행중</span></td><td class="gt-pct num">6.2%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">사업 관리</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0%;width:100%" title="사업 관리 · 2026-11-30 ~ 2027-04-02 · 진행중 · 진행일 85일 · 진척률 6.2%"><i style="width:6.207%"></i></span><span class="pl-vh">2026-11-30 ~ 2027-04-02 · 진행중</span></td><td class="gt-pct num">6.2%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">산출물 관리계획 수립</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar gt-done" style="left:0%;width:3.226%" title="산출물 관리계획 수립 · 2026-11-30 ~ 2026-12-03 · 완료 · 진행일 4일 · 진척률 100.0%"></span><span class="pl-vh">2026-11-30 ~ 2026-12-03 · 완료</span></td><td class="gt-pct num">100.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">주간 보고 · 회의 운영</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0%;width:100%" title="주간 보고 · 회의 운영 · 2026-11-30 ~ 2027-04-02 · 진행중 · 진행일 85일 · 진척률 4.0%"><i style="width:4%"></i></span><span class="pl-vh">2026-11-30 ~ 2027-04-02 · 진행중</span></td><td class="gt-pct num">4.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">일정 · 이슈 · 인력 관리</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0%;width:100%" title="일정 · 이슈 · 인력 관리 · 2026-11-30 ~ 2027-04-02 · 진행중 · 진행일 85일 · 진척률 4.0%"><i style="width:4%"></i></span><span class="pl-vh">2026-11-30 ~ 2027-04-02 · 진행중</span></td><td class="gt-pct num">4.0%</td></tr>
+<tr class="gt-l1"><th scope="row" class="gt-lab"><span><span class="gt-nm">기획</span><span class="gt-ow"></span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0%;width:54.839%" title="기획 · 2026-11-30 ~ 2027-02-05 · 진행중 · 진행일 48일 · 진척률 35.3%"><i style="width:35.263%"></i></span><span class="pl-vh">2026-11-30 ~ 2027-02-05 · 진행중</span></td><td class="gt-pct num">35.3%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">요구사항 · PRD</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar gt-done" style="left:0%;width:1.613%" title="요구사항 · PRD · 2026-11-30 ~ 2026-12-01 · 완료 · 진행일 2일 · 진척률 100.0%"></span><span class="pl-vh">2026-11-30 ~ 2026-12-01 · 완료</span></td><td class="gt-pct num">100.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">요구사항 정의</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar gt-done" style="left:0%;width:0.806%" title="요구사항 정의 · 2026-11-30 ~ 2026-11-30 · 완료 · 진행일 1일 · 진척률 100.0%"></span><span class="pl-vh">2026-11-30 ~ 2026-11-30 · 완료</span></td><td class="gt-pct num">100.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">PRD 작성</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar gt-done" style="left:0%;width:1.613%" title="PRD 작성 · 2026-11-30 ~ 2026-12-01 · 완료 · 진행일 2일 · 진척률 100.0%"></span><span class="pl-vh">2026-11-30 ~ 2026-12-01 · 완료</span></td><td class="gt-pct num">100.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">구조 설계</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar gt-done" style="left:0.806%;width:1.613%" title="구조 설계 · 2026-12-01 ~ 2026-12-02 · 완료 · 진행일 2일 · 진척률 100.0%"></span><span class="pl-vh">2026-12-01 ~ 2026-12-02 · 완료</span></td><td class="gt-pct num">100.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">Service Flow</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar gt-done" style="left:0.806%;width:0.806%" title="Service Flow · 2026-12-01 ~ 2026-12-01 · 완료 · 진행일 1일 · 진척률 100.0%"></span><span class="pl-vh">2026-12-01 ~ 2026-12-01 · 완료</span></td><td class="gt-pct num">100.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">IA · 화면코드</span><span class="gt-ow">강기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar gt-done" style="left:0.806%;width:1.613%" title="IA · 화면코드 · 2026-12-01 ~ 2026-12-02 · 완료 · 진행일 2일 · 진척률 100.0%"></span><span class="pl-vh">2026-12-01 ~ 2026-12-02 · 완료</span></td><td class="gt-pct num">100.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">화면설계</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0.806%;width:14.516%" title="화면설계 · 2026-12-01 ~ 2026-12-18 · 진행중 · 진행일 14일 · 진척률 33.6%"><i style="width:33.636%"></i></span><span class="pl-vh">2026-12-01 ~ 2026-12-18 · 진행중</span></td><td class="gt-pct num">33.6%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">사용자 화면설계</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0.806%;width:6.452%" title="사용자 화면설계 · 2026-12-01 ~ 2026-12-08 · 진행중 · 진행일 6일 · 진척률 70.0%"><i style="width:70%"></i></span><span class="pl-vh">2026-12-01 ~ 2026-12-08 · 진행중</span></td><td class="gt-pct num">70.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">관리자 화면설계</span><span class="gt-ow">강기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:1.613%;width:8.065%" title="관리자 화면설계 · 2026-12-02 ~ 2026-12-11 · 진행중 · 진행일 8일 · 진척률 40.0%"><i style="width:40%"></i></span><span class="pl-vh">2026-12-02 ~ 2026-12-11 · 진행중</span></td><td class="gt-pct num">40.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">화면설계 검수 · 고객 확인</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:7.258%;width:8.065%" title="화면설계 검수 · 고객 확인 · 2026-12-09 ~ 2026-12-18 · 대기 · 진행일 8일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-09 ~ 2026-12-18 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">검수 준비</span><span class="gt-ow">강기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:45.161%;width:9.677%" title="검수 준비 · 2027-01-25 ~ 2027-02-05 · 대기 · 진행일 10일 · 진척률 0.0%"></span><span class="pl-vh">2027-01-25 ~ 2027-02-05 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">테스트케이스 작성</span><span class="gt-ow">강기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:45.161%;width:9.677%" title="테스트케이스 작성 · 2027-01-25 ~ 2027-02-05 · 대기 · 진행일 10일 · 진척률 0.0%"></span><span class="pl-vh">2027-01-25 ~ 2027-02-05 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l1"><th scope="row" class="gt-lab"><span><span class="gt-nm">디자인</span><span class="gt-ow"></span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0%;width:25.806%" title="디자인 · 2026-11-30 ~ 2026-12-31 · 진행중 · 진행일 23일 · 진척률 18.4%"><i style="width:18.421%"></i></span><span class="pl-vh">2026-11-30 ~ 2026-12-31 · 진행중</span></td><td class="gt-pct num">18.4%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">방향 · 시안</span><span class="gt-ow">최디자인</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:0%;width:9.677%" title="방향 · 시안 · 2026-11-30 ~ 2026-12-11 · 진행중 · 진행일 10일 · 진척률 63.6%"><i style="width:63.636%"></i></span><span class="pl-vh">2026-11-30 ~ 2026-12-11 · 진행중</span></td><td class="gt-pct num">63.6%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">디자인 방향 수립</span><span class="gt-ow">최디자인</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar gt-done" style="left:0%;width:2.419%" title="디자인 방향 수립 · 2026-11-30 ~ 2026-12-02 · 완료 · 진행일 3일 · 진척률 100.0%"></span><span class="pl-vh">2026-11-30 ~ 2026-12-02 · 완료</span></td><td class="gt-pct num">100.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">메인 시안</span><span class="gt-ow">최디자인</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:1.613%;width:8.065%" title="메인 시안 · 2026-12-02 ~ 2026-12-11 · 고객검토 · 진행일 8일 · 진척률 50.0%"><i style="width:50%"></i></span><span class="pl-vh">2026-12-02 ~ 2026-12-11 · 고객검토</span></td><td class="gt-pct num">50.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">상세 디자인</span><span class="gt-ow">최디자인</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:5.645%;width:20.161%" title="상세 디자인 · 2026-12-07 ~ 2026-12-31 · 대기 · 진행일 18일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-07 ~ 2026-12-31 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">사용자 화면 상세 디자인</span><span class="gt-ow">최디자인</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:5.645%;width:14.516%" title="사용자 화면 상세 디자인 · 2026-12-07 ~ 2026-12-24 · 대기 · 진행일 14일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-07 ~ 2026-12-24 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">관리자 화면 상세 디자인</span><span class="gt-ow">최디자인</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:11.29%;width:14.516%" title="관리자 화면 상세 디자인 · 2026-12-14 ~ 2026-12-31 · 대기 · 진행일 13일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-14 ~ 2026-12-31 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l1"><th scope="row" class="gt-lab"><span><span class="gt-nm">퍼블리싱</span><span class="gt-ow"></span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:16.935%;width:26.613%" title="퍼블리싱 · 2026-12-21 ~ 2027-01-22 · 대기 · 진행일 23일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-21 ~ 2027-01-22 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">화면 퍼블리싱</span><span class="gt-ow">정퍼블</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:16.935%;width:26.613%" title="화면 퍼블리싱 · 2026-12-21 ~ 2027-01-22 · 대기 · 진행일 23일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-21 ~ 2027-01-22 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">공통 · 가이드</span><span class="gt-ow">정퍼블</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:16.935%;width:8.871%" title="공통 · 가이드 · 2026-12-21 ~ 2026-12-31 · 대기 · 진행일 8일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-21 ~ 2026-12-31 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">사용자 화면 퍼블리싱</span><span class="gt-ow">정퍼블</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:22.581%;width:15.323%" title="사용자 화면 퍼블리싱 · 2026-12-28 ~ 2027-01-15 · 대기 · 진행일 14일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-28 ~ 2027-01-15 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">관리자 화면 퍼블리싱</span><span class="gt-ow">정퍼블</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:33.871%;width:9.677%" title="관리자 화면 퍼블리싱 · 2027-01-11 ~ 2027-01-22 · 대기 · 진행일 10일 · 진척률 0.0%"></span><span class="pl-vh">2027-01-11 ~ 2027-01-22 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l1"><th scope="row" class="gt-lab"><span><span class="gt-nm">개발</span><span class="gt-ow"></span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:5.645%;width:60.484%" title="개발 · 2026-12-07 ~ 2027-02-19 · 대기 · 진행일 51일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-07 ~ 2027-02-19 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">환경 · 설계</span><span class="gt-ow">한개발</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:5.645%;width:20.161%" title="환경 · 설계 · 2026-12-07 ~ 2026-12-31 · 대기 · 진행일 18일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-07 ~ 2026-12-31 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">개발 환경 구성</span><span class="gt-ow">한개발</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:5.645%;width:9.677%" title="개발 환경 구성 · 2026-12-07 ~ 2026-12-18 · 대기 · 진행일 10일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-07 ~ 2026-12-18 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">분석 및 설계</span><span class="gt-ow">한개발</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:11.29%;width:14.516%" title="분석 및 설계 · 2026-12-14 ~ 2026-12-31 · 대기 · 진행일 13일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-14 ~ 2026-12-31 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">구현</span><span class="gt-ow">한개발</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:22.581%;width:43.548%" title="구현 · 2026-12-28 ~ 2027-02-19 · 대기 · 진행일 37일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-28 ~ 2027-02-19 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">사용자 화면 개발</span><span class="gt-ow">오프론트</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:22.581%;width:43.548%" title="사용자 화면 개발 · 2026-12-28 ~ 2027-02-19 · 대기 · 진행일 37일 · 진척률 0.0%"></span><span class="pl-vh">2026-12-28 ~ 2027-02-19 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">관리자 화면 개발</span><span class="gt-ow">서백엔드</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:28.226%;width:37.903%" title="관리자 화면 개발 · 2027-01-04 ~ 2027-02-19 · 대기 · 진행일 33일 · 진척률 0.0%"></span><span class="pl-vh">2027-01-04 ~ 2027-02-19 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">결제 · 외부 연동</span><span class="gt-ow">서백엔드</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:39.516%;width:26.613%" title="결제 · 외부 연동 · 2027-01-18 ~ 2027-02-19 · 대기 · 진행일 23일 · 진척률 0.0%"></span><span class="pl-vh">2027-01-18 ~ 2027-02-19 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l1"><th scope="row" class="gt-lab"><span><span class="gt-nm">테스트</span><span class="gt-ow"></span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:67.742%;width:15.323%" title="테스트 · 2027-02-22 ~ 2027-03-12 · 대기 · 진행일 14일 · 진척률 0.0%"></span><span class="pl-vh">2027-02-22 ~ 2027-03-12 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">통합 테스트</span><span class="gt-ow">문검수</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:67.742%;width:15.323%" title="통합 테스트 · 2027-02-22 ~ 2027-03-12 · 대기 · 진행일 14일 · 진척률 0.0%"></span><span class="pl-vh">2027-02-22 ~ 2027-03-12 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">통합 테스트 실행</span><span class="gt-ow">문검수</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:67.742%;width:9.677%" title="통합 테스트 실행 · 2027-02-22 ~ 2027-03-05 · 대기 · 진행일 9일 · 진척률 0.0%"></span><span class="pl-vh">2027-02-22 ~ 2027-03-05 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">결함 조치 · 재확인</span><span class="gt-ow">한개발</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:74.194%;width:8.871%" title="결함 조치 · 재확인 · 2027-03-02 ~ 2027-03-12 · 대기 · 진행일 9일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-02 ~ 2027-03-12 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l1"><th scope="row" class="gt-lab"><span><span class="gt-nm">오픈</span><span class="gt-ow"></span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:84.677%;width:4.032%" title="오픈 · 2027-03-15 ~ 2027-03-19 · 대기 · 진행일 5일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-15 ~ 2027-03-19 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">통합 오픈</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:84.677%;width:4.032%" title="통합 오픈 · 2027-03-15 ~ 2027-03-19 · 대기 · 진행일 5일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-15 ~ 2027-03-19 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">오픈 리허설</span><span class="gt-ow">한개발</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:84.677%;width:1.613%" title="오픈 리허설 · 2027-03-15 ~ 2027-03-16 · 대기 · 진행일 2일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-15 ~ 2027-03-16 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">통합 오픈</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:86.29%;width:2.419%" title="통합 오픈 · 2027-03-17 ~ 2027-03-19 · 대기 · 진행일 3일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-17 ~ 2027-03-19 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l1"><th scope="row" class="gt-lab"><span><span class="gt-nm">안정화</span><span class="gt-ow"></span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:90.323%;width:9.677%" title="안정화 · 2027-03-22 ~ 2027-04-02 · 대기 · 진행일 10일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-22 ~ 2027-04-02 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l2"><th scope="row" class="gt-lab"><span><span class="gt-nm">안정화 · 이관</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:90.323%;width:9.677%" title="안정화 · 이관 · 2027-03-22 ~ 2027-04-02 · 대기 · 진행일 10일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-22 ~ 2027-04-02 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">안정화 모니터링</span><span class="gt-ow">한개발</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:90.323%;width:9.677%" title="안정화 모니터링 · 2027-03-22 ~ 2027-04-02 · 대기 · 진행일 10일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-22 ~ 2027-04-02 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+<tr class="gt-l3"><th scope="row" class="gt-lab"><span><span class="gt-nm">운영 이관</span><span class="gt-ow">김기획</span></span></th><td class="gt-track"><span class="gt-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="gt-now" aria-hidden="true"></i><span class="gt-bar" style="left:95.968%;width:4.032%" title="운영 이관 · 2027-03-29 ~ 2027-04-02 · 대기 · 진행일 5일 · 진척률 0.0%"></span><span class="pl-vh">2027-03-29 ~ 2027-04-02 · 대기</span></td><td class="gt-pct num">0.0%</td></tr>
+</tbody></table></div>
+  <div class="gt-legend"><span class="gt-k"><span class="gt-bar gt-done"></span>완료</span><span class="gt-k"><span class="gt-bar"><i style="width:50%"></i></span>진행중 · 고객검토 · 수정반영(진한 구간 = 진척률)</span><span class="gt-k"><span class="gt-bar"></span>대기</span><span class="gt-k"><span class="gt-bar gt-hold"></span>보류</span><span class="gt-k"><span class="gt-bar gt-late"></span>지연(종료일 경과 · 미완료)</span><span class="gt-k"><span class="gt-bar gt-thin"><i style="width:50%"></i></span>상위 단계(하위 합산)</span><span class="gt-k"><span class="gt-line"></span>기준일 2026-12-03</span></div>
+  <h3>작업 목록</h3>
+  <div class="tbl pl-wide" style="--pl-w:880px;--pl-z:1"><table class="pl-t pl-task">
+<thead><tr><th>No</th><th>작업</th><th>담당자</th><th>산출물</th><th>시작일</th><th>종료일</th><th class="num">진행일</th><th class="num">목표 진척률</th><th class="num">진척률</th><th>상태</th><th class="pl-c-memo">비고</th></tr></thead>
+<tbody>
+<tr class="pl-l1"><td class="pl-d">1</td><td class="pl-nm">프로젝트 관리</td><td class="pl-x"></td><td class="pl-x"></td><td class="pl-d">2026-11-30</td><td class="pl-d">2027-04-02</td><td class="num">85</td><td class="num">4.7%</td><td class="num">6.2%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">1.1</td><td class="pl-nm"><span class="pl-in2">사업 관리</span></td><td class="pl-x">김기획</td><td class="pl-x"></td><td class="pl-d">2026-11-30</td><td class="pl-d">2027-04-02</td><td class="num">85</td><td class="num">4.7%</td><td class="num">6.2%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">1.1.1</td><td class="pl-nm"><span class="pl-in3">산출물 관리계획 수립</span></td><td class="pl-x">김기획</td><td class="pl-x">산출물 관리계획서</td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-03</td><td class="num">4</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="pl-st"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">1.1.2</td><td class="pl-nm"><span class="pl-in3">주간 보고 · 회의 운영</span></td><td class="pl-x">김기획</td><td class="pl-x">주간보고서 · 회의록</td><td class="pl-d">2026-11-30</td><td class="pl-d">2027-04-02</td><td class="num">85</td><td class="num">4.7%</td><td class="num">4.0%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">1.1.3</td><td class="pl-nm"><span class="pl-in3">일정 · 이슈 · 인력 관리</span></td><td class="pl-x">김기획</td><td class="pl-x">통합관리대장</td><td class="pl-d">2026-11-30</td><td class="pl-d">2027-04-02</td><td class="num">85</td><td class="num">4.7%</td><td class="num">4.0%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l1"><td class="pl-d">2</td><td class="pl-nm">기획</td><td class="pl-x"></td><td class="pl-x"></td><td class="pl-d">2026-11-30</td><td class="pl-d">2027-02-05</td><td class="num">48</td><td class="num">8.3%</td><td class="num">35.3%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">2.1</td><td class="pl-nm"><span class="pl-in2">요구사항 · PRD</span></td><td class="pl-x">김기획</td><td class="pl-x"></td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-01</td><td class="num">2</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="pl-st"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">2.1.1</td><td class="pl-nm"><span class="pl-in3">요구사항 정의</span></td><td class="pl-x">김기획</td><td class="pl-x">요구사항정의서</td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-11-30</td><td class="num">1</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="pl-st"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">2.1.2</td><td class="pl-nm"><span class="pl-in3">PRD 작성</span></td><td class="pl-x">김기획</td><td class="pl-x">PRD</td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-01</td><td class="num">2</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="pl-st"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">2.2</td><td class="pl-nm"><span class="pl-in2">구조 설계</span></td><td class="pl-x">김기획</td><td class="pl-x"></td><td class="pl-d">2026-12-01</td><td class="pl-d">2026-12-02</td><td class="num">2</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="pl-st"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">2.2.1</td><td class="pl-nm"><span class="pl-in3">Service Flow</span></td><td class="pl-x">김기획</td><td class="pl-x">플로우차트</td><td class="pl-d">2026-12-01</td><td class="pl-d">2026-12-01</td><td class="num">1</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="pl-st"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">2.2.2</td><td class="pl-nm"><span class="pl-in3">IA · 화면코드</span></td><td class="pl-x">강기획</td><td class="pl-x">IA · 화면명세서</td><td class="pl-d">2026-12-01</td><td class="pl-d">2026-12-02</td><td class="num">2</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="pl-st"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">2.3</td><td class="pl-nm"><span class="pl-in2">화면설계</span></td><td class="pl-x">김기획</td><td class="pl-x"></td><td class="pl-d">2026-12-01</td><td class="pl-d">2026-12-18</td><td class="num">14</td><td class="num">21.4%</td><td class="num">33.6%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">2.3.1</td><td class="pl-nm"><span class="pl-in3">사용자 화면설계</span></td><td class="pl-x">김기획</td><td class="pl-x">화면설계서</td><td class="pl-d">2026-12-01</td><td class="pl-d">2026-12-08</td><td class="num">6</td><td class="num">50.0%</td><td class="num">70.0%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">2.3.2</td><td class="pl-nm"><span class="pl-in3">관리자 화면설계</span></td><td class="pl-x">강기획</td><td class="pl-x">화면설계서</td><td class="pl-d">2026-12-02</td><td class="pl-d">2026-12-11</td><td class="num">8</td><td class="num">25.0%</td><td class="num">40.0%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">2.3.3</td><td class="pl-nm"><span class="pl-in3">화면설계 검수 · 고객 확인</span></td><td class="pl-x">김기획</td><td class="pl-x">QA검토리포트</td><td class="pl-d">2026-12-09</td><td class="pl-d">2026-12-18</td><td class="num">8</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">2.4</td><td class="pl-nm"><span class="pl-in2">검수 준비</span></td><td class="pl-x">강기획</td><td class="pl-x"></td><td class="pl-d">2027-01-25</td><td class="pl-d">2027-02-05</td><td class="num">10</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">2.4.1</td><td class="pl-nm"><span class="pl-in3">테스트케이스 작성</span></td><td class="pl-x">강기획</td><td class="pl-x">테스트케이스</td><td class="pl-d">2027-01-25</td><td class="pl-d">2027-02-05</td><td class="num">10</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l1"><td class="pl-d">3</td><td class="pl-nm">디자인</td><td class="pl-x"></td><td class="pl-x"></td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-31</td><td class="num">23</td><td class="num">17.4%</td><td class="num">18.4%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">3.1</td><td class="pl-nm"><span class="pl-in2">방향 · 시안</span></td><td class="pl-x">최디자인</td><td class="pl-x"></td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-11</td><td class="num">10</td><td class="num">40.0%</td><td class="num">63.6%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">3.1.1</td><td class="pl-nm"><span class="pl-in3">디자인 방향 수립</span></td><td class="pl-x">최디자인</td><td class="pl-x">디자인시안프롬프트</td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-02</td><td class="num">3</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="pl-st"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">3.1.2</td><td class="pl-nm"><span class="pl-in3">메인 시안</span></td><td class="pl-x">최디자인</td><td class="pl-x">디자인시안 · 시안검사리포트</td><td class="pl-d">2026-12-02</td><td class="pl-d">2026-12-11</td><td class="num">8</td><td class="num">25.0%</td><td class="num">50.0%</td><td class="pl-st"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>고객검토</span></td><td class="pl-x">받침 색 결정 대기</td></tr>
+<tr class="pl-l2"><td class="pl-d">3.2</td><td class="pl-nm"><span class="pl-in2">상세 디자인</span></td><td class="pl-x">최디자인</td><td class="pl-x"></td><td class="pl-d">2026-12-07</td><td class="pl-d">2026-12-31</td><td class="num">18</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">3.2.1</td><td class="pl-nm"><span class="pl-in3">사용자 화면 상세 디자인</span></td><td class="pl-x">최디자인</td><td class="pl-x">상세디자인</td><td class="pl-d">2026-12-07</td><td class="pl-d">2026-12-24</td><td class="num">14</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">3.2.2</td><td class="pl-nm"><span class="pl-in3">관리자 화면 상세 디자인</span></td><td class="pl-x">최디자인</td><td class="pl-x">상세디자인</td><td class="pl-d">2026-12-14</td><td class="pl-d">2026-12-31</td><td class="num">13</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l1"><td class="pl-d">4</td><td class="pl-nm">퍼블리싱</td><td class="pl-x"></td><td class="pl-x"></td><td class="pl-d">2026-12-21</td><td class="pl-d">2027-01-22</td><td class="num">23</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">4.1</td><td class="pl-nm"><span class="pl-in2">화면 퍼블리싱</span></td><td class="pl-x">정퍼블</td><td class="pl-x"></td><td class="pl-d">2026-12-21</td><td class="pl-d">2027-01-22</td><td class="num">23</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">4.1.1</td><td class="pl-nm"><span class="pl-in3">공통 · 가이드</span></td><td class="pl-x">정퍼블</td><td class="pl-x">퍼블리싱 가이드</td><td class="pl-d">2026-12-21</td><td class="pl-d">2026-12-31</td><td class="num">8</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">4.1.2</td><td class="pl-nm"><span class="pl-in3">사용자 화면 퍼블리싱</span></td><td class="pl-x">정퍼블</td><td class="pl-x">코딩리스트 · 화면</td><td class="pl-d">2026-12-28</td><td class="pl-d">2027-01-15</td><td class="num">14</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">4.1.3</td><td class="pl-nm"><span class="pl-in3">관리자 화면 퍼블리싱</span></td><td class="pl-x">정퍼블</td><td class="pl-x">코딩리스트 · 화면</td><td class="pl-d">2027-01-11</td><td class="pl-d">2027-01-22</td><td class="num">10</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l1"><td class="pl-d">5</td><td class="pl-nm">개발</td><td class="pl-x"></td><td class="pl-x"></td><td class="pl-d">2026-12-07</td><td class="pl-d">2027-02-19</td><td class="num">51</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">5.1</td><td class="pl-nm"><span class="pl-in2">환경 · 설계</span></td><td class="pl-x">한개발</td><td class="pl-x"></td><td class="pl-d">2026-12-07</td><td class="pl-d">2026-12-31</td><td class="num">18</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">5.1.1</td><td class="pl-nm"><span class="pl-in3">개발 환경 구성</span></td><td class="pl-x">한개발</td><td class="pl-x"></td><td class="pl-d">2026-12-07</td><td class="pl-d">2026-12-18</td><td class="num">10</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x">개발 서버 권한 수령 뒤 착수</td></tr>
+<tr class="pl-l3"><td class="pl-d">5.1.2</td><td class="pl-nm"><span class="pl-in3">분석 및 설계</span></td><td class="pl-x">한개발</td><td class="pl-x">개발 설계서</td><td class="pl-d">2026-12-14</td><td class="pl-d">2026-12-31</td><td class="num">13</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">5.2</td><td class="pl-nm"><span class="pl-in2">구현</span></td><td class="pl-x">한개발</td><td class="pl-x"></td><td class="pl-d">2026-12-28</td><td class="pl-d">2027-02-19</td><td class="num">37</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">5.2.1</td><td class="pl-nm"><span class="pl-in3">사용자 화면 개발</span></td><td class="pl-x">오프론트</td><td class="pl-x"></td><td class="pl-d">2026-12-28</td><td class="pl-d">2027-02-19</td><td class="num">37</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">5.2.2</td><td class="pl-nm"><span class="pl-in3">관리자 화면 개발</span></td><td class="pl-x">서백엔드</td><td class="pl-x"></td><td class="pl-d">2027-01-04</td><td class="pl-d">2027-02-19</td><td class="num">33</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">5.2.3</td><td class="pl-nm"><span class="pl-in3">결제 · 외부 연동</span></td><td class="pl-x">서백엔드</td><td class="pl-x"></td><td class="pl-d">2027-01-18</td><td class="pl-d">2027-02-19</td><td class="num">23</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x">결제 대행사 계약 일정 확인 필요</td></tr>
+<tr class="pl-l1"><td class="pl-d">6</td><td class="pl-nm">테스트</td><td class="pl-x"></td><td class="pl-x"></td><td class="pl-d">2027-02-22</td><td class="pl-d">2027-03-12</td><td class="num">14</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">6.1</td><td class="pl-nm"><span class="pl-in2">통합 테스트</span></td><td class="pl-x">문검수</td><td class="pl-x"></td><td class="pl-d">2027-02-22</td><td class="pl-d">2027-03-12</td><td class="num">14</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">6.1.1</td><td class="pl-nm"><span class="pl-in3">통합 테스트 실행</span></td><td class="pl-x">문검수</td><td class="pl-x">테스트 결과서</td><td class="pl-d">2027-02-22</td><td class="pl-d">2027-03-05</td><td class="num">9</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">6.1.2</td><td class="pl-nm"><span class="pl-in3">결함 조치 · 재확인</span></td><td class="pl-x">한개발</td><td class="pl-x"></td><td class="pl-d">2027-03-02</td><td class="pl-d">2027-03-12</td><td class="num">9</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l1"><td class="pl-d">7</td><td class="pl-nm">오픈</td><td class="pl-x"></td><td class="pl-x"></td><td class="pl-d">2027-03-15</td><td class="pl-d">2027-03-19</td><td class="num">5</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">7.1</td><td class="pl-nm"><span class="pl-in2">통합 오픈</span></td><td class="pl-x">김기획</td><td class="pl-x"></td><td class="pl-d">2027-03-15</td><td class="pl-d">2027-03-19</td><td class="num">5</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">7.1.1</td><td class="pl-nm"><span class="pl-in3">오픈 리허설</span></td><td class="pl-x">한개발</td><td class="pl-x"></td><td class="pl-d">2027-03-15</td><td class="pl-d">2027-03-16</td><td class="num">2</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">7.1.2</td><td class="pl-nm"><span class="pl-in3">통합 오픈</span></td><td class="pl-x">김기획</td><td class="pl-x"></td><td class="pl-d">2027-03-17</td><td class="pl-d">2027-03-19</td><td class="num">3</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l1"><td class="pl-d">8</td><td class="pl-nm">안정화</td><td class="pl-x"></td><td class="pl-x"></td><td class="pl-d">2027-03-22</td><td class="pl-d">2027-04-02</td><td class="num">10</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l2"><td class="pl-d">8.1</td><td class="pl-nm"><span class="pl-in2">안정화 · 이관</span></td><td class="pl-x">김기획</td><td class="pl-x"></td><td class="pl-d">2027-03-22</td><td class="pl-d">2027-04-02</td><td class="num">10</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">8.1.1</td><td class="pl-nm"><span class="pl-in3">안정화 모니터링</span></td><td class="pl-x">한개발</td><td class="pl-x"></td><td class="pl-d">2027-03-22</td><td class="pl-d">2027-04-02</td><td class="num">10</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+<tr class="pl-l3"><td class="pl-d">8.1.2</td><td class="pl-nm"><span class="pl-in3">운영 이관</span></td><td class="pl-x">김기획</td><td class="pl-x">운영자 매뉴얼 · 이관 확인서</td><td class="pl-d">2027-03-29</td><td class="pl-d">2027-04-02</td><td class="num">5</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="pl-st"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td class="pl-x"></td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s4">
+<header class="sec-head"><div><h2>요청부터 조치까지 한 줄로 따라가는 이슈 대장</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">구분 · 파트 · 요청자 · 담당 · 우선순위 · 지연 여부 · 상태</p></div><span class="sec-num num" aria-hidden="true">04</span></header>
+<div class="body">
+  <div class="stats pl-stats"><div class="stat"><div class="v num">9<span class="u">건</span></div><div class="l">전체 이슈</div></div><div class="stat"><div class="v num">7<span class="u">건</span></div><div class="l">미완료</div></div><div class="stat"><div class="v num">1<span class="u">건</span></div><div class="l">지연</div></div><div class="stat"><div class="v num">3<span class="u">건</span></div><div class="l">우선순위 상 이상 미완료</div></div></div>
+  <div class="tbl pl-wide" style="--pl-w:1480px;--pl-z:0.632"><table class="pl-t pl-issue">
+<thead><tr><th>No</th><th>구분</th><th>파트</th><th class="pl-c-ttl">제목</th><th>요청자</th><th>요청일</th><th>완료 희망일</th><th>완료일</th><th>담당</th><th>영향도</th><th>긴급도</th><th>우선순위</th><th>지연 여부</th><th>상태</th><th class="pl-c-act">대응·조치 계획</th><th class="pl-c-memo">비고</th></tr></thead>
+<tbody>
+<tr><td class="pl-d">ISSUE001</td><td class="nw">이슈</td><td class="nw">기획</td><td><span class="pl-ttl">메인 비주얼 등록 관리 화면의 1차 범위 포함 여부</span><span class="pl-sub">관리 화면이 1차 범위에 들어오면 화면 수와 일정 증가</span></td><td><span class="pl-who">김기획</span><span class="pl-sub">수행사 · 기획</span></td><td class="pl-d">2026-12-03</td><td class="pl-d">2026-12-08</td><td class="pl-d"></td><td><span class="pl-who">이운영</span><span class="pl-sub">테스트커머스 · 운영</span></td><td class="nw">상</td><td class="nw">상</td><td class="nw"><span class="pl-pri-h">상</span></td><td class="nw"></td><td class="nw"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>검토중</span></td><td>테스트커머스 회신(12/8) 뒤 범위 조정 여부 결정</td><td>회의록(디자인시안리뷰) ISSUE REPORT</td></tr>
+<tr><td class="pl-d">ISSUE002</td><td class="nw">업무</td><td class="nw">디자인</td><td><span class="pl-ttl">상품 칸 받침 색 농도 결정</span><span class="pl-sub">진한 받침 / 옅은 받침 비교 시안 2종 검토 뒤 결정</span></td><td><span class="pl-who">이운영</span><span class="pl-sub">테스트커머스 · 운영</span></td><td class="pl-d">2026-12-03</td><td class="pl-d"></td><td class="pl-d"></td><td><span class="pl-who">최디자인</span><span class="pl-sub">수행사 · 디자인</span></td><td class="nw">중</td><td class="nw">중</td><td class="nw">중</td><td class="nw"></td><td class="nw"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td>상품 사진 수령 뒤 비교 시안 2종 제작</td><td>완료 희망일 미정(확인 필요)</td></tr>
+<tr><td class="pl-d">ISSUE003</td><td class="nw">업무</td><td class="nw">디자인</td><td><span class="pl-ttl">받침 색 비교용 상품 사진 3장 전달</span><span class="pl-sub">1:1 비율 · 의류 · 잡화 · 생활 각 1장</span></td><td><span class="pl-who">최디자인</span><span class="pl-sub">수행사 · 디자인</span></td><td class="pl-d">2026-12-03</td><td class="pl-d"></td><td class="pl-d"></td><td><span class="pl-who">박상품</span><span class="pl-sub">테스트커머스 · 상품</span></td><td class="nw">중</td><td class="nw">상</td><td class="nw"><span class="pl-pri-h">상</span></td><td class="nw"></td><td class="nw"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td></td><td>완료 희망일 미정(확인 필요)</td></tr>
+<tr><td class="pl-d">ISSUE004</td><td class="nw">업무</td><td class="nw">기획</td><td><span class="pl-ttl">푸터 사업자 정보 표시 항목 확정</span><span class="pl-sub">시안은 자리만 표시한 상태</span></td><td><span class="pl-who">김기획</span><span class="pl-sub">수행사 · 기획</span></td><td class="pl-d">2026-12-03</td><td class="pl-d">2026-12-10</td><td class="pl-d"></td><td><span class="pl-who">이운영</span><span class="pl-sub">테스트커머스 · 운영</span></td><td class="nw">하</td><td class="nw">중</td><td class="nw">중</td><td class="nw"></td><td class="nw"><span class="kd"><i class="mk" aria-hidden="true"></i>대기</span></td><td>법무 확인 뒤 확정본 전달</td><td></td></tr>
+<tr><td class="pl-d">ISSUE005</td><td class="nw">업무</td><td class="nw">기획</td><td><span class="pl-ttl">화면설계서 수정(메인 이미지 규격 · 일시정지 조작 · 오류 뒤 상태)</span><span class="pl-sub"><span class="nw">FO-SB-PW-MA-00001</span> 3번 이미지 규격 3:1(PC) · 2:1(좁은 폭) 반영</span></td><td><span class="pl-who">이운영</span><span class="pl-sub">테스트커머스 · 운영</span></td><td class="pl-d">2026-12-03</td><td class="pl-d">2026-12-05</td><td class="pl-d"></td><td><span class="pl-who">김기획</span><span class="pl-sub">수행사 · 기획</span></td><td class="nw">중</td><td class="nw">중</td><td class="nw">중</td><td class="nw"></td><td class="nw"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td>화면설계서 v0.2 수정본 작성 중</td><td></td></tr>
+<tr><td class="pl-d">ISSUE006</td><td class="nw">리스크</td><td class="nw">개발</td><td><span class="pl-ttl">결제 대행사 계약 일정에 따른 연동 개발 착수 지연 가능성</span><span class="pl-sub">계약 완료 전에는 연동 키 발급 불가</span></td><td><span class="pl-who">한개발</span><span class="pl-sub">수행사 · 개발</span></td><td class="pl-d">2026-12-02</td><td class="pl-d">2026-12-18</td><td class="pl-d"></td><td><span class="pl-who">이운영</span><span class="pl-sub">테스트커머스 · 운영</span></td><td class="nw">상</td><td class="nw">중</td><td class="nw"><span class="pl-pri-h">상</span></td><td class="nw"></td><td class="nw"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>검토중</span></td><td>계약 일정 확인 요청 · 지연 시 모의 결제로 선행 개발</td><td></td></tr>
+<tr class="pl-late-row"><td class="pl-d">ISSUE009</td><td class="nw">인프라</td><td class="nw">사업관리</td><td><span class="pl-ttl">산출물 공유 폴더 권한 발급</span><span class="pl-sub">고객 제출본 공유 위치 미정</span></td><td><span class="pl-who">김기획</span><span class="pl-sub">수행사 · 기획</span></td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-01</td><td class="pl-d"></td><td><span class="pl-who">이운영</span><span class="pl-sub">테스트커머스 · 운영</span></td><td class="nw">하</td><td class="nw">중</td><td class="nw">중</td><td class="nw"><span class="pl-late">지연</span></td><td class="nw"><span class="kd kd-p"><i class="mk" aria-hidden="true"></i>진행중</span></td><td>12/4 발급 예정 회신</td><td></td></tr>
+<tr class="pl-done"><td class="pl-d">ISSUE007</td><td class="nw">인프라</td><td class="nw">개발</td><td><span class="pl-ttl">개발 서버 · 저장소 접근 권한 요청</span><span class="pl-sub">개발 환경 구성 착수 전 필요</span></td><td><span class="pl-who">한개발</span><span class="pl-sub">수행사 · 개발</span></td><td class="pl-d">2026-12-01</td><td class="pl-d">2026-12-02</td><td class="pl-d">2026-12-03</td><td><span class="pl-who">이운영</span><span class="pl-sub">테스트커머스 · 운영</span></td><td class="nw">중</td><td class="nw">상</td><td class="nw"><span class="pl-pri-h">상</span></td><td class="nw">지연 완료</td><td class="nw"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td>12/3 접근 권한 부여 확인</td><td></td></tr>
+<tr class="pl-done"><td class="pl-d">ISSUE008</td><td class="nw">업무</td><td class="nw">사업관리</td><td><span class="pl-ttl">단계별 산출물 형태 확정(A ~ D)</span><span class="pl-sub">요구사항 정의서 · PRD · 플로우차트 · IA · 화면설계서의 문서 형태</span></td><td><span class="pl-who">김기획</span><span class="pl-sub">수행사 · 기획</span></td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-02</td><td class="pl-d">2026-12-02</td><td><span class="pl-who">이운영</span><span class="pl-sub">테스트커머스 · 운영</span></td><td class="nw">중</td><td class="nw">중</td><td class="nw">중</td><td class="nw"></td><td class="nw"><span class="kd kd-y"><i class="mk" aria-hidden="true"></i>완료</span></td><td>산출물 관리계획서 5장 반영</td><td></td></tr>
+</tbody></table></div>
+  <p class="src pl-note">우선순위 = 입력값 우선 · 미입력 시 영향도와 긴급도 가운데 높은 쪽<br>지연 여부 = 완료 희망일이 기준일보다 앞선 미완료 건 「지연」(행 왼쪽 주의색 선) · 완료일이 완료 희망일보다 늦은 완료 건 「지연 완료」<span class="pl-screen"><br>열 16개 · 화면보다 넓은 구간은 표 안 좌우 스크롤</span></p>
+</div>
+</section>
+<section class="sec" id="s5">
+<header class="sec-head"><div><h2>투입 시점과 월별 투입량을 함께 보는 인력 현황</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">소속 · 역할 · 등급 · 투입일 · 철수일 · 월별 M/M</p></div><span class="sec-num num" aria-hidden="true">05</span></header>
+<div class="body">
+  <div class="stats pl-stats"><div class="stat"><div class="v num">3<span class="u">명</span></div><div class="l">투입 중 인원</div></div><div class="stat"><div class="v num">10<span class="u">명</span></div><div class="l">전체 인원</div></div><div class="stat"><div class="v num">17.0<span class="u">M/M</span></div><div class="l">총 투입량</div></div></div>
+  <div class="tbl pl-wide" style="--pl-w:900px;--pl-z:1"><table class="pl-t pl-people">
+<thead><tr><th>No</th><th>소속</th><th>구분</th><th class="pl-c-role">역할</th><th>등급</th><th>이름</th><th>투입일</th><th>철수일</th><th class="num">26.12</th><th class="num">27.01</th><th class="num">27.02</th><th class="num">27.03</th><th class="num">합계</th><th>상태</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td class="pl-d">1</td><td class="nw">수행사</td><td class="nw">PM/기획</td><td>PM</td><td class="nw">고급</td><td class="nw"><b>김기획</b></td><td class="pl-d">2026-11-30</td><td class="pl-d">2027-04-02</td><td class="num">1.0</td><td class="num">1.0</td><td class="num">0.5</td><td class="num">0.5</td><td class="num"><b>3.0</b></td><td class="nw"><span class="pl-on">투입 중</span></td><td></td></tr>
+<tr><td class="pl-d">2</td><td class="nw">수행사</td><td class="nw">PM/기획</td><td>기획</td><td class="nw">중급</td><td class="nw"><b>강기획</b></td><td class="pl-d">2026-11-30</td><td class="pl-d">2027-02-05</td><td class="num">1.0</td><td class="num">0.5</td><td class="num">0.3</td><td class="num"></td><td class="num"><b>1.8</b></td><td class="nw"><span class="pl-on">투입 중</span></td><td>화면설계 · 테스트케이스</td></tr>
+<tr><td class="pl-d">3</td><td class="nw">수행사</td><td class="nw">디자인</td><td>UI/UX 디자인</td><td class="nw">고급</td><td class="nw"><b>최디자인</b></td><td class="pl-d">2026-11-30</td><td class="pl-d">2026-12-31</td><td class="num">1.0</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b>1.0</b></td><td class="nw"><span class="pl-on">투입 중</span></td><td></td></tr>
+<tr><td class="pl-d">4</td><td class="nw">수행사</td><td class="nw">퍼블리싱</td><td>UI 퍼블리싱</td><td class="nw">중급</td><td class="nw"><b>정퍼블</b></td><td class="pl-d">2026-12-21</td><td class="pl-d">2027-01-22</td><td class="num">0.4</td><td class="num">0.7</td><td class="num"></td><td class="num"></td><td class="num"><b>1.1</b></td><td class="nw">투입 예정</td><td></td></tr>
+<tr><td class="pl-d">5</td><td class="nw">수행사</td><td class="nw">개발</td><td>개발 PL</td><td class="nw">고급</td><td class="nw"><b>한개발</b></td><td class="pl-d">2026-12-07</td><td class="pl-d">2027-04-02</td><td class="num">0.8</td><td class="num">1.0</td><td class="num">1.0</td><td class="num">1.0</td><td class="num"><b>3.8</b></td><td class="nw">투입 예정</td><td></td></tr>
+<tr><td class="pl-d">6</td><td class="nw">수행사</td><td class="nw">개발</td><td>사용자 화면 개발</td><td class="nw">중급</td><td class="nw"><b>오프론트</b></td><td class="pl-d">2026-12-28</td><td class="pl-d">2027-03-19</td><td class="num">0.2</td><td class="num">1.0</td><td class="num">1.0</td><td class="num">0.6</td><td class="num"><b>2.8</b></td><td class="nw">투입 예정</td><td></td></tr>
+<tr><td class="pl-d">7</td><td class="nw">수행사</td><td class="nw">개발</td><td>관리자 화면 · 연동 개발</td><td class="nw">중급</td><td class="nw"><b>서백엔드</b></td><td class="pl-d">2027-01-04</td><td class="pl-d">2027-03-19</td><td class="num"></td><td class="num">1.0</td><td class="num">1.0</td><td class="num">0.6</td><td class="num"><b>2.6</b></td><td class="nw">투입 예정</td><td></td></tr>
+<tr><td class="pl-d">8</td><td class="nw">수행사</td><td class="nw">테스트</td><td>검수(QA)</td><td class="nw">중급</td><td class="nw"><b>문검수</b></td><td class="pl-d">2027-02-22</td><td class="pl-d">2027-03-19</td><td class="num"></td><td class="num"></td><td class="num">0.3</td><td class="num">0.6</td><td class="num"><b>0.9</b></td><td class="nw">투입 예정</td><td></td></tr>
+<tr><td class="pl-d">9</td><td class="nw">테스트커머스</td><td class="nw">운영</td><td>운영 담당(고객 창구)</td><td class="nw"></td><td class="nw"><b>이운영</b></td><td class="pl-d"></td><td class="pl-d"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b></b></td><td class="nw"></td><td>요구사항 · 정책 확인</td></tr>
+<tr><td class="pl-d">10</td><td class="nw">테스트커머스</td><td class="nw">상품</td><td>상품 담당</td><td class="nw"></td><td class="nw"><b>박상품</b></td><td class="pl-d"></td><td class="pl-d"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"><b></b></td><td class="nw"></td><td>상품 사진 · 데이터 제공</td></tr>
+</tbody>
+<tfoot>
+<tr class="pl-sum"><td colspan="8">합계</td><td class="num">4.4</td><td class="num">5.2</td><td class="num">4.1</td><td class="num">3.3</td><td class="num">17.0</td><td colspan="2"></td></tr>
+</tfoot></table></div>
+  <p class="src pl-note">상태 = 기준일과 투입일 · 철수일 비교(투입 예정 · 투입 중 · 철수) · 합계 = 표에 적은 월의 M/M 합 · 월 표기 = 연.월</p>
+</div>
+</section>
+
+<footer class="foot">테스트커머스 · 통합관리대장 — 김기획, 2026-12-03</footer>
+</main>
+
+<aside class="toc" aria-label="이 문서">
+  <p class="toc-h">이 문서</p>
+  <nav class="toc-l"><a href="#history">개정 이력</a><a href="#s2">현황 요약</a><a href="#s3">WBS</a><a href="#s4">이슈 관리 대장</a><a href="#s5">인력 현황</a></nav>
+</aside>
+</div>
+
+</body>
+</html>

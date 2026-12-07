@@ -1,0 +1,69 @@
+/* 화면 플로우맵(선택 사항) — 보기 도구. 시트 모양은 frd.css · wire.css 그대로 쓰고, 여기에는 틀 · 목록 · 연결선만 둔다 */
+body.map{min-width:0;height:100vh;overflow:hidden;background:#e9e9e9;display:grid;grid-template:52px minmax(0,1fr) / 264px minmax(0,1fr) 320px;
+  font-family:Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#14130f;word-break:keep-all}
+.fm-top{grid-column:1 / -1;display:flex;align-items:center;gap:14px;min-width:0;padding:0 16px;background:#14130f;color:#f1ede5;font-size:14px;z-index:5}
+.fm-top strong{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-top #count{flex:none;color:#b9b3a6;font-size:13px;white-space:nowrap}
+.fm-back{flex:none;color:#f1ede5;text-decoration:none;border:1px solid #5c574c;border-radius:999px;padding:5px 12px;font-size:13px}
+.fm-tools{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px}
+.fm-tools button{height:32px;min-width:32px;padding:0 10px;border:1px solid #5c574c;border-radius:6px;background:transparent;color:#f1ede5;font:600 13px/1 inherit;cursor:pointer}
+.fm-tools button[aria-pressed="true"]{background:#f1ede5;color:#14130f}
+.fm-tools #zoom{width:48px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+body.map kbd{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;padding:2px 5px;border:1px solid currentColor;border-radius:4px;opacity:.72}
+.fm-list,.fm-info{background:#fff;overflow:auto;font-size:14px;line-height:1.5;z-index:4}
+.fm-list{border-right:1px solid #d9d2c3;padding:10px 0 24px}
+.fm-info{border-left:1px solid #d9d2c3;padding:18px 18px 28px}
+.fm-list h2{margin:16px 16px 4px;font-size:12px;font-weight:700;color:#5c574c}
+.fm-list button{display:block;width:100%;padding:7px 16px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.fm-list button small{display:block;color:#8a8478;font-size:11px;font-variant-numeric:tabular-nums}
+.fm-list button:hover{background:#f6f3ec}
+.fm-list button.on{background:#14130f;color:#f1ede5}
+.fm-list button.on small{color:#b9b3a6}
+.fm-info .eye{margin:0 0 2px;font-size:12px;font-weight:700;color:#5c574c}
+.fm-info h2{font-size:18px;line-height:1.35;margin:0 0 8px}
+.fm-info h3{font-size:12px;font-weight:700;color:#5c574c;margin:22px 0 6px}
+.fm-info p{margin:0 0 8px;color:#3d3a33}
+.fm-info dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 10px;margin:12px 0 0}
+.fm-info dt{color:#8a8478}
+.fm-info dd{margin:0}
+.fm-info .acts{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.fm-info .acts button,.fm-info .acts a{height:32px;padding:0 12px;border:1px solid #14130f;border-radius:999px;background:#fff;color:#14130f;font:600 13px/30px inherit;text-decoration:none;cursor:pointer}
+.fm-info .acts .main{background:#14130f;color:#f1ede5}
+.fm-info ul{list-style:none;margin:0;padding:0}
+.fm-info li button{display:block;width:100%;margin:0 0 6px;padding:8px 10px;border:1px solid #e4dfd3;border-radius:8px;background:#faf8f3;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.fm-info li button:hover{border-color:#14130f}
+.fm-info li small{display:block;color:#8a8478;font-size:12px}
+.fm-view{position:relative;overflow:hidden;background:#e9e9e9;cursor:grab;touch-action:none}
+.fm-view.drag{cursor:grabbing}
+.fm-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.fm-sheet{position:absolute;left:0;top:0;width:3840px}
+.fm-sheet .frd{margin:0}
+.fm-sheet.on .frd{outline:14px solid #9747ff;outline-offset:12px}
+.fm-name{position:absolute;font-size:60px;font-weight:700;line-height:80px;color:#14130f;white-space:nowrap}
+.fm-band{position:absolute;border-radius:48px;background:#f5f2fc}
+.fm-band b{position:absolute;left:80px;top:40px;font-size:64px;line-height:90px;color:#3a3d87;white-space:nowrap}
+.fm-band span{position:absolute;left:80px;top:126px;font-size:36px;line-height:52px;font-weight:400;color:#6c6d8f;white-space:nowrap}
+#flows{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#flows .edge{pointer-events:auto;cursor:pointer}
+/* 연결선은 그레이톤 — 보라는 시트 안의 번호 · 영역 전용. 고른 연결만 보라로 바뀐다 */
+#flows{--thin:3;--thick:6;--flow:#7f7f7f}
+#flows .thin{fill:none;stroke:var(--flow);stroke-width:var(--thin)}
+#flows .thick{fill:none;stroke:var(--flow);stroke-width:var(--thick)}
+#flows .hit{fill:none;stroke:transparent;stroke-width:48}
+#flows .dot{fill:#fff;stroke:var(--flow);stroke-width:var(--thin)}
+#flows .head{fill:none;stroke:var(--flow);stroke-width:var(--thick);stroke-linecap:round;stroke-linejoin:round}
+#flows .tag rect{fill:var(--flow)}
+#flows .edge.on{--flow:#9747ff}
+#flows .tag text{fill:#fff;font:700 34px/1 'Noto Sans KR',Pretendard,sans-serif}
+#flows .hot{fill:rgba(151,71,255,.16);stroke:#9747ff;stroke-width:6;stroke-dasharray:14 10}
+#flows.dim .edge:not(.on){opacity:.14}
+#flows .edge.on .thick,#flows .edge.on .head{stroke-width:calc(var(--thick) * 1.7)}
+#flows .edge.on .thin{stroke-width:calc(var(--thin) * 2)}
+body.nolines #flows{display:none}
+.fm-hint{position:absolute;left:14px;bottom:12px;max-width:calc(100% - 28px);margin:0;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid #d9d2c3;font-size:12px;line-height:1.5;color:#5c574c}
+@media (max-width:1100px){
+  body.map{grid-template:52px minmax(0,1fr) / minmax(0,1fr)}
+  .fm-list,.fm-info{display:none}
+  .fm-top #count,.fm-hint{display:none}
+}
+@media print{body.map{display:block;height:auto;overflow:visible}.fm-top,.fm-list,.fm-info,.fm-hint{display:none}}

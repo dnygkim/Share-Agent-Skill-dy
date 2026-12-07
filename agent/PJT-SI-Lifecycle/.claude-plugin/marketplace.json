@@ -1,0 +1,16 @@
+{
+  "name": "pjt-si-lifecycle",
+  "owner": {
+    "name": "PJT-SI-Lifecycle"
+  },
+  "metadata": {
+    "description": "PJT-SI-Lifecycle 하네스 보조 mod 모음"
+  },
+  "plugins": [
+    {
+      "name": "si-lifecycle",
+      "source": "./mods/si-lifecycle",
+      "description": "PJT-SI-Lifecycle 하네스 보조 — 저장 직후 규칙 점검(경고만) + 단계 표시 줄"
+    }
+  ]
+}

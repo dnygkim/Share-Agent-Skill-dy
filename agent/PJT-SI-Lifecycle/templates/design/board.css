@@ -1,0 +1,44 @@
+/* 시안 보드 — scripts/design_track.py export 가 index.html 에 넣는다. 시안 자체의 스타일이 아니라 목록 화면용 중립 스타일. */
+:root{--bg:#f5f6f7;--card:#fff;--line:#e4e6ea;--ink:#16181d;--ink2:#565c66;--ink3:#868c97;--chip:#eef0f3;--dark:#16181d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.top{max-width:1320px;margin:0 auto;padding:56px 32px 24px}
+.top h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.3;text-wrap:balance}
+.sub{margin:8px 0 0;color:var(--ink2)}
+.stat{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.stat div{min-width:132px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stat dt{font-size:13px;color:var(--ink3)}
+.stat dd{margin:2px 0 0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.dir{margin:20px 0 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink2)}
+.dir b{margin-right:8px;color:var(--ink);font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:8px 32px 56px}
+.grp h2{margin:40px 0 16px;font-size:18px;font-weight:700}
+.cnt{margin-left:6px;color:var(--ink3);font-size:15px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot{display:block;position:relative;overflow:hidden;background:#fafbfc;border-bottom:1px solid var(--line)}
+.shot.pc{aspect-ratio:1440/900}
+.shot.mobile{aspect-ratio:390/600}
+.shot iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+.shot.none{display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:14px}
+.meta{padding:16px 18px 18px}
+.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ttl strong{font-size:16px;font-weight:700}
+.tag{padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink2);font-size:12px}
+.sid{margin-top:2px;color:var(--ink3);font-size:13px;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{padding:3px 10px;border-radius:8px;background:var(--chip);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.chip.bad{background:var(--dark);color:#fff}
+.chip.off{color:var(--ink3);font-weight:500}
+.lnk{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px}
+.lnk a{text-underline-offset:3px}
+.lnk a:hover{text-decoration-thickness:2px}
+.foot{max-width:1320px;margin:0 auto;padding:0 32px 48px;color:var(--ink3);font-size:13px}
+@media (max-width:640px){
+  .top{padding:36px 16px 16px}.top h1{font-size:24px}
+  main{padding:8px 16px 40px}.foot{padding:0 16px 32px}
+  .stat div{min-width:calc(50% - 6px)}
+}

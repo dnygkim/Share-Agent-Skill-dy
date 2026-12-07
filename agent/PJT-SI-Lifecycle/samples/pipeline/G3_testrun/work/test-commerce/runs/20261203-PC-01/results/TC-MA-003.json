@@ -1,0 +1,19 @@
+{
+  "tc_id": "TC-MA-003",
+  "scenario_id": "TS-MA-001",
+  "result": "Block",
+  "hold_code": "ACCESS",
+  "repro": "",
+  "env": "PC · Chrome 158.0.8127.88(headless) · Windows 11 Pro · 1440×900",
+  "actual": "「상품명 검색」 칸 선택 · 돋보기 선택 두 경우 모두 /FO-SB-PW-PD-00001.html?focus=search 이동 확인\n도착 화면은 HTTP 404 「Error code: 404」 표시 — 검색 입력으로의 이동 판정 불가",
+  "note": "404 — 도착 화면 FO-SB-PW-PD-00001(상품 목록) 미제작 · 퍼블리싱 뒤 재실행 대상",
+  "evidence": [
+    "evidence/20261203-PC-01/TC-MA-003.png"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "started": "2026-12-03T19:08:38+09:00",
+  "finished": "2026-12-03T19:08:38+09:00"
+}

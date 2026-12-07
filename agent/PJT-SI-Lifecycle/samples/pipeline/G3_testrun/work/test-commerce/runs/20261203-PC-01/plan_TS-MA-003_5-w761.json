@@ -1,0 +1,49 @@
+{
+  "browser": "chromium",
+  "channel": "chrome",
+  "launch_args": [
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"
+  ],
+  "viewport": {
+    "width": 761,
+    "height": 900
+  },
+  "base_url": "http://127.0.0.1:52433",
+  "tcs": [
+    {
+      "tc_id": "TC-MA-016",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "창 폭 761px 접속(폭 변경 액션 부재 — 폭별 새 접속으로 대체)"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-MA-00001.html",
+          "memo": "주소 동일"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__slide.is-on .slot--pc",
+          "memo": "PC용 메인 비주얼 자리(3:1) 표시"
+        },
+        {
+          "action": "expect_hidden",
+          "selector": ".hero__slide.is-on .slot--mo",
+          "memo": "모바일용 메인 비주얼 자리 숨김"
+        },
+        {
+          "action": "expect_count",
+          "selector": ".board .cell",
+          "value": 8,
+          "memo": "추천 상품 카드 8개 유지"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-016_w761"
+        }
+      ]
+    }
+  ]
+}

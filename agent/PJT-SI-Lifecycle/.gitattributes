@@ -1,0 +1,13 @@
+# 줄바꿈 정규화 — 저장소 안은 LF, 작업본도 LF (Windows · macOS 에서 같은 바이트)
+* text=auto eol=lf
+# 셸 스크립트는 Windows 에서 받아도 LF 유지 (CRLF 면 Git Bash · macOS 에서 실행 불가)
+*.sh text eol=lf
+# PowerShell 스크립트는 CRLF (Windows PowerShell 5.1 호환)
+*.ps1 text eol=crlf
+# 바이너리 — 줄바꿈 변환 · 텍스트 비교 대상 제외
+*.png binary
+*.jpg binary
+*.xlsx binary
+*.pptx binary
+*.docx binary
+*.pdf binary

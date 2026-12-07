@@ -1,0 +1,21 @@
+{
+  "tc_id": "TC-MA-002",
+  "scenario_id": "TS-MA-001",
+  "result": "Block",
+  "hold_code": "ACCESS",
+  "repro": "",
+  "env": "PC · Chrome 158.0.8127.88(headless) · Windows 11 Pro · 1440×900",
+  "actual": "「의류」 선택 시 /FO-SB-PW-PD-00001.html?category=apparel · 「전체」 /FO-SB-PW-PD-00001.html · 「잡화」 ?category=goods · 「생활」 ?category=living 이동 확인(네 값 모두 상품 목록 주소)\n도착 화면은 HTTP 404 「Error response · Error code: 404 · Message: File not found.」 표시 — 카테고리 선택 상태 판정 불가",
+  "note": "404 — 도착 화면 FO-SB-PW-PD-00001(상품 목록) 미제작 · 퍼블리싱 뒤 재실행 대상",
+  "evidence": [
+    "evidence/20261203-PC-01/TC-MA-002.png"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "started": "2026-12-03T19:08:37+09:00",
+  "finished": "2026-12-03T19:08:38+09:00"
+}

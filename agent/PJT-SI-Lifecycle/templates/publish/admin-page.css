@@ -1,0 +1,22 @@
+/* 관리자 템플릿 화면을 한 장의 페이지로 낼 때의 맞춤 — scripts/admin_screen.py 가 관리자 템플릿(templates/admin-{이름}.html) 스타일 뒤에 붙여
+   디자인 폴더의 assets/admin.css · 퍼블리싱 폴더의 assets/css/admin.css 로 낸다. 부품 모양은 템플릿이 정본이고 여기서는 페이지 틀만 맞춘다. */
+html,body{margin:0;padding:0;background:#fff}
+
+/* 본 화면 — 템플릿 기본값(2560 고정 폭)을 화면 폭에 맞춘다 */
+.admin-canvas.adm-page{width:100%;min-width:1280px;min-height:100vh;display:flex;flex-direction:column;box-shadow:none}
+.admin-canvas.adm-page>.adm-body{flex:1;min-height:0}
+.admin-canvas.adm-page .adm-main{padding:0 48px}
+.admin-canvas.adm-page .adm-content{width:100%;max-width:1440px}
+.admin-canvas [data-sb]{scroll-margin-top:80px}
+.admin-canvas span[data-sb]{display:inline-flex;align-items:center;gap:8px}
+
+/* 상태 모음 — 팝업 · 빈 결과 · 안내 조각을 구역마다 하나씩 */
+body.adm-states{background:#F5F6F8}
+.adm-state-list{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px 32px;padding:40px 48px 80px;
+ font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.adm-state-list>.state{display:flex;flex-direction:column;gap:12px}
+.adm-state-list>.state>h2{margin:0;font-size:14px;line-height:1.5;font-weight:700;color:#33363D}
+.adm-state-list>.state>h2 code{margin-left:8px;font-family:inherit;font-size:12px;font-weight:500;color:#6B7280}
+.admin-canvas.adm-piece{width:auto;min-width:320px;min-height:0;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.adm-piece>.adm-table-wrap,.adm-piece>.adm-card{width:480px}
+.adm-piece .adm-toast{position:static;transform:none;display:inline-flex}

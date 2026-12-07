@@ -1,0 +1,20 @@
+{
+  "tc_id": "TC-MA-019",
+  "scenario_id": "TS-MA-003",
+  "result": "Block",
+  "hold_code": "EXPECT",
+  "repro": "",
+  "env": "PC · Chrome 158.0.8127.88(headless) · Windows 11 Pro · 1440×900",
+  "actual": "비로그인 상태 탐색\n푸터 「이용약관」 · 「개인정보처리방침」 · 「고객센터」: 글자만 표시(링크 미적용) · 선택해도 이동 미발생\n사업자 정보: 자리 표시 문구(상호, 대표자, 사업자등록번호, 통신판매업 신고번호, 주소, 연락처)\nGNB 사람 아이콘(마이) 선택 시 /FO-SB-PW-MY-00001.html 이동 · 도착 화면 HTTP 404\n메인 화면에 로그인 · 로그아웃 링크와 버튼 부재",
+  "note": "기대결과 미정(공통 영역 항목정의 — QA-22 · C-09) · 로그인 상태 탐색 미수행(정적 화면 · 로그인 기능 부재) · 30분 탐색 대신 자동 실행 1회 · 도착 화면 FO-SB-PW-MY-00001(주문 조회) 미제작",
+  "evidence": [
+    "evidence/20261203-PC-01/TC-MA-019.png",
+    "evidence/20261203-PC-01/TC-MA-019_footer.png"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "started": "2026-12-03T19:14:43+09:00",
+  "finished": "2026-12-03T19:14:44+09:00"
+}

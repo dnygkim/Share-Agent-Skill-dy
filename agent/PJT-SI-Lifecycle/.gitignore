@@ -1,0 +1,64 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 챗봇 SB 변환기 중간 산출물 (재생성 가능)
+scripts/_build/
+
+# 프로젝트 착수 산출물 — 고객 자료가 담기는 폴더 (원본 리포에서는 루트 .gitignore 가 막던 것)
+output/
+Output/
+
+# 비밀값 · 자격 증명 파일 — 실수로도 올라가지 않게 기본 제외
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+credentials*.json
+client_secret*.json
+secrets.json
+.git-credentials
+settings.local.json
+.claude.json
+.credentials.json
+desktop.ini
+
+# 사본 하네스의 입력 · 중간물 (고객 자료가 담기는 폴더 — 구조만 유지)
+screen-spec-id/input/*
+!screen-spec-id/input/.gitkeep
+test-runner/input/*
+!test-runner/input/.gitkeep
+_workspace/
+
+# Node (test-runner)
+node_modules/
+package-lock.json
+
+# macOS · Windows 가 끼워 넣는 파일 (AppleDouble 동반 파일 · 색인 · 휴지통 · 미리보기 캐시)
+._*
+.AppleDouble
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# design_track.py 의 측정용 임시 사본 (비정상 종료 때 남는 파일)
+.dt-measure-*
+.dt-wrap-*
+
+# 오피스 프로그램이 문서를 여는 동안 만드는 잠금 파일 (MS Office · LibreOffice)
+~$*
+.~lock.*#
+
+# Python 가상 환경
+.venv/
+venv/
+
+# 테스트 실행 결과 (Playwright)
+test-results/
+playwright-report/

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="20261204">
+<!-- ═══ 수정 이력 ═══
+  [20261204] 김기획 · 수정 페이지: 전체 · 내역: v0.2 앞 단계 반영 뒤 재점검 — PRD v0.3 · IA v0.3 · 화면설계서 v0.4 기준, 화면설계서 정의와의 대조 추가 · 사람 확인 미흡 6건 → 3건 · 지적 13건 → 12건
+  [20261204] 김기획 · 수정 페이지: 전체 · 내역: v0.1 SEO · GEO 점검 리포트 최초 작성
+-->
+<meta name="robots" content="noindex, nofollow">
+<meta name="generator" content="PJT-SI-Lifecycle build_doc.py">
+<title>SEO · GEO 점검 리포트 — 테스트커머스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  
+  --paper:#FFFFFF;--ink:#141414;--ink-2:#4D4D4D;--ink-3:#737373;
+  --line:#E6E6E6;--line-2:#C9C9C9;--hover:#F5F5F5;
+  --band:#F0F0F0;--band-line:#D6D6D6;
+  --black:#111111;--on-black:#FFFFFF;--on-black-2:#A3A3A3;--on-black-line:rgba(255,255,255,.2);
+  
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  
+  --t-display:52px;--l-display:60px;   
+  --t-num:96px;                        
+  --t-stat:40px;--l-stat:44px;         
+  --t-h2:28px;--l-h2:36px;             
+  --t-h3:18px;--l-h3:28px;             
+  --t-body:16px;--l-body:28px;         
+  --t-sm:14px;--l-sm:24px;             
+  --t-xs:12px;--l-xs:16px;             
+  --w-thin:200;--w-r:400;--w-b:600;
+  
+  --wrap:1280px;--gutter:48px;--toc:200px;--tab-h:56px;--read:720px;
+  --head-h:calc(var(--tab-h) + 1px);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:var(--t-body);line-height:var(--l-body);font-weight:var(--w-r);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,h4,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+b,strong{font-weight:var(--w-b)}
+.num{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+[id]{scroll-margin-top:calc(var(--head-h) + var(--s5))}
+.in{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.mark{display:block;width:40px;height:4px;background:currentColor}
+
+
+.cover{background:var(--black);color:var(--on-black)}
+.cover .in{padding-bottom:var(--s7)}
+.run{padding:var(--s5) 0;border-bottom:1px solid var(--on-black-line);font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b)}
+.cover h1{margin-top:var(--s8);font-size:var(--t-display);line-height:var(--l-display);font-weight:var(--w-b);letter-spacing:-0.03em}
+.cover .mark{margin:var(--s5) 0}
+.lead{max-width:600px;color:var(--on-black-2)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:var(--s5);margin-top:var(--s8);padding-top:var(--s4);border-top:1px solid var(--on-black-line)}
+.meta dt{font-size:var(--t-xs);line-height:var(--l-xs);color:var(--on-black-2);margin-bottom:var(--s1)}
+.meta dd{font-size:var(--t-sm);line-height:var(--l-sm)}
+
+
+.bar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:var(--s6);height:var(--tab-h);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+.tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);mask-image:linear-gradient(90deg,transparent,#000 64px)}
+.tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.tab{display:flex;align-items:center;gap:var(--s2);flex:none;height:100%;font-size:var(--t-body);line-height:var(--l-sm);color:var(--ink-3);white-space:nowrap;box-shadow:inset 0 -2px 0 transparent}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.tab-n{font-size:var(--t-xs);line-height:var(--l-xs)}
+
+
+.page{display:grid;grid-template-columns:minmax(0,1fr) var(--toc);gap:var(--s8);align-items:start}
+.doc{min-width:0;padding-bottom:var(--s9)}
+.sec{padding:var(--s9) 0 var(--s8)}
+.sec:not(.band)+.sec:not(.band){border-top:1px solid var(--line)}
+.band{background:var(--band);margin-left:calc(-1*var(--gutter));padding:var(--s8) var(--s7) var(--s8) var(--gutter)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s6);align-items:start;margin-bottom:var(--s7)}
+.sec-head h2{font-size:var(--t-h2);line-height:var(--l-h2);font-weight:var(--w-b);letter-spacing:-0.02em}
+.sec-head .mark{width:32px;height:3px;margin-top:var(--s4)}
+.sec-note{margin-top:var(--s4);max-width:600px;font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-2)}
+.sec-num{font-size:var(--t-num);line-height:.8;font-weight:var(--w-thin);letter-spacing:-0.05em}
+
+.toc{position:sticky;top:calc(var(--head-h) + var(--s7));margin-top:var(--s9)}
+.toc-h{font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);margin-bottom:var(--s3)}
+.toc-l{border-left:1px solid var(--line)}
+.toc-l:empty{display:none}
+.toc-l a{display:block;padding:var(--s1) 0 var(--s1) var(--s4);font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-3)}
+.toc-l a:hover{color:var(--ink)}
+.toc-l a[aria-current="true"]{color:var(--ink);box-shadow:inset 2px 0 0 var(--ink)}
+
+
+
+.body>*+*{margin-top:var(--s4)}
+.body>*+:is(.tbl,.flow,.kpis,.callout),.body>:is(.tbl,.flow,.kpis,.callout)+*{margin-top:var(--s5)}
+.body>h3{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b);letter-spacing:-0.01em}
+.body>*+h3,.body>:is(.tbl,.flow,.kpis,.callout)+h3{margin-top:var(--s8)}
+.body>h3+*,.body>h3+:is(.tbl,.flow,.kpis,.callout){margin-top:var(--s3)}
+.body>p{max-width:var(--read)}
+.body>ul>li{position:relative;max-width:var(--read);padding-left:var(--s5)}
+.body>ul>li+li{margin-top:var(--s2)}
+.body>ul>li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:2px;background:var(--ink)}
+.src{font-size:var(--t-sm);color:var(--ink-3)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:var(--t-xs);color:var(--ink)}
+.tbl code{white-space:nowrap}
+p.src{line-height:var(--l-sm)}
+
+
+.callout{max-width:var(--read);background:var(--band);padding:var(--s5);font-size:var(--t-sm);line-height:var(--l-sm)}
+.callout.warn,.callout.risk{box-shadow:inset 0 2px 0 var(--ink)}
+.band .callout{background:var(--paper)}
+
+
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:var(--s3) var(--s4) var(--s3) 0;text-align:left;vertical-align:top;font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-r)}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+
+.tbl thead th,.tbl tbody:first-child>tr:first-child>th{padding-top:0;font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);border-bottom:1px solid var(--ink)}
+.tbl td{color:var(--ink-2);border-top:1px solid var(--line)}
+.tbl tbody:first-child>tr:first-child+tr>td,.tbl thead+tbody>tr:first-child>td{border-top:0}
+.tbl td:first-child{color:var(--ink)}
+.tbl .num{text-align:right}
+.tbl+.tbl{margin-top:var(--s6)}
+
+
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:var(--s6) var(--s4)}
+.step{padding-top:var(--s3);border-top:1px solid var(--ink);font-size:var(--t-sm);line-height:var(--l-sm)}
+.step .n{margin-bottom:var(--s2);font-size:32px;line-height:var(--l-h2);font-weight:var(--w-thin)}
+.step .s{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+
+
+.kpis,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--s5);padding-top:var(--s4);border-top:1px solid var(--ink)}
+.kpi .v{font-size:var(--t-h2);line-height:var(--l-h2);font-weight:var(--w-b);letter-spacing:-0.02em}
+.kpi .l{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));margin-bottom:var(--s8)}
+.st-n{font-size:var(--t-stat);line-height:var(--l-stat);font-weight:var(--w-b);letter-spacing:-0.02em}
+.st-k{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-b)}
+.st-d{margin-top:var(--s1);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+
+
+.mk{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.kd{display:inline-flex;align-items:center;gap:var(--s2);white-space:nowrap;color:var(--ink)}
+.kd-y .mk{background:var(--ink)}
+.kd-p .mk{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.kd-n{font-weight:var(--w-b)}
+.kd-n .mk{background:linear-gradient(135deg,transparent 43%,var(--ink) 43%,var(--ink) 57%,transparent 57%)}
+.badge{display:inline-flex;align-items:center;gap:var(--s2);margin-right:var(--s1);white-space:nowrap;color:var(--ink)}
+.badge::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b-done::before{background:var(--ink)}
+.b-ok::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.b-risk{font-weight:var(--w-b)}
+.b-risk::before{background:linear-gradient(135deg,transparent 43%,var(--ink) 43%,var(--ink) 57%,transparent 57%)}
+.chip{color:var(--ink-3)}
+.small{font-size:var(--t-xs)}
+.muted{color:var(--ink-3)}
+
+
+.concept{max-width:var(--read)}
+.concept p{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b)}
+.concept .sub{margin-top:var(--s2);font-size:var(--t-sm);line-height:var(--l-sm);font-weight:var(--w-r);color:var(--ink-2)}
+
+.stat .v{font-size:var(--t-stat);line-height:var(--l-stat);font-weight:var(--w-b);letter-spacing:-0.02em}
+.stat .u{margin-left:2px;font-size:var(--t-body);font-weight:var(--w-r);color:var(--ink-3)}
+.stat .l{margin-top:var(--s2);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-2)}
+
+.req td.rid{width:148px;color:var(--ink)}
+.req td.rid b{display:block;margin-bottom:var(--s1);font-size:28px;line-height:32px;font-weight:var(--w-thin)}
+.req td:last-child{color:var(--ink)}
+
+.cell li{position:relative;padding-left:var(--s4)}
+.cell li+li{margin-top:var(--s2)}
+ul.cell li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:2px;background:currentColor}
+ol.cell{counter-reset:c}
+ol.cell li{counter-increment:c}
+ol.cell li::before{content:counter(c);position:absolute;left:0;top:0;font-size:var(--t-xs);color:var(--ink-3)}
+
+.body pre{margin:0;max-width:var(--read);padding:var(--s5);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-family:ui-monospace,Consolas,monospace;font-size:var(--t-xs);line-height:var(--l-sm);white-space:pre-wrap}
+.body>*+pre{margin-top:var(--s5)}
+
+
+.tl-scroll{overflow-x:auto}
+.tl-scroll>.tl{min-width:696px}
+.tl-head,.tl-row{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:center}
+.tl-head{height:28px}
+.tl-track{position:relative;display:block}
+.tl-head .tl-track{height:28px}
+.tl-month{position:absolute;bottom:6px;font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3);padding-left:var(--s1)}
+.tl-month.tl-end{transform:translateX(-100%);padding:0 var(--s1) 0 0}
+.tl-body{position:relative}
+.tl-grid{position:absolute;inset:0 0 0 240px;pointer-events:none}
+.tl-mline{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.tl-mline.tl-end{transform:translateX(-1px)}
+.tl-today{position:absolute;top:-8px;bottom:0;border-left:1px dashed var(--ink)}
+.tl-row{height:44px}
+.tl-row:hover{background:var(--hover)}
+.tl-row .tl-track{height:44px}
+.tl-lab{display:flex;gap:var(--s2);align-items:baseline;font-size:var(--t-sm);line-height:var(--l-sm)}
+.tl-lab b{font-weight:var(--w-b)}
+.tl-lab .num{font-size:var(--t-sm);color:var(--ink)}
+.tl-bar{position:absolute;top:19px;height:6px;background:var(--ink)}
+.tl-n{position:absolute;top:10px;padding-left:var(--s2);font-size:var(--t-xs);line-height:var(--l-sm);color:var(--ink-2);white-space:nowrap}
+.tl-n-before{transform:translateX(-100%);padding:0 var(--s2) 0 0}
+.tl-foot{display:flex;justify-content:space-between;gap:var(--s4);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--ink);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+.dec li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--band-line)}
+.dec li:first-child{border-top-color:var(--ink)}
+.dec-k{font-size:var(--t-sm);line-height:var(--l-h3);font-weight:var(--w-b)}
+.dec h3,.dec h4{font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b);letter-spacing:-0.01em}
+.body>.tl-foot+.dl{margin-top:var(--s8)}
+.dec p{margin-top:var(--s2);max-width:640px;font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink-2)}
+.dl{width:100%;border-collapse:collapse;table-layout:fixed}
+.dl thead th{font-size:var(--t-xs);line-height:var(--l-xs);font-weight:var(--w-r);color:var(--ink-3);text-align:left;padding:0 var(--s4) var(--s3) 0;border-bottom:1px solid var(--ink)}
+.dl td,.dl tbody th{font-size:var(--t-sm);line-height:var(--l-sm);padding:var(--s4) var(--s4) var(--s4) 0;vertical-align:top;text-align:left;font-weight:var(--w-r);color:var(--ink-2);border-top:1px solid var(--line)}
+.dl tr.g td,.dl tr.g th{border-top-color:var(--line-2)}
+.dl tbody tr:first-child td,.dl tbody tr:first-child th{border-top:0}
+.dl th.c-period b{display:block;font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b);color:var(--ink)}
+.dl th.c-period .num{font-size:var(--t-sm);line-height:var(--l-sm);color:var(--ink)}
+.dl td.c-name{font-size:var(--t-body);color:var(--ink)}
+.c-period{width:19%}.c-name{width:23%}.c-inner{width:44%}.c-kind{width:14%}
+.dl .c-kind{padding-right:0}
+
+
+.foot{padding:var(--s5) 0 var(--s7);border-top:1px solid var(--line);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+
+@media (max-width:1080px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+}
+@media (max-width:720px){
+  :root{--gutter:20px;--t-display:36px;--l-display:44px;--t-num:56px;--t-h2:24px;--l-h2:32px}
+  .tabs{gap:var(--s5)}
+  .cover .in{padding-bottom:var(--s6)}
+  .run{padding:var(--s4) 0}
+  .cover h1{margin-top:var(--s7)}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s7)}
+  .sec{padding:var(--s8) 0 var(--s7)}
+  .band{margin-right:calc(-1*var(--gutter));padding:var(--s7) var(--gutter)}
+  .sec-head{gap:var(--s4)}
+  .tbl table{min-width:560px}
+  
+  .tbl table.stack{min-width:0}
+  .stack thead,.stack .th-row{display:none}
+  .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto}
+  .stack tbody tr{padding:var(--s4) 0;border-top:1px solid var(--line)}
+  .stack tbody tr:first-child,.stack .th-row+tr{border-top:1px solid var(--ink)}
+  .stack td,.stack tbody:first-child>tr:first-child+tr>td,.stack thead+tbody>tr:first-child>td{border:0;padding:0}
+  .stack td+td{margin-top:var(--s3)}
+  .stack td[data-label]::before{content:attr(data-label);display:block;margin-bottom:var(--s1);font-size:var(--t-xs);line-height:var(--l-xs);color:var(--ink-3)}
+  .stack td:first-child{font-weight:var(--w-b)}
+  .stack td:first-child::before{content:none}
+  .req td.rid{width:auto;font-size:var(--t-body)}
+  .req td.rid b{display:inline;margin:0 var(--s2) 0 0;font-size:var(--t-body);line-height:var(--l-sm);font-weight:var(--w-b)}
+  .req td.rid br{display:none}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dec li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+  .stats{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+  .stats>div{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line)}
+  .stats>div:first-child{border-top:0}
+  .st-n{grid-row:1/span 2;font-size:32px;line-height:var(--l-h2)}
+  .st-k{margin-top:0}
+  .dl thead{display:none}
+  .dl,.dl tbody,.dl tr,.dl td,.dl tbody th{display:block;width:auto}
+  .dl tr{padding:var(--s3) 0;border-top:1px solid var(--line)}
+  .dl tr.g{border-top:1px solid var(--line-2);padding-top:var(--s5)}
+  .dl tbody tr:first-child{border-top:0;padding-top:0}
+  .dl td,.dl tbody th,.dl tr.g td,.dl tr.g th{border:0;padding:0}
+  .dl tbody th.c-period{display:flex;gap:var(--s2);align-items:baseline;padding-bottom:var(--s3)}
+  .dl th.c-period b{display:inline}
+  .dl td.c-inner{padding-top:var(--s1)}
+  .dl td.c-kind{padding-top:var(--s2)}
+  .dl td.empty{display:none}
+}
+@media print{
+  html{scroll-behavior:auto}
+  .bar,.toc,.tl-today,.k-today{display:none}
+  .page{display:block}
+  .cover{background:none;color:var(--ink);border-bottom:2px solid var(--ink)}
+  .run{border-bottom-color:var(--line-2)}
+  .lead,.meta dt{color:var(--ink-2)}
+  .meta{border-top-color:var(--line-2)}
+  .band,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl{overflow:visible}
+  .dec li,.dl tr,.tbl tr,.callout,.step{break-inside:avoid}
+}
+#IA .ia-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin:var(--s4) 0 var(--s7)}
+#IA .ia-col{border:1px solid var(--line-2);padding:var(--s4) var(--s4) var(--s5)}
+#IA .ia-h{margin:0 0 var(--s3);padding-bottom:var(--s2);border-bottom:2px solid var(--ink);font-size:var(--t-h3);line-height:var(--l-h3);font-weight:var(--w-b)}
+#IA .ia-c{font-size:var(--t-xs);color:var(--ink-3);font-weight:var(--w-r)}
+#IA .ia-tree,#IA .ia-tree ul{list-style:none;margin:0;padding:0}
+#IA .ia-tree ul{margin:2px 0 var(--s1) 5px;padding-left:var(--s3);border-left:1px solid var(--line-2)}
+#IA .ia-tree li{font-size:var(--t-sm);line-height:var(--l-sm)}
+#IA .ia-tree>li{margin-top:var(--s3)}
+#IA .ia-tree>li>.ia-n{font-weight:var(--w-b)}
+#IA .ia-id{margin-left:6px;font-size:var(--t-xs);color:var(--ink-3);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+#IA .ia-id:hover{color:var(--ink);text-decoration:underline}
+#IA .ia-t{margin-left:6px;padding:0 4px;border:1px solid var(--line-2);border-radius:3px;font-size:11px;line-height:16px;color:var(--ink-2)}
+#IA .ia-tb .ia-d1{font-weight:var(--w-b);background:var(--hover)}
+@media (max-width:1100px){#IA .ia-grid{grid-template-columns:1fr}}
+
+
+/* ===== 문서형 보정 — 장을 탭으로 나누지 않고 한 화면에 이어 보여 준다 ===== */
+.sec-head h2{text-wrap:balance}
+.tbl table{width:100%}
+.tbl td b{color:var(--ink)}
+.body pre{max-width:100%;overflow-x:auto;padding:var(--s4);background:var(--band);font-size:var(--t-xs);line-height:20px}
+.body pre.mermaid{background:none;padding:0;text-align:center}
+.body ol{padding-left:var(--s5)}
+.step .n.t{font-size:20px;line-height:36px;font-weight:var(--w-b);word-break:keep-all}
+@media (max-width:1100px){.page{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media print{.bar{position:static}.toc{display:none}.page{display:block}.sec{break-inside:auto}tr{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="in">
+    <p class="run">테스트커머스 · 쇼핑몰 구축(가상 서비스 견본)</p>
+    <h1>SEO · GEO 점검 리포트</h1>
+    <i class="mark" aria-hidden="true"></i>
+    <p class="lead">테스트커머스 (TCM) 퍼블리싱 화면 1장을 정적 파일 기준으로 잰 SEO · GEO 12항목 점검 결과. 지적은 이 리포트가 아니라 되돌릴 단계의 산출물에서 수정</p>
+    <dl class="meta"><div><dt>버전·상태</dt><dd>v0.2 · 작성</dd></div><div><dt>기준</dt><dd>퍼블리싱 폴더 TCM-IM-퍼블리싱-v0.<span class="nw">1-20261203</span> · 점검 일자 <span class="nw">2026-12-04</span> · 측정 도구 seo_geo.py v0.1</dd></div><div><dt>작성</dt><dd>김기획 · <span class="nw">2026-12-04</span></dd></div><div><dt>공유 범위</dt><dd>하네스 견본(가상 서비스)</dd></div></dl>
+  </div>
+</header>
+
+<nav class="bar" aria-label="장">
+  <div class="in tabs"><a class="tab" href="#history"><span class="tab-n num">01</span>개정 이력</a><a class="tab" href="#s2"><span class="tab-n num">02</span>점검 결과</a><a class="tab" href="#s3"><span class="tab-n num">03</span>지적 사항</a><a class="tab" href="#s4"><span class="tab-n num">04</span>항목별 측정</a><a class="tab" href="#s5"><span class="tab-n num">05</span>화면별 머리 정보</a><a class="tab" href="#s6"><span class="tab-n num">06</span>사람 확인 항목</a><a class="tab" href="#s7"><span class="tab-n num">07</span>개발 · 운영 인계</a><a class="tab" href="#s8"><span class="tab-n num">08</span>점검 범위와 한계</a></div>
+</nav>
+
+<div class="in page">
+<main class="doc">
+
+<section class="sec" id="history">
+<header class="sec-head"><div><h2>개정 이력</h2><i class="mark" aria-hidden="true"></i></div><span class="sec-num num" aria-hidden="true">01</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>버전</th><th>개정일자</th><th>구분</th><th>개정 내용</th><th>작성자</th></tr></thead>
+<tbody>
+<tr><td class="nw">v0.2</td><td class="nw"><span class="nw">2026-12-04</span></td><td class="nw">수정</td><td>앞 단계 반영 뒤 재점검 — PRD v0.3 · IA v0.3 · 화면설계서 v0.4 기준, 화면설계서 정의와의 대조 추가 · 사람 확인 미흡 6건 → 3건 · 지적 13건 → 12건</td><td class="nw">김기획</td></tr>
+<tr><td class="nw">v0.1</td><td class="nw"><span class="nw">2026-12-04</span></td><td class="nw">최초작성</td><td>SEO · GEO 점검 리포트 최초 작성</td><td class="nw">김기획</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s2">
+<header class="sec-head"><div><h2>오픈 전에 고쳐야 하는 지적이 남은 상태</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">SEO · GEO 12항목 · 점검 화면 1장 · 자동 측정과 사람 확인 · 인계 구분</p></div><span class="sec-num num" aria-hidden="true">02</span></header>
+<div class="body">
+  <div class="stats"><div class="stat"><div class="v num">11</div><div class="l">통과</div></div><div class="stat"><div class="v num">9</div><div class="l">주의</div></div><div class="stat"><div class="v num">0</div><div class="l">실패</div></div><div class="stat"><div class="v num">6</div><div class="l">인계</div></div><div class="stat"><div class="v num">12</div><div class="l">지적</div></div><div class="stat"><div class="v num">2</div><div class="l">확인 대기</div></div></div>
+  <div class="tbl"><table>
+<thead><tr><th>항목</th><th>상태</th><th>자동 점검 요약</th><th>사람 확인</th><th>인계</th></tr></thead>
+<tbody>
+<tr><td>1 크롤링 · 색인</td><td class="nw">주의</td><td>주의 3 · 통과 3 · 인계 2</td><td class="nw">충족 1</td><td>개발 3건</td></tr>
+<tr><td>2 속도 · 모바일</td><td class="nw">통과</td><td>통과 4 · 대상 외 3</td><td class="nw">-</td><td>개발 1건</td></tr>
+<tr><td>3 내부 링크</td><td class="nw">주의</td><td>주의 1 · 통과 2 · 대상 외 3</td><td class="nw">-</td><td>-</td></tr>
+<tr><td>4 FAQ · 구조화 데이터</td><td class="nw">주의</td><td>주의 2 · 대상 외 3</td><td class="nw">미흡 1</td><td>개발 1건</td></tr>
+<tr><td>5 구매 의도</td><td class="nw">통과</td><td>자동 점검 0건</td><td class="nw">충족 1</td><td>-</td></tr>
+<tr><td>6 답 먼저 구조</td><td class="nw">주의</td><td>주의 2 · 통과 1 · 대상 외 1</td><td class="nw">미확인 1</td><td>-</td></tr>
+<tr><td>7 브랜드 정보 일관성</td><td class="nw">주의</td><td>주의 1 · 대상 외 1</td><td class="nw">미흡 1</td><td>-</td></tr>
+<tr><td>8 콘텐츠 갱신</td><td class="nw">사람 확인</td><td>대상 외 2</td><td class="nw">대상 외 1</td><td>운영 1건</td></tr>
+<tr><td>9 링크 · 언급</td><td class="nw">사람 확인</td><td>대상 외 1</td><td class="nw">미확인 1</td><td>운영 1건</td></tr>
+<tr><td>10 리뷰</td><td class="nw">사람 확인</td><td>대상 외 1</td><td class="nw">대상 외 1</td><td>운영 1건</td></tr>
+<tr><td>11 AI 답변 노출</td><td class="nw">주의</td><td>통과 1 · 인계 2 · 대상 외 1</td><td class="nw">미흡 1</td><td>개발 2건 · 운영 1건</td></tr>
+<tr><td>12 측정</td><td class="nw">통과</td><td>인계 2</td><td class="nw">충족 1</td><td>개발 2건 · 운영 2건</td></tr>
+</tbody></table></div>
+  <ul><li>판정(점검 단위): 통과 11 · 주의 9 · 실패 0 · 대상 외 16 · 인계 6</li><li>사람 확인: 충족 3 · 미흡 3 · 미확인 2 · 대상 외 2</li><li>지적: 12건(상 1 · 중 2 · 하 9)</li><li>화면 수: 전체 10 · 점검 1 · 미제작 8 · 본 화면에 포함된 화면ID 1 / 색인 대상 1 · 색인 제외 0</li></ul>
+</div>
+</section>
+<section class="sec" id="s3">
+<header class="sec-head"><div><h2>지적 사항</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">자동 점검의 실패 · 주의와 사람 확인의 미흡 12건 · 중요도순 · 화면은 화면ID 기준</p></div><span class="sec-num num" aria-hidden="true">03</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>No</th><th>중요도</th><th>항목</th><th>화면</th><th>내용</th><th>고칠 곳</th><th>되돌릴 단계</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">SG-01</span></td><td class="nw"><b>상</b></td><td><span class="nw">1-5</span> 색인 지시</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>색인 대상 화면의 noindex 1장(작업본 보호용이면 오픈 전 제거)</td><td>오픈 전 robots meta 의 noindex 삭제(개발 인계 목록에 등록)</td><td class="nw">F · 개발 인계</td></tr>
+<tr><td class="nw"><span class="nw">SG-02</span></td><td class="nw">중</td><td><span class="nw">1-2</span> 제목</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>제목에 화면ID가 든 화면 1장(운영용 제목 필요) / 화면설계서에 정한 제목과 다른 화면 1장</td><td>title 의 화면ID 삭제 · 운영용 제목으로 교체 / 화면설계서의 「검색 · AI 노출」 정의와 같은 값으로 교체 · 바꿀 사유가 있으면 화면설계서 갱신</td><td class="nw">F</td></tr>
+<tr><td class="nw"><span class="nw">SG-03</span></td><td class="nw">중</td><td><span class="nw">4-2</span> 화면 유형별 타입</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>화면 유형의 권장 타입 미지정 1장 — 메인(Organization 또는 WebSite) 1장</td><td>화면 유형에 맞는 <span class="nw">JSON-LD</span> 타입 추가(값은 개발 단계에서 실제 데이터로 채우기)</td><td class="nw">F · 값은 개발 인계</td></tr>
+<tr><td class="nw"><span class="nw">SG-04</span></td><td class="nw">하</td><td><span class="nw">1-3</span> 설명</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>화면설계서에 정한 설명과 다른 화면 1장</td><td>화면설계서의 「검색 · AI 노출」 정의와 같은 값으로 교체 · 바꿀 사유가 있으면 화면설계서 갱신</td><td class="nw">F</td></tr>
+<tr><td class="nw"><span class="nw">SG-05</span></td><td class="nw">하</td><td><span class="nw">3-1</span> 끊어진 내부 링크</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>미제작 화면으로 가는 링크 20건(도착 화면 4개)</td><td>미제작 화면 제작 뒤 재점검</td><td class="nw">F</td></tr>
+<tr><td class="nw"><span class="nw">SG-06</span></td><td class="nw">하</td><td><span class="nw">4-5</span> 공유 메타</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>공유 메타 누락 1장 — og:title 1장 · og:description 1장 · og:image 1장 · og:url 1장</td><td>head 에 og:title · og:description · og:image · og:url 지정</td><td class="nw">F</td></tr>
+<tr><td class="nw"><span class="nw">SG-07</span></td><td class="nw">하</td><td>4-M1 사람 확인</td><td><span class="nw">FO-SB-PW-PD-00002</span></td><td>구매 전에 묻는 질문(배송비 · 취소 가능 시점)의 답을 둘 영역 부재 — 화면설계서 v0.4는 화면별 검색 · AI 노출 정의만 추가, 상품 상세의 자주 묻는 질문 영역은 미반영</td><td>상품 상세 화면설계에 자주 묻는 질문 영역 추가 — 답은 정책(<span class="nw">POL-ORD-02</span>) · 배송비 가정(<span class="nw">A-001</span>) 값과 일치 · 구조화 데이터 타입에 FAQPage 추가(<span class="nw">POL-SEO-04</span>)</td><td class="nw"><span class="nw">D-3</span></td></tr>
+<tr><td class="nw"><span class="nw">SG-08</span></td><td class="nw">하</td><td><span class="nw">6-1</span> 큰 제목</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>화면설계서에 정한 큰 제목과 다른 화면 1장</td><td>화면설계서의 「검색 · AI 노출」 정의와 같은 값으로 교체 · 바꿀 사유가 있으면 화면설계서 갱신</td><td class="nw">F · <span class="nw">D-3</span></td></tr>
+<tr><td class="nw"><span class="nw">SG-09</span></td><td class="nw">하</td><td><span class="nw">6-3</span> 첫 문단</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>h1 다음 제목 전까지 40자 이상 문단 부재 1장</td><td>h1 바로 아래에 화면의 핵심 답을 담은 40자 이상 문단 배치</td><td class="nw"><span class="nw">D-3</span> · B</td></tr>
+<tr><td class="nw"><span class="nw">SG-10</span></td><td class="nw">하</td><td><span class="nw">7-1</span> 사이트 이름 표기</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>og:site_name 미지정 1장</td><td>head 에 og:site_name 지정</td><td class="nw">F · B</td></tr>
+<tr><td class="nw"><span class="nw">SG-11</span></td><td class="nw">하</td><td>7-M1 사람 확인</td><td><span class="nw">FO-SB-PW-MA-00001</span></td><td>서비스 이름 정본은 확정(글자 표기는 한글 「테스트커머스」) — 주소 · 연락처를 포함한 사업자 정보 6종의 값은 미결 <span class="nw">Q-006</span>, 화면 로고의 영문 표기와 푸터 자리 표시는 퍼블리싱 견본 교체 전 상태</td><td><span class="nw">Q-006</span> 회신 뒤 04_PROJECT_SPEC.md 9절 「표기 정본」에 값 기재 → 푸터와 구조화 데이터에 같은 값 사용</td><td class="nw">B</td></tr>
+<tr><td class="nw"><span class="nw">SG-12</span></td><td class="nw">하</td><td>11-M1 사람 확인</td><td>사이트 공통</td><td>AI 크롤러 허용 / 차단 정책 미정 — 미결 Q-007로 등록(제안: 허용 · 색인 제외 화면만 수집 차단)</td><td><span class="nw">Q-007</span> 회신 뒤 04_PROJECT_SPEC.md 9절 「AI 크롤러 정책」에 확정 값 기재 → robots.txt 작성 때 반영(개발 인계)</td><td class="nw">B</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s4">
+<header class="sec-head"><div><h2>항목별 측정</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">점검 ID = 항목 번호-순번 · 결과 = 통과 / 주의 / 실패 / 대상 외 / 인계</p></div><span class="sec-num num" aria-hidden="true">04</span></header>
+<div class="body">
+  <h3>1 크롤링 · 색인</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">1-1</span> 문서 언어</td><td class="nw">통과</td><td>lang 지정 1/1장 · 값 ko</td><td>-</td></tr>
+<tr><td class="nw"><span class="nw">1-2</span> 제목</td><td class="nw">주의(중)</td><td>title 보유 1/1장 · 글자 수 29자</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td class="nw"><span class="nw">1-3</span> 설명</td><td class="nw">주의(하)</td><td>설명 보유 1/1장 · 글자 수 65자</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td class="nw"><span class="nw">1-4</span> 대표 주소</td><td class="nw">인계</td><td>절대 주소 0장 · 상대 주소 0장 · 미지정 1장</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td class="nw"><span class="nw">1-5</span> 색인 지시</td><td class="nw">주의(상)</td><td>noindex 지정 1장(색인 대상 1 · 색인 제외 0)</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td class="nw"><span class="nw">1-6</span> 사이트 파일</td><td class="nw">인계</td><td>robots.txt 부재 · sitemap.xml 부재</td><td>-</td></tr>
+<tr><td class="nw"><span class="nw">1-7</span> 이동 방식</td><td class="nw">통과</td><td>onclick 비링크 요소 0건 · javascript: 주소 링크 0건</td><td>-</td></tr>
+<tr><td class="nw"><span class="nw">1-8</span> 본문 글자</td><td class="nw">통과</td><td>본문 글자 수 503자</td><td>-</td></tr>
+</tbody></table></div>
+  <h3>2 속도 · 모바일</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td><span class="nw">2-1</span> 화면 폭 지정</td><td class="nw">통과</td><td>width=device-width 지정 1/1장 · 확대 제한 0장</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">2-2</span> 이미지 크기 속성</td><td class="nw">대상 외</td><td>img 0개 · 크기 속성 누락 0개</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">2-3</span> 지연 로딩</td><td class="nw">대상 외</td><td>img 2개 이상 0장 · lazy 누락 0개 · 첫 이미지 lazy 0장</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">2-4</span> 이미지 용량</td><td class="nw">대상 외</td><td>로컬 이미지 0개</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">2-5</span> 렌더 차단 스크립트</td><td class="nw">통과</td><td>head 안 외부 스크립트 0개 · 렌더 차단 0개</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">2-6</span> 스타일 · 스크립트 용량</td><td class="nw">통과</td><td>화면당 로컬 CSS 합계 최대 18KB · JS 합계 최대 3KB</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">2-7</span> 외부 자원</td><td class="nw">통과</td><td>화면당 외부 자원 도메인 최대 1곳(cdn.jsdelivr.net)</td><td class="nw">-</td></tr>
+</tbody></table></div>
+  <h3>3 내부 링크</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td><span class="nw">3-1</span> 끊어진 내부 링크</td><td class="nw">주의(하)</td><td>내부 링크 21건 · 끊어진 링크 0건 · 미제작 도착 20건</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td><span class="nw">3-2</span> 빈 링크</td><td class="nw">통과</td><td>빈 링크 0건</td><td>-</td></tr>
+<tr><td><span class="nw">3-3</span> 고아 화면</td><td class="nw">대상 외</td><td>색인 대상 화면 1장</td><td>-</td></tr>
+<tr><td><span class="nw">3-4</span> 클릭 깊이</td><td class="nw">대상 외</td><td>색인 대상 화면 1장</td><td>-</td></tr>
+<tr><td><span class="nw">3-5</span> 링크 글자</td><td class="nw">통과</td><td>글자가 모호한 링크 0건</td><td>-</td></tr>
+<tr><td><span class="nw">3-6</span> 경로 표시</td><td class="nw">대상 외</td><td>깊이 2 이상 화면 0장 · 경로 표시 보유 0장</td><td>-</td></tr>
+</tbody></table></div>
+  <h3>4 FAQ · 구조화 데이터</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td><span class="nw">4-1</span> 구조화 데이터 문법</td><td class="nw">대상 외</td><td><span class="nw">JSON-LD</span> 블록 0개 · 문법 오류 0개</td><td>-</td></tr>
+<tr><td><span class="nw">4-2</span> 화면 유형별 타입</td><td class="nw">주의(중)</td><td>유형 추정 1장(메인 1) · 권장 타입 보유 0장</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td><span class="nw">4-3</span> 필수 속성</td><td class="nw">대상 외</td><td>필수 속성을 보는 타입 노드 0개 · 누락 0건</td><td>-</td></tr>
+<tr><td><span class="nw">4-4</span> 화면과 일치</td><td class="nw">대상 외</td><td>FAQPage 0장(질문 0건 · 화면 부재 0건) · 평점 / 리뷰 마크업 0장</td><td>-</td></tr>
+<tr><td><span class="nw">4-5</span> 공유 메타</td><td class="nw">주의(하)</td><td>og 4종 보유 0/1장</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+</tbody></table></div>
+  <h3>5 구매 의도</h3>
+  <ul><li>자동 점검 0건 · 사람 확인 항목</li><li>PRD 낱말 유무(참고값): 페르소나 부재 · 구매 단계 보유 · 대표 질의 보유 — 읽은 곳 원고 · 파일 11개 · 내용 판정 제외</li></ul>
+  <h3>6 답 먼저 구조</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">6-1</span> 큰 제목</td><td class="nw">주의(하)</td><td>h1 1개 1장 · 0개 0장 · 2개 이상 0장</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td class="nw"><span class="nw">6-2</span> 제목 위계</td><td class="nw">통과</td><td>제목 2개 · 단계 건너뛰기 0곳</td><td>-</td></tr>
+<tr><td class="nw"><span class="nw">6-3</span> 첫 문단</td><td class="nw">주의(하)</td><td>첫 문단 보유 0/1장</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td class="nw"><span class="nw">6-4</span> 질문형 소제목</td><td class="nw">대상 외</td><td>질문형 소제목 0개 · 답 문단 부재 0개</td><td>-</td></tr>
+</tbody></table></div>
+  <h3>7 브랜드 정보 일관성</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td><span class="nw">7-1</span> 사이트 이름 표기</td><td class="nw">주의(하)</td><td>사이트 이름 표기 1종(테스트커머스(제목 1장)) · og:site_name 보유 0/1장</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td><span class="nw">7-2</span> 연락처 · 사업자 정보</td><td class="nw">대상 외</td><td>전화번호 0종 · 사업자등록번호 0종</td><td>-</td></tr>
+</tbody></table></div>
+  <h3>8 콘텐츠 갱신</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">8-1</span> 날짜 표기</td><td class="nw">대상 외</td><td>날짜 글자 보유 0장 · time 요소 사용 0장</td><td class="nw">-</td></tr>
+<tr><td class="nw"><span class="nw">8-2</span> 연도 표기</td><td class="nw">대상 외</td><td>저작권 연도 표기 0장</td><td class="nw">-</td></tr>
+</tbody></table></div>
+  <h3>9 링크 · 언급</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">9-1</span> 외부 링크 표기</td><td class="nw">대상 외</td><td>외부 링크 0건 · 새 창 0건 · noopener 누락 0건</td><td class="nw">-</td></tr>
+</tbody></table></div>
+  <h3>10 리뷰</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">10-1</span> 리뷰 표기</td><td class="nw">대상 외</td><td>리뷰 · 평점 글자 보유 0장 · 마크업 보유 0장</td><td class="nw">-</td></tr>
+</tbody></table></div>
+  <h3>11 AI 답변 노출</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td><span class="nw">11-1</span> AI 크롤러 정책</td><td class="nw">인계</td><td>robots.txt 부재</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">11-2</span> 미리보기 차단</td><td class="nw">통과</td><td>미리보기 차단 지정 0장</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">11-3</span> llms.txt</td><td class="nw">인계</td><td>llms.txt 부재</td><td class="nw">-</td></tr>
+<tr><td><span class="nw">11-4</span> 근거 표기</td><td class="nw">대상 외</td><td>글 상세 0장 · 작성자와 날짜 표기 보유 0장</td><td class="nw">-</td></tr>
+</tbody></table></div>
+  <h3>12 측정</h3>
+  <div class="tbl"><table>
+<thead><tr><th>점검</th><th>결과</th><th>측정값</th><th>해당 화면</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="nw">12-1</span> 분석 태그</td><td class="nw">인계</td><td>분석 태그 보유 0/1장</td><td><span class="nw">FO-SB-PW-MA-00001</span></td></tr>
+<tr><td class="nw"><span class="nw">12-2</span> 소유 확인</td><td class="nw">인계</td><td>google-site-verification 부재 · naver-site-verification 부재</td><td>-</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s5">
+<header class="sec-head"><div><h2>화면별 머리 정보</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">점검 화면 1장 · head 요소와 본문에서 읽은 값</p></div><span class="sec-num num" aria-hidden="true">05</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>화면ID</th><th>화면</th><th>색인</th><th>제목</th><th>설명 글자 수</th><th>h1</th><th>구조화 데이터</th><th>내부 / 외부 링크</th><th>이미지</th></tr></thead>
+<tbody>
+<tr><td><span class="nw">FO-SB-PW-MA-00001</span></td><td class="nw">메인</td><td class="nw">대상</td><td><span class="nw">FO-SB-PW-MA-00001</span> 메인 (테스트커머스)</td><td class="nw">65자</td><td>TEST COMMERCE</td><td class="nw">0개</td><td>21 / 0<br>미제작 도착 20</td><td class="nw">0개</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s6">
+<header class="sec-head"><div><h2>사람 확인 항목</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">기계로 재지 못하는 항목 · 문서와 화면을 보고 내린 판단 · 미흡은 지적 사항 표에 수록</p></div><span class="sec-num num" aria-hidden="true">06</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>확인</th><th>항목</th><th>확인할 것</th><th>판단</th><th>근거 · 메모</th><th>미흡일 때 되돌릴 단계</th></tr></thead>
+<tbody>
+<tr><td class="nw">1-M1</td><td>1 크롤링 · 색인</td><td>색인에서 뺄 화면 범위(로그인 뒤 · 주문 · 결제 · 관리자)의 확정과 --exclude 반영 여부</td><td class="nw">충족</td><td>색인 제외 범위 확정 — PRD 프로젝트 스펙 9절 · 정책 <span class="nw">POL-SEO-01</span> · IA 비고(검색: 제외) · 화면설계서의 화면별 색인 값(제외 4장)이 같은 범위 · 점검에는 --frd로 반영</td><td class="nw"><span class="nw">D-1</span></td></tr>
+<tr><td class="nw">4-M1</td><td>4 FAQ · 구조화 데이터</td><td>자주 묻는 질문 영역이 필요한 화면의 화면설계 반영 여부</td><td class="nw"><b>미흡</b>(하)</td><td>구매 전에 묻는 질문(배송비 · 취소 가능 시점)의 답을 둘 영역 부재 — 화면설계서 v0.4는 화면별 검색 · AI 노출 정의만 추가, 상품 상세의 자주 묻는 질문 영역은 미반영</td><td class="nw"><span class="nw">D-3</span></td></tr>
+<tr><td class="nw">5-M1</td><td>5 구매 의도</td><td>PRD 의 페르소나 · 구매 단계별 대표 질의와 그 질의에 답하는 화면의 대응 여부</td><td class="nw">충족</td><td>대표 질의와 받는 화면 수록 — PRD 프로젝트 스펙 9절에 구매 단계 3개(알아보기 · 견주기 · 정하기)의 질의와 화면, 화면설계서의 화면별 대표 질의와 같은 값</td><td class="nw">B</td></tr>
+<tr><td class="nw">6-M1</td><td>6 답 먼저 구조</td><td>검색으로 들어올 화면의 첫 문단이 그 화면이 답해야 하는 질문의 답인지 여부</td><td class="nw">미확인</td><td>검색으로 들어올 상품 목록 · 상품 상세 미제작 — 제작 뒤 판단(메인의 첫 문단 부재는 <span class="nw">6-3</span> 지적으로 처리)</td><td class="nw"><span class="nw">D-3</span></td></tr>
+<tr><td class="nw">7-M1</td><td>7 브랜드 정보 일관성</td><td>서비스 이름 · 주소 · 연락처 표기 정본의 확정 여부</td><td class="nw"><b>미흡</b>(하)</td><td>서비스 이름 정본은 확정(글자 표기는 한글 「테스트커머스」) — 주소 · 연락처를 포함한 사업자 정보 6종의 값은 미결 <span class="nw">Q-006</span>, 화면 로고의 영문 표기와 푸터 자리 표시는 퍼블리싱 견본 교체 전 상태</td><td class="nw">B</td></tr>
+<tr><td class="nw">8-M1</td><td>8 콘텐츠 갱신</td><td>값이 바뀌는 화면(가격 · 일정 · 수치)의 갱신일 표기 자리 유무</td><td class="nw">대상 외</td><td>1차 범위에 글 · 공지 · 정책 본문 화면 부재 — 상품 가격은 판매 시점 값이라 갱신일 표기 대상 제외</td><td class="nw"><span class="nw">D-3</span></td></tr>
+<tr><td class="nw">9-M1</td><td>9 링크 · 언급</td><td>다른 곳에서 인용할 만한 근거 자료(수치 · 출처)의 화면 수록 여부</td><td class="nw">미확인</td><td>상품 상세(소재 · 치수 등 상품 정보) 미제작 — 제작 뒤 판단</td><td class="nw">B</td></tr>
+<tr><td class="nw">10-M1</td><td>10 리뷰</td><td>리뷰 · 평점 표기가 실제 사용자 리뷰의 값인지 여부(임의 값 · 대가성 리뷰 표기 금지)</td><td class="nw">대상 외</td><td>1차 범위에 리뷰 · 평점 기능 부재(화면 표기 0건)</td><td class="nw">B</td></tr>
+<tr><td class="nw">11-M1</td><td>11 AI 답변 노출</td><td>AI 크롤러 허용 / 차단 정책의 결정 여부</td><td class="nw"><b>미흡</b>(하)</td><td>AI 크롤러 허용 / 차단 정책 미정 — 미결 Q-007로 등록(제안: 허용 · 색인 제외 화면만 수집 차단)</td><td class="nw">B</td></tr>
+<tr><td class="nw">12-M1</td><td>12 측정</td><td>성과로 볼 측정 지표의 PRD 기재 여부</td><td class="nw">충족</td><td>측정 지표 수록 — PRD 프로젝트 스펙 9절에 검색 유입 수 · 검색 노출 수 · 검색 유입의 주문 수, 도구 연결은 개발 · 운영 인계</td><td class="nw">B</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s7">
+<header class="sec-head"><div><h2>개발 · 운영 인계</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">퍼블리싱에서 정할 수 없는 일 · 개발과 운영 구분</p></div><span class="sec-num num" aria-hidden="true">07</span></header>
+<div class="body">
+  <div class="tbl"><table>
+<thead><tr><th>구분</th><th>항목</th><th>할 일</th></tr></thead>
+<tbody>
+<tr><td class="nw">개발</td><td>1 크롤링 · 색인</td><td>robots.txt · sitemap.xml · canonical · 응답 코드(404 · 301) · 서버 렌더링 여부</td></tr>
+<tr><td class="nw">개발</td><td>1 크롤링 · 색인</td><td>canonical 미지정 1장 — 운영 도메인 확정 뒤 화면별 절대 주소 지정</td></tr>
+<tr><td class="nw">개발</td><td>1 크롤링 · 색인</td><td>robots.txt · sitemap.xml 부재 — 배포 서버 기준으로 작성</td></tr>
+<tr><td class="nw">개발</td><td>2 속도 · 모바일</td><td>실제 속도 측정(Core Web Vitals — LCP · INP · CLS)</td></tr>
+<tr><td class="nw">개발</td><td>4 FAQ · 구조화 데이터</td><td>구조화 데이터의 실제 값 채우기</td></tr>
+<tr><td class="nw">개발</td><td>11 AI 답변 노출</td><td>robots.txt 작성 때 AI 크롤러(GPTBot · OAI-SearchBot · ClaudeBot · PerplexityBot · Google-Extended · Applebot-Extended · CCBot) 허용 / 차단 정책 반영</td></tr>
+<tr><td class="nw">개발</td><td>11 AI 답변 노출</td><td>llms.txt 작성 여부 결정(선택 항목)</td></tr>
+<tr><td class="nw">개발</td><td>12 측정</td><td>분석 태그 · 전환 이벤트</td></tr>
+<tr><td class="nw">개발</td><td>12 측정</td><td>분석 태그 미설치 1장 — 운영 계정 확정 뒤 공통 영역에 설치</td></tr>
+<tr><td class="nw">운영</td><td>8 콘텐츠 갱신</td><td>콘텐츠 갱신 주기와 담당</td></tr>
+<tr><td class="nw">운영</td><td>9 링크 · 언급</td><td>외부 링크 · 언급 확보(사람이 하는 일)</td></tr>
+<tr><td class="nw">운영</td><td>10 리뷰</td><td>리뷰 수집 · 답글</td></tr>
+<tr><td class="nw">운영</td><td>11 AI 답변 노출</td><td>AI 답변 언급 측정 — 대표 질의를 AI 서비스에 물어 본 결과 기록(배포 뒤)</td></tr>
+<tr><td class="nw">운영</td><td>12 측정</td><td>검색 등록(구글 서치 콘솔 · 네이버 서치어드바이저)과 기준선 기록</td></tr>
+<tr><td class="nw">운영</td><td>12 측정</td><td>소유 확인 메타(google-site-verification · naver-site-verification) 미지정 — 검색 등록 때 발급 값을 메인 head 에 반영</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec" id="s8">
+<header class="sec-head"><div><h2>점검 범위와 한계</h2><i class="mark" aria-hidden="true"></i><p class="sec-note">측정 범위 · 추정값 · 문턱값 기준</p></div><span class="sec-num num" aria-hidden="true">08</span></header>
+<div class="body">
+  <ul><li>점검 화면 1장(색인 대상 1 · 색인 제외 0) · 미제작 8장과 본 화면에 포함된 화면ID 1개는 점검 제외</li><li>정적 파일 기준 측정 — 실제 속도(Core Web Vitals) · 서버 응답 코드 · 검색 엔진의 색인 상태는 범위 밖</li><li>색인 대상은 추정값 — 관리자(BO) 화면과 지정한 제외 패턴(지정 0건)만 제외 처리 · 로그인 뒤 화면은 사람이 지정</li><li>색인 제외 화면은 색인 지시와 마크업 · 링크 오류 점검(<span class="nw">1-1</span> · <span class="nw">1-2</span> · <span class="nw">1-5</span> · <span class="nw">1-7</span> · <span class="nw">2-1</span> · <span class="nw">2-2</span> · <span class="nw">2-3</span> · <span class="nw">2-4</span> · <span class="nw">2-5</span> · <span class="nw">2-6</span> · <span class="nw">2-7</span> · <span class="nw">3-1</span> · <span class="nw">3-2</span> · <span class="nw">3-5</span> · <span class="nw">4-1</span> · <span class="nw">4-3</span> · <span class="nw">4-4</span> · <span class="nw">8-2</span> · <span class="nw">9-1</span>)만 판정 · 그 밖의 점검은 색인 대상 화면만 판정</li><li>고아 화면 · 클릭 깊이는 시작 화면 <span class="nw">FO-SB-PW-MA-00001</span> 기준 — 미제작 8장 제작 뒤 재점검 필요</li><li>화면 유형(메인 · 목록 · 상품 상세 · FAQ · 글 상세)은 화면 이름으로 추정한 값 · 구조화 데이터는 <span class="nw">JSON-LD</span> 의 문법과 필수 속성만 확인(값의 사실 여부는 범위 밖)</li><li>문턱값: 제목 10~60자 · 설명 40~160자 · 본문 200자 · 이미지 300KB(주의) / 1024KB(실패) · CSS 200KB · JS 300KB · 외부 도메인 4곳 · 클릭 깊이 4</li><li>사이트 파일(robots.txt · sitemap.xml · llms.txt)은 퍼블리싱 폴더(지정했으면 사이트 뿌리 폴더) 기준 — 배포 서버의 실제 파일은 개발 인계 뒤 확인</li></ul>
+</div>
+</section>
+
+<footer class="foot">테스트커머스 · SEO · GEO 점검 리포트 — 김기획, 2026-12-04</footer>
+</main>
+
+<aside class="toc" aria-label="이 문서">
+  <p class="toc-h">이 문서</p>
+  <nav class="toc-l"><a href="#history">개정 이력</a><a href="#s2">점검 결과</a><a href="#s3">지적 사항</a><a href="#s4">항목별 측정</a><a href="#s5">화면별 머리 정보</a><a href="#s6">사람 확인 항목</a><a href="#s7">개발 · 운영 인계</a><a href="#s8">점검 범위와 한계</a></nav>
+</aside>
+</div>
+
+</body>
+</html>

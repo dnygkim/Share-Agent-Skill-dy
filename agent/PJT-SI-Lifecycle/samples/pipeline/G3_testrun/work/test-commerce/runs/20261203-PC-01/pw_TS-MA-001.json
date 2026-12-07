@@ -1,0 +1,668 @@
+{
+  "plan": "../samples/pipeline/G3_testrun/work/test-commerce/runs/20261203-PC-01/plan_TS-MA-001.json",
+  "browser": "chromium",
+  "device": null,
+  "headed": false,
+  "monitor": "",
+  "results": [
+    {
+      "tc_id": "TC-MA-001",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 76
+        },
+        {
+          "i": 2,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 3,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 100
+        },
+        {
+          "i": 4,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 8
+        },
+        {
+          "i": 5,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 4
+        },
+        {
+          "i": 6,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 7,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 8,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 5
+        },
+        {
+          "i": 9,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 10,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 11,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 12,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 13,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 14,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 15,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 1
+        },
+        {
+          "i": 16,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 220
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-001.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "started": "2026-12-03T19:08:37+09:00",
+      "finished": "2026-12-03T19:08:37+09:00"
+    },
+    {
+      "tc_id": "TC-MA-002",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 28
+        },
+        {
+          "i": 2,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 102
+        },
+        {
+          "i": 3,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 4,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 5,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 40
+        },
+        {
+          "i": 6,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 81
+        },
+        {
+          "i": 7,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 1
+        },
+        {
+          "i": 8,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 9,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 29
+        },
+        {
+          "i": 10,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 91
+        },
+        {
+          "i": 11,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 12,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 13,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 93
+        },
+        {
+          "i": 14,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 110
+        },
+        {
+          "i": 15,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 1
+        },
+        {
+          "i": 16,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 17,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 27
+        },
+        {
+          "i": 18,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 88
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-002.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "started": "2026-12-03T19:08:37+09:00",
+      "finished": "2026-12-03T19:08:38+09:00"
+    },
+    {
+      "tc_id": "TC-MA-003",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 31
+        },
+        {
+          "i": 2,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 78
+        },
+        {
+          "i": 3,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 1
+        },
+        {
+          "i": 4,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 5,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 37
+        },
+        {
+          "i": 6,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 79
+        },
+        {
+          "i": 7,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 1
+        },
+        {
+          "i": 8,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 9,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 25
+        },
+        {
+          "i": 10,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 77
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-003.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "started": "2026-12-03T19:08:38+09:00",
+      "finished": "2026-12-03T19:08:38+09:00"
+    },
+    {
+      "tc_id": "TC-MA-004",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 26
+        },
+        {
+          "i": 2,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 28
+        },
+        {
+          "i": 3,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 4,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 2004
+        },
+        {
+          "i": 5,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 4
+        },
+        {
+          "i": 6,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 7,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 2008
+        },
+        {
+          "i": 8,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 9,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 2016
+        },
+        {
+          "i": 10,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 4
+        },
+        {
+          "i": 11,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 12,
+          "action": "expect_hidden",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 13,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 3004
+        },
+        {
+          "i": 14,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 15,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 2014
+        },
+        {
+          "i": 16,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 17,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 18,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 73
+        },
+        {
+          "i": 19,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 5009
+        },
+        {
+          "i": 20,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 4
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-004.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+      ],
+      "started": "2026-12-03T19:08:38+09:00",
+      "finished": "2026-12-03T19:08:54+09:00"
+    },
+    {
+      "tc_id": "TC-MA-005",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 47
+        },
+        {
+          "i": 2,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 107
+        },
+        {
+          "i": 3,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 1
+        },
+        {
+          "i": 4,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 5,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 37
+        },
+        {
+          "i": 6,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 83
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-005.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "started": "2026-12-03T19:08:54+09:00",
+      "finished": "2026-12-03T19:08:55+09:00"
+    },
+    {
+      "tc_id": "TC-MA-008",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 36
+        },
+        {
+          "i": 2,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 95
+        },
+        {
+          "i": 3,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 1
+        },
+        {
+          "i": 4,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 5,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 36
+        },
+        {
+          "i": 6,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 97
+        },
+        {
+          "i": 7,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 1
+        },
+        {
+          "i": 8,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 9,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 41
+        },
+        {
+          "i": 10,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 76
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-008.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "started": "2026-12-03T19:08:55+09:00",
+      "finished": "2026-12-03T19:08:55+09:00"
+    }
+  ]
+}

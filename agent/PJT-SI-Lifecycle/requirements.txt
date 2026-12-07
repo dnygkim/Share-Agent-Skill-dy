@@ -1,0 +1,14 @@
+# PJT-SI-Lifecycle 하네스의 스크립트 · 스킬이 쓰는 Python 패키지 (표준 라이브러리 밖 · 버전 고정 없이 최신)
+# 설치        python -m pip install -r requirements.txt      (macOS · Linux 는 python3)
+#             시스템 Python 이 설치를 막는 환경(externally-managed-environment 오류)은 가상 환경 안에서 설치
+#               python3 -m venv .venv  →  source .venv/bin/activate  →  python -m pip install -r requirements.txt
+# 환경 점검   python scripts/doctor.py                        (macOS · Linux 는 python3)
+
+# 엑셀 읽기 · 쓰기 — A 요구사항 정의서 · D-1 IA · D-2 화면코드 · G-2 테스트케이스 · H WBS · H-2 회의록 · 챗봇 · 어드민 SB 스크립트
+openpyxl
+# PPT 읽기 · 쓰기 — C Service Flow(고객 PPT 플로우차트 읽기) · H-3 정기보고(주간보고서)
+python-pptx
+# 워드 쓰기 — C Service Flow 검토 리포트(docx)
+python-docx
+# 공휴일 달력 — H WBS (없어도 실행 가능 · 공휴일 반영 없이 진행)
+holidays

@@ -1,0 +1,44 @@
+<div class="main">
+<div class="cv pc"><div class="admin-canvas">
+  {{adm-topbar}}
+  <div class="adm-body">
+    {{adm-gnb-product}}
+    <div class="adm-main"><div class="adm-content">
+      <div class="adm-pagebar"><div class="left"><span class="ttl">상품 관리</span><span class="adm-crumb">Home <span class="sep">›</span> <span class="cur">상품 관리</span></span></div><div class="acts"><span class="mk" data-no="3" data-go="#e1"><span class="adm-btn">상품 등록</span></span></div></div>
+      <div class="adm-filter-card inline mk" data-no="1"><div class="f"><label>상품명</label><span class="adm-search"><span class="ph">상품명 입력</span></span></div><div class="f"><label>노출 여부</label><span class="adm-select"><span>전체</span><span class="ar"></span></span></div><div class="f"><label>재고 상태</label><span class="adm-select"><span>전체</span><span class="ar"></span></span></div><div class="acts"><span class="adm-btn line">초기화</span><span class="adm-btn">검색</span></div></div>
+      <div class="adm-toolbar"><span class="total">총 <b>46</b>건</span></div>
+      <div class="adm-table-wrap mk" data-no="2"><table class="adm-table">
+        <thead><tr><th style="width:80px">No.</th><th style="width:96px">이미지</th><th class="l">상품명</th><th style="width:150px">판매가</th><th class="l" style="width:230px">재고</th><th style="width:110px">노출</th><th style="width:150px">등록일</th><th style="width:110px">관리</th></tr></thead>
+        <tbody>
+        <tr><td>46</td><td><span class="img" style="display:inline-block;width:40px;height:40px;vertical-align:middle"></span></td><td class="l">린넨 셔츠 네이비</td><td>45,000원</td><td class="l">128</td><td><span class="adm-tag">ON</span></td><td>2026.11.28</td><td><span class="adm-btn line sm">수정</span></td></tr>
+        <tr><td>45</td><td><span class="img" style="display:inline-block;width:40px;height:40px;vertical-align:middle"></span></td><td class="l">캔버스 토트백</td><td>32,000원</td><td class="l"><span class="mk" data-no="2-1" data-at="r"><b style="color:var(--red-500)">3</b><span class="adm-tag red">부족</span></span></td><td><span class="adm-tag">ON</span></td><td>2026.11.25</td><td><span class="adm-btn line sm">수정</span></td></tr>
+        <tr><td>44</td><td><span class="img" style="display:inline-block;width:40px;height:40px;vertical-align:middle"></span></td><td class="l">무지 머그컵</td><td>12,000원</td><td class="l"><span style="display:inline-flex;align-items:center;gap:8px"><b style="color:var(--red-500)">0</b><span class="adm-tag red">부족</span></span></td><td><span class="adm-tag">ON</span></td><td>2026.11.20</td><td><span class="adm-btn line sm">수정</span></td></tr>
+        <tr><td>43</td><td><span class="img" style="display:inline-block;width:40px;height:40px;vertical-align:middle"></span></td><td class="l">스탠드 조명</td><td>59,000원</td><td class="l">21</td><td><span class="adm-tag gray">OFF</span></td><td>2026.11.18</td><td><span class="adm-btn line sm">수정</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="adm-paging"><span class="pg nav disabled">‹</span><span class="pg cur">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg nav">›</span></div>
+    </div></div>
+  </div>
+</div></div>
+</div>
+<div class="side">
+  <div class="pop" id="e1">
+    <div class="sj"><b>3-1</b><span>상품 등록 · 수정</span></div>
+    <div class="admin-canvas adm-piece"><div class="adm-modal">
+      <div class="m-head"><span class="m-ttl">상품 등록</span><span class="m-x">✕</span></div>
+      <div style="display:flex;flex-direction:column;gap:20px;gap:28px;margin-top:20px">
+        <div class="mk" data-no="3-2" style="display:flex;flex-direction:column;gap:20px"><div class="adm-field"><label>카테고리<span class="req">*</span></label><span class="adm-select" style="width:100%"><span class="ph">카테고리 선택</span><span class="ar"></span></span></div><div class="adm-field"><label>상품명<span class="req">*</span></label><span class="adm-input ph">50자 이내</span></div><div class="adm-field"><label>판매가<span class="req">*</span></label><span class="adm-input" style="justify-content:space-between"><span class="ph">0 이상</span><span>원</span></span></div></div>
+        <div class="mk" data-no="3-3" style="display:flex;flex-direction:column;gap:20px"><div class="adm-field"><label>대표 이미지<span class="req">*</span></label><div style="display:flex;align-items:flex-end;gap:12px"><span class="img" style="display:inline-block;width:88px;height:88px;vertical-align:middle"></span><span class="adm-btn line sm">파일 선택</span></div></div><div class="adm-field"><label>추가 이미지</label><div style="display:flex;align-items:flex-end;gap:12px"><span class="img" style="display:inline-block;width:64px;height:64px;vertical-align:middle"></span><span class="img" style="display:inline-block;width:64px;height:64px;vertical-align:middle"></span><span class="adm-btn line sm">파일 선택</span><span class="help">최대 4장</span></div></div></div>
+        <div class="mk adm-field" data-no="3-4"><label>옵션</label><span class="adm-input ph">옵션명 입력(예: 사이즈)</span><div style="display:flex;align-items:center;gap:8px"><span class="adm-input">M</span><span class="adm-input" style="width:96px;flex:none">80</span><span class="adm-btn line sm">삭제</span></div><div style="display:flex;align-items:center;gap:8px"><span class="adm-input">L</span><span class="adm-input" style="width:96px;flex:none">48</span><span class="adm-btn line sm">삭제</span></div><div><span class="adm-btn line sm">옵션값 추가</span></div></div>
+        <div class="mk adm-field" data-no="3-5"><label>재고<span class="req">*</span></label><span class="adm-input ph">0 이상 정수</span></div>
+        <div class="mk adm-field" data-no="3-6"><label>상품 설명</label><div class="adm-textarea">소재 · 크기 · 세탁 방법 입력</div></div>
+        <div class="mk adm-field" data-no="3-7"><label>노출 여부</label><div style="display:flex;gap:16px"><span class="adm-opt"><span class="adm-radio on"></span>ON</span><span class="adm-opt"><span class="adm-radio"></span>OFF</span></div></div>
+      </div>
+      <div class="m-foot" style="display:flex;justify-content:flex-end;gap:8px"><span class="adm-btn line">취소</span><span class="mk" data-no="3-8" data-at="b"><span class="adm-btn">저장</span></span></div>
+    </div></div>
+  </div>
+  <div class="pop" id="s1">
+    <div class="sj"><b>1-1</b><span>조회 결과 0건</span></div>
+    <div class="admin-canvas adm-piece"><div class="adm-table-wrap"><div class="adm-empty"><div class="t">조회된 내용이 없습니다</div></div></div></div>
+  </div>
+</div>

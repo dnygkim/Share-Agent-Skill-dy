@@ -1,0 +1,21 @@
+/* 화면설계서(FRD) 시트 안의 관리자 템플릿 맞춤 — build_frd.py 가 관리자 템플릿(templates/admin-{이름}.html) 스타일 뒤에 싣는다.
+   관리자 화면 와이어는 .cv.pc > .admin-canvas 안에 템플릿 부품(.adm-*)으로 그리고, 팝업 · 상태 조각은 .pop > .admin-canvas.adm-piece 안에 그린다.
+   번호는 시트 방식(.mk + data-no)을 그대로 쓴다 — 템플릿의 번호 배지(.adm-num)는 종전 2560 시트용이라 여기서는 쓰지 않는다. */
+
+/* 글꼴은 시트 글꼴을 따른다 — Figma 로 옮길 때 시트와 같은 글꼴로 잰다 */
+.admin-canvas{--adm-font:var(--font)}
+
+/* 본 화면 — PC 캔버스(1920) 폭에 맞춘다. 템플릿 기본값(2560 × 1504)은 종전 2560 시트 값 */
+.cv.pc>.admin-canvas{flex:1;width:100%;min-height:995px;display:flex;flex-direction:column;box-shadow:none}
+.cv.pc>.admin-canvas>.adm-body{flex:1;min-height:0}
+
+/* 조각(팝업 · 상태) — 시트의 조각 칸 폭 474 에 맞춰 그린다(넓은 모달도 시트에서는 이 폭) */
+.admin-canvas.adm-piece{width:474px;min-height:0;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.adm-piece>.adm-modal,.adm-piece>.adm-modal.wide,.adm-piece>.adm-alert,.adm-piece>.adm-card,.adm-piece>.adm-table-wrap{width:474px}
+.adm-piece>.adm-modal,.adm-piece>.adm-alert{box-shadow:none;border:1px solid var(--line-strong)}
+.adm-piece .adm-toast{position:static;transform:none;display:inline-flex}
+
+/* 번호 표시(.mk)를 글줄 안 요소에 달 때 */
+.admin-canvas span.mk{display:inline-flex;align-items:center;gap:8px}
+
+/* 와이어프레임 키트와 이름이 같은 클래스의 정리는 admin-mix.css — 시트와 E · F 화면이 함께 쓴다 */

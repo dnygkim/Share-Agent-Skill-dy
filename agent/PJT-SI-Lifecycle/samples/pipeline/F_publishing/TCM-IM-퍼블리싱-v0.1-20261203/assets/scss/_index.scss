@@ -1,0 +1,6 @@
+/* 색인: 카테고리마다 받침 색 하나. 탭, 받침, 라벨의 색 점이 같은 값을 쓴다 */
+.m-apparel { --mat: var(--color-apparel); --slot: var(--color-apparel-soft); }
+.m-goods { --mat: var(--color-goods); --slot: var(--color-goods-soft); }
+.m-living { --mat: var(--color-living); --slot: var(--color-living-soft); }
+.key { width: var(--space-3); height: var(--space-3); border-radius: var(--radius-inset); background: var(--mat, var(--color-strong)); flex: none; }
+.key--all { background: linear-gradient(90deg, var(--color-apparel) 0 33.4%, var(--color-goods) 0 66.7%, var(--color-living) 0); }
