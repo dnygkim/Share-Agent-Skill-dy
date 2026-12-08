@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(a3cceff까지): 디자인 시스템 스크립트의 파이썬 3.9 호환성 수정 · 스킬 참조 문서에 목차와 SKILL.md 직접 링크 추가 · 검색 실행 조건을 명시해 스킬 호출 기준 개선 | 2026-12-08 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(ad81b31까지): 다크 모드 스타터의 카드·보조 버튼 색상 해석 오류 수정 · Windows에서 shadcn_add가 npx를 PATH로 찾도록 수정 · UTF-8이 아닌 출력 환경에서 shadcn_add 중단 문제 수정 | 2026-12-07 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(10c9400까지): 미리보기 글꼴 이름에 허용 문자만 쓰도록 검증 강화 · 터키어 README에 UI 방향 미리보기 안내 반영 | 2026-12-06 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(d13dcbe까지): 디자인 시스템 생성 시 라이트 모드 명시 요청 반영 수정 · 검색에 번체 중국어 별칭과 CJK 타이포그래피 처리 추가 · 아랍어 README 번역 추가 · 한국어 README 번역 갱신 | 2026-12-05 | 김단영 |
@@ -44,9 +45,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`ad81b31`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/ad81b313fe9708039bde40a286605540bab736e9)(2026-12-07) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`a3cceff`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/a3cceff753ff78e86908584bf1c36e4fbfb4365b)(2026-12-08) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: ad81b313fe9708039bde40a286605540bab736e9 -->
+<!-- upstream-sha: a3cceff753ff78e86908584bf1c36e4fbfb4365b -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
