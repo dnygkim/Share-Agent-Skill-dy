@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 26종 · 릴리즈노트 230건(최신 2026.12.09)
+**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 26종 · 릴리즈노트 224건(최신 2026.12.09)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -177,7 +177,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 230건 · 최신 2026.12.09). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 224건 · 최신 2026.12.09). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -204,7 +204,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 | <sub>2026.12.06</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.05</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.04</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
-| <sub>2026.12.03</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md) · [proposal](agent/proposal/README.md) · [test-runner](agent/test-runner/README.md)</sub> | <sub>[rfp-analysis-research](skills/rfp-analysis-research/README.md) · [ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
+| <sub>2026.12.03</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md) · [proposal](agent/proposal/README.md) · [test-runner](agent/test-runner/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.02</sub> |  |  | <sub>[script-tts](skills/script-tts/README.md) · [ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.01</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.11.30</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md) · [proposal](agent/proposal/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -225,7 +225,6 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 | <sub>2026.11.10</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>[rfp-analysis-research](skills/rfp-analysis-research/README.md)</sub> |
 | <sub>2026.11.06</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> |  |  |
 | <sub>2026.11.04</sub> |  | <sub>[test-runner](agent/test-runner/README.md)</sub> | <sub>[qa-master](skills/qa-master/README.md)</sub> |
-| <sub>2026.10.22</sub> | <sub>[하네스 공통](agent/)</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md) · [proposal](agent/proposal/README.md) · [screen-spec-id](agent/screen-spec-id/README.md)</sub> |  |
 | <sub>2026.10.19</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> |  | <sub>[rfp-analysis-research](skills/rfp-analysis-research/README.md)</sub> |
 | <sub>2026.10.09</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> |  | <sub>[handoff](skills/handoff/README.md)</sub> |
 | <sub>2026.09.11</sub> |  | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>[proposal-slide-builder](skills/proposal-slide-builder/README.md)</sub> |
@@ -250,7 +249,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 35건</summary>
+<summary><b>2026.12</b> · 34건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
@@ -378,7 +377,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 </details>
 
 <details>
-<summary><b>2026.10</b> · 9건</summary>
+<summary><b>2026.10</b> · 4건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
