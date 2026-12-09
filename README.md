@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 20종 · 릴리즈노트 228건(최신 2026.12.08)
+**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 20종 · 릴리즈노트 229건(최신 2026.12.09)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -171,7 +171,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 228건 · 최신 2026.12.08). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 229건 · 최신 2026.12.09). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -192,6 +192,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 
 | <sub>일자</sub> | <sub>공통</sub> | <sub>하네스</sub> | <sub>스킬</sub> |
 |:---:|:---|:---|:---|
+| <sub>2026.12.09</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> |  |
 | <sub>2026.12.08</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.07</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.06</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -243,10 +244,11 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 33건</summary>
+<summary><b>2026.12</b> · 34건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
+| <sub>2026.12.09</sub> | <sub>하네스</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>**E 디자인에 Astryx 추가** — 작업 화면(목록 · 폼 · 설정 · 대시보드)의 틀 · 부품에 Meta의 컴포넌트 시스템 Astryx(meta/astryx · MIT · npm 패키지) 등록 · 사용 방식 2가지(퍼블리싱 방식에 따라 결정 · 퍼블리싱 방식 = 정적 HTML · SCSS · JavaScript / React 가운데 프로젝트마다 확정 · 기본값 미지정 · 값이 없으면 E 착수 확인에서 문의): 제작(React · 사용자 지정 — 화면 원본 `.tsx` → 한 파일 HTML · 원본이 F 퍼블리싱의 출발점) / 참고(정적 · 미정 — 화면마다 맞는 페이지 템플릿과 부품 문서를 구성의 기준으로 · 제작은 `impeccable`) · 디자인 스킬 6종과 별개(스킬 아님 · 작업 폴더마다 판 고정 설치 · 자동 갱신 제외) · `design_track.py astryx`(setup · run · export · status) 신설 · 내보낸 화면에 `lang` · `data-screen` · 수정 이력 메타 · 웹폰트 자동 반영 · 추적 점검 · 화면 깨짐 측정 · 시안 보드 그대로 사용 · F-1 확인 표에 「퍼블리싱 방식」 행 신설(기본안 없이 확정) · React 방식의 퍼블리싱 구성 추가(`rules/publishing.md` §2.1 · `publish_track.py init --method` · `design_track.py astryx export --flat`) · 양식 `templates/design/astryx/` · 시험: 주문 내역 화면 1장 설치 → 내보내기 → 추적 6/6 → 측정 → 시안 보드(Windows · macOS 미확인)</sub> | <sub>김단영</sub> |
 | <sub>2026.12.08</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(a3cceff까지): 디자인 시스템 스크립트의 파이썬 3.9 호환성 수정 · 스킬 참조 문서에 목차와 SKILL.md 직접 링크 추가 · 검색 실행 조건을 명시해 스킬 호출 기준 개선</sub> | <sub>김단영</sub> |
 | <sub>2026.12.07</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(ad81b31까지): 다크 모드 스타터의 카드·보조 버튼 색상 해석 오류 수정 · Windows에서 shadcn_add가 npx를 PATH로 찾도록 수정 · UTF-8이 아닌 출력 환경에서 shadcn_add 중단 문제 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.06</sub> | <sub>하네스</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>**E 디자인에 taste-skill 추가** — 설득 화면(메인 · 랜딩 · 소개 · 프로모션) 제작 스킬로 `taste-skill` 등록(디자인 스킬 5종 → 6종) · 한 화면의 제작 스킬은 하나: 설득 화면 `taste-skill` · 작업 · 읽기 화면 `impeccable` · 관리자 화면 템플릿(화면 계약의 `mode`로 판별 · 미설치 · Node.js 22 미만 · Chrome 미설치 · 레퍼런스 지정이면 전 화면 `impeccable`) · 순서: E-1 방향 정하기(키트 복사 → 브리프 → 문구 → 화면 계획 → 뽑기 → 첫 화면 미리보기) → E-2 설득 대표 화면 + 마감 게이트 → `DESIGN.md` → 작업 대표 화면 → 다섯 렌즈 검사 → E-3 화면별 첫 화면 · 구역만 새로 뽑아 전 화면 제작 · 확인 후 진행 지점: E 착수 형태 확인의 「제작 스킬 배정」 한 줄 · E-1 GATE에서 뽑기 결과 · 구역 계획 · 첫 화면 미리보기 확정 뒤 본 제작(다시 뽑기 · 둘째 팔레트 · 브랜드 색 · `impeccable` 전환 선택) · E-2 GATE에 게이트 결과 · 면제 · 대체 사진 보고(`GATE: PASS`는 시안 확정의 대체 불가) · 무인 실행은 대표 화면까지 · 도구: `design_track.py kit`(키트 복사 · 판 대조 · 수정본 되돌리기) · 모듈 스크립트 화면의 측정 · 캡처를 127.0.0.1 경로로 전환 · 발송용 이미지 이어 붙이기 · `skills`(6종 · Node.js 판 표시) · `skills_update.py`(플러그인 5종) · 퍼블리싱 F-1에 키트 반입 / 다시 짜기 확인 행 · 키트(파일 1,594개 · 약 39 MB)는 리포 미수록</sub> | <sub>김단영</sub> |

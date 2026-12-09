@@ -52,9 +52,9 @@ ETRIBE 사내 서버 최신본을, 없거나 서버에 못 닿으면 리포의 `
 | "IA 뽑아줘" · "메뉴 구조" | D-1 IA | `ia-builder` | `rules/project-kickoff.md` |
 | "화면코드 생성" · "화면ID 채번" | D-2 화면코드 | `screen-spec-id/` | `rules/project-kickoff.md` |
 | "화면설계서" · "스토리보드" · "와이어" | D-3 화면설계 | `build_frd.py` · `frd_to_figma.py` | §4 · `rules/project-kickoff.md` |
-| "디자인 방향" · "무드" · "컨셉" | E-1 디자인 방향 수립 | `ui-ux-pro-max` · `impeccable` · `taste-skill`(설득 화면) | `rules/design-track.md` |
-| "디자인 시안 추출해줘" · "메인 시안" | E-2 시안 제작 | `taste-skill`(설득 화면) · `impeccable` · `hallmark` · `web-design-guidelines` | `rules/design-track.md` |
-| "전체 화면 디자인" · "상세 디자인" | E-3 상세 디자인 제작(전체 페이지) | `taste-skill`(설득 화면) · `impeccable` · `design_track.py` | `rules/design-track.md` |
+| "디자인 방향" · "무드" · "컨셉" | E-1 디자인 방향 수립 | `ui-ux-pro-max` · `impeccable` · `taste-skill`(설득 화면) · Astryx(작업 화면의 틀) | `rules/design-track.md` |
+| "디자인 시안 추출해줘" · "메인 시안" | E-2 시안 제작 | `taste-skill`(설득 화면) · `impeccable` · Astryx(작업 화면 — 참고 / 제작) · `hallmark` · `web-design-guidelines` | `rules/design-track.md` |
+| "전체 화면 디자인" · "상세 디자인" | E-3 상세 디자인 제작(전체 페이지) | `taste-skill`(설득 화면) · `impeccable` · Astryx(작업 화면) · `design_track.py` | `rules/design-track.md` |
 | "퍼블리싱" · "마크업" · "코딩리스트" | F 퍼블리싱 (F-1 · F-2 · F-3) | `publish_track.py` | `rules/publishing.md` |
 | "검수" · "리뷰" · "빠진 것 확인" | G-1 PRD · 화면설계 · Service Flow 검수 | `qa-master` 모드 2 | `rules/qa-track.md` |
 | "테스트케이스" · "TC" | G-2 테스트케이스 생성 | `qa-master` 모드 1 | `rules/qa-track.md` |
@@ -171,7 +171,7 @@ python scripts/fetch_guide.py \
 | D-3 화면설계 | FRD 시트 HTML + Figma | 같다(기본이 HTML) | 시트 3840 × 2173(종전 2560 시트는 선택지) |
 | E-1 디자인 방향 수립 | 디자인 시안 프롬프트 md | 문서형 HTML | 문서형 |
 | E-2 시안 제작 · E-3 상세 디자인 제작 | 시안 HTML + 시안 보드(+ Figma) | 같다 | PC 1440 · 모바일 390(발송용 이미지 2배) |
-| F 퍼블리싱 | HTML · SCSS · JavaScript 정적 퍼블리싱 + 코딩리스트 HTML | 같다(기본이 HTML) | PRD의 화면 대응 방식(반응형: 기준 폭과 분기점 / 적응형: PC · 모바일 화면 따로) |
+| F 퍼블리싱 | 퍼블리싱 화면(정적 HTML · SCSS · JavaScript 또는 React — F-1에서 확정) + 코딩리스트 HTML | 같다(코딩리스트 · 미리보기가 HTML) | PRD의 화면 대응 방식(반응형: 기준 폭과 분기점 / 적응형: PC · 모바일 화면 따로) |
 | G-1 검수 | QA검토리포트 md | 문서형 HTML | 문서형 |
 | G-2 테스트케이스 생성 | 테스트케이스 엑셀(양식 고정) | 문서형 HTML(엑셀과 함께) | 문서형 |
 | G-3 테스트 실행 및 결과 기입 | TC 엑셀 사본에 결과 기입 + 결과 HTML | 같다 | 문서형 |
@@ -539,8 +539,8 @@ G 검수(G-1 PRD · 화면설계 · Service Flow 검수 → G-2 테스트케이�
     화면설계가 있으면 화면 계약을 화면설계서 입력에서 뽑아 요소 번호까지 추적하고(`init --frd`), 없으면 화면코드의 화면 목록으로
     계약 뼈대를 만들어(`init --screens`) E-2에서 확정한 시안(`DESIGN.md` · 공통 스타일)으로 전 화면을 만든다.
 - **F 퍼블리싱**은 E-3에서 만든 디자인 전체 화면을 퍼블리싱한다 — `rules/publishing.md`, 도구는 `scripts/publish_track.py`.
-  - F-1 마크업 환경 확인: SEO · GEO 적용을 확인 표의 첫 행으로 확인하고(「미정」이면 묻는다), 기본안(HTML · SCSS · JavaScript · 프레임워크 없이)으로
-    만들지 확인해 확인한 값을 진행 기록에 적는다.
+  - F-1 마크업 환경 확인: SEO · GEO 적용을 확인 표의 첫 행으로 확인하고(「미정」이면 묻는다), 퍼블리싱 방식(정적 HTML · SCSS · JavaScript / React — 정해진 기본 없이 확정)과
+    나머지 환경을 확인해 확인한 값을 진행 기록에 적는다.
     화면 대응 방식은 PRD에 적힌 값을 쓴다. 확인받기 전에 퍼블리싱을 시작하지 않는다.
   - F-2 퍼블리싱 제작: 화면코드(화면ID) 단위로 화면 하나 = 파일 하나(파일 이름 = 화면ID). 빠진 화면이 없어야 끝난다.
     SEO · GEO 적용 대상이면 색인 대상 화면의 머리 정보 · 구조화 데이터를 화면설계서의 「검색 · AI 노출」 정의대로 넣고 `seo_geo.py check --frd`로 미리 본다.
@@ -565,6 +565,7 @@ meeting-minutes · weekly-report · wbs-generator)과 하네스 2종(`screen-spe
 따로 설치하지 않는다. 출처와 갱신 방법은 `LINKED.md`. E 디자인의 스킬 6종은 사본이 아니라 외부 연동이다 —
 설치 여부와 없을 때의 대체 방법은 `python scripts/design_track.py skills`. 외부 연동 스킬의 최신 판 확인 · 갱신은 하루 1회 자동이다
 (`scripts/skills_update.py daily` — 세션 시작 훅 `.claude/settings.json`과 준비 점검이 부른다 · `rules/design-track.md` §0.4).
+작업 화면의 컴포넌트 시스템 Astryx는 스킬이 아니라 npm 패키지다 — 디자인 작업 폴더에 판을 고정해 설치한다(`python scripts/design_track.py astryx setup` · Node.js 22.13 이상 · 자동 갱신 대상 제외).
 
 ## 트러블슈팅 / 사전설정 / 사용법 안내
 

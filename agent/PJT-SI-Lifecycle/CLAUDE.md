@@ -25,7 +25,7 @@
 | (0) 프로젝트 착수 | 신규 서비스 전체 정의 ("OO 서비스 기획해줘" · "처음부터 전체 진행") | A 요구사항 정의서 → B 추적형 PRD(HTML) → C 플로우차트(Mermaid + Figma) → D IA · 화면명세서 · 화면설계서(HTML + Figma) → E 디자인 → F 퍼블리싱 → G 검수 (한 흐름 · H 커뮤니케이션은 수시) |
 | 단계 단독 작업 | 서비스 · 프로젝트 단위로 한 단계만 ("요구사항 정의서 만들어줘" · "화면코드 생성" · "이 IA로 화면명세서" · "TC 뽑아줘") | 그 단계 산출물 하나 — 단계 해석 `rules/routing.md` · 준비와 저장 `rules/stage-single.md` |
 | E 디자인 | 디자인 방향 · 시안 · 상세 디자인이 필요할 때 — 화면설계 뒤 · PRD 뒤 · 자료 없이 바로 ("디자인 시안 만들어줘" · "이 화면설계서로 시안" · "시안 검사해줘" · "전체 화면 디자인해줘") | E-1 디자인 시안 프롬프트(방향) → E-2 대표 화면 시안 · 검사 · 시안 확정 → E-3 전체 화면 시안 HTML · 시안 보드 · `DESIGN.md` (+ Figma) · 시안 검사 리포트 — `rules/design-track.md` |
-| F 퍼블리싱 | 디자인 전체 화면을 퍼블리싱할 때 ("퍼블리싱해줘" · "마크업 진행해줘" · "코딩리스트 만들어줘") | F-1 마크업 환경 확인 → F-2 화면별 HTML · SCSS · JavaScript → F-3 코딩리스트 HTML — `rules/publishing.md` |
+| F 퍼블리싱 | 디자인 전체 화면을 퍼블리싱할 때 ("퍼블리싱해줘" · "마크업 진행해줘" · "코딩리스트 만들어줘") | F-1 마크업 환경 확인 → F-2 화면별 퍼블리싱(정적 HTML · SCSS · JavaScript 또는 React — F-1에서 확정) → F-3 코딩리스트 HTML — `rules/publishing.md` |
 | G 검수 | 문서 검수 · 테스트 설계 · 실행 · 검색 노출 점검 ("검수해줘" · "TC 뽑아줘" · "이 TC 돌려줘" · "SEO 점검해줘") | G-1 QA 검토 리포트 → G-2 테스트케이스 엑셀 → G-3 실행 결과(같은 엑셀에 기입) · HTML 리포트 · G-4 SEO · GEO 점검 리포트 — `rules/qa-track.md` · `rules/seo-geo.md` |
 | H 커뮤니케이션 | 산출물 규정 · 회의록 · 정기보고 · WBS · 통합관리대장 — 어느 시점이든 ("산출물 규정 정해줘" · "회의록 작성해줘" · "주간보고서 만들어줘") | H-1 산출물 관리계획서(HTML) · H-2 회의록 엑셀 · H-3 주간보고 PPT · H-4 WBS · H-5 통합관리대장(구글 스프레드시트용 엑셀 + HTML) — `rules/communication.md` |
 | (1) PRD | 기능 ID + "PRD만" | 9섹션 PRD `.md` |
@@ -74,11 +74,11 @@ D      IA & 화면코드 & 화면설계                                         
  D-2   화면코드 — screen-spec-id/ 절차 (화면ID 채번 → 화면명세서)                            ← 채번규칙·코드표 승인(GATE)
  D-3   화면설계 — SKILL.md §4 재사용, HTML 파일 + Figma 파일(§4.6) · SEO · GEO 적용 대상이면 화면별 「검색 · AI 노출」 정의(seo_geo.py plan)                          ← 끝나면 요약 보고 · 이어서 할 것 확인(E / G-1 먼저 / 멈춤)
 E      디자인 (rules/design-track.md · 화면설계 뒤 / PRD 뒤 / 자료 없이 바로)              ← 착수 확인: SEO · GEO 적용(미정이면 답 받기 전 금지)
- E-1   디자인 방향 수립 — 자료 조사(ui-ux-pro-max) → 제품 사실 · 화면 모드(impeccable) → 방향 정하기(설득 화면 = taste-skill 뽑기 + 첫 화면 미리보기 · 그 밖 = impeccable 방향 후보 · 선택)           ← 방향 확정(GATE)
- E-2   시안 제작 — 대표 화면(설득 = taste-skill + 마감 게이트 · 작업 · 읽기 = impeccable) → 다섯 렌즈 검사(추적 + hallmark + impeccable + web-design-guidelines · SEO · GEO 적용 대상이면 구조 점검) → 반영  ← 시안 확정(GATE · 지적 「상」 0건)
+ E-1   디자인 방향 수립 — 자료 조사(ui-ux-pro-max · 작업 화면의 틀 = Astryx) → 제품 사실 · 화면 모드(impeccable) → 방향 정하기(설득 화면 = taste-skill 뽑기 + 첫 화면 미리보기 · 그 밖 = impeccable 방향 후보 · 선택)           ← 방향 확정(GATE)
+ E-2   시안 제작 — 대표 화면(설득 = taste-skill + 마감 게이트 · 작업 · 읽기 = impeccable — 작업 화면은 퍼블리싱 방식에 따라 Astryx 제작(React) 또는 Astryx 참고(정적 · 미정)) → 다섯 렌즈 검사(추적 + hallmark + impeccable + web-design-guidelines · SEO · GEO 적용 대상이면 구조 점검) → 반영  ← 시안 확정(GATE · 지적 「상」 0건)
  E-3   상세 디자인 제작(전체 페이지) — 화면코드 기준 전 화면(화면 모드별 제작 스킬) · 추적 점검(누락 0) · 전체 화면 검사 · 내보내기  ← 상세 디자인 확정(GATE)
 F      퍼블리싱 (rules/publishing.md · scripts/publish_track.py)
- F-1   마크업 환경 확인 — SEO · GEO 적용 확인(확인 표 첫 행) · 기본안 HTML · SCSS · JavaScript로 만들지 확인                      ← 마크업 환경 확정(GATE)
+ F-1   마크업 환경 확인 — SEO · GEO 적용 확인(확인 표 첫 행) · 퍼블리싱 방식(정적 HTML · SCSS · JavaScript / React) 확정 · 나머지 환경 확인                      ← 마크업 환경 확정(GATE)
  F-2   퍼블리싱 제작(전체 화면) — E-3 디자인 화면을 화면ID 단위로 · 화면 하나 = 파일 하나 · SEO · GEO 적용 대상이면 화면설계서 정의대로 머리 정보     ← 퍼블리싱 확인(GATE · 누락 0)
  F-3   코딩리스트 — 화면코드 ↔ 디자인 화면 ↔ 퍼블리싱 화면 · 링크는 새 탭                    ← 퍼블리싱 확정(GATE · 세 가지가 모두 있어야 완료)
 G      검수 (rules/qa-track.md)
@@ -137,6 +137,9 @@ E 디자인이 쓰는 디자인 스킬 6종(ui-ux-pro-max · impeccable · taste
 `python scripts/design_track.py skills`로 본다(`LINKED.md` 「외부 연동 스킬」). 최신 판 확인 · 갱신은 하루 1회 자동이다 — 세션 시작 훅
 (`.claude/settings.json`)과 준비 점검이 `scripts/skills_update.py daily`를 부른다. 「갱신」이 나오면 사용자에게 알린다(플러그인은 다음 세션부터 적용).
 
+작업 화면의 컴포넌트 시스템 **Astryx**(meta/astryx)는 스킬이 아니라 npm 패키지다 — 프로젝트마다 디자인 작업 폴더의 `astryx/`에 판을 고정해 설치하고
+(`python scripts/design_track.py astryx setup` · Node.js 22.13 이상), 자동 갱신 대상이 아니다. 판을 올리는 것은 `astryx setup --upgrade`이고 확정한 화면이 있으면 사용자에게 알린 뒤에만 한다.
+
 ## 단계별 실행 (SB 만들기 — 기존 기능 ID)
 
 사용자가 "A-01 SB 만들어줘" 또는 "A-02 기획해줘"라고 하면 이 순서로 진행한다.
@@ -188,8 +191,8 @@ Step 4   저장
 - C Service Flow의 플로우는 **방어설계 점검**을 거친다 — `flowchart-defense` 스킬의 패턴 1~8로 빠진 예외 · 실패 · 빈 결과 · 취소 · 막다른 길을 찾는다. PRD에 근거가 있는 흐름 · 보강(`[추가]`) · 추정(`[추정]`)을 섞지 않고 보강마다 패턴 번호를 근거로 단다. 고객이 준 플로우차트는 새로 그리지 않고 그 스킬의 절차(원본 인벤토리 확정 → 보강 → 검토 리포트)로 처리한다.
 - 프로젝트 착수는 **A 요구사항 정의가 먼저**다. 요구사항이 확정되기 전에 PRD를 쓰지 않고, 출처 없는 요구사항을 만들지 않는다(`requirements-generator` 스킬 · `rules/project-kickoff.md` A).
 - **테스트 실행 결과는 G-2 TC 엑셀(qa-master 양식)에 적는다.** 결과용 양식을 따로 만들지 않고 TC 엑셀 양식을 바꾸지 않는다(`rules/qa-track.md`).
-- **E 디자인은 묻지 않고 시작하지 않는다** — D-3 뒤의 확인에서 고르거나 따로 요청받았을 때 시작한다. 한 화면을 만드는 스킬은 하나다 — 설득 화면(메인 · 랜딩 · 소개 · 프로모션)은 taste-skill, 작업 · 읽기 화면은 impeccable, 관리자 화면은 템플릿(taste-skill을 쓸 수 없으면 전 화면 impeccable · 사용자가 다른 스킬을 지정하면 그 스킬). 나머지는 자료 조사(ui-ux-pro-max)와 검사(hallmark · web-design-guidelines) 자리에서만 쓴다. taste-skill로 방향을 정하면 뽑기 결과와 첫 화면 미리보기를 확정받기 전에 대표 화면의 나머지를 만들지 않는다. 그 스킬의 키트 파일은 고치지 않고, 마감 게이트는 손으로 돌리며, `GATE: PASS`는 사용자 확정을 대신하지 못한다. 시안은 **화면 계약**(`contract.json` — 화면설계서의 요소 · 문구 · 상태 · 이동)을 지키고, 빼거나 더한 것은 `waived`와 화면설계서로 되돌린다. E-2에서 대표 화면을 검사해 시안을 확정하기 전에 E-3(전 화면)을 만들지 않는다. E-3은 화면코드(D-2 화면명세서의 화면 목록) 기준으로 빠진 화면 없이 만든다 — 화면설계가 없으면 화면코드를 기준으로 확정한 시안으로 전 화면을 만든다. 스킬의 명령은 디자인 작업 폴더(`output/{slug}/_workspace/design/`)에서 실행한다 — 리포 루트에 `PRODUCT.md` · `DESIGN.md` · `.impeccable/` · `.taste-skill/`을 만들지 않는다(`rules/design-track.md` · `guides/design-draft.md`).
-- **F 퍼블리싱은 마크업 환경을 확인한 뒤에 만든다** — 기본안은 HTML · SCSS · JavaScript(프레임워크 없이)다. E-3의 디자인 전체 화면을 화면ID 단위로 만들고(화면 하나 = 파일 하나), 화면코드 · 디자인 화면 · 퍼블리싱 화면을 맞춘 코딩리스트(`00_코딩리스트.html` — 링크는 새 탭으로 열린다)를 함께 낸다(`rules/publishing.md`).
+- **E 디자인은 묻지 않고 시작하지 않는다** — D-3 뒤의 확인에서 고르거나 따로 요청받았을 때 시작한다. 한 화면을 만드는 스킬은 하나다 — 설득 화면(메인 · 랜딩 · 소개 · 프로모션)은 taste-skill, 작업 · 읽기 화면은 impeccable, 관리자 화면은 템플릿(taste-skill을 쓸 수 없으면 전 화면 impeccable · 사용자가 다른 스킬을 지정하면 그 스킬). 작업 화면의 틀 · 부품은 Astryx를 쓴다 — 퍼블리싱 방식이 React면 Astryx로 만들어 원본에서 내보내고(내보낸 HTML은 손으로 고치지 않는다), 정적 · 미정이면 참고로 쓴다(제작은 impeccable). 퍼블리싱 방식이 적혀 있지 않으면 짐작하지 않고 E 착수 확인에서 함께 묻는다(쓸 수 없으면 쓰지 않는다). 나머지는 자료 조사(ui-ux-pro-max)와 검사(hallmark · web-design-guidelines) 자리에서만 쓴다. taste-skill로 방향을 정하면 뽑기 결과와 첫 화면 미리보기를 확정받기 전에 대표 화면의 나머지를 만들지 않는다. 그 스킬의 키트 파일은 고치지 않고, 마감 게이트는 손으로 돌리며, `GATE: PASS`는 사용자 확정을 대신하지 못한다. 시안은 **화면 계약**(`contract.json` — 화면설계서의 요소 · 문구 · 상태 · 이동)을 지키고, 빼거나 더한 것은 `waived`와 화면설계서로 되돌린다. E-2에서 대표 화면을 검사해 시안을 확정하기 전에 E-3(전 화면)을 만들지 않는다. E-3은 화면코드(D-2 화면명세서의 화면 목록) 기준으로 빠진 화면 없이 만든다 — 화면설계가 없으면 화면코드를 기준으로 확정한 시안으로 전 화면을 만든다. 스킬의 명령은 디자인 작업 폴더(`output/{slug}/_workspace/design/`)에서 실행한다 — 리포 루트에 `PRODUCT.md` · `DESIGN.md` · `.impeccable/` · `.taste-skill/`을 만들지 않는다(`rules/design-track.md` · `guides/design-draft.md`).
+- **F 퍼블리싱은 마크업 환경을 확인한 뒤에 만든다** — 퍼블리싱 방식(정적 HTML · SCSS · JavaScript / React / 그 밖)은 프로젝트마다 정하는 값이고 정해진 기본이 없다 — 진행 기록 · PRD에 있거나 E 착수 때 확인한 값을 쓰고, 없으면 F-1에서 묻는다(짐작해 정적으로 시작하지 않는다). E-3의 디자인 전체 화면을 화면ID 단위로 만들고(화면 하나 = 파일 하나), 화면코드 · 디자인 화면 · 퍼블리싱 화면을 맞춘 코딩리스트(`00_코딩리스트.html` — 링크는 새 탭으로 열린다)를 함께 낸다(`rules/publishing.md`).
 - **H 커뮤니케이션은 수시 단계다** — H-1 산출물 관리계획서 · H-2 회의록(`meeting-minutes`) · H-3 정기보고(`weekly-report`) · H-4 WBS(`wbs-generator` · `scripts/pm_ledger.py`) · H-5 통합관리대장(이슈 관리 대장 · WBS · 인력 현황). 진행 기록의 서비스명 · 코드 · 작성자를 다시 묻지 않고, 회의에서 나온 결정 · 요구사항 변경은 A · B로 되돌린다(`rules/communication.md`).
 - 사본(`.claude/skills/` 7종 · `screen-spec-id/` · `test-runner/`)은 직접 고치지 않는다. 이 리포에서 달라지는 것은 `rules/`의 「달라지는 것」 표에 적는다(`LINKED.md`).
 - (종전 2560 시트) 캔버스 치수는 `generate_sb.py --variant`가 주입한다. **높이는 하한만 있고 상한이 없어 긴 화면은 그만큼 늘어난다.**
@@ -231,7 +234,7 @@ PJT-SI-Lifecycle/
 │   ├── chatbot-sb.md       # C-1 인텐트 워크북 → SB · C-2 컴포넌트 가이드
 │   ├── admin-sb.md         # A-1 어드민 SB(템플릿) · A-2 세부기능정의 워크북 → PRD
 │   ├── project-kickoff.md  # P-1 신규 서비스 A ~ D(요구사항 정의→PRD→Service Flow→IA·화면코드·화면설계)
-│   ├── design-track.md     # E 디자인 — E-1 디자인 방향 수립 · E-2 시안 제작 · E-3 상세 디자인 제작 (디자인 스킬 6종 역할 분담)
+│   ├── design-track.md     # E 디자인 — E-1 디자인 방향 수립 · E-2 시안 제작 · E-3 상세 디자인 제작 (디자인 스킬 6종 역할 분담 · 작업 화면의 Astryx)
 │   ├── publishing.md       # F 퍼블리싱 — F-1 마크업 환경 확인 · F-2 퍼블리싱 제작 · F-3 코딩리스트
 │   ├── qa-track.md         # G 검수 — G-1 PRD · 화면설계 · Service Flow 검수 · G-2 테스트케이스 생성 · G-3 테스트 실행 및 결과 기입
 │   ├── seo-geo.md          # SEO · GEO 적용 — 단계 착수 전 적용 확인 · 단계별 반영(B PRD · D 설계 · E 디자인 · F 퍼블리싱 · 개발은 추후) · G-4 점검 12항목 · 점검 도구 · 외부 SEO · GEO 스킬 역할 분담

@@ -37,10 +37,10 @@
 | D-2 화면코드 | `screen-spec-id/` | IA 엑셀 | 화면명세서 `.xlsx` |
 | D-3 화면설계 | `SKILL.md` §4 · `guides/frd-writing.md` · `project-kickoff.md` D-3 | 화면 목록(화면명세서 또는 PRD) · SEO · GEO 적용(대상이면 화면별 「검색 · AI 노출」 정의 포함) | 화면설계서 HTML (+ Figma) · 화면 플로우는 묻고 적용 확인 때만 |
 | D-3 선택 — 화면 플로우 | `guides/frd-writing.md` §5 | 화면설계서 입력(`frd-*.json` · `wire/`). 없으면 화면설계서부터 | 시트 사이 연결선(Figma 화면설계서 섹션) + `flowmap.html` |
-| E-1 디자인 방향 수립 | `design-track.md` E-1 · `ui-ux-pro-max` · `impeccable` · `taste-skill`(설득 화면) | 서비스 설명 · PRD · 화면설계서 중 있는 것 · 브랜드 가이드 · 레퍼런스 · SEO · GEO 적용 | 디자인 시안 프롬프트 `.md` |
-| E-2 시안 제작 | `design-track.md` E-2 · `guides/design-draft.md` · `taste-skill`(설득 화면) · `impeccable`(작업 · 읽기 화면 · 기준 문서) · `frontend-design`(한 장만 — taste-skill을 쓰지 않을 때) · `hallmark` · `web-design-guidelines` | 화면설계서 입력 또는 PRD 또는 요청 내용 · 확정한 방향 | 대표 화면 시안 HTML · 시안 보드 (+ Figma) · 시안 검사 리포트 `.md` |
+| E-1 디자인 방향 수립 | `design-track.md` E-1 · `ui-ux-pro-max` · `impeccable` · `taste-skill`(설득 화면) · Astryx(작업 화면의 틀 · 쓸 때) | 서비스 설명 · PRD · 화면설계서 중 있는 것 · 브랜드 가이드 · 레퍼런스 · SEO · GEO 적용 | 디자인 시안 프롬프트 `.md` |
+| E-2 시안 제작 | `design-track.md` E-2 · `guides/design-draft.md` · `taste-skill`(설득 화면) · `impeccable`(작업 · 읽기 화면 · 기준 문서) · Astryx(작업 화면 — 참고 / 제작) · `frontend-design`(한 장만 — taste-skill을 쓰지 않을 때) · `hallmark` · `web-design-guidelines` | 화면설계서 입력 또는 PRD 또는 요청 내용 · 확정한 방향 | 대표 화면 시안 HTML · 시안 보드 (+ Figma) · 시안 검사 리포트 `.md` |
 | E-2 시안 검사만 | `design-track.md` §4 · `hallmark` · `impeccable` · `web-design-guidelines` | 시안 파일 · 있으면 화면 계약 | 시안 검사 리포트 `.md` |
-| E-3 상세 디자인 제작(전체 페이지) | `design-track.md` E-3 · `taste-skill`(설득 화면) · `impeccable` · `scripts/design_track.py` | 확정한 시안(`DESIGN.md` · 공통 스타일) · 화면코드의 화면 목록 · 있으면 화면설계서 입력 | 전 화면 시안 HTML · 시안 보드 (+ Figma) · 시안 검사 리포트 `.md` |
+| E-3 상세 디자인 제작(전체 페이지) | `design-track.md` E-3 · `taste-skill`(설득 화면) · `impeccable` · Astryx(작업 화면 · 쓸 때) · `scripts/design_track.py` | 확정한 시안(`DESIGN.md` · 공통 스타일) · 화면코드의 화면 목록 · 있으면 화면설계서 입력 | 전 화면 시안 HTML · 시안 보드 (+ Figma) · 시안 검사 리포트 `.md` |
 | F 퍼블리싱 (F-1 · F-2 · F-3) | `rules/publishing.md` · `scripts/publish_track.py` | 디자인 전체 화면(E-3) · 화면코드의 화면 목록 · PRD의 화면 대응 방식 · SEO · GEO 적용(대상이면 화면설계서의 화면별 정의) | 퍼블리싱 화면 `{화면ID}.html` · `assets/` · 코딩리스트 `00_코딩리스트.html` |
 | G-1 PRD · 화면설계 · Service Flow 검수 | `qa-master` 모드 2 · `project-kickoff.md` G-1 | 검토할 문서 | QA 검토 리포트 `.md` |
 | G-2 테스트케이스 생성 | `qa-master` 모드 1 · `qa-track.md` §2 | PRD · 기획서 · 화면설계서 · 플로우차트 중 있는 것 | 테스트케이스 `.xlsx` |
@@ -94,7 +94,7 @@
 | 화면 대응 방식(반응형 / 적응형 · 분기점) | B · D-3 · E · F일 때. PRD나 진행 기록에 값이 있으면 그 값을 쓰고 묻지 않는다 |
 | SEO · GEO 적용(대상 / 대상 제외) | B · D-1 · D-3 · E · F · G-4일 때 — 그 단계 질문의 첫 줄. 진행 기록이나 받은 PRD(프로젝트 스펙 9절) · 화면설계서에 값이 있으면 그 값과 이 단계에서 반영할 것을 보여 주고 바꿀지만 확인한다. 없으면 묻고 답을 받은 뒤 시작한다(`rules/seo-geo.md` §3.1) |
 | 디자인 지정 사항 — 레퍼런스 1~3개(주소 · 이미지와 마음에 드는 점) · 실제 자료(로고 · 브랜드 가이드 · 색 · 서체 · 사진) · 피할 것 | E 디자인의 단계일 때 형태 확인과 한 번에(`design-track.md` §1의 2번 — 받은 기록이 있으면 다시 묻지 않는다) |
-| 마크업 환경(기본안 HTML · SCSS · JavaScript) | F 퍼블리싱일 때 — F-1의 확인 항목(`rules/publishing.md`) |
+| 마크업 환경(퍼블리싱 방식 = 정적 HTML · SCSS · JavaScript / React — 기본값 미지정) | F 퍼블리싱일 때 — F-1의 확인 항목(`rules/publishing.md`) |
 
 다른 단계의 형태, 그 단계가 쓰지 않는 준비 항목은 묻지 않는다. 프로젝트 착수의 준비(Step 0~0.4)를 통째로 하지 않는다.
 
@@ -128,3 +128,4 @@
 디자인 스킬(`impeccable` · `taste-skill` · `hallmark` · `frontend-design` · `ui-ux-pro-max` · `web-design-guidelines`)을 이름으로 직접 부른 경우도 같다 — 그 스킬의
 절차가 정본이고, 이 리포에서는 작업 폴더(`rules/design-track.md`의 「작업 폴더」 — 리포 루트에서 실행하지 않는다)와 §4의 저장 위치만 덧붙인다.
 taste-skill은 작업 폴더에서 키트 복사(`python scripts/design_track.py kit`)부터 하고 게이트를 손으로 돌린다(`rules/design-track.md` §2의 1번).
+Astryx는 스킬이 아니라 작업 폴더에 설치하는 패키지다 — 이름으로 불리면(「Astryx로 만들어줘」) 작업 폴더에서 설치(`python scripts/design_track.py astryx setup`)부터 하고 `rules/design-track.md` §2의 「Astryx를 쓰는 작업 화면」을 따른다.

@@ -27,8 +27,8 @@ flowchart LR
 | **B PRD** | — | `req_to_prd.py` · `build_prd.py` | PRD(HTML) · 화면 대응 방식(반응형 / 적응형) 명시 | `B. PRD/` |
 | **C Service Flow** | — | `flowchart-defense` · `flow_to_figma.py` | 플로우차트 | `C. Service Flow/` |
 | **D IA & 화면코드 & 화면설계** | D-1 IA · D-2 화면코드 · D-3 화면설계 | `ia-builder` · `screen-spec-id` · `build_frd.py` | IA · 화면명세서 · 화면설계서 | `D-1. IA/` · `D-2. 화면코드/` · `D-3. 화면설계/` |
-| **E 디자인** | E-1 디자인 방향 수립 · E-2 시안 제작 · E-3 상세 디자인 제작(전체 페이지) | `ui-ux-pro-max` · `impeccable` · `taste-skill` · `hallmark` · `web-design-guidelines` · `design_track.py` | 디자인 시안 프롬프트 · 시안 · 시안 검사 리포트 | `E. 디자인/` |
-| **F 퍼블리싱** | F-1 마크업 환경 확인 · F-2 퍼블리싱 제작 · F-3 코딩리스트 | `publish_track.py` | 퍼블리싱 화면(HTML · SCSS · JavaScript) · 코딩리스트 | `F. 퍼블리싱/` |
+| **E 디자인** | E-1 디자인 방향 수립 · E-2 시안 제작 · E-3 상세 디자인 제작(전체 페이지) | `ui-ux-pro-max` · `impeccable` · `taste-skill` · `hallmark` · `web-design-guidelines` · Astryx(작업 화면) · `design_track.py` | 디자인 시안 프롬프트 · 시안 · 시안 검사 리포트 | `E. 디자인/` |
+| **F 퍼블리싱** | F-1 마크업 환경 확인 · F-2 퍼블리싱 제작 · F-3 코딩리스트 | `publish_track.py` | 퍼블리싱 화면(정적 HTML · SCSS · JavaScript 또는 React) · 코딩리스트 | `F. 퍼블리싱/` |
 | **G 검수** | G-1 PRD · 화면설계 · Service Flow 검수 · G-2 테스트케이스 생성 · G-3 테스트 실행 및 결과 기입 · G-4 SEO · GEO 점검 | `qa-master` · `test-runner` · `seo_geo.py` | QA검토리포트 · 테스트케이스 · 테스트 실행 결과 · SEO · GEO 점검 리포트 | `G-1. 검수/` · `G-2. 테스트케이스/` · `G-3. 테스트결과/` · `G-4. SEO-GEO점검/` |
 | **H 커뮤니케이션** | H-1 산출물 관리계획서 · H-2 회의록 · H-3 정기보고 · H-4 WBS · H-5 통합관리대장 | 양식 · `meeting-minutes` · `weekly-report` · `wbs-generator` · `pm_ledger.py` | 산출물 관리 계획서 · 회의록 · 주간보고서 · WBS · 통합관리대장 | `H-1. 산출물관리/` · `H-2. 회의록/` · `H-3. 정기보고/` · `H-4. WBS/` · `H-5. 통합관리대장/` |
 
@@ -48,6 +48,7 @@ flowchart LR
 | Node.js | F 퍼블리싱의 SCSS 컴파일(`npm install --save-dev sass`) · G-3 테스트 실행 |
 | Chrome | 화면 캡처(발송용 이미지) |
 | 디자인 스킬 6종 | E 디자인 — 설치 여부 확인 `python scripts/design_track.py skills` · 최신 판 확인 · 갱신은 하루 1회 자동(현황 `python scripts/skills_update.py status`) · 설득 화면 제작 스킬 `taste-skill`은 Node.js 22 이상 · Chrome 필요 · 키트 복사 `python scripts/design_track.py kit --ws "{작업 폴더}"` |
+| Astryx | E 디자인의 작업 화면(틀 · 부품) — 스킬이 아닌 npm 패키지 · 디자인 작업 폴더에 판 고정 설치 `python scripts/design_track.py astryx setup --ws "{작업 폴더}"` · Node.js 22.13 이상 · 작업 폴더마다 약 200 MB · 사용 가능 여부는 `python scripts/design_track.py skills` |
 | SEO · GEO 스킬 7종(선택) | G-4 SEO · GEO 점검 보조 — 없어도 `seo_geo.py`만으로 진행 · 준비 점검 `python scripts/seo_geo.py skills` · 설치는 사용자 확인 뒤 스킬 폴더 단위(`python scripts/skills_update.py install --only {스킬 이름}`) · 저장소의 플러그인 통째 설치 금지 |
 | Figma 연결(선택) | 플로우차트 · 화면설계서 · 시안을 Figma로 옮길 때 |
 | `si-lifecycle` mod(선택) | 저장 직후 규칙 점검(경고만) · 입력창 위 단계 표시 줄 — 설치 방법 4.4 |
@@ -171,7 +172,7 @@ flowchart LR
     E2 --> E3[E-3 상세 디자인 제작<br>전체 화면 · 누락 0]
   end
   subgraph F [F 퍼블리싱]
-    F1[F-1 마크업 환경 확인<br>HTML · SCSS · JavaScript] --> F2[F-2 퍼블리싱 제작<br>화면ID.html]
+    F1[F-1 마크업 환경 확인<br>퍼블리싱 방식 확정 · 정적 또는 React] --> F2[F-2 퍼블리싱 제작<br>화면ID.html]
     F2 --> F3[F-3 코딩리스트<br>화면코드 = 디자인 = 퍼블리싱]
   end
   E3 --> F1
@@ -281,7 +282,7 @@ output/{slug}/
 | `scripts/req_to_prd.py` · `ia_to_prd.py` · `sb_to_prd.py` | 요구사항 · IA · 화면설계서를 PRD 원고에 반영 |
 | `scripts/build_frd.py` · `frd_to_figma.py` | 화면설계서(FRD 시트) HTML · Figma |
 | `scripts/flow_to_figma.py` | 플로우차트 Figma |
-| `scripts/design_track.py` | 디자인 스킬 점검 · taste-skill 키트 복사 · 판 맞추기(`kit`) · 화면 계약 · 추적 점검 · 화면 깨짐 측정(`measure`) · 시안 보드 내보내기(발송용 이미지 `--shots` · 사진이 든 화면은 `--shot-format jpg`) · 레퍼런스 캡처 · 등록 취소 · 대조(`ref add` · `ref remove` · `ref sheet`) |
+| `scripts/design_track.py` | 디자인 스킬 점검 · taste-skill 키트 복사 · 판 맞추기(`kit`) · Astryx 설치 · 명령 실행 · 시안 파일로 내보내기 · 현황(`astryx setup` · `run` · `export` · `status`) · 화면 계약 · 추적 점검 · 화면 깨짐 측정(`measure`) · 시안 보드 내보내기(발송용 이미지 `--shots` · 사진이 든 화면은 `--shot-format jpg`) · 레퍼런스 캡처 · 등록 취소 · 대조(`ref add` · `ref remove` · `ref sheet`) |
 | `scripts/chrome_cdp.py` | 레퍼런스 주소 캡처 — 쿠키 안내 · 팝업처럼 화면을 가리는 층을 숨긴 첫 화면 · 긴 화면(`ref add --url`이 호출 · 모바일 폭 `--view mobile`) · 모듈 스크립트 화면(taste-skill 키트)의 발송용 이미지 캡처(`export --shots`가 호출) |
 | `scripts/skills_update.py` | 외부 연동 스킬(디자인 6종 · 설치한 SEO · GEO 스킬)의 최신 판 확인 · 갱신 — 하루 1회 자동(세션 시작 훅 · 디자인 준비 점검) · 직접 실행 `status --refresh` · `update` · SEO · GEO 스킬 설치 `install --only {스킬 이름}`(사용자 확인 뒤) |
 | `scripts/publish_track.py` | 마크업 환경 점검 · SCSS 컴파일 · 누락 점검 · 코딩리스트 |

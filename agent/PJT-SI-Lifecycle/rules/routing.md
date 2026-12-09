@@ -35,9 +35,9 @@
 | 「IA 뽑아줘」 「메뉴 구조」 「사이트맵」 「기능 정의」 | **D-1 IA** | `ia-builder` 스킬 · `ia_to_prd.py` | PRD · 화면 후보(없으면 서비스 설명) | `rules/project-kickoff.md` D-1 |
 | 「화면코드 생성」 「화면ID 채번」 「화면명세서」 | **D-2 화면코드** | `screen-spec-id` 절차 | IA 엑셀 | `rules/project-kickoff.md` D-2 |
 | 「화면설계서 만들어줘」 「스토리보드 · SB」 「와이어프레임」 「화면 플로우」 | **D-3 화면설계** | `build_frd.py` · `frd_to_figma.py` · `sb_to_prd.py` | 화면 목록(화면ID) · PRD | `rules/project-kickoff.md` D-3 · `guides/frd-writing.md` |
-| 「디자인 방향 잡아줘」 「컨셉 · 무드 · 톤」 「디자인 가이드」 | **E-1 디자인 방향 수립** | `ui-ux-pro-max` · `impeccable` · `taste-skill`(설득 화면의 뽑기 · 첫 화면 미리보기) | PRD 또는 화면설계서(없으면 2~3문항) · 레퍼런스(형태와 함께 문의) | `rules/design-track.md` §1 |
-| 「디자인 시안 추출해줘」 「메인 시안」 「시안 만들어줘」 「이 시안 검사해줘」 | **E-2 시안 제작** | `taste-skill`(설득 화면) · `impeccable`(작업 · 읽기 화면 · 기준 문서) · `frontend-design`(한 장만 — taste-skill을 쓰지 않을 때) · `hallmark` · `web-design-guidelines` · `design_track.py` | 확정한 방향(없으면 E-1부터) · 화면 계약 · 레퍼런스 기록(없으면 만들기 전에 문의) | `rules/design-track.md` §2 · §4 |
-| 「전체 화면 디자인」 「상세 디자인」 「나머지 화면도 디자인해줘」 | **E-3 상세 디자인 제작** | `taste-skill`(설득 화면) · `impeccable` · `design_track.py check --require all` | 확정한 시안 · 화면코드(화면설계는 있으면 사용) | `rules/design-track.md` §3 |
+| 「디자인 방향 잡아줘」 「컨셉 · 무드 · 톤」 「디자인 가이드」 | **E-1 디자인 방향 수립** | `ui-ux-pro-max` · `impeccable` · `taste-skill`(설득 화면의 뽑기 · 첫 화면 미리보기) · Astryx(작업 화면의 틀 찾기 · 쓸 때) | PRD 또는 화면설계서(없으면 2~3문항) · 레퍼런스(형태와 함께 문의) | `rules/design-track.md` §1 |
+| 「디자인 시안 추출해줘」 「메인 시안」 「시안 만들어줘」 「이 시안 검사해줘」 | **E-2 시안 제작** | `taste-skill`(설득 화면) · `impeccable`(작업 · 읽기 화면 · 기준 문서) · Astryx(작업 화면 — 참고 / 제작) · `frontend-design`(한 장만 — taste-skill을 쓰지 않을 때) · `hallmark` · `web-design-guidelines` · `design_track.py` | 확정한 방향(없으면 E-1부터) · 화면 계약 · 레퍼런스 기록(없으면 만들기 전에 문의) | `rules/design-track.md` §2 · §4 |
+| 「전체 화면 디자인」 「상세 디자인」 「나머지 화면도 디자인해줘」 | **E-3 상세 디자인 제작** | `taste-skill`(설득 화면) · `impeccable` · Astryx(작업 화면 · 쓸 때) · `design_track.py check --require all` | 확정한 시안 · 화면코드(화면설계는 있으면 사용) | `rules/design-track.md` §3 |
 | 「퍼블리싱 해줘」 「마크업」 「HTML로 코딩」 「코딩리스트」 | **F 퍼블리싱** | `publish_track.py`(환경 점검 · 코딩리스트) | 디자인 전체 화면 · 화면코드 · PRD의 화면 대응 방식 | `rules/publishing.md` |
 | 「검수해줘」 「리뷰 · 빠진 것 확인」 「기획서 QA」 | **G-1 검수** | `qa-master` 스킬(QA 검토) | PRD · 화면설계서 · 플로우차트 가운데 가진 것 | `rules/project-kickoff.md` G · `rules/qa-track.md` |
 | 「테스트케이스 만들어줘」 「TC · 테스트 시나리오」 「테스트 계획 세워줘」 | **G-2 테스트케이스 생성**(테스트 계획만이면 `qa-master` 모드 3) | `qa-master` 스킬(TC 생성 · 테스트 계획) | PRD · 화면설계서(테스트 계획은 프로젝트 개요 · 일정 · 범위) | `rules/qa-track.md` |

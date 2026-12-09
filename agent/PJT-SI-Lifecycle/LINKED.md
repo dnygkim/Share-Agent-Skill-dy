@@ -45,6 +45,19 @@ E 디자인(`rules/design-track.md`)이 쓰는 디자인 스킬 6종. 리포에 
   - 키트 파일 무수정 사용(그 스킬의 마감 게이트가 수정본 · 옛 판 사본을 면제 없이 차단) · 스킬 갱신 뒤 `kit --check`로 판 대조 → `kit`으로 갱신
   - 플러그인 설치만 사용 — 원본 저장소의 설치 스크립트와 세션 종료 훅 방식은 미사용 · 마감 게이트는 규칙대로 직접 실행(`rules/design-track.md` §2)
   - 스크립트의 인터넷 사용(2.5.1에서 확인한 것): 아이콘 세트 내려받기 · 대체 사진 검색과 내려받기 · 화면의 웹폰트 — 사진 검색어에 고객사 · 프로젝트 이름 사용 금지
+
+## 외부 연동 패키지 — 사본 미수록 (E 디자인의 작업 화면)
+
+| 패키지 | 원본 깃허브 | 라이선스 | 설치 | 쓰는 단계 |
+|---|---|---|---|---|
+| Astryx (`@astryxdesign/core` · `@astryxdesign/cli`) | meta/astryx | MIT | `python scripts/design_track.py astryx setup --ws "{작업 폴더}"` — 디자인 작업 폴더의 `astryx/`에 npm 설치 | E-1 자료 조사(작업 화면의 틀) · E-2 · E-3 작업 화면(참고 / 제작) |
+
+- 스킬이 아닌 npm 패키지(React 19 컴포넌트 · 페이지 템플릿 · 테마 · CLI) · Node.js 22.13 이상 · 2026-12-09 기준 0.7.21(베타)
+- 판 고정: 프로젝트마다 처음 설치한 판을 작업 폴더 `package.json`에 고정 · 하루 1회 자동 갱신 대상 제외 · 올리기 = `astryx setup --upgrade`(확정한 화면이 있으면 사용자에게 알린 뒤)
+- 사본 위치: 작업 폴더의 `astryx/node_modules/`(약 200 MB)뿐 · 리포 미수록 · 산출물 폴더에는 화면 원본 · 테마 · `package.json`만 수록
+- 한 파일 내보내기(`experimental export`)는 그 도구의 실험 기능 — 패치 판에서 변경 가능 · 그래서 판 고정
+- 그 저장소의 Claude Code 플러그인(안내 한 장짜리 스킬)은 미설치 — 명령은 `design_track.py astryx run`이 작업 폴더의 판으로 호출
+- CLI의 인터넷 사용(0.7.21 설치본에서 확인한 것): 누락 신고 공개 전송(`gap-report --confirm-public` — 하네스 도구가 차단) · 공개 글 읽기(`blog`) · 주소로 받는 공유 테마 · 화면이 쓴 바깥 주소 이미지 받기 · 설치(npm 저장소)
   - 지금 확인 `python scripts/skills_update.py status --refresh`(바꾸지 않고 견주기) · 지금 갱신 `python scripts/skills_update.py update` · 끄기 환경 변수 `PJT_SKILLS_UPDATE=off`
   - 확인 기록: `{Claude 설정 폴더}/pjt-si-lifecycle/skills-update.json` · `skills-update.log`(리포 밖)
   - 받아 오는 곳 정본 = `scripts/skills_update.py`의 `SOURCES` · 대상 스킬 정본 = `scripts/design_track.py`의 `SKILLS`(디자인) · `scripts/seo_geo.py`의 `SKILLS`(SEO · GEO) — 외부 연동 스킬을 더하면 정본과 이 문서의 표에 같은 날 등록
