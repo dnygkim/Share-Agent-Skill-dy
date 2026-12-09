@@ -78,12 +78,12 @@ D      IA & 화면코드 & 화면설계 (착수 확인: SEO · GEO 적용 — �
 요약 보고 → 이어서 할 것 확인 (G-1 검수 먼저 — 권장 / E 디자인으로 / 여기서 멈춤)
 
 E      디자인 (착수 확인: SEO · GEO 적용 · rules/design-track.md · 진입 = D-3 뒤(기본) / B 뒤(화면설계 없이) / 자료 없이 바로 · 디자인이 범위 밖이면 건너뛴다)
- E-1   디자인 방향 수립                  → E. 디자인/         GATE: 방향 확정 (ui-ux-pro-max 자료 조사 · 설득 화면 = taste-skill 뽑기 + 첫 화면 미리보기 · 그 밖 = impeccable 방향 후보와 선택)
- E-2   시안 제작                        → E. 디자인/         대표 화면 → 시안 검사 → GATE: 시안 확정 — 지적 「상」 0건 (설득 화면 taste-skill · 작업 화면 impeccable · hallmark · web-design-guidelines)
- E-3   상세 디자인 제작(전체 페이지)      → E. 디자인/         화면코드 기준 전 화면 · 누락 0 → 전체 검사 → GATE: 상세 디자인 확정 (taste-skill · impeccable · design_track.py)
+ E-1   디자인 방향 수립                  → E. 디자인/         GATE: 방향 확정 (ui-ux-pro-max 자료 조사 · 설득 화면 = taste-skill 뽑기 + 첫 화면 미리보기 · 그 밖 = impeccable 방향 후보와 선택 · 작업 화면의 틀 = Astryx 참고 / 제작)
+ E-2   시안 제작                        → E. 디자인/         대표 화면 → 시안 검사 → GATE: 시안 확정 — 지적 「상」 0건 (설득 화면 taste-skill · 작업 화면 impeccable(Astryx 참고) 또는 Astryx 제작 · hallmark · web-design-guidelines)
+ E-3   상세 디자인 제작(전체 페이지)      → E. 디자인/         화면코드 기준 전 화면 · 누락 0 → 전체 검사 → GATE: 상세 디자인 확정 (taste-skill · impeccable · Astryx · design_track.py)
 
 F      퍼블리싱 (rules/publishing.md · E-3 뒤 · 퍼블리싱이 범위 밖이면 건너뛴다)
- F-1   마크업 환경 확인                  → (진행 기록)        GATE: 환경 확정 — 기본안 HTML · SCSS · JavaScript (확인 표의 첫 행 = SEO · GEO 적용 · 화면 대응 방식은 PRD의 값)
+ F-1   마크업 환경 확인                  → (진행 기록)        GATE: 환경 확정 — 퍼블리싱 방식(정적 HTML · SCSS · JavaScript / React) 확정 (확인 표의 첫 행 = SEO · GEO 적용 · 화면 대응 방식은 PRD의 값)
  F-2   퍼블리싱 제작(전체 화면)           → F. 퍼블리싱/       GATE: 화면코드 기준 전 화면 · 누락 0 (화면 1개 = 파일 1개 · 파일 이름 = 화면ID · publish_track.py)
  F-3   코딩리스트                       → F. 퍼블리싱/       GATE: 화면코드 · 디자인 화면 · 퍼블리싱 화면이 모두 있는 00_코딩리스트.html (링크는 새 탭)
 
@@ -600,7 +600,7 @@ PRD의 마지막 점검 수치, SEO · GEO 적용 값(대상이면 색인 대상
 
 | 단계 | 하는 일 | 확정 조건 |
 |---|---|---|
-| F-1 마크업 환경 확인 | SEO · GEO 적용 확인(첫 행) + 기본안(HTML · SCSS · JavaScript — 프레임워크 없이)으로 만들지 확인 — 템플릿 엔진 · CSS 방식 · JS 라이브러리 · 지원 브라우저 · 폴더와 파일 이름 규칙 · 접근성 수준 · 화면 대응 방식과 분기점 | 환경 확정 — 확인한 값을 `progress.md`에 기록 |
+| F-1 마크업 환경 확인 | SEO · GEO 적용 확인(첫 행) + 퍼블리싱 방식 확정(정적 HTML · SCSS · JavaScript / React / 그 밖 — 기본값 미지정) + 나머지 환경 기본안 확인 — 템플릿 엔진 · CSS 방식 · JS 라이브러리 · 지원 브라우저 · 폴더와 파일 이름 규칙 · 접근성 수준 · 화면 대응 방식과 분기점 | 환경 확정 — 확인한 값을 `progress.md`에 기록 |
 | F-2 퍼블리싱 제작(전체 화면) | 디자인 전체 화면을 화면ID 단위로 퍼블리싱 — 화면 1개 = 파일 1개(파일 이름 = 화면ID) | 화면코드 기준 누락 0 |
 | F-3 코딩리스트 | `00_코딩리스트.html` — 화면마다 IA No · 화면ID · 화면명 · 유형 · 상태 · 디자인 화면 링크 · 퍼블리싱 화면 링크 · 비고. 링크를 누르면 그 페이지가 새 탭으로 열린다 | 화면코드 · 디자인 화면 · 퍼블리싱 화면이 모두 있는 상태 |
 
@@ -732,6 +732,7 @@ H-3 정기보고(`weekly-report` 스킬) · H-4 WBS(`wbs-generator` 스킬) · H
 - SEO · GEO 도구(`scripts/seo_geo.py` — D-3 설계 점검 `plan` · E 시안 구조 점검 `check --stage design` · F 자체 점검과 G-4 점검 `check`)는 표준 라이브러리만 쓴다. 외부 SEO · GEO 스킬은 선택 설치다 — 설치 여부는 `python scripts/seo_geo.py skills`로 본다(`rules/seo-geo.md` §5).
 - E 디자인은 디자인 스킬 6종(ui-ux-pro-max · impeccable · taste-skill · hallmark · web-design-guidelines · frontend-design)을 쓴다. 사본이 아니라 외부 연동이라
   Claude Code에 설치돼 있어야 한다 — `python scripts/design_track.py skills`로 확인하고, 없으면 그 출력의 대체 방법을 따른다(`rules/design-track.md`의 전제 조건). taste-skill의 스크립트는 Node.js 22 이상과 Chrome이 필요하다.
+- 작업 화면의 틀 · 부품에는 Astryx(컴포넌트 시스템 · npm 패키지 — 스킬이 아니다)를 쓴다. 프로젝트마다 디자인 작업 폴더에 판을 고정해 설치하고(`python scripts/design_track.py astryx setup` · Node.js 22.13 이상 · 인터넷), 쓸 수 없으면 쓰지 않고 진행한다(`rules/design-track.md` §0.1).
 - F 퍼블리싱의 도구(`scripts/publish_track.py`)와 SCSS 빌드에 필요한 것은 `rules/publishing.md`의 전제 조건을 따른다.
 - H-3 정기보고는 `python-pptx`가 필요하다(`rules/communication.md`의 전제 조건).
 - H-4 WBS · H-5 통합관리대장은 `holidays`가 더 필요하다(공휴일 시트 · `rules/communication.md` §6).

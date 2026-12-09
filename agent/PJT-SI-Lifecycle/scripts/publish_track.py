@@ -4,19 +4,22 @@
 사용법 (리포 루트 기준):
     python scripts/publish_track.py env
     python scripts/publish_track.py init  --ws "output/{slug}/F. 퍼블리싱/{폴더}" --screens "{화면 목록.json | contract.json}" \
-        --design "../../E. 디자인/{시안 폴더}" [--name --code --responsive 반응형|적응형 --markup "HTML · SCSS · JavaScript"]
+        --design "../../E. 디자인/{시안 폴더}" [--name --code --responsive 반응형|적응형 --method static|react --markup "HTML · SCSS · JavaScript"]
     python scripts/publish_track.py sass  --ws "…" [--sass "sass 실행 명령"]
     python scripts/publish_track.py check --ws "…" [--require all|made]
     python scripts/publish_track.py list  --ws "…" [--title --author --date]
 
 env    Node · Sass 컴파일러가 있는지 본다(F-1 마크업 환경 확인의 준비 점검).
 init   화면코드(D-2 화면명세서의 화면 목록 screen-list.json, 또는 디자인의 contract.json)에서 코딩리스트 원본 publish.json 을 만든다.
+       --method 는 F-1에서 확정한 퍼블리싱 방식이다(정해진 기본이 없다 — static = 정적 HTML · SCSS · JavaScript / react = 페이지 컴포넌트 + 화면별 미리보기).
+       주지 않으면 마크업 환경에 「퍼블리싱 방식 미확인」으로 적힌다.
        다시 돌리면 화면 목록은 새것으로, 퍼블리싱 쪽에서 적은 값(done · note · file · markup)은 그대로 둔다.
 sass   assets/scss/*.scss(밑줄로 시작하지 않는 파일)를 assets/css/ 로 컴파일한다. 컴파일러가 없으면 설치 방법을 알린다.
 check  화면코드 ↔ 디자인 화면 ↔ 퍼블리싱 화면을 맞춰 본다. 셋 중 하나라도 없는 화면이 있으면 실패(exit 1).
 list   00_코딩리스트.html 을 만든다 — 화면마다 화면ID · 화면명 · 유형 · 상태 · 디자인 · 퍼블리싱 링크(새 탭) · 비고.
 
 파일 규칙: 퍼블리싱 화면 = {작업 폴더}/{화면ID}.html · 디자인 화면 = {design}/{pc|mobile}/{화면ID}.html
+          React 방식도 같다 — {화면ID}.html 은 그 화면의 미리보기(빌드 결과)이고 원본은 React 프로젝트의 페이지 컴포넌트다.
           팝업 · 레이어처럼 본 화면에 들어가는 화면ID(화면코드의 parent 가 있는 줄)는 파일을 따로 두지 않아도 된다 —
           본 화면 파일이나 상태 모음({본 화면ID}.states.html) 안의 data-screen="화면ID" 표시로 찾는다.
 규칙 정본 rules/publishing.md. Python 3.9 호환.
@@ -46,6 +49,18 @@ DEFAULT_MARKUP = {"구성": "HTML · SCSS · JavaScript", "HTML": "정적 HTML �
                   "화면 대응 방식": "(PRD 프로젝트 스펙의 값 — 반응형 / 적응형)",
                   "지원 브라우저": "Chrome · Edge · Safari 최신 2개 판 · 삼성 인터넷",
                   "접근성": "키보드 조작 · 대체 글자 · 본문 대비 4.5:1 · 동작 줄이기 대응"}
+METHOD_KEY = "퍼블리싱 방식"                                 # F-1에서 확정하는 값 — 정해진 기본이 없다(정적 / React)
+METHOD_WORD = {"static": "정적(HTML · SCSS · JavaScript)", "react": "React(페이지 컴포넌트)"}
+METHOD_UNSET = "미확인 — F-1에서 확정(정적 / React)"
+STATIC_ROWS = ("구성", "HTML", "CSS", "JavaScript")
+REACT_MARKUP = {"구성": "React · TypeScript(페이지 컴포넌트)", "HTML": "화면 하나 = 페이지 컴포넌트 하나(파일 이름 = 화면ID) · {화면ID}.html 은 화면별 미리보기(빌드 결과)",
+                "CSS": "프로젝트의 스타일 방식 · 토큰 → 공통 컴포넌트 → 화면 순서", "JavaScript": "React · TypeScript"}
+STATIC_TREE = ("00_코딩리스트.html        이 문서\n{화면ID}.html            퍼블리싱 화면 (화면 하나 = 파일 하나)\n"
+               "assets/scss/            SCSS 원본 — _tokens · _base · _components · 화면별 부분 파일 → site.scss\n"
+               "assets/css/             컴파일 결과 (직접 고치지 않음)\nassets/js/              스크립트\npublish.json            코딩리스트 원본 (상태 · 비고 · 마크업 환경)")
+REACT_TREE = ("00_코딩리스트.html        이 문서\n{화면ID}.html            화면별 미리보기 (빌드 결과 — 직접 수정 금지)\n"
+              "{React 프로젝트 폴더}/   package.json · 페이지 컴포넌트 {화면ID}.tsx (화면 하나 = 파일 하나) · 공통 컴포넌트 · 토큰\n"
+              "publish.json            코딩리스트 원본 (상태 · 비고 · 마크업 환경)")
 
 
 def esc(s):
@@ -89,10 +104,10 @@ def cmd_env(args):
     node = envtools.find_node()
     sass = find_sass(args.sass)
     print("[F 퍼블리싱 준비 점검]")
-    print("  기본 구성    HTML · SCSS · JavaScript (F-1에서 이 구성으로 만들지 먼저 확인)")
+    print("  퍼블리싱 방식 정해진 기본 없이 F-1에서 확정 — 정적(HTML · SCSS · JavaScript) / React(페이지 컴포넌트) · 아래 Sass 는 정적 방식에서 사용")
     print("  Node         %s" % (node or "미설치 — SCSS 컴파일(sass)에 필요. CSS만 쓰기로 하면 없어도 된다"))
     print("  Sass         %s" % (" ".join(sass) if sass else "미설치 — npm install --save-dev sass (또는 npm i -g sass) 뒤 다시 확인"))
-    print("  확인할 것    마크업 구성 · 템플릿 방식 · CSS 방식 · JavaScript 라이브러리 · 화면 대응 방식(PRD) · 분기점 · 지원 브라우저 · 폴더와 파일 이름 · 접근성 수준")
+    print("  확인할 것    퍼블리싱 방식 · 마크업 구성 · 템플릿 방식 · CSS 방식 · JavaScript 라이브러리 · 화면 대응 방식(PRD) · 분기점 · 지원 브라우저 · 폴더와 파일 이름 · 접근성 수준")
     return 0
 
 
@@ -150,6 +165,14 @@ def cmd_init(args):
         sys.exit("[ERROR] --screens 로 화면 목록(화면코드)을 주세요.")
     markup = dict(DEFAULT_MARKUP)
     markup.update(old.get("markup") or {})
+    if args.method == "react":
+        markup.update(REACT_MARKUP)
+    elif args.method == "static":
+        markup.update({k: DEFAULT_MARKUP[k] for k in STATIC_ROWS})
+    known = (old.get("markup") or {})                                         # 방식 값이 생기기 전에 만든 원본 — 확정해 둔 구성이 HTML 이면 정적으로 읽는다
+    legacy = METHOD_WORD["static"] if (known and METHOD_KEY not in known and str(known.get("구성") or "").startswith("HTML")) else ""
+    method = METHOD_WORD.get(args.method or "") or markup.get(METHOD_KEY) or legacy or METHOD_UNSET
+    markup = dict([(METHOD_KEY, method)] + [(k, v) for k, v in markup.items() if k != METHOD_KEY])   # 표의 첫 줄
     if args.markup:
         markup["구성"] = args.markup
     if args.responsive:
@@ -162,9 +185,11 @@ def cmd_init(args):
             "design": (args.design if args.design is not None else old.get("design", "")).replace("\\", "/"),
             "markup": markup, "history": old.get("history", []), "updated": today(), "screens": screens}
     write_json(pj, data)
-    for d in ("assets/scss", "assets/css", "assets/js"):
+    for d in (("assets/scss", "assets/css", "assets/js") if method == METHOD_WORD["static"] else ()):   # 정적 방식의 폴더 — React 방식은 그 프로젝트의 구성을 따르고, 미확인이면 만들지 않는다
         (ws / d).mkdir(parents=True, exist_ok=True)
-    print("[완료] 코딩리스트 원본 %s — 화면 %d (출처: %s)" % (pj, len(screens), data["source"] or "-"))
+    print("[완료] 코딩리스트 원본 %s — 화면 %d (출처: %s) · 퍼블리싱 방식: %s" % (pj, len(screens), data["source"] or "-", method))
+    if method == METHOD_UNSET:
+        print("[확인] 퍼블리싱 방식 미확인 — F-1에서 확정한 뒤 --method static|react 로 다시 돌린다(정해진 기본이 없다)")
     if added or gone:
         print("[변경] 화면코드가 바뀜 — 더한 화면 %s / 빠진 화면 %s" % (" · ".join(added) or "-", " · ".join(gone) or "-"))
     return 0
@@ -392,9 +417,7 @@ def cmd_list(args):
        "source": esc(data.get("source") or "-"), "markup": esc((data.get("markup") or {}).get("구성", "")),
        "resp": esc((data.get("markup") or {}).get("화면 대응 방식", "")), "author": esc(args.author or "-"), "day": esc(day),
        "stats": stats, "blocks": "\n".join(blocks), "env": env_rows, "hist": hist_rows,
-       "tree": esc("00_코딩리스트.html        이 문서\n{화면ID}.html            퍼블리싱 화면 (화면 하나 = 파일 하나)\n"
-                   "assets/scss/            SCSS 원본 — _tokens · _base · _components · 화면별 부분 파일 → site.scss\n"
-                   "assets/css/             컴파일 결과 (직접 고치지 않음)\nassets/js/              스크립트\npublish.json            코딩리스트 원본 (상태 · 비고 · 마크업 환경)")}
+       "tree": esc(REACT_TREE if (data.get("markup") or {}).get(METHOD_KEY) == METHOD_WORD["react"] else STATIC_TREE)}
     out = ws / "00_코딩리스트.html"
     envtools.write_text(out, page)
     print("[완료] %s — 화면코드 %d · 디자인 %d · 퍼블리싱 %d · 완료 %d" % (out, s["screens"], s["design"], s["publish"], s["done"]))
@@ -417,7 +440,8 @@ def main():
     p.add_argument("--design", help="디자인 시안 폴더 — 퍼블리싱 폴더 기준 상대 경로")
     p.add_argument("--name", help="서비스명")
     p.add_argument("--code", help="프로젝트 코드")
-    p.add_argument("--markup", help="마크업 구성(기본 HTML · SCSS · JavaScript)")
+    p.add_argument("--method", choices=("static", "react"), help="F-1에서 확정한 퍼블리싱 방식 — static 정적 HTML · SCSS · JavaScript / react 페이지 컴포넌트 + 화면별 미리보기 (기본값 미지정)")
+    p.add_argument("--markup", help="마크업 구성을 직접 적을 때(예: \"HTML · CSS · JavaScript\")")
     p.add_argument("--responsive", help="화면 대응 방식 — PRD에 적힌 값(반응형 / 적응형 · 분기점)")
     p.set_defaults(fn=cmd_init)
     p = sub.add_parser("sass", help="SCSS → CSS 컴파일")

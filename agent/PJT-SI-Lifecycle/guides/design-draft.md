@@ -4,6 +4,7 @@
 > 화면을 **어떻게 디자인할지**는 디자인 스킬이 정본이고, 이 문서는 **이 파이프라인의 시안이 갖춰야 하는 꼴**만 정한다 —
 > 화면설계서와 이어지는 표시, 상태 시안, 한글 서비스에서 스킬 기준을 읽는 법, 스킬 사이 지적이 부딪힐 때의 판정.
 > 2026-12-06 — taste-skill로 만드는 설득 화면(`rules/design-track.md` §0.1)의 꼴을 더했다: 파일 구성(§1) · 토큰(§4) · 한글 보정(§5) · 판정(§7) · 보기(§8).
+> 2026-12-09 — Astryx로 만드는 작업 화면(`rules/design-track.md` §0.1)의 꼴을 더했다: 파일 구성(§1) · 토큰(§4) · 판정(§7) · 보기(§8).
 
 ## 1. 시안 파일 구성
 
@@ -13,6 +14,7 @@ output/{slug}/_workspace/design/           디자인 작업 폴더 (스킬의 �
 ├── PRODUCT.md · DESIGN.md                 제품 사실 · 디자인 기준 문서 (impeccable)
 ├── assets/                                공통 스타일 · 스크립트 · 이미지 — tokens.css(토큰) · site.css(공통 컴포넌트) … (taste-skill 을 쓰면 그 스킬의 키트 사본이 함께 놓인다)
 ├── taste-kit.json                         taste-skill 키트 복사 기록 — design_track.py kit 이 만든다 (그 스킬을 쓸 때)
+├── astryx/ · astryx.json                  Astryx 프로젝트(package.json · node_modules/ · 화면 원본 src/pages/{화면ID}.tsx · 테마 src/themes/project/ · head.html) · 설치 기록 — design_track.py astryx setup 이 만든다 (Astryx 를 쓸 때)
 ├── pc/{화면ID}.html                        본 화면 (PC)
 ├── pc/{화면ID}.states.html                 상태 시안 (팝업 · 빈 결과 · 오류 같은 조각 — 있을 때)
 ├── mobile/{화면ID}.html                    본 화면 (모바일 · 화면 ID는 모바일 채널 것)
@@ -25,6 +27,10 @@ output/{slug}/_workspace/design/           디자인 작업 폴더 (스킬의 �
 - **taste-skill로 만드는 화면**(설득 화면 — `rules/design-track.md` §0.1)은 그 스킬의 시작 파일(`assets/starter.html`)에서 출발하고 키트의 스크립트(`<script type="module">`)를 쓴다.
   파일 이름 · 머리의 수정 이력 · 아래 표시는 똑같이 지킨다. 키트 파일(`assets/` 안의 `system.css` · `system.js`와 부품 폴더)은 고치지 않고, 프로젝트 스타일은 `tokens.css` · `site.css`에 둔다.
   이런 화면은 파일을 바로 열면 스크립트가 막힌다 — `python scripts/serve.py --dir "{작업 폴더}" --port 0`이 출력한 주소로 본다(§8).
+- **Astryx로 만드는 화면**(작업 화면 — `rules/design-track.md` §0.1의 「제작」)은 원본이 `astryx/src/pages/{화면ID}.tsx`이고, 화면 파일(`{pc|mobile}/{화면ID}.html`)은 `python scripts/design_track.py astryx export`가 만든 결과다.
+  파일 이름 · 머리의 수정 이력 · 아래 표시는 똑같이 지킨다 — 수정 이력 · `lang` · `<body>`의 `data-screen`은 내보내기가 넣고, `data-sb` · `data-link`는 원본의 컴포넌트에 붙인다.
+  내보낸 HTML은 손으로 고치지 않는다(그 파일의 스크립트가 화면을 다시 그린다) — 원본을 고치고 다시 내보낸다. 한 파일에 스타일과 스크립트가 다 들어 있어 `assets/`를 읽지 않고, 파일을 바로 열어도 돈다.
+  Astryx를 **참고**로만 쓰는 화면은 여느 화면과 같다(직접 쓴 HTML/CSS) — 그 도구의 클래스 이름 · 스타일시트를 가져다 붙이지 않는다.
 - 머리(`<head>`)에 넣는 것:
 
   ```html
@@ -123,6 +129,8 @@ output/{slug}/_workspace/design/           디자인 작업 폴더 (스킬의 �
 - 확정한 값은 `DESIGN.md`가 기록한다(impeccable의 기록 절차). `DESIGN.md`와 `tokens.css`가 다르면 코드가 사실이고 문서를 고친다.
 - **taste-skill로 뽑은 프로젝트**는 바탕값 층이 그 스킬의 출력이다 — 뽑기가 낸 `:root` 블록(`--p-bg` · `--p-ink` · `--p-accent` · `--font-display` · `--font-text` 같은 변수)을 `assets/tokens.css` 맨 위에 **그대로** 둔다(변수 이름 · 색 값을 손으로 고치지 않는다).
   한글 서체만 서체 변수 뒤에 잇고(§5), 뜻 · 컴포넌트 층은 그 변수를 가리키게 쓴다(`--color-bg: var(--p-bg)` 꼴). 키트의 부품은 스킬의 변수를 직접 읽고, 뜻 층은 프로젝트가 더한 컴포넌트(`site.css`)가 쓴다.
+- **Astryx로 만드는 화면**은 토큰을 테마 파일(`astryx/src/themes/project/projectTheme.ts`)로 읽는다 — `tokens.css`의 강조색 · 무채색 계열 · 서체 · 모서리를 **같은 값으로** 옮긴 사본이고, 정본은 `tokens.css`다(값을 바꾸면 두 곳을 함께 고치고 다시 내보낸다).
+  Astryx는 씨앗 색에서 단계 색을 스스로 만든다 — 단계 색까지 `tokens.css`와 같아야 하는 자리(브랜드 가이드가 단계별 값을 정한 경우)는 테마의 토큰 덮어쓰기로 그 값을 직접 넣는다. 화면 원본에 색 값 · px 값을 직접 쓰지 않는다(부품의 속성 → 토큰 순).
   색을 바꿀 일이 생기면 스킬의 명령으로 다시 낸다(브랜드 색 명령 · 다시 뽑기 — `rules/design-track.md` §1의 GATE).
 
 ## 5. 한글 서비스에서 스킬 기준 읽는 법
@@ -182,6 +190,9 @@ output/{slug}/_workspace/design/           디자인 작업 폴더 (스킬의 �
 | 지적을 고치려면 키트 파일을 고쳐야 한다 | 키트는 고치지 않는다 — 화면 쪽에서 푼다(다른 부품으로 바꾸기 · 문구 · 프로젝트 스타일). 풀 수 없으면 「확인 필요」에 올리고 스킬 쪽 한계로 리포트에 적는다 |
 | taste-skill 게이트의 실패가 화면 계약과 부딪친다(계약의 문구 길이 · 법정 표시 · 구역 수) | 계약 우선 → 면제로 닫고(5건 한도) 리포트 4절에 싣는다. 한도를 넘으면 GATE에 올린다 — 계약을 고칠지(화면설계서) 제작 스킬을 바꿀지 사용자가 정한다 |
 | 작업 화면(impeccable 제작)을 taste-skill의 구역 · 길이 규칙으로 짚을 때 | 뺀다 — 그 규칙은 설득 화면 기준이다 |
+| Astryx로 만든 화면의 빌드 결과를 짚을 때(뜻 없는 클래스 이름 · 파일 크기 · 한 파일에 든 스크립트 · 인라인 스타일시트) | 뺀다 — 그 도구가 내보낸 꼴이다. 접근성 · 화면 깨짐 · 계약 누락 · §6 하한은 빼지 않는다 |
+| 지적을 고치려면 Astryx 부품의 안쪽을 고쳐야 한다 | 내보낸 HTML · `node_modules`를 고치지 않는다 — 부품의 속성 · 테마의 컴포넌트 덮어쓰기로 푼다. 풀 수 없으면 「확인 필요」에 올리고, 그 화면만 impeccable 제작으로 바꿀지는 GATE에서 정한다 |
+| Astryx를 참고한 화면(impeccable 제작)이 고른 템플릿과 다르다고 짚을 때 | 뺀다 — 템플릿은 기준이지 계약이 아니다. 다르게 간 사유가 프롬프트 md 8절에 있으면 된다 |
 | 두 렌즈가 반대로 말한다 | 방향 → 사용자 기준 문서 → 그 화면의 제작 스킬 순으로 본다. 그래도 남으면 「확인 필요」 |
 
 빼지 않는 것 — 접근성(대비 · 포커스 · 키보드 · 라벨) · 깨진 화면 · 계약 요소 누락 · 지어낸 내용 · §6 하한 위반(빈 사진 자리 · 자리 표시 글자 · 색 테두리) · (SEO · GEO 적용 대상) 구조 점검의 실패는 어느 스킬이 짚었든 그대로 둔다.
@@ -191,6 +202,10 @@ output/{slug}/_workspace/design/           디자인 작업 폴더 (스킬의 �
 ```bash
 python scripts/design_track.py skills                                         # 스킬 준비 점검
 python scripts/design_track.py kit   --ws "{작업 폴더}" [--check]               # taste-skill 키트 복사 · 판 맞추기 (설득 화면을 그 스킬로 만들 때)
+python scripts/design_track.py astryx setup  --ws "{작업 폴더}"                 # Astryx 설치 · 판 고정 (작업 화면의 틀 · 부품 — 참고 · 제작 공통)
+python scripts/design_track.py astryx run    --ws "{작업 폴더}" -- build "order list with search"   # 맞는 페이지 템플릿 찾기(영어 낱말) · component {이름} = 부품 문서 · template {이름} = 템플릿 원본
+python scripts/design_track.py astryx export --ws "{작업 폴더}" --author "{작성자}" [--screen {화면ID}] [--note "바꾼 것"]   # 화면 원본(.tsx) → {pc|mobile}/{화면ID}.html (Astryx 로 만들 때)
+python scripts/design_track.py astryx status --ws "{작업 폴더}"                 # 설치한 판 · 다시 내보낼 화면
 python scripts/design_track.py init  --ws "{작업 폴더}" --frd "…/frd-*.json"   # 화면 계약 (화면설계서가 바뀌면 다시)
 python scripts/design_track.py check --ws "{작업 폴더}"                        # 추적 점검 — 누락 0
 python scripts/design_track.py check --ws "{작업 폴더}" --md "{작업 폴더}/review/trace.md"   # 리포트에 붙일 표
@@ -210,6 +225,7 @@ python scripts/serve.py --dir "{작업 폴더}" --port 0                        
 - 긴 값(긴 상품명 · 큰 금액 · 여러 줄 주소)을 넣었을 때
 - 레퍼런스가 있으면 대조 이미지(`ref sheet` — §10)에서 시안이 같은 수준으로 보이는가
 - taste-skill로 만든 화면은 게이트 결과(`GATE:` 줄)와, 127.0.0.1 주소에서 본 모션 — 따라오는 머리 · 메뉴 여닫기 · 스크롤 연출이 실제로 도는가(이미지에는 찍히지 않는다)
+- Astryx로 만든 화면은 내보내기 결과(실패 0 · 경고 — `review/astryx-export.{화면ID}.txt`)와 `astryx status`의 「다시 내보낼 것 0개」, 그리고 설득 화면과 나란히 놓았을 때 머리 · 바닥 · 버튼 · 서체가 한 서비스로 보이는가
 
 ## 9. Figma로 옮길 때
 

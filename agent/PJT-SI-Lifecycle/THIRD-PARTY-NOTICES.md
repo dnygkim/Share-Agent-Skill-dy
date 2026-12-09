@@ -76,6 +76,14 @@ SOFTWARE.
 - taste-skill 키트의 대체 사진(사진 목록 413장 · 2.5.1 기준): Unsplash 라이선스 274 · CC0 53 · CC BY-SA 59 · CC BY 25 · 퍼블릭 도메인 표시 2 — 사진별 출처 · 저작자 · 라이선스는 키트의 `assets/photos/photos.json` · 시안에는 스킬이 만드는 출처 줄 유지 · 오픈 전 실제 사진으로 교체 · 저작자 표시 조건 회피가 필요한 프로젝트는 Unsplash · CC0 사진만 선택
 - taste-skill의 아이콘: 스킬의 아이콘 명령이 공개 아이콘 세트(Lucide ISC · Simple Icons CC0 · SVG Logos CC0 · VSCode Icons MIT 등)에서 받아 작업 폴더에 저장 — 세트별 출처 · 라이선스는 키트의 아이콘 목록 · 브랜드 로고 아이콘의 상표권은 별도
 
+## Astryx (외부 연동 · 리포 미포함)
+
+- 저장소: https://github.com/meta/astryx (MIT · Copyright (c) Meta Platforms, Inc. and affiliates · 2026-12-09 기준 npm 0.7.21 베타)
+- E 디자인의 작업 화면(`rules/design-track.md` §0.1 · 2026-12-09)이 쓰는 컴포넌트 시스템 · npm 패키지(`@astryxdesign/core` · `@astryxdesign/cli`)를 프로젝트의 디자인 작업 폴더에 설치해 사용 · 패키지 파일은 이 리포에 미포함
+- 가져온 것: 0건(코드 · 문서 · 템플릿 사본 미수록) — 이 리포의 `templates/design/astryx/`(테마 시작 파일 · 웹폰트 조각 · 화면 예시)는 그 패키지의 공개 API를 부르는 새로 쓴 파일
+- 이 리포에서 새로 쓴 것: 사용 방식 구분(참고 / 제작) · 작업 폴더 설치와 판 고정 · 내보낸 화면을 시안 파일 꼴로 맞추기(`scripts/design_track.py astryx`) · F 퍼블리싱 인계 방식
+- 프로젝트 산출물에 실리는 것: Astryx로 만든 화면의 내보낸 HTML(그 패키지와 React의 빌드 결과 포함 · 둘 다 MIT) · 화면 원본 — 고객에게 넘길 때 패키지 이름 · 판 · 라이선스 표기
+
 ## SEO · GEO 스킬 7종 (외부 연동 · 선택 설치 · 리포 미포함)
 
 - G-4 SEO · GEO 점검(`rules/seo-geo.md` · 2026-12-04)이 설치된 스킬을 보조로 불러 쓰는 방식 · 스킬의 파일은 이 리포에 미포함

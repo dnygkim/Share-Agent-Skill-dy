@@ -7,6 +7,11 @@
     python scripts/design_track.py export --ws "output/{slug}/_workspace/design" --output "output/{slug}/E. 디자인/{폴더}" [--shots [--narrow] [--shot-format jpg]]
     python scripts/design_track.py measure --ws "output/{slug}/_workspace/design" [--widths 1440,768,390] [--screen 화면ID] [--json 결과.json]
     python scripts/design_track.py kit    --ws "output/{slug}/_workspace/design" [--check] [--force]
+    python scripts/design_track.py astryx setup  --ws "output/{slug}/_workspace/design" [--version 판 | --upgrade]
+    python scripts/design_track.py astryx run    --ws "output/{slug}/_workspace/design" -- build "화면이 하는 일"
+    python scripts/design_track.py astryx export --ws "output/{slug}/_workspace/design" [--screen 화면ID …] [--author 작성자] [--note "바꾼 것"]
+    python scripts/design_track.py astryx export --ws "output/{slug}/F. 퍼블리싱/{폴더}" --flat [--author 작성자]    # 퍼블리싱 방식이 React 일 때의 화면별 미리보기
+    python scripts/design_track.py astryx status --ws "output/{slug}/_workspace/design" [--latest]
     python scripts/design_track.py ref add    --ws "output/{slug}/_workspace/design" (--url 주소 | --image 파일 …) [--view mobile] [--take "가져올 것"] [--role anchor] [--by self]
     python scripts/design_track.py ref list   --ws "output/{slug}/_workspace/design" [--md]
     python scripts/design_track.py ref remove --ws "output/{slug}/_workspace/design" --no 번호
@@ -17,6 +22,10 @@ skills  E 디자인이 쓰는 스킬 6종(ui-ux-pro-max · impeccable · taste-s
 kit     taste-skill 키트(그 스킬의 assets/)를 작업 폴더 assets/ 에 맞춘다 — 없는 파일은 복사하고, 복사한 뒤 손대지 않은 옛 판은 지금 스킬 판으로 바꾼다.
         키트에 없는 프로젝트 파일(tokens.css · site.css …)과 손댄 키트 파일은 그대로 둔다(--force 는 손댄 파일도 스킬의 것으로 되돌린다). --check 는 대조만 한다.
         스킬이 갱신되면 옛 키트 사본은 그 스킬의 마감 게이트에서 kit-edited(면제 불가)로 걸린다 — 갱신 뒤에 한 번 돌린다. 기록: {작업 폴더}/taste-kit.json
+astryx  작업 화면의 컴포넌트 시스템 Astryx(meta/astryx · npm 패키지 · 스킬이 아니다)를 작업 폴더 astryx/ 에 판을 고정해 설치하고(setup),
+        그 CLI 에 명령을 넘기고(run — 맞는 페이지 템플릿 찾기 build · 부품 문서 component · 틀 받기 template), 화면 원본(astryx/src/pages/{화면ID}.tsx)을
+        시안 파일({pc|mobile}/{화면ID}.html — 한 파일 · 스크립트 포함)로 내보낸다(export — 테마 빌드 · lang · data-screen · 수정 이력 메타 · 웹폰트 조각까지).
+        내보낸 HTML 은 손으로 고치지 않는다 — 원본을 고치고 다시 내보낸다. Node 22.13 이상 필요. 기록: {작업 폴더}/astryx.json
 init    화면 계약(contract.json)을 만든다 — 화면설계서 입력(frd-*.json)에서 화면별 요소 번호 · 이름 · 규칙 · 상태 · 이동을 옮긴다.
         화면설계서 없이 시작하면 --screens(화면 목록)로 뼈대만 만들거나 templates/design/contract.json 을 베껴 직접 쓴다.
         이미 있는 계약에 다시 돌리면 화면설계서가 바뀐 곳만 갱신하고, 시안 쪽에서 적은 값(mode · key · waived · note)은 지킨다.
@@ -46,6 +55,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.parse
 from html.parser import HTMLParser
@@ -262,9 +272,11 @@ def cmd_skills(args):
         rows.append(dict(s, **got, tool_path=tool, tool_ok=bool(tool) and Path(tool).exists()))
     node, chrome = find_node(), find_chrome()
     node_ver = envtools.version_of([node]) if node else ""
+    ax = astryx_ready()
     if args.json:
         print(json.dumps({"skills": {r["name"]: {k: r[k] for k in ("installed", "version", "how", "dir", "tool_path", "tool_ok", "stage")}
                                      for r in rows}, "node": node, "node_version": node_ver, "chrome": chrome,
+                          "astryx": {k: ax[k] for k in ("usable", "why", "npm")},
                           "update": {k: upd.get(k) for k in ("date", "at", "summary")}}, ensure_ascii=False, indent=2))
         return 0
     print("[E 디자인 준비 점검]")
@@ -286,6 +298,9 @@ def cmd_skills(args):
     taste = next((r for r in rows if r["name"] == "taste-skill"), None)
     if taste and taste["installed"] and node and 0 < node_major(node_ver) < TASTE_NODE_MIN:
         print("      주의: taste-skill 의 스크립트는 Node %d 이상이 필요합니다(지금 %s) — 올리기 전에는 설득 화면도 impeccable 로 만듭니다." % (TASTE_NODE_MIN, node_ver))
+    print("  작업 화면 컴포넌트 시스템 (스킬 아님 · npm 패키지 — 작업 폴더마다 판을 고정해 설치)")
+    print("      astryx %s" % ("사용 가능 — 설치: %s scripts/design_track.py astryx setup --ws \"{작업 폴더}\"" % envtools.python_word() if ax["usable"] else
+                             "사용 불가 — %s · 작업 화면은 종전 경로(impeccable)로 만든다" % ax["why"]))
     missing = [r["name"] for r in rows if not r["installed"]]
     print("  결과: %d/%d 설치%s" % (len(rows) - len(missing), len(rows), (" · 없는 것 " + ", ".join(missing)) if missing else ""))
     return 0
@@ -367,6 +382,327 @@ def cmd_kit(args):
     if stale and args.check:
         print("  안내: 스킬이 갱신돼 키트가 달라졌다 — 확정한 화면이 있으면 사용자에게 알린 뒤 --check 없이 돌려 맞추고, 설득 화면마다 게이트를 다시 돌린다(rules/design-track.md §2).")
     return (1 if (new or stale or edited) else 0) if args.check else (1 if edited and not args.force else 0)
+
+
+# ------------------------------------------------------------------ Astryx (작업 화면의 컴포넌트 시스템)
+
+ASTRYX_NODE_MIN = (22, 13)                                       # Astryx CLI 가 요구하는 Node 판(그 패키지의 engines)
+ASTRYX_DIR = "astryx"                                            # 작업 폴더 안 Astryx 프로젝트 — package.json · node_modules · src/pages · src/themes
+ASTRYX_NOTE = "astryx.json"                                      # 작업 폴더에 남기는 설치 기록 — 고정한 판 · 날짜 · Node 판
+ASTRYX_CORE, ASTRYX_CLI = "@astryxdesign/core", "@astryxdesign/cli"
+ASTRYX_PEERS = ("react@19", "react-dom@19", "@stylexjs/stylex", "@heroicons/react")   # 화면이 함께 읽는 패키지(페이지 템플릿의 아이콘 포함)
+ASTRYX_BIN = ("node_modules", "@astryxdesign", "cli", "clients", "cli", "bin", "astryx.mjs")
+ASTRYX_THEME = ("src", "themes", "project", "projectTheme.ts")
+ASTRYX_SKIP = ("node_modules", "AGENTS.md", "GEMINI.md", "CLAUDE.md")   # 산출물 폴더로 원본을 옮길 때 빼는 것(받아 온 패키지 · 그 도구가 쓴 안내 파일)
+ASTRYX_GEN_RE = re.compile(r'<meta\s+name="generator"\s+content="Astryx\b', re.I)
+ASTRYX_HIST_RE = re.compile(r"<!-- ═══ 수정 이력 ═══\n(.*?)\n-->", re.S)
+ASTRYX_SEED_RE = {"accent": re.compile(r"--(?:p-accent|color-accent|accent)\s*:\s*(#[0-9a-fA-F]{6})\b")}   # 무채색 씨앗은 옮기지 않는다 — 글자색(거의 검정)은 씨앗으로 맞지 않는다
+
+
+def node_tuple(version):
+    """Node 판 글자("v24.1.0")의 앞 두 숫자. 읽지 못하면 (0, 0)."""
+    m = re.match(r"v?(\d+)\.(\d+)", version or "")
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+
+
+def astryx_ready():
+    """Astryx 를 쓸 수 있는가 — Node(22.13 이상)와 npm. 패키지는 작업 폴더마다 설치한다(astryx setup)."""
+    node = find_node()
+    ver = envtools.version_of([node]) if node else ""
+    npm = envtools.node_tool("npm", node) if node else ""
+    if not node:
+        why = "Node.js 미설치"
+    elif node_tuple(ver) < ASTRYX_NODE_MIN:
+        why = "Node.js %d.%d 이상 필요(지금 %s)" % (ASTRYX_NODE_MIN + (ver,))
+    elif not npm:
+        why = "npm 미발견(Node.js 와 함께 설치되는 명령)"
+    else:
+        why = ""
+    return {"usable": not why, "node": node, "node_version": ver, "npm": npm, "why": why}
+
+
+def astryx_home(ws):
+    return Path(ws) / ASTRYX_DIR
+
+
+def astryx_bin(ws):
+    return astryx_home(ws).joinpath(*ASTRYX_BIN)
+
+
+def astryx_pins(home):
+    """작업 폴더의 package.json 에 고정한 판 — {core, cli}. 없으면 빈 값."""
+    try:
+        deps = json.loads((Path(home) / "package.json").read_text(encoding="utf-8-sig")).get("dependencies") or {}
+    except (OSError, ValueError):
+        deps = {}
+    return {"core": str(deps.get(ASTRYX_CORE) or ""), "cli": str(deps.get(ASTRYX_CLI) or ""), "deps": deps}
+
+
+def astryx_call(ws, argv, capture=True, timeout=600):
+    """작업 폴더의 Astryx CLI 를 그 폴더에서 부른다 — (종료 코드, 출력). node 폴더를 PATH 앞에 붙인다(그 CLI 가 node 를 이름으로 다시 부른다)."""
+    node = find_node()
+    cmd = [node, str(astryx_bin(ws).resolve())] + [str(a) for a in argv]
+    try:
+        r = subprocess.run(cmd, cwd=str(astryx_home(ws)), env=envtools.tool_env(node), capture_output=capture, timeout=timeout, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return 124, "시간 초과(%d초)" % timeout
+    except OSError as e:
+        return 127, str(e)
+    out = ((r.stdout or b"") + (r.stderr or b"")).decode("utf-8", "replace") if capture else ""
+    return r.returncode, out
+
+
+def astryx_need(ws):
+    """내보내기 · 명령 실행 앞의 확인 — 설치돼 있지 않으면 안내하고 False."""
+    if astryx_bin(ws).is_file():
+        return True
+    print('[ERROR] Astryx 미설치 — 먼저: %s scripts/design_track.py astryx setup --ws "%s"' % (envtools.python_word(), ws), file=sys.stderr)
+    return False
+
+
+def astryx_seeds(ws):
+    """프로젝트 토큰(assets/tokens.css)의 강조색 · 글자색 — 테마 시작 파일의 씨앗 색으로 쓴다. 없으면 빈 값."""
+    try:
+        css = (Path(ws) / "assets" / "tokens.css").read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        return {}
+    return {k: m.group(1) for k, m in ((k, rx.search(css)) for k, rx in ASTRYX_SEED_RE.items()) if m}
+
+
+def astryx_setup(args):
+    """작업 폴더에 Astryx 프로젝트를 만든다 — 판을 고정해 설치하고(이미 있으면 그 판 유지), 테마 시작 파일 · 웹폰트 조각을 깐다."""
+    ws, home = Path(args.ws), astryx_home(args.ws)
+    rd = astryx_ready()
+    if not rd["usable"]:
+        print("[ERROR] Astryx 사용 불가 — %s. 작업 화면은 종전 경로(impeccable)로 만든다." % rd["why"], file=sys.stderr)
+        return 2
+    (home / "src" / "pages").mkdir(parents=True, exist_ok=True)
+    pkg = home / "package.json"
+    if not pkg.exists():
+        write_json(pkg, {"name": "design-astryx", "private": True, "version": "0.0.0", "type": "module",
+                         "description": "E 디자인 작업 화면 — Astryx 원본(화면 .tsx · 테마). scripts/design_track.py astryx 가 관리"})
+    pins = astryx_pins(home)
+    want = args.version or ("" if args.upgrade else pins["core"]) or "latest"
+    if astryx_bin(ws).is_file() and not args.upgrade and not args.version:
+        print("[Astryx] 설치 완료 상태 — core %s · cli %s (판을 올리려면 --upgrade · 특정 판은 --version)" % (pins["core"] or "-", pins["cli"] or "-"))
+    else:
+        specs = ["%s@%s" % (ASTRYX_CORE, want), "%s@%s" % (ASTRYX_CLI, want)]
+        for p in ASTRYX_PEERS:
+            name = p.rsplit("@", 1)[0] if p.count("@") > (1 if p.startswith("@") else 0) else p
+            if name not in pins["deps"]:
+                specs.append(p)
+        print("[Astryx] 설치 — %s (%s · 인터넷 필요 · 1~2분)" % (" ".join(specs[:2]), home))
+        try:
+            r = subprocess.run([rd["npm"], "install", "--save-exact", "--no-fund", "--no-audit"] + specs, cwd=str(home),
+                               env=envtools.tool_env(rd["node"]), capture_output=True, timeout=900, stdin=subprocess.DEVNULL)
+            code, out = r.returncode, ((r.stdout or b"") + (r.stderr or b"")).decode("utf-8", "replace")
+        except subprocess.TimeoutExpired:
+            code, out = 124, "시간 초과(900초)"
+        except OSError as e:
+            code, out = 127, str(e)
+        if code != 0 or not astryx_bin(ws).is_file():
+            print("[ERROR] 설치 실패(종료 코드 %d) — 인터넷 연결 · npm 저장소 접근 확인\n%s" % (code, out.strip()[-600:]), file=sys.stderr)
+            return 1
+        pins = astryx_pins(home)
+    theme = home.joinpath(*ASTRYX_THEME)
+    laid = []
+    if not theme.exists() and (TPL / "astryx" / "projectTheme.ts").exists():
+        text = (TPL / "astryx" / "projectTheme.ts").read_text(encoding="utf-8")
+        seeds = astryx_seeds(ws)
+        if seeds.get("accent"):
+            text = re.sub(r"(const ACCENT = ')#[0-9a-fA-F]{6}(')", lambda m: m.group(1) + seeds["accent"] + m.group(2), text, count=1)
+        theme.parent.mkdir(parents=True, exist_ok=True)
+        envtools.write_text(theme, text)
+        laid.append("테마 시작 파일%s" % (" (tokens.css 의 강조색 %s 반영 — 무채색 씨앗 · 서체 · 모서리는 프로젝트 토큰에 맞춰 고친다)" % " · ".join(seeds.values()) if seeds else " (색은 프로젝트 토큰에 맞춰 고친다)"))
+    if not (home / "head.html").exists() and (TPL / "astryx" / "head.html").exists():
+        shutil.copy2(TPL / "astryx" / "head.html", home / "head.html")
+        laid.append("웹폰트 조각 head.html")
+    if not (home / "AGENTS.md").exists():                        # 그 판의 사용 안내를 프로젝트 폴더에 받아 둔다(그 도구의 init — 묻지 않고 안내 파일만 쓴다)
+        astryx_call(ws, ["init"], timeout=120)
+    write_json(ws / ASTRYX_NOTE, {"tool": "astryx", "core": pins["core"], "cli": pins["cli"], "installed": today(),
+                                  "node": rd["node_version"], "dir": ASTRYX_DIR})
+    print("[Astryx] 준비 완료 — core %s · cli %s · Node %s%s" % (pins["core"] or "-", pins["cli"] or "-", rd["node_version"], (" · " + " · ".join(laid)) if laid else ""))
+    word = envtools.python_word()
+    print('  틀 찾기   %s scripts/design_track.py astryx run --ws "%s" -- build "화면이 하는 일"' % (word, ws))
+    print('  부품 읽기 %s scripts/design_track.py astryx run --ws "%s" -- component Table Button' % (word, ws))
+    print('  내보내기  %s scripts/design_track.py astryx export --ws "%s" [--screen 화면ID] --author "작성자"' % (word, ws))
+    print("  화면 원본 %s · 테마 %s · 기록 %s" % (home / "src" / "pages" / "{화면ID}.tsx", theme, ws / ASTRYX_NOTE))
+    return 0
+
+
+def astryx_run(args):
+    """작업 폴더의 Astryx CLI 에 명령을 그대로 넘긴다 — build · template · component · search · docs · theme."""
+    if not astryx_need(args.ws):
+        return 2
+    rest = [a for a in (args.rest or []) if a != "--"] if (args.rest or [None])[0] == "--" else list(args.rest or [])
+    if not rest:
+        rest = ["--help"]
+    if rest[0] == "gap-report" and "--confirm-public" in rest:   # 공개 전송(깃허브 이슈 등록) — 사용자 확인 없이 하지 않는다
+        print("[ERROR] gap-report --confirm-public 은 이 도구로 돌리지 않는다 — 공개 전송은 사용자가 직접 결정", file=sys.stderr)
+        return 2
+    code, _ = astryx_call(args.ws, rest, capture=False)
+    return code
+
+
+def astryx_history(path):
+    """앞서 내보낸 파일의 수정 이력 줄 — 다시 내보낼 때 이어 쓴다."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(200000).decode("utf-8", "replace")
+    except OSError:
+        return []
+    m = ASTRYX_HIST_RE.search(head)
+    return [l.rstrip() for l in m.group(1).split("\n") if l.strip()] if m else []
+
+
+def astryx_finish(text, sid, lines, head_extra=""):
+    """Astryx 가 내보낸 HTML 을 시안 파일의 꼴로 맞춘다 — lang · data-screen · 수정 이력 메타 · 웹폰트 조각. 화면의 내용과 스크립트는 건드리지 않는다."""
+    text = re.sub(r'<html lang="en"', '<html lang="ko"', text, count=1)
+    cut = text.find("</head>")
+    if cut < 0:
+        return text
+    head, rest = text[:cut], text[cut:]
+    meta = '<meta name="revision" content="%s">\n<!-- ═══ 수정 이력 ═══\n%s\n-->\n' % (today().replace("-", ""), "\n".join(lines))
+    m = re.search(r'<meta\s+name="viewport"[^>]*>', head)
+    head = (head[:m.end()] + "\n" + meta + head[m.end():]) if m else (head + meta)
+    if head_extra.strip():
+        head += head_extra.strip() + "\n"
+    rest = re.sub(r"<body(?![^>]*\bdata-screen=)([^>]*)>", lambda mm: '<body data-screen="%s"%s>' % (esc(sid), mm.group(1)), rest, count=1)
+    return head + rest
+
+
+def is_astryx(page):
+    """Astryx 가 내보낸 화면인가 — 한 파일에 스크립트까지 든 화면이라 파일을 바로 열어도 스크립트가 돈다."""
+    try:
+        with open(page, "rb") as f:
+            return bool(ASTRYX_GEN_RE.search(f.read(4000).decode("utf-8", "replace")))
+    except OSError:
+        return False
+
+
+def astryx_pages(ws, only=None):
+    base = astryx_home(ws) / "src" / "pages"
+    out = []
+    for p in sorted(base.glob("*.tsx")) if base.is_dir() else []:
+        stem = p.name[:-4]
+        sid = stem[:-7] if stem.endswith(".states") else stem
+        if p.name.startswith("_") or (only and sid not in only):
+            continue
+        out.append((p, stem, sid))
+    return out
+
+
+def astryx_export(args):
+    """Astryx 화면 원본(src/pages/{화면ID}.tsx)을 시안 파일({pc|mobile}/{화면ID}.html)로 내보낸다 — 테마 빌드 → 그 도구의 단일 HTML 내보내기 → 시안 꼴 맞추기."""
+    ws, home = Path(args.ws), astryx_home(args.ws)
+    if not astryx_need(ws):
+        return 2
+    pages = astryx_pages(ws, set(args.screen or []))
+    if not pages:
+        print("[ERROR] 내보낼 화면 원본 0건 — %s 에 {화면ID}.tsx 를 둔다(꼴: templates/design/astryx/page.example.tsx)" % (home / "src" / "pages"), file=sys.stderr)
+        return 2
+    flat = bool(getattr(args, "flat", False))
+    data = astryx_screens(ws, flat)
+    theme = home.joinpath(*ASTRYX_THEME)
+    css = theme.with_name("theme.css")
+    if theme.exists() and (not css.exists() or css.stat().st_mtime < theme.stat().st_mtime):
+        code, out = astryx_call(ws, ["theme", "build", theme.relative_to(home).as_posix(), "-o", css.relative_to(home).as_posix()])
+        if code != 0 or not css.exists():
+            print("[ERROR] 테마 빌드 실패 — %s\n%s" % (theme, out.strip()[-800:]), file=sys.stderr)
+            return 1
+        print("[Astryx] 테마 빌드 — %s" % css)
+    head_extra = (home / "head.html").read_text(encoding="utf-8-sig") if (home / "head.html").exists() else ""
+    head_extra = re.sub(r"<!--.*?-->\s*", "", head_extra, flags=re.S)
+    review = (home / "export-log") if flat else (ws / "review")             # 퍼블리싱 폴더에는 검사 원자료 폴더를 만들지 않는다
+    review.mkdir(parents=True, exist_ok=True)
+    done, failed = 0, []
+    for src, stem, sid in pages:
+        s = next((x for x in data.get("screens") or [] if x.get("id") == sid), None)
+        variant = (s or {}).get("variant") or args.variant
+        out_path = astryx_out(ws, s, stem, args.variant, flat).resolve()
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        seo_title = ((s or {}).get("seo") or {}).get("title") if isinstance((s or {}).get("seo"), dict) else ""
+        name = (s or {}).get("title") or (s or {}).get("name") or ""
+        if flat:                                                             # 퍼블리싱 화면 — 제목에 화면ID 를 넣지 않는다
+            title = seo_title or " — ".join(x for x in (name or sid, data.get("project") or "") if x)
+        else:
+            title = seo_title or " ".join(x for x in (sid, name) if x) + ((" — %s 디자인 시안" % data["project"]) if data.get("project") else "")
+        prev = astryx_history(out_path)
+        code, out = astryx_call(ws, ["experimental", "export", src.relative_to(home).as_posix(), "--out", str(out_path), "--title", title])
+        envtools.write_text(review / ("astryx-export.%s.txt" % stem), out)
+        if code != 0 or not out_path.exists():
+            failed.append(stem)
+            print("  [실패] %s — %s" % (stem, (out.strip().splitlines() or ["출력 0줄"])[-1][:300]))
+            continue
+        note = args.note or ("Astryx 원본에서 다시 내보내기" if prev else "Astryx 원본에서 신규 내보내기")
+        line = "  [%s] %s · 수정 페이지: %s · 내역: %s" % (today().replace("-", ""), args.author or "-", sid, note)
+        lines = prev if (prev and prev[0].strip() == line.strip()) else [line] + prev
+        text = astryx_finish(out_path.read_bytes().decode("utf-8"), sid, lines, head_extra)
+        out_path.write_bytes(text.encode("utf-8"))                # 줄바꿈을 바꾸지 않고 쓴다 — 파일에 실린 원본이 글자 그대로 되돌아와야 한다
+        warns = [l.strip() for l in out.splitlines() if re.match(r"\s*(warning|warn)\b", l, re.I)]
+        done += 1
+        print("  [내보내기] %s — %d KB%s%s" % (out_path.name if flat else "%s/%s.html" % (variant, stem), len(text.encode("utf-8")) // 1024,
+                                                    "" if s else (" · 코딩리스트 원본에 없는 화면ID" if flat else " · 계약에 없는 화면ID"),
+                                                    (" · 경고 %d건(%s)" % (len(warns), (review / ("astryx-export.%s.txt" % stem)).relative_to(ws).as_posix())) if warns else ""))
+    print("[Astryx 내보내기] %d장 완료%s — 이어서 %s" % (done, (" · 실패 %d장(%s)" % (len(failed), " · ".join(failed))) if failed else "",
+                                                 "누락 점검(publish_track.py check)" if flat else "추적 점검(check) · 화면 깨짐 측정(measure)"))
+    print("  주의: 내보낸 HTML 은 손으로 고치지 않는다 — 원본(.tsx · 테마)을 고치고 다시 내보낸다(그 파일의 스크립트가 화면을 다시 그린다).")
+    return 1 if failed else 0
+
+
+def astryx_status(args):
+    """설치한 판 · 화면 원본 · 내보내기가 뒤처진 화면."""
+    ws, home = Path(args.ws), astryx_home(args.ws)
+    rd, pins = astryx_ready(), astryx_pins(home)
+    print("[Astryx 현황] %s" % home)
+    print("  실행 도구  %s" % ("Node %s · npm" % rd["node_version"] if rd["usable"] else "사용 불가 — " + rd["why"]))
+    print("  설치한 판  %s" % (("core %s · cli %s" % (pins["core"] or "-", pins["cli"] or "-")) if astryx_bin(ws).is_file() else "미설치 — astryx setup"))
+    if args.latest and rd["usable"]:
+        try:
+            r = subprocess.run([rd["npm"], "view", ASTRYX_CLI, "version"], env=envtools.tool_env(rd["node"]), capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
+            latest = (r.stdout or b"").decode("utf-8", "replace").strip()
+        except (OSError, subprocess.SubprocessError):
+            latest = ""
+        print("  공개된 판  %s%s" % (latest or "확인 실패", " (올리기: astryx setup --upgrade — 확정한 화면이 있으면 사용자에게 알린 뒤)" if latest and latest != pins["cli"] else ""))
+    flat = bool(getattr(args, "flat", False))
+    data = astryx_screens(ws, flat)
+    theme = home.joinpath(*ASTRYX_THEME)
+    t_theme = theme.stat().st_mtime if theme.exists() else 0
+    stale = 0
+    for src, stem, sid in astryx_pages(ws):
+        s = next((x for x in data.get("screens") or [] if x.get("id") == sid), None)
+        out = astryx_out(ws, s, stem, "pc", flat)
+        if not out.exists():
+            state = "내보내기 전"
+        elif out.stat().st_mtime < max(src.stat().st_mtime, t_theme):
+            state = "원본이 더 새것 — 다시 내보내기"
+        else:
+            state = "최신"
+        stale += state != "최신"
+        print("  %-28s %s%s" % (stem, state, "" if s else (" · 코딩리스트 원본에 없는 화면ID" if flat else " · 계약에 없는 화면ID")))
+    print("  결과: 화면 원본 %d개 · 다시 내보낼 것 %d개" % (len(astryx_pages(ws)), stale))
+    return 1 if stale else 0
+
+
+def astryx_screens(ws, flat):
+    """화면 이름을 읽을 목록 — 디자인 작업 폴더는 화면 계약, 퍼블리싱 폴더(--flat)는 코딩리스트 원본(publish.json)."""
+    ws = Path(ws)
+    if flat:
+        try:
+            d = json.loads((ws / "publish.json").read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            d = {}
+        return {"screens": d.get("screens") or [], "project": d.get("project") or ""}
+    return load_contract(ws) if contract_path(ws).exists() else {"screens": []}
+
+
+def astryx_out(ws, s, stem, variant, flat):
+    """내보낸 화면의 자리 — 디자인 작업 폴더는 {pc|mobile}/{화면ID}.html, 퍼블리싱 폴더(--flat)는 {화면ID}.html."""
+    return Path(ws) / (stem + ".html") if flat else Path(ws) / ((s or {}).get("variant") or variant) / (stem + ".html")
+
+
+def astryx_copy_skip(folder, names):
+    return [n for n in names if n in ASTRYX_SKIP or is_junk(n) or re.search(r"-restored(-\d+)?$", n)]
 
 
 # ------------------------------------------------------------------ 화면 계약
@@ -1264,10 +1600,15 @@ def cmd_export(args):
         if has_content(src):                                             # 숨김 파일 · Thumbs.db 만 든 폴더는 복사로 세지 않는다
             shutil.copytree(src, dst, ignore=skip_junk)
             copied.append(name)
-    for name in ("DESIGN.md", "contract.json"):
+    for name in ("DESIGN.md", "contract.json", ASTRYX_NOTE):
         if (ws / name).exists():
             shutil.copy2(ws / name, out / name)
             copied.append(name)
+    if (ws / ASTRYX_DIR / "src").is_dir():                                  # Astryx 화면 원본(.tsx · 테마 · package.json) — 받아 온 패키지는 빼고 옮긴다(F · 개발 인계용)
+        if (out / ASTRYX_DIR).exists():
+            shutil.rmtree(out / ASTRYX_DIR)
+        shutil.copytree(ws / ASTRYX_DIR, out / ASTRYX_DIR, ignore=astryx_copy_skip)
+        copied.append(ASTRYX_DIR + "(화면 원본)")
     shots, narrow = {}, {}
     if args.shots:
         chrome = find_chrome(required=True)
@@ -1299,7 +1640,8 @@ def cmd_export(args):
     n_img = sum(1 for f in (out / "shots").rglob("*") if f.is_file()) if args.shots else 0
     print("[완료] %s — %s · 시안 보드 index.html · trace.json%s" % (out, " · ".join(copied) or "복사 대상 0건",
                                                            (" · 이미지 %d장(본 화면 %d장 + 상태 시안 · 좁은 폭 · 첫 화면)" % (n_img, len(shots))) if args.shots else ""))
-    live = [r["id"] for r in res["screens"] if r["drafted"] and uses_modules(out / r["variant"] / (r["id"] + ".html"))]
+    live = [r["id"] for r in res["screens"] if r["drafted"] and uses_modules(out / r["variant"] / (r["id"] + ".html"))
+            and not is_astryx(out / r["variant"] / (r["id"] + ".html"))]   # Astryx 화면은 한 파일에 스크립트가 들어 있어 바로 열어도 돈다
     if live:                                                             # taste-skill 키트 화면 — 파일을 바로 열면 스크립트가 꺼진 모습이다
         print("  [안내] 모듈 스크립트를 쓰는 화면 %d장(%s%s) — 파일을 바로 열면 스크립트가 돌지 않는 모습으로 보인다. 보기: %s scripts/serve.py --dir \"%s\" --port 0 → 출력한 주소의 index.html"
               % (len(live), " · ".join(live[:5]), " …" if len(live) > 5 else "", envtools.python_word(), out))
@@ -1708,9 +2050,9 @@ def ref_sheet(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="E 디자인 도구 — 준비 점검 · 화면 계약 · 추적 점검 · 화면 깨짐 측정 · 내보내기 · 레퍼런스")
+    ap = argparse.ArgumentParser(description="E 디자인 도구 — 준비 점검 · 화면 계약 · 추적 점검 · 화면 깨짐 측정 · 내보내기 · 레퍼런스 · Astryx(작업 화면)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("skills", help="스킬 6종 설치 여부 · 폴더 · 대체 방법")
+    p = sub.add_parser("skills", help="스킬 6종 설치 여부 · 폴더 · 대체 방법 · Astryx 사용 가능 여부")
     p.add_argument("--json", action="store_true", help="JSON 으로 출력(스킬 폴더 경로를 읽어 쓸 때)")
     p.add_argument("--no-update", action="store_true", help="외부 스킬 최신 판 확인 · 갱신(하루 1회) 건너뛰기")
     p.set_defaults(fn=cmd_skills)
@@ -1741,6 +2083,30 @@ def main():
     p.add_argument("--check", action="store_true", help="대조만 — 없는 파일 · 옛 판 · 손댄 파일 수를 알리고 바꾸지 않는다(차이가 있으면 종료 코드 1)")
     p.add_argument("--force", action="store_true", help="손댄 키트 파일 · 기록 없이 둔 사본도 스킬의 것으로 되돌린다")
     p.set_defaults(fn=cmd_kit)
+    p = sub.add_parser("astryx", help="Astryx(작업 화면의 컴포넌트 시스템 · npm 패키지) — 작업 폴더 설치 · 명령 실행 · 시안 파일로 내보내기 · 현황")
+    xs = p.add_subparsers(dest="act", required=True)
+    x = xs.add_parser("setup", help="작업 폴더 astryx/ 에 판을 고정해 설치 · 테마 시작 파일 · 웹폰트 조각 (Node 22.13 이상 · 인터넷)")
+    x.add_argument("--ws", required=True)
+    x.add_argument("--version", help="설치할 판(기본: 이미 고정한 판, 처음이면 공개된 최신 판)")
+    x.add_argument("--upgrade", action="store_true", help="고정한 판을 공개된 최신 판으로 올린다 — 확정한 화면이 있으면 사용자에게 알린 뒤")
+    x.set_defaults(fn=astryx_setup)
+    x = xs.add_parser("run", help="작업 폴더의 Astryx CLI 에 명령을 넘긴다 — 예: run --ws … -- build \"주문 내역 목록\"")
+    x.add_argument("--ws", required=True)
+    x.add_argument("rest", nargs=argparse.REMAINDER, help="-- 뒤에 그 CLI 의 명령(build · template · component · search · docs · theme)")
+    x.set_defaults(fn=astryx_run)
+    x = xs.add_parser("export", help="화면 원본(astryx/src/pages/{화면ID}.tsx)을 시안 파일({pc|mobile}/{화면ID}.html)로 내보낸다")
+    x.add_argument("--ws", required=True)
+    x.add_argument("--screen", nargs="+", help="이 화면ID 만(기본: 원본이 있는 화면 전부)")
+    x.add_argument("--variant", choices=VARIANTS, default="pc", help="계약에 없는 화면ID 의 디바이스(기본 pc)")
+    x.add_argument("--author", default="", help="작성자(수정 이력 메타)")
+    x.add_argument("--note", help="수정 이력에 적을 내역(기본: Astryx 원본에서 신규 / 다시 내보내기)")
+    x.add_argument("--flat", action="store_true", help="퍼블리싱 폴더용 — {화면ID}.html 을 폴더 바로 아래에 낸다(화면 이름은 publish.json · F 퍼블리싱 방식이 React 일 때)")
+    x.set_defaults(fn=astryx_export)
+    x = xs.add_parser("status", help="설치한 판 · 화면 원본 · 내보내기가 뒤처진 화면")
+    x.add_argument("--ws", required=True)
+    x.add_argument("--latest", action="store_true", help="공개된 최신 판도 확인(인터넷)")
+    x.add_argument("--flat", action="store_true", help="퍼블리싱 폴더용 — 내보낸 화면을 폴더 바로 아래에서 찾는다")
+    x.set_defaults(fn=astryx_status)
 
     p = sub.add_parser("export", help="산출물 폴더 만들기 — 시안 복사 · 시안 보드 · trace.json")
     p.add_argument("--ws", required=True)
