@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 20종 · 릴리즈노트 230건(최신 2026.12.09)
+**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 26종 · 릴리즈노트 230건(최신 2026.12.09)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -111,6 +111,12 @@ bash share/schedule-weekly-mac.sh
 | <sub>[`eli5`](skills/eli5/README.md)</sub> | <sub>어떤 주제든 그림 위주·적은 텍스트의 HTML 아티팩트로 쉽게 설명 (`/eli5 <주제>`)</sub> | <sub>`/eli5 DNS가 뭐야`</sub> | <sub>외부 백업</sub> |
 | <sub>[`ui-ux-pro-max-skill`](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>UI 디자인 시스템 추천 — 제품 유형별 패턴 · 스타일 · 컬러 · 서체 · 안티패턴 → 스택별 UI 구현 → 납품 전 UX 점검, 스타일 84 · 컬러 161 · 서체 조합 73 · UX 지침 99 검색 DB(Python 3) · 디자인 스킬 6종 동봉</sub> | <sub>`내 SaaS 제품 랜딩 페이지 만들어줘` · `헬스케어 대시보드 디자인 시스템 추천해줘`</sub> | <sub>외부 백업</sub> |
 | <sub>[`im-not-ai`](skills/im-not-ai/README.md)</sub> | <sub>AI가 쓴 한글 윤문 — 번역투 · AI 티 10대 카테고리 85개 패턴 + 걸리는 낱말 111개 탐지 → 사실 · 수치는 그대로 두고 문체만 교정, AI 티 측정(`/humanize-scan`) · 재윤문(`/humanize-redo`) 포함</sub> | <sub>`이 글 AI 티 없애줘` · `/humanize`</sub> | <sub>외부 백업</sub> |
+| <sub>[`impeccable`](skills/impeccable/README.md)</sub> | <sub>프론트엔드 디자인 판단 — 방향 수립 · 점검(audit) · 비평(critique) · 다듬기(polish) 등 명령 24개 · 에이전트 5종 (Claude Code 플러그인 백업 · Apache-2.0)</sub> | <sub>`/impeccable critique` · `이 화면 디자인 점검해줘`</sub> | <sub>외부 백업</sub> |
+| <sub>[`taste-skill`](skills/taste-skill/README.md)</sub> | <sub>회사 · 제품 소개용 설득 화면(메인 · 랜딩) 제작 — 브리프 → 문구 → 뽑기(팔레트 · 서체 · 첫 화면) → 키트 제작 → 브라우저 검사 → 마감 게이트 (플러그인 백업 · MIT · Node.js 22 이상 · Chrome · 키트 `assets/`는 플러그인 설치본에 포함)</sub> | <sub>`회사 소개 메인 화면 만들어줘`</sub> | <sub>외부 백업</sub> |
+| <sub>[`hallmark`](skills/hallmark/README.md)</sub> | <sub>생성형 티가 나는 UI 방지 — 기존 화면 점검(`audit`) · 재설계(`redesign`) · 정적/렌더 린트 (플러그인 백업 · MIT)</sub> | <sub>`/hallmark audit`</sub> | <sub>외부 백업</sub> |
+| <sub>[`frontend-design`](skills/frontend-design/README.md)</sub> | <sub>색 · 서체 · 레이아웃 방향을 먼저 세우고 화면을 만드는 디자인 지침 (Anthropic 공식 플러그인 백업 · Apache-2.0)</sub> | <sub>`랜딩 페이지 만들어줘`</sub> | <sub>외부 백업</sub> |
+| <sub>[`web-design-guidelines`](skills/web-design-guidelines/SKILL.md)</sub> | <sub>UI 코드를 웹 인터페이스 지침(접근성 · 포커스 · 폼 · 모션 · 타이포 · 성능)과 대조해 `파일:줄`로 지적 (Vercel 스킬 백업 · MIT)</sub> | <sub>`이 UI 접근성 점검해줘`</sub> | <sub>외부 백업</sub> |
+| <sub>[`toss-design-skill`](skills/toss-design-skill/README.md)</sub> | <sub>toss.tech 디자인 아티클 143편 근거의 화면 조립 순서 · UX 라이팅 · 퍼널 · 접근성 · 시각 스타일 판단 기준 (비공식 · MIT)</sub> | <sub>`이 가입 화면 문구 고쳐줘` · `결제 퍼널 이탈 줄일 방법 알려줘`</sub> | <sub>외부 백업</sub> |
 
 스킬 = `share/update.sh` 가 `~/.claude/skills/` 에 설치 → 어느 폴더에서든 요청 한 줄. 사용법은 각 스킬 폴더 `README.md`, 제작자 · 설치 상세는 [`skills/README.md`](skills/README.md). 신지은 제작 스킬 출처 [jieun994/zinis_claude_skills](https://github.com/jieun994/zinis_claude_skills) · `skills/ui-ux-pro-max-skill/` · `skills/im-not-ai/`은 외부 스킬(MIT) 리포 백업으로 자동 설치 대상 제외(폴더 맨 위 `SKILL.md` 없음) — 원본 깃허브 변경을 자동으로 따라가며(ui-ux 매일 · im-not-ai 매주), 그 폴더에서 Claude Code 실행 또는 폴더 README 「설치」의 플러그인 설치로 사용 · 디자인 스킬 백업 `skills/impeccable/` · `skills/taste-skill/` · `skills/hallmark/` · `skills/frontend-design/`도 플러그인 백업이라 자동 설치 대상 제외(매일 원본 깃허브 변경 반영 · Claude Code 플러그인으로 설치), `skills/web-design-guidelines/` · `skills/toss-design-skill/`은 일반 스킬처럼 자동 설치
 <!-- CONTENTS:END -->
