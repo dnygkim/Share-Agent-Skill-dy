@@ -277,7 +277,8 @@ output/{slug}/
 
 | 도구 | 하는 일 |
 |---|---|
-| `scripts/init_project.py` | 프로젝트 폴더(A ~ H)와 진행 기록 생성 · SEO · GEO 적용 값 기입(`--seo`) |
+| `scripts/init_project.py` | 작업 폴더(A ~ H 단계 폴더)와 진행 기록 생성 · SEO · GEO 적용 값 기입(`--seo`) |
+| `scripts/project_folders.py` | 프로젝트 폴더 구조 생성(준비 Step 0.5) — 구조 보기 `list` · `show` · 로컬 PC `create` · Git 저장소(GitLab) `git`(커밋까지 · 올리기는 확인 뒤 `--push`) |
 | `scripts/build_prd.py` | PRD 원고(md) → 단일 HTML · 연결 점검 · 화면 대응 방식과 SEO · GEO 적용 기재 점검 |
 | `scripts/req_to_prd.py` · `ia_to_prd.py` · `sb_to_prd.py` | 요구사항 · IA · 화면설계서를 PRD 원고에 반영 |
 | `scripts/build_frd.py` · `frd_to_figma.py` | 화면설계서(FRD 시트) HTML · Figma |
@@ -312,7 +313,8 @@ output/{slug}/
 2. 준비 질문에 답변 — 서비스명 · 프로젝트 코드 · 디바이스와 화면 대응 방식 · 작성자
 3. 산출물 규정을 먼저 정할지 선택(H-1) — 건너뛰면 기본 규정
 4. A ~ D 산출물 형태를 한 표로 확인 — 「전부 기본으로」 가능 · 이어서 SEO · GEO 적용 대상 여부 답변(대상 / 대상 제외 / 나중에)
-5. 단계마다 결과를 보고 확정(GATE) → 다음 단계 제안을 고르는 방식으로 진행
+5. 프로젝트 폴더 구조 선택 — 구축 프로젝트형 / 기본형 / 내 구조 / 생성 생략 · 만들 위치(로컬 PC / GitLab)
+6. 단계마다 결과를 보고 확정(GATE) → 다음 단계 제안을 고르는 방식으로 진행
 6. 도중에 회의록 · 주간보고 · WBS · 통합관리대장이 필요하면 말로 요청(H-2 ~ H-5)
 7. 끊겼다가 이어 할 때는 「어디까지 했지」 — 진행 기록을 읽어 이어서 진행
 
