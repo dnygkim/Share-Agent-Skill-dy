@@ -185,6 +185,16 @@ if [ -f "$rules" ]; then
   fi
 fi
 
+# 3b) 하네스 · 스킬 문서에 남은 관리자 개인 판단 기준(단이 · persona.md) 문구를 지운다 (2026-12-09 · share/strip-persona.py)
+#     릴리즈노트 원천(원본 루트 README 사본)도 같은 규칙으로 고친다. 고친 뒤에도 반영 범위 안에 남으면 반영하지 않는다.
+strip_py="$share/share/strip-persona.py"
+strip_persona() {   # $@ = strip-persona.py 인자
+  { [ -f "$strip_py" ] && [ -x "$guard_bin" ]; } || guard_abort "중단: share/strip-persona.py 또는 파이썬을 찾지 못함 — 공유 리포에 반영하지 않음"
+  "$guard_bin" -X utf8 -I "$strip_py" "$@" || guard_abort "중단: 개인 판단 기준 문구가 남음 — share/strip-persona.py 규칙을 고친 뒤 다시 실행"
+}
+strip_persona "$tmp" ${only:+--scope "$only"}
+strip_persona --file "$src_readme" --no-check
+
 # 4) 원본에 없는 파일은 공유 리포에서도 지운다 (공유 리포 고유 파일 제외)
 cd "$share"
 if [ -n "$only" ]; then
@@ -203,6 +213,7 @@ if [ -n "$only" ]; then
   last_full="$(git log --format=%s | sed -n 's/^mirror: 원본 \([0-9a-f]*\) 반영$/\1/p' | awk 'NR==1')"   # head 는 SIGPIPE → pipefail 로 중단될 수 있어 awk
   if [ -n "$last_full" ] && git -C "$src" cat-file -e "$last_full^{commit}" 2>/dev/null; then
     git -C "$src" show "$last_full:README.md" > "$src_readme" 2>/dev/null || : > "$src_readme"
+    strip_persona --file "$src_readme" --no-check
     last_date="$(git -C "$src" log -1 --format=%cd --date=format:%Y.%m.%d "$last_full")"
     bash "$share/share/build-release-notes.sh" "$src_readme" "$last_full" "$last_date"
   fi
