@@ -189,10 +189,10 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 | <sub>2</sub> | <sub>HTML 산출물 하우스 스타일</sub> |
 | <sub>3</sub> | <sub>거버닝 메시지 문체 (장표·섹션 헤드라인)</sub> |
 | <sub>4</sub> | <sub>산출물 파일명</sub> |
-| <sub>6</sub> | <sub>자동화 창은 서브모니터로</sub> |
-| <sub>7</sub> | <sub>HTML 산출물 수정 이력 메타정보</sub> |
-| <sub>8</sub> | <sub>디자인 작업 = 같이 성장</sub> |
-| <sub>9</sub> | <sub>구글 드라이브 파일 · 폴더 찾기 = 색인 먼저</sub> |
+| <sub>5</sub> | <sub>자동화 창은 서브모니터로</sub> |
+| <sub>6</sub> | <sub>HTML 산출물 수정 이력 메타정보</sub> |
+| <sub>7</sub> | <sub>디자인 작업 = 같이 성장</sub> |
+| <sub>8</sub> | <sub>구글 드라이브 파일 · 폴더 찾기 = 색인 먼저</sub> |
 
 ### 일자별 업데이트 항목
 
