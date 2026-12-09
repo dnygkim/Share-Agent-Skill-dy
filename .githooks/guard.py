@@ -49,7 +49,8 @@ MIRROR_EXCLUDE = (
 )
 PRIVATE_ONLY = ('.share-exclude',)                         # 미러 스크립트가 따로 빼는 파일
 PUBLIC_ANYWAY = ('README.md',)                             # 미러에서 빠지지만 릴리즈노트 행이 공유 README 로 옮겨지는 파일 — public 수준
-VENDOR = ('skills/ui-ux-pro-max-skill', 'skills/im-not-ai', 'skills/impeccable', 'skills/toss-design-skill')
+VENDOR = ('skills/ui-ux-pro-max-skill', 'skills/im-not-ai', 'skills/impeccable', 'skills/toss-design-skill',
+          'skills/frontend-design', 'skills/hallmark', 'skills/web-design-guidelines', 'skills/taste-skill')   # 2026-12-09 디자인 스킬 백업 4종 추가(공유 전환 · 관리자 확인)
 VENDOR_OURS = ('사용가이드.html',)                         # 외부 스킬 폴더 안의 우리 문서 — public 수준
 GUARD_FILES = ('.githooks/', 'guard-private/')
 SOURCE_MARK = '.share-exclude'                             # 이 파일이 있으면 원본 리포
