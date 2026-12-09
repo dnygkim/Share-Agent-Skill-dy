@@ -14,7 +14,7 @@
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
 
 - **받기 전용** — 여기서 고친 내용은 다음 업데이트 때 원본 내용으로 복귀. 고칠 점은 관리자에게 전달
-- **빠진 것**: 단이bot(`agent/danibot`) · 개인 전용 스킬 · 판단 기준 파일 · 개인 메모리 · PC 동기화 스크립트 · 외부 디자인 스킬 원본 백업(impeccable · taste-skill · hallmark · frontend-design · web-design-guidelines · toss-design-skill — 각 원본에서 직접 설치) · 민감정보 가드 거부 목록 · 구판 하네스
+- **빠진 것**: 단이bot(`agent/danibot`) · 개인 전용 스킬 · 판단 기준 파일 · 개인 메모리 · PC 동기화 스크립트 · 민감정보 가드 거부 목록 · 구판 하네스
 
 ## 한눈에 보기
 
