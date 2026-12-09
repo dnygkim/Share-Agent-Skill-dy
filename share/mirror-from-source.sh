@@ -6,7 +6,7 @@
 #   bash share/mirror-from-source.sh --only <폴더>         그 폴더만 원본 최신본으로 반영 (부분 반영)
 #
 # - 원본에 푸시된 내용(origin/main)만 옮긴다. 원본 작업 폴더의 미커밋 변경은 나가지 않는다.
-# - 제외: 개인 전용(Dan Jr. · 페르소나 · 단이bot · 메모리 · PC 동기화 스크립트 · 인수인계 파일)
+# - 제외: 개인 전용(단이 · 페르소나 · 단이bot · 메모리 · PC 동기화 스크립트 · 인수인계 파일)
 #   + 제안서 레퍼런스 학습 상태 agent/proposal/deck-references/_state.json(드라이브 파일 ID · 제목 · 고객 거부 목록, 2026-11-20)
 #   + 원본 리포 맨 위 .share-exclude 에 적힌 경로(원본 리포 전용으로 둘 폴더, 2026-11-25) — 이름을 이 공개 스크립트에 적지 않고
 #     원본 리포가 정한다. 그 파일 자체도 옮기지 않는다.
@@ -157,17 +157,32 @@ fix_links_index() {  # git add 직후: 인덱스 모드를 링크(120000) · 실
   done < "$execs"
 }
 
-# 3) 전역 규칙에서 Dan Jr. 조항을 뺀다 (하우스 스타일 · 문체 · 파일명 · 창 위치 · 수정 이력 규칙은 유지)
+# 3) 전역 규칙에서 단이(옛 이름 Dan Jr.) 페르소나 조항을 뺀다 (하우스 스타일 · 문체 · 파일명 · 창 위치 · 수정 이력 규칙은 유지)
+#    2026-12-09: 12/3 이름 변경 뒤 제목이 「단이」로 바뀌어 조항이 그대로 나가던 것을 고침 — 두 이름 모두 지우고,
+#    다른 조항에 붙은 등급 줄 · 등급 꼬리말 · 후보 큐 문구 · 판단 항목 번호도 함께 지운다. 남은 흔적은 아래 점검이 알린다.
 rules="$tmp/global-house-style/CLAUDE.md"
 if [ -f "$rules" ]; then
   awk '
-    /^# 전역 규칙 — Dan Jr\./ { skip=1; next }
+    /^# 전역 규칙 — (단이|Dan Jr\.)/ { skip=1; next }
     /^# / { skip=0 }
     skip { next }
-    /^- Dan Jr\. 등급:/ { next }
+    /^- (단이|Dan Jr\.) 등급:/ { next }
     { print }
-  ' "$rules" | sed 's#dykim-claude-agents-skills/agent/#Share-Agent-Skill-dy/agent/#g' > "$rules.tmp"
+  ' "$rules" \
+    | sed -E \
+        -e 's/ · (단이|Dan Jr\.) 등급 [A-C] 자동 적용$//' \
+        -e 's/ 사용자가 고른 판단 · 반복 지적 → (단이|Dan Jr\.) 후보 큐 「대기」\.//' \
+        -e 's/ · (단이|Dan Jr\.) 후보 N건//' \
+        -e 's/ · persona [A-Z]-[0-9]+\)/)/g' \
+        -e 's/\(persona [A-Z]-[0-9]+\)//g' \
+        -e 's#dykim-claude-agents-skills/agent/#Share-Agent-Skill-dy/agent/#g' > "$rules.tmp"
   mv "$rules.tmp" "$rules"
+  left="$(grep -nE '단이 ?(등급|후보|페르소나)|Dan Jr|단영 2세|persona|제2의 나' "$rules" | cut -c1-120 || true)"
+  if [ -n "$left" ]; then
+    echo "주의: 전역 규칙에 페르소나 관련 문구가 남음 — share/mirror-from-source.sh 3) 조건 확인" >&2
+    printf '%s\n' "$left" >&2
+    printf '=== %s 공유 리포 미러 주의 — global-house-style/CLAUDE.md 에 페르소나 관련 문구 남음 (원본 %s)\n' "$(date '+%Y-%m-%d %H:%M')" "$src_sha" >> "$HOME/.claude/guard-blocked.log" 2>/dev/null || true
+  fi
 fi
 
 # 4) 원본에 없는 파일은 공유 리포에서도 지운다 (공유 리포 고유 파일 제외)
