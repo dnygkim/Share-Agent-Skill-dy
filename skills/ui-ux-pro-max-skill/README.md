@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(95b29e8까지): 디자인 시스템 모드에서 무시되는 검색 옵션 안내 추가 · Jetpack Compose 참고 링크 두 곳 수정 | 2026-12-10 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(9ea32ac까지): 슬라이드 도메인 키워드를 단어 단위로 일치시키도록 수정 · 「다크 모드 없이」 요청을 다크 모드 요청으로 오인하는 문제 수정 · 제거 시 사용자가 만든 같은 이름 스킬 폴더를 보존하도록 개선 | 2026-12-09 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(a3cceff까지): 디자인 시스템 스크립트의 파이썬 3.9 호환성 수정 · 스킬 참조 문서에 목차와 SKILL.md 직접 링크 추가 · 검색 실행 조건을 명시해 스킬 호출 기준 개선 | 2026-12-08 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(ad81b31까지): 다크 모드 스타터의 카드·보조 버튼 색상 해석 오류 수정 · Windows에서 shadcn_add가 npx를 PATH로 찾도록 수정 · UTF-8이 아닌 출력 환경에서 shadcn_add 중단 문제 수정 | 2026-12-07 | 김단영 |
@@ -46,9 +47,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`9ea32ac`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/9ea32acb021f2a8cc1389cc941f9219c75d16e8e)(2026-12-09) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`95b29e8`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/95b29e8302d486bb41278b3e0d3602637d7e059a)(2026-12-10) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: 9ea32acb021f2a8cc1389cc941f9219c75d16e8e -->
+<!-- upstream-sha: 95b29e8302d486bb41278b3e0d3602637d7e059a -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
