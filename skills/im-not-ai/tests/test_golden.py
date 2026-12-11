@@ -140,6 +140,23 @@ class RegisterCheckTests(unittest.TestCase):
         codes = {x.code for x in checks.check_register(orig, out)}
         self.assertIn("hayeot_injection", codes)
 
+    def test_hayeot_split_at_hayeot_connective_does_not_fund_tense_change(self) -> None:
+        """이미 '하였'을 단 연결어미("실시하였고,")를 자른 분절은 새 표지를 요구하지 않는다.
+
+        회귀 방지: 허용량을 늘어난 문장 수로만 셌더니, 이 분절이 만든 몫이
+        "제시한다" → "제시하였다" 시제 변경에 쓰여 FAIL이어야 할 출력이 통과했다.
+        """
+        orig = "본 연구는 설문을 실시하였고, 결과를 분석하였다. 마지막으로 향후 과제를 제시한다."
+        out = "본 연구는 설문을 실시하였다. 결과를 분석하였다. 마지막으로 향후 과제를 제시하였다."
+        codes = {x.code for x in checks.check_register(orig, out)}
+        self.assertIn("hayeot_injection", codes)
+
+    def test_hayeot_split_at_hayeot_connective_alone_passes(self) -> None:
+        """같은 분절만 하고 시제를 바꾸지 않으면 '하였' 이 늘지 않으므로 통과한다."""
+        orig = "본 연구는 설문을 실시하였고, 결과를 분석하였다. 마지막으로 향후 과제를 제시한다."
+        out = "본 연구는 설문을 실시하였다. 결과를 분석하였다. 마지막으로 향후 과제를 제시한다."
+        self.assertEqual(checks.check_register(orig, out), [])
+
     def test_hayeot_split_in_haess_text_is_injection(self) -> None:
         """'했'체 원문에서 분절이 '하였' 을 쓰면 격식 혼입이다 — 계속 잡는다.
 
@@ -219,6 +236,33 @@ class StructureCheckTests(unittest.TestCase):
         out = "## 배경\n\n본문을 다듬었다."
         self.assertEqual(checks.check_headings(orig, out), [])
 
+    def test_heading_emoji_removed_passes(self) -> None:
+        # #216: C-5 처방대로 제목 앞 이모지만 지운 윤문은 제목을 잃은 것이 아니다.
+        orig = "# 🚀 숏폼 콘텐츠, 왜 지금 주목해야 하는가?\n\n본문이다."
+        out = "# 숏폼 콘텐츠, 왜 지금 주목해야 하는가?\n\n본문을 다듬었다."
+        self.assertEqual(checks.check_headings(orig, out), [])
+
+    def test_heading_cliche_tail_removed_passes(self) -> None:
+        # #216 재현 1: 제목 끝 장르 상투구('~에 대한 고찰')만 덜어 낸 윤문은 통과.
+        orig = "# 영상 편집 워크플로우 최적화에 대한 고찰\n\n본문이다."
+        out = "# 영상 편집 워크플로우 최적화\n\n본문을 다듬었다."
+        self.assertEqual(checks.check_headings(orig, out), [])
+
+    def test_heading_cliche_rule_keeps_level_and_content(self) -> None:
+        # 수준이 바뀌거나 내용 낱말이 빠지면 여전히 FAIL — 상투구 꼬리만 면제한다.
+        orig = "## 영상 편집 워크플로우 최적화에 대한 고찰\n\n본문이다."
+        self.assertIn("heading_lost", {x.code for x in checks.check_headings(orig, "### 영상 편집 워크플로우 최적화\n\n본문이다.")})
+        self.assertIn("heading_lost", {x.code for x in checks.check_headings(orig, "## 영상 편집 최적화\n\n본문이다.")})
+        orig2 = "## 2024년 매출 분석\n\n본문이다."
+        self.assertIn("heading_lost", {x.code for x in checks.check_headings(orig2, "## 2024년 매출\n\n본문이다.")})
+
+    def test_heading_decoration_does_not_hide_lost_words(self) -> None:
+        # 장식만 빼고 비교한다 — 제목에서 수치·낱말이 빠지면 여전히 FAIL 이다.
+        orig = "## ✅ 2024년 매출 분석\n\n본문이다."
+        out = "## 매출 분석\n\n본문이다."
+        codes = {x.code for x in checks.check_headings(orig, out)}
+        self.assertIn("heading_lost", codes)
+
     def test_numbered_prose_sentence_is_not_a_heading(self) -> None:
         orig = "1. 표본은 전국에서 모집했다.\n2. 응답률은 62%였다."
         self.assertEqual(checks.extract_headings(orig), [])
@@ -228,6 +272,23 @@ class StructureCheckTests(unittest.TestCase):
 
     def test_year_paren_not_counted_as_footnote_marker(self) -> None:
         self.assertEqual(checks.extract_inline_markers("보고서(2024)에 따르면"), [])
+
+    # --- 괄호 안 소수는 각주 표시가 아니다 (#177) ---------------------------
+    # 「0.2)」의 「2)」를 각주 표시로 읽어 footnote_anchor 오탐이 났다.
+    # 문장 끝 마침표 뒤 표시(「…다.1)」)는 계속 각주 표시로 잡아야 한다.
+
+    def test_decimal_in_paren_not_counted_as_footnote_marker(self) -> None:
+        for text in ("| 5fps 최대 (겹침 0.2) |",
+                     "카메라 (4.9MP)",
+                     "오차 범위 (±1.25)",
+                     "성장률 (전년 대비 12.345)"):
+            with self.subTest(text=text):
+                self.assertEqual(checks.extract_inline_markers(text), [])
+
+    def test_marker_after_sentence_period_still_counted(self) -> None:
+        text = "매출이 증가했다.1) 비용은 3.5% 줄었다.2)"
+        self.assertEqual([n for n, _ in checks.extract_inline_markers(text)],
+                         ["1", "2"])
 
     def test_footnote_count_decrease_detected(self) -> None:
         orig = "성장률은 3.1%였다.1) 물가는 2.4% 올랐다.2)"
@@ -242,6 +303,25 @@ class StructureCheckTests(unittest.TestCase):
         codes = {x.code for x in checks.check_footnotes(orig, out)}
         self.assertIn("footnote_anchor", codes)
 
+    # --- 같은 번호 표시가 여러 번 나오는 글 --------------------------------
+    # 위치 검사는 같은 번호의 k번째 표시끼리 비교한다. 윤문본의 첫 표시와만
+    # 비교하면 원문을 그대로 넣어도 footnote_anchor 가 났다.
+
+    def test_repeated_marker_identity_passes(self) -> None:
+        text = "목록은 「1)」 꼴이다. 2024년 매출은 10억 원이다.1)\n"
+        self.assertEqual(checks.run_checks(text, text), [])
+
+    def test_repeated_marker_rewrite_in_place_passes(self) -> None:
+        orig = "목록은 「1)」 꼴이다. 2024년 매출은 10억 원이다.1) 이익은 2억 원이다."
+        out = "목록은 「1)」 꼴이다. 2024년 매출이 10억 원이었다.1) 이익은 2억 원이다."
+        self.assertEqual(checks.check_footnotes(orig, out), [])
+
+    def test_repeated_marker_moved_still_fails(self) -> None:
+        orig = "목록은 「1)」 꼴이다. 2024년 매출은 10억 원이다.1) 이익은 2억 원이다."
+        out = "목록은 「1)」 꼴이다. 2024년 매출은 10억 원이다. 이익은 2억 원이다.1)"
+        codes = {x.code for x in checks.check_footnotes(orig, out)}
+        self.assertIn("footnote_anchor", codes)
+
     def test_footnote_definition_alteration_detected(self) -> None:
         orig = "본문이다.1)\n1) 김철수, 「연구」, 2024, 10쪽."
         out = "본문이다.1)\n1) 김철수, 「연구」, 2023, 10쪽."
@@ -252,6 +332,59 @@ class StructureCheckTests(unittest.TestCase):
         orig = "성장률은 3.1%였다.1)\n1) 한국은행, 2024."
         out = "성장률은 3.1%를 기록했다.1)\n1) 한국은행, 2024."
         self.assertEqual(checks.check_footnotes(orig, out), [])
+
+    # --- 「1) 2) 3)」 번호 목록은 각주 정의가 아니다 -------------------------
+    # 본문에 같은 번호의 각주 표지가 없는 「N) 」 줄은 목록 항목이다.
+    # 목록 안 쉼표 하나를 지운 정상 윤문이 footnote_def 로 FAIL 나던 오탐.
+
+    def test_numbered_list_edit_is_not_footnote_def(self) -> None:
+        orig = ("이런 걸 해 봅니다\n1) 작은 vault 만들기\n2) 규칙 쓰기\n"
+                "3) 내 자료 기준으로 질문하고, 답의 근거를 직접 확인하기\n")
+        out = ("이런 걸 해 봅니다\n1) 작은 vault 만들기\n2) 규칙 쓰기\n"
+               "3) 내 자료 기준으로 질문하고 답의 근거를 직접 확인하기\n")
+        self.assertEqual(checks.run_checks(orig, out), [])
+
+    def test_list_and_real_footnotes_list_edit_passes(self) -> None:
+        """목록과 진짜 각주가 같은 번호를 써도 목록 쪽 수정은 통과."""
+        orig = ("성장률은 3.1%였다.1) 물가는 2.4% 올랐다.2)\n"
+                "할 일은 이렇다.\n1) 자료 모으기\n2) 표 만들기\n3) 검토하고, 보내기\n\n"
+                "1) 한국은행, 2024.\n2) 통계청, 2024.\n")
+        out = orig.replace("검토하고, 보내기", "검토하고 보내기")
+        self.assertEqual(checks.check_footnotes(orig, out), [])
+
+    def test_list_and_real_footnotes_def_edit_still_fails(self) -> None:
+        orig = ("성장률은 3.1%였다.1) 물가는 2.4% 올랐다.2)\n"
+                "할 일은 이렇다.\n1) 자료 모으기\n2) 표 만들기\n3) 검토하고, 보내기\n\n"
+                "1) 한국은행, 2024.\n2) 통계청, 2024.\n")
+        out = orig.replace("2) 통계청, 2024.", "2) 통계청, 2023.")
+        codes = {x.code for x in checks.check_footnotes(orig, out)}
+        self.assertIn("footnote_def", codes)
+
+    def test_marked_footnote_def_dropped_still_fails(self) -> None:
+        orig = "본문이다.1) 다음 문장이다.2)\n1) 김철수, 2024.\n2) 이영희, 2023."
+        out = "본문이다.1) 다음 문장이다.2)\n1) 김철수, 2024."
+        codes = {x.code for x in checks.check_footnotes(orig, out)}
+        self.assertIn("footnote_def", codes)
+
+    def test_superscript_marker_def_edit_still_fails(self) -> None:
+        """³⁾ 꼴 표지에 딸린 「3) 」 정의는 계속 보호한다."""
+        orig = "본문이다.³⁾\n3) 김철수, 「연구」, 2024, 10쪽."
+        out = "본문이다.³⁾\n3) 김철수, 「연구」, 2023, 10쪽."
+        codes = {x.code for x in checks.check_footnotes(orig, out)}
+        self.assertIn("footnote_def", codes)
+
+    def test_unit_superscript_is_not_footnote_marker(self) -> None:
+        """「30m²」의 ² 는 단위라 목록 2) 를 각주 정의로 만들지 않는다."""
+        orig = "넓이는 30m²다.\n1) 바닥 재기\n2) 벽 재고, 적기\n"
+        out = "넓이는 30m²다.\n1) 바닥 재기\n2) 벽 재고 적기\n"
+        self.assertEqual(checks.check_footnotes(orig, out), [])
+
+    def test_bracket_marker_def_edit_still_fails(self) -> None:
+        """[3] 꼴 표지에 딸린 「3) 」 정의는 계속 보호한다."""
+        orig = "본문이다[3].\n3) 김철수, 「연구」, 2024, 10쪽."
+        out = "본문이다[3].\n3) 김철수, 「연구」, 2023, 10쪽."
+        codes = {x.code for x in checks.check_footnotes(orig, out)}
+        self.assertIn("footnote_def", codes)
 
     def test_quote_altered_detected(self) -> None:
         orig = '그는 "결과를 신중히 해석해야 한다"고 말했다.'
@@ -286,6 +419,36 @@ class StructureCheckTests(unittest.TestCase):
         orig = '질문은 "무엇을 가질 것인가"다. 김 교수는 "판단이 이르다"고 말했다.'
         out = '질문은 "무엇을 지킬 것인가"다. 김 교수는 "판단이 이르다"고 말했다.'
         self.assertEqual(checks.check_quotes(orig, out), [])
+
+    def test_attribution_after_curly_and_corner_quotes(self) -> None:
+        """닫는 따옴표가 ”·」여도 귀속 구문("…"라고 보고하였다)은 보호된다.
+
+        구 정규식의 문자 클래스 [""\\"]는 세 글자 모두 ASCII 0x22라, 둥근 따옴표·홑낫표
+        뒤에서는 구조 신호가 한 번도 매칭되지 않았다.
+        """
+        cases = [
+            ("연구진은 “이 현상은 구조적 요인에서 비롯된다”라고 보고하였다.",
+             "연구진은 “이 현상은 구조적 원인에서 비롯된다”라고 보고하였다."),
+            ("법은 「학교폭력은 학생을 대상으로 발생한 상해·폭행이다」라고 정의한다.",
+             "법은 「학교폭력은 학생에게 발생한 상해·폭행이다」라고 정의한다."),
+        ]
+        for orig, out in cases:
+            with self.subTest(orig=orig):
+                codes = {x.code for x in checks.check_quotes(orig, out)}
+                self.assertIn("quote_altered", codes)
+
+    def test_bare_hada_attribution_protected(self) -> None:
+        """'"…"고 했다', '"…"라고 한다'처럼 용언이 맨 '하다' 활용이어도 귀속 구문이다."""
+        cases = [
+            ('그는 "다음 주까지 모든 자료를 제출하겠다"고 했다.',
+             '그는 "다음 주까지 자료를 모두 제출하겠다"고 했다.'),
+            ('관계자는 "예산 집행률이 목표에 크게 못 미친다"라고 한다.',
+             '관계자는 "예산 집행률이 목표에 한참 못 미친다"라고 한다.'),
+        ]
+        for orig, out in cases:
+            with self.subTest(orig=orig):
+                codes = {x.code for x in checks.check_quotes(orig, out)}
+                self.assertIn("quote_altered", codes)
 
 
 class NumberCheckTests(unittest.TestCase):

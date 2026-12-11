@@ -4,30 +4,51 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.4.8 → v2.5.4 · 커밋 56건(06e8c3d까지): 어색한 낱말 사전 115개에서 197개로 확대, 영어 직역 표현과 바퀴 비유 탐지 추가 · 단언형 문장 헤딩 패턴(C-13) 신설, 피동 · 쉼표 카운터와 각주 오탐 수정 · 짧은 글의 변경률 경고 임계 완화, 서법 복원을 finalize보다 우선하도록 규정 | 2026-12-11 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.4.7 → v2.4.8 · 커밋 4건(e9793d7까지): 명사 연쇄와 긴 관형절을 만드는 F-5·E-5 처방 수정 · F-5 '-적' 탈락을 굳은 두 낱말 합성어로만 한정 · C-8 해체 예시 하나에 대조 표지를 남기도록 플레이북 정리 | 2026-11-27 | 김단영 |
 | 백업 등록 — 원본 깃허브 epoko77-ai/im-not-ai v2.4.7(MIT) 1:1 백업, 매주 금 23:00 원본 확인 후 자동 반영 | 2026-11-20 | 김단영 |
 
-> **참고:** [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.4.8** · 커밋 [`e9793d7`](https://github.com/epoko77-ai/im-not-ai/commit/e9793d75a584169108906ee5f7332b27898efef4)(2026-11-23) · 매주 금요일 23:00 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 줄 아래 = 원본 README.md(한국어) 그대로 · 설치는 아래 「설치 (Install)」의 Claude Code 플러그인 방식
+> **참고:** [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.5.4** · 커밋 [`06e8c3d`](https://github.com/epoko77-ai/im-not-ai/commit/06e8c3d63007343b04bc2640420b551dce3d27c0)(2026-12-09) · 매주 금요일 23:00 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 줄 아래 = 원본 README.md(한국어) 그대로 · 설치는 아래 「설치 (Install)」의 Claude Code 플러그인 방식
 
-<!-- upstream-sha: e9793d75a584169108906ee5f7332b27898efef4 -->
+<!-- upstream-sha: 06e8c3d63007343b04bc2640420b551dce3d27c0 -->
 <!-- upstream-readme:start — 이 줄 아래 = 원본 README.md 그대로 (공유 리포 share/imnotai-upstream-sync.sh 가 갱신) -->
 <p align="center">
-  <img src="assets/social-preview.png" alt="im-not-ai — 한글 AI 티 제거기" width="820">
+  <img src="assets/hero-before-after.png" alt="im-not-ai — AI가 쓴 문장과 고친 문장 다섯 쌍 (어휘 3 · 문장 구조 2)" width="820">
 </p>
 
-# Humanize KR — 한글 AI 티 제거기 v2.4.8
+# Humanize KR — 한글 AI 티 제거기 v2.5.4
 
 > **English**: [`README.en.md`](README.en.md)
 
-AI(ChatGPT · Claude · Gemini 등)가 쓴 한글 글을 **사실 · 주장 · 수치는 바꾸지 않고** 문체 · 리듬 · 표현만 자연스러운 한국어로 되돌리는 CLI 스킬입니다.
+AI(ChatGPT · Claude · Gemini 등)가 쓴 한글 글을 **사실 · 주장 · 수치는 바꾸지 않고** 문체 · 리듬 · 표현만 자연스러운 한국어로 되돌리는 에이전트 스킬입니다. Claude Code·Codex 같은 CLI에서 온전히 돌고, Claude·ChatGPT 웹앱에도 ZIP으로 올려 쓸 수 있습니다([설치 없이 쓰기](#설치-install)).
 
-번역투, 과도한 영어 인용, 기계적 병렬 ("첫째 · 둘째 · 셋째"), "결론적으로 / 시사하는 바가 크다" 같은 AI 특유 관용구, 피동태 남용, 문두 접속사 남발, 이모지·불릿 남용 등 **10대 카테고리 × 85 서브 패턴**(+검증 대기 hold 1건 포함)을 심각도(S1/S2/S3)로 분류해 스팬 단위로 탐지한 뒤, 윤문합니다. 
+번역투, 과도한 영어 인용, 기계적 병렬 ("첫째 · 둘째 · 셋째"), "결론적으로 / 시사하는 바가 크다" 같은 AI 특유 관용구, 피동태 남용, 문두 접속사 남발, 이모지·불릿 남용 등 **10대 카테고리 × 86 서브 패턴**(+검증 대기 hold 1건 포함)을 심각도(S1/S2/S3)로 분류해 스팬 단위로 탐지한 뒤 윤문합니다. 
 
-> **v2.4 새 기능 — 어휘 레이어.** 문장 구조와 함께 **읽다가 걸리는 낱말**도 다룹니다. "이 시장을 세 가지 **렌즈**로 보면", "변화는 세 개의 **축**으로 정리된다", "대안을 **쥔** 구매자"처럼 영어를 옮기다 생긴 낱말 111개를 블라인드 평가로 골라(v2.4.6 기준 115개), 문맥에 따라 고칩니다(일괄 치환 아님). 실사용 문단에서 이런 표현이 남는 비율이 **94% → 34%**로 줄었습니다. → [v2.4 발행 노트](#v24--어휘-레이어-읽다가-걸리는-낱말-111개-2026-11)
+> **⭐ 7,000 스타, 고맙습니다.** 한국어 AI 글을 더 자연스럽게 만들자는 작은 실험이 여기까지 왔습니다. 써 주시고 지적해 주시고 고쳐 주신 분들 덕분입니다(기여자 명단: [`CONTRIBUTORS.md`](CONTRIBUTORS.md)). 기념으로 v2.5.0을 냅니다.
+
+<p align="center">
+  <img src="assets/v2.5.0-demo.gif" alt="v2.5.0 — AI가 쓴 낱말을 고치는 예시" width="720"><br>
+  <a href="assets/v2.5.0-demo.mp4">영상(MP4)</a>
+</p>
+
+> **v2.5 새 기능 — 웹에서 모은 어색한 낱말 68개.** 커뮤니티·SNS·실무 판별자·전문가 글 118곳에서 "AI 말투"로 지목된 표현을 모아 평가했습니다. "기술과 제도는 혁신의 두 **바퀴**다", "논의는 비용 문제**에 닫힌다**", "이 방식이 빠른 **까닭**은", "신호**로 읽힌다**", "주장이 **강해집니다**", "와… **핵심을 찔렀어**" 같은 표현입니다. 어휘 사전이 115개에서 183개로 늘었습니다. → [v2.5.0 발행 노트](#v250--웹에서-모은-어색한-낱말-68개-2026-12)
+
+> **v2.4 새 기능 — 어휘 레이어.** 문장 구조와 함께 **읽다가 걸리는 낱말**도 다룹니다. "이 시장을 세 가지 **렌즈**로 보면", "변화는 세 개의 **축**으로 정리된다", "대안을 **쥔** 구매자"처럼 영어를 옮기다 생긴 낱말 111개를 블라인드 평가로 골라(v2.5.0 기준 183개) 문맥에 따라 고칩니다(일괄 치환 아님). 실사용 문단에서 이런 표현이 남는 비율이 **94% → 34%**로 줄었습니다. → [v2.4 발행 노트](#v24--어휘-레이어-읽다가-걸리는-낱말-111개-2026-11)
 
 ## 설치 (Install)
 
-> **Claude Code**, **GitHub Copilot CLI**, **OpenAI Codex CLI**, **Gemini CLI**를 지원합니다. 전체 가이드: [`INSTALL.md`](INSTALL.md)
+> **Claude·ChatGPT 웹앱**, **Claude Code**, **GitHub Copilot CLI**, **OpenAI Codex CLI**, **Gemini CLI**를 지원합니다. 전체 가이드: [`INSTALL.md`](INSTALL.md)
+
+**설치 없이 쓰기 — 터미널이 낯선 분께 권장**
+
+1. **웹사이트**: [imnotai.kr](https://imnotai.kr)에 글을 붙여넣으면 됩니다. 로그인도 설치도 필요 없습니다(같은 규칙을 쓰는 별도 웹 서비스입니다).
+2. **Claude·ChatGPT 웹앱에 스킬로 올리기**
+   - [**humanize-korean-skill.zip 내려받기**](https://github.com/epoko77-ai/im-not-ai/releases/latest/download/humanize-korean-skill.zip) — 압축을 풀지 말고 그대로 올립니다.
+   - **Claude**: 설정에서 코드 실행(Code execution and file creation)을 켠 뒤 Skills 메뉴에서 ZIP을 올립니다. 화면 버전에 따라 「사용자 지정(Customize) → Skills → + → 스킬 업로드」 또는 「설정 → 기능(Capabilities) → Skills」에 있습니다. Pro·Max·Team·Enterprise 요금제에서 쓸 수 있습니다.
+   - **ChatGPT**: Skills 메뉴에서 「Create → Upload from your computer」로 올립니다. Skills 메뉴가 보이는 계정·워크스페이스에서만 됩니다.
+   - 올린 뒤 대화창에 글을 붙이고 "이 글 AI 티 없애줘"라고 하면 됩니다.
+
+> **웹앱판은 한 번에 고치는 단일 호출 경로입니다.** 지침과 윤문 규칙은 그대로 쓰지만, Claude Code의 진단 → 겨냥 윤문 → 마무리 검증 3단계는 없습니다. 코드 실행이 켜져 있으면 점수 측정·서법 복원·어휘 복원·변경률 게이트 스크립트까지 돌고, 꺼져 있으면 규칙만으로 고칩니다. 로컬 파일 제어·다중 에이전트·CLI 스크립트까지 쓰는 온전한 자동화는 아래 Claude Code·Codex CLI 설치를 권합니다.
 
 **GitHub Copilot CLI — 플러그인 마켓플레이스 (클론 불필요, 권장)**
 
@@ -71,7 +92,7 @@ gemini extensions install https://github.com/epoko77-ai/im-not-ai.git
 
 새 세션에서 `/humanize-korean`(또는 `/humanize`). 업데이트는 `gemini extensions update im-not-ai`, 제거는 `gemini extensions uninstall im-not-ai`입니다. 클론해 둔 경우 `./install.sh --gemini-only`로도 연결됩니다.
 
-> **Gemini 확장은 별도 룰북을 씁니다.** `GEMINI.md`에 패턴 47종을 내장한 독립 배포물(확장 버전 1.5.0)이라, 본체 분류 체계(85 서브 패턴)와 `route_hint` 3경로·결정적 게이트는 적용되지 않습니다. 자세한 내용: [`RELEASING.md`](RELEASING.md) · [`INSTALL.md`](INSTALL.md#gemini-cli-antigravity)
+> **Gemini 확장은 별도 룰북을 씁니다.** `GEMINI.md`에 패턴 47종을 내장한 독립 배포물(확장 버전 1.5.0)이라, 본체 분류 체계(86 서브 패턴)와 `route_hint` 3경로·결정적 게이트는 적용되지 않습니다. 자세한 내용: [`RELEASING.md`](RELEASING.md) · [`INSTALL.md`](INSTALL.md#gemini-cli-antigravity)
 
 ## 왜 한글 특화인가
 
@@ -91,7 +112,7 @@ gemini extensions install https://github.com/epoko77-ai/im-not-ai.git
 3. **장르 유지** — 칼럼을 문학으로, 리포트를 에세이로 옮기지 않음.
 4. **과윤문 금지** — 변경률 30% 초과 시 경고, 50% 초과 시 강제 중단.
 
-## 아키텍처 (v2.4) — route_hint 3경로 + 구조 수렴 게이트 + 어휘 레이어
+## 아키텍처 (v2.5) — route_hint 3경로 + 구조 수렴 게이트 + 어휘 레이어
 
 입력을 shim(`prepare_monolith_input.py`)이 먼저 정량 채점하고, 그 점수로 **`route_hint`(light | standard | heavy)** 를 결정적으로 산출합니다. 글의 상태가 경로를 정하고, 경로가 콜 수를 정합니다. 절감은 모델 교체가 아니라 **콜 수 축소**에서 옵니다(모델 선택은 사용자 몫).
 
@@ -124,12 +145,12 @@ gemini extensions install https://github.com/epoko77-ai/im-not-ai.git
 
 | 에이전트 | 경로 | 역할 |
 |---------|---|------|
-| `humanize-monolith` | 전 경로 공용 | 단일 호출 윤문 (탐지·윤문·자체검증 일괄, 도구 호출 3회 캡) |
+| `humanize-monolith` | 전 경로 공용 | 단일 호출 윤문 (탐지·윤문·자체검증 일괄, 도구 호출 기본 3회) |
 | `humanize-diagnostician` | standard·heavy | 글 전체의 지배 패턴 3~6개 진단, taxonomy ID + 처방 |
-| `humanize-finalizer` | heavy | 원문 직접 대조로 의미 보존 15항 + 자연성 판정, 국소 보정 |
+| `humanize-finalizer` | heavy | 원문 직접 대조로 의미 보존 16항(서법 포함) + 자연성 판정, 국소 보정 |
 | `korean-ai-tell-taxonomist` | 별도 명령 | 분류 체계(SSOT) 관리, 신규 패턴 심사 승격 |
 
-이 외에 `agents/`에는 릴리스 회차 전용 개발 도구 5개(`translationese-research-distiller` · `korean-translation-scholar` · `taxonomy-gap-analyzer` · `post-editese-metric-engineer` · `quick-rules-integrator` — v2.0 학술 흡수 작업용, 윤문 실행과 무관)가 함께 들어 있습니다.
+릴리스 회차 전용 개발 도구 5개(`translationese-research-distiller` · `korean-translation-scholar` · `taxonomy-gap-analyzer` · `post-editese-metric-engineer` · `quick-rules-integrator` — v2.0 학술 흡수 작업용, 윤문 실행과 무관)는 `dev/agents/`에 있습니다. 플러그인 로더는 루트 `agents/*.md`만 세션에 올리므로 설치 사용자 세션에는 실리지 않고, 기여자는 `./install.sh --all-agents`로 함께 연결합니다.
 
 Claude Code는 루트 `agents/` 정의를 호출합니다. Codex는 같은 런타임 역할을 `references/roles/{diagnostician,monolith,finalizer}.md` 계약으로 실행합니다. 협업 에이전트를 사용할 수 있으면 역할별 독립 컨텍스트로 실행하고, 사용할 수 없으면 주 에이전트가 같은 계약을 순차 실행합니다.
 
@@ -150,7 +171,7 @@ Claude Code는 루트 `agents/` 정의를 호출합니다. Codex는 같은 런�
 | I | 형식명사 과다 | "것이다", "점", "수", "바", "~할 필요가 있다" |
 | J | 시각 장식 남용 | 과도한 **볼드**, "따옴표", 대시(—) 남발 |
 
-전체 85 서브 패턴(hold 1건 포함)과 처방: [`ai-tell-taxonomy.md`](skills/humanize-korean/references/ai-tell-taxonomy.md) · [`rewriting-playbook.md`](skills/humanize-korean/references/rewriting-playbook.md) · 학술 인용 외부 SSOT: [`scholarship.md`](skills/humanize-korean/references/scholarship.md) (v2.0 신규)
+전체 86 서브 패턴(hold 1건 포함)과 처방: [`ai-tell-taxonomy.md`](skills/humanize-korean/references/ai-tell-taxonomy.md) · [`rewriting-playbook.md`](skills/humanize-korean/references/rewriting-playbook.md) · 학술 인용 외부 SSOT: [`scholarship.md`](skills/humanize-korean/references/scholarship.md) (v2.0 신규)
 
 ## 심각도 & 품질 등급
 
@@ -181,7 +202,7 @@ claude --version
 codex --version
 ```
 
-> 웹 버전 Claude.ai나 일반 ChatGPT가 아니라, 파일·셸·에이전트 기능을 제공하는 CLI에서 실행합니다. 아래 1~6단계는 Claude Code와 Codex 기준입니다. GitHub Copilot CLI는 방법 D, Gemini CLI는 [설치](#설치-install) 섹션을 참고하세요.
+> 아래 1~6단계는 파일·셸·에이전트 기능을 쓰는 CLI(Claude Code·Codex) 기준입니다. Claude·ChatGPT 웹앱에서는 [설치 없이 쓰기](#설치-install)의 ZIP을 올려 단일 호출 경로로 씁니다. GitHub Copilot CLI는 방법 D, Gemini CLI는 [설치](#설치-install) 섹션을 참고하세요.
 
 ### 1. 리포 받기
 
@@ -330,7 +351,7 @@ opencode 로 윤문하는 커뮤니티 제작 포트입니다.
 | `02_chunk_*_rewritten.txt` | 청크별 윤문 결과. body 청크가 2개 이상이면 가능한 범위에서 병렬 실행 |
 | `03_reassembled.md` · `03_reassembly_report.json` | passthrough 복원·문자 수 대사를 거친 재조립본과 검증 리포트 |
 | `final_pre_finalize.md` | finalize 보정 전 윤문본 백업 |
-| `09_finalize.json` | 의미 보존 15항 + 자연성 판정 결과 |
+| `09_finalize.json` | 의미 보존 16항 + 자연성 판정 결과 |
 
 Heavy는 body 청크가 하나여도 재조립 단계를 생략하지 않습니다. 이를 통해 passthrough 블록과 문자 수 대사를 동일한 방식으로 검증합니다.
 
@@ -384,6 +405,59 @@ Claude Code 세션 안에서 새 글을 붙여넣고 똑같이 부탁하면 됩�
 ## 웹 서비스 확장 (옵션)
 
 웹 버전은 별도 코드베이스로 운영 중입니다. 본 리포의 설계 문서 [`web-service-spec.md`](skills/humanize-korean/references/web-service-spec.md)는 산출물로 보존합니다 (설계 담당이던 `humanize-web-architect` 에이전트는 v2.1에서 은퇴).
+
+## v2.5.4 — Claude·ChatGPT 웹앱용 스킬 ZIP (2026-12)
+
+- **터미널 없이 웹앱에서 쓸 수 있게 했습니다.** 릴리스마다 `humanize-korean-skill.zip`을 붙입니다. Claude·ChatGPT의 Skills 메뉴에 압축을 풀지 않고 그대로 올리면 됩니다. 늘 최신 릴리스를 가리키는 고정 링크: `releases/latest/download/humanize-korean-skill.zip` ([설치 없이 쓰기](#설치-install)).
+- **무엇이 들어 있나.** 웹앱 전용 SKILL.md, 룰북·어휘 사전·패턴 정의, 검사 스크립트 10개입니다. 웹앱은 하위 에이전트를 부를 수 없어서 Copilot판처럼 한 번에 탐지·윤문·자체검증을 합니다. 코드 실행이 켜져 있으면 점수 측정 → 서법 복원 → 어휘 복원 → 변경률 게이트를 CLI와 같은 스크립트로 돌립니다.
+- **웹앱에서 빠지는 것.** 진단 → 겨냥 윤문 → 마무리 검증 3단계(정밀 경로)는 Claude Code·Codex에서만 됩니다. 코드 실행이 꺼진 환경에서는 스크립트 검사 없이 규칙만으로 고치고, 변경률은 추정치로 알립니다.
+- **업로드 규칙을 CI가 검사합니다.** 최상위 스킬 폴더 하나, SKILL.md 하나, 설명 200자 이내(Claude 웹앱 한도), 파일 권한 644(ChatGPT에서 600 권한 ZIP이 안 잡혔다는 제보 반영)를 `scripts/build_webapp_skill.py --check`가 확인합니다. ZIP을 저장소 밖에 풀어도 스크립트 사슬이 도는지는 `tests/test_webapp_skill_zip.py`가 확인합니다. 같은 소스면 바이트까지 같은 ZIP이 나옵니다.
+- **릴리스 자동 첨부.** 릴리스를 발행하면 `.github/workflows/release-skill-zip.yml`이 ZIP을 빌드해 자산으로 붙입니다. 스크립트 목록은 `install.sh`의 `RUNTIME_SCRIPTS`를 그대로 읽어 복사 설치와 같은 묶음을 씁니다.
+- README의 "웹 버전 Claude.ai나 일반 ChatGPT가 아니라 CLI에서 실행합니다" 안내를 고쳤습니다.
+- 웹 업로드 경로는 @Jason213123 님(#25)과 @gaebalai 님(#27)이 먼저 제안했던 것입니다. 당시 구조와 맞지 않아 닫았던 것을 지금 구조에 맞춰 다시 만들었습니다. 고맙습니다.
+- 스킬 본체(CLI 경로)의 동작은 바뀌지 않았습니다.
+
+## v2.5.3 — 짧은 글 변경률 예외 (2026-12)
+
+- 변경률은 글 길이로 나누는 값이라, 세 문장짜리 짧은 글은 어색한 표현 몇 개만 고쳐도 경고(30%)·중단(50%) 임계를 넘었습니다. 웹앱 실측에서 59자 글의 표현 3개를 고치자 46%가 나와 윤문 전체가 원문으로 되돌아갔습니다.
+- 공백을 뺀 150자 이하는 경고 55%·중단 75%로 올리고, 400자까지 기본값으로 서서히 되돌립니다. 400자 이상은 그대로입니다. 수치·인용·서법·문장 수 검사는 짧은 글에도 똑같이 적용됩니다.
+
+## v2.5.2 — 이슈 제보 영어 직역 표현 14개 + finalize 서법 보존 (2026-12)
+
+- **어휘 사전 1.5 (183→197개)**: 이슈 [#195](https://github.com/epoko77-ai/im-not-ai/issues/195)(@ggplab)·[#157](https://github.com/epoko77-ai/im-not-ai/issues/157)(@ozt88)에 제보된 영어 직역 표현 14개를 메인테이너가 평가했고 14개 모두 2점(어색함)이었습니다. "공식 문서가 좋은 **다음 걸음**입니다", "이번 주에 **범위를 잠급니다**", "구조를 바꾸면 **속도가 따라옵니다**", "몇 건이 **찾아졌는지**", "**오늘** 동작은 바뀌지 않습니다"(today = 현재로서는) 같은 표현입니다. `ISS-` 접두로 넣었고, 사람 글 85.7만 자에서는 하나도 잡히지 않았습니다.
+- **finalize 서법 보존 ([#217](https://github.com/epoko77-ai/im-not-ai/issues/217))**: 의미 보존 점검을 16항으로 늘려 서법(당위·추측·완곡) 보존을 명시했습니다. finalize와 서법 복원이 부딪치면 서법 복원이 이깁니다.
+- **golden 검사 오탐 정리**: 제목 앞 이모지·끝 상투구("~에 대한 고찰")만 덜어 낸 윤문을 제목 소실로 보지 않습니다([#216](https://github.com/epoko77-ai/im-not-ai/issues/216)). 괄호 안 소수 "(0.2)"를 각주로 보지 않습니다([#177](https://github.com/epoko77-ai/im-not-ai/issues/177)). 이 밖에 피동 카운터([#175](https://github.com/epoko77-ai/im-not-ai/issues/175))와 요약 블록 쉼표([#215](https://github.com/epoko77-ai/im-not-ai/issues/215)) 수정이 들어갔습니다. 기여: @Ohsaam, @newskool4d-sketch, @agerescue.
+- README 소개 문단을 이 스킬로 직접 돌려 봤습니다([#214](https://github.com/epoko77-ai/im-not-ai/issues/214)). 가장 가벼운 경로(위험도 0)로 판정됐고, 연결어미 뒤 쉼표 3곳만 바뀌었습니다.
+
+## v2.5.1 — 바퀴 비유 전면 교정 (2026-12)
+
+- "두 바퀴", "성장의 바퀴", "바퀴를 굴리다"처럼 비유로 쓴 **바퀴**를 모두 잡습니다(전에는 '두 바퀴' 같은 몇 가지 틀만). 실제 차·수레 바퀴와 '쳇바퀴', '역사의 수레바퀴' 같은 관용구는 그대로 둡니다. 사람 글 85.7만 자에서는 하나도 잡히지 않았습니다.
+- 바퀴를 '두 축'·'떠받치다' 같은 다른 비유로 바꾸지 말라는 안내를 넣었습니다.
+- **v2.5.0 A/B (웹앱 엔진 Solar, 200회)**: 새 낱말 68개를 모두 넣은 문단 20개에서, 어휘 레이어를 켜면 새 낱말이 남는 비율이 빠른 모드 78%→14%, 정밀 모드 79%→4%로 줄었습니다. 지켜야 할 정당한 용법 8개는 모든 조건에서 보존됐습니다. 챗봇 말투("상위 1% 사용자", "원하시면 정리해 드릴까요?")는 켜도 절반 넘게 남았습니다. 스킬(Claude 실행) 경로는 재지 않았습니다.
+
+## v2.5.0 — 웹에서 모은 어색한 낱말 68개 (2026-12)
+
+**⭐ 7,000 스타 기념 릴리스입니다.** 고맙습니다.
+
+- **어휘 사전을 115개에서 183개로 늘렸습니다.** v2.4의 낱말은 연구 코퍼스와 모델 제안에서 나왔습니다. 이번에는 사람들이 실제로 "AI 말투 같다"고 말한 표현을 웹에서 모았습니다.
+- **어떻게 모았나.** 조사원 4명이 채널을 나눠 맡았습니다.
+  - 커뮤니티(31곳): 디시인사이드·에펨코리아·클리앙·루리웹·아카라이브 등
+  - SNS·창작(24곳): 브런치·스레드·블로그·뉴스레터
+  - 실무 판별(34곳): 자기소개서 컨설팅·채용 담당자·기자 칼럼
+  - 전문가(29곳): 교정 기록·공개 규칙집·논문
+  - 원문에서 확인한 표현만 출처와 함께 남겼고, v2.4 사전과 겹치는 것은 뺐습니다. 남은 신규 후보가 147개였습니다.
+- **어떻게 골랐나.** 후보마다 AI 말투 예문과 대안 문장 2~3개를 붙여 메인테이너가 평가했습니다(0 괜찮음 · 1 약간 어색 · 2 확실히 어색, 그리고 가장 나은 대안 고르기). 2점 66개, 1점 2개, 0점 79개였습니다. 1·2점 68개를 `WEB-` 번호로 실었습니다.
+- **새로 잡는 것**
+  - Claude식 순우리말 바꿔치기: 까닭, 센다·셈한다, (기준이) 선다, 손보다, 먹히다, 도해, ~로 읽힌다, 비로소, 값어치
+  - 빗댄 은유: 바퀴, 겹쳐 보면, 해자·방어선, 문을 열어 두다, ~에 닫힌다, ~에서 갈린다, 맞닿아 있다, 발목을 잡다, 신호탄
+  - GPT 훈수체: (주장이) 강해집니다, 방어 가능하다, 상당히 맞습니다, 하나만 짚고 가자, 강하게 말할게
+  - 아첨: 핵심을 찔렀어, 깊은 질문이에요, 네 감정은 정당해, 상위 1% 사용자
+  - 자소서·기사체: 기회가 주어졌다, 깨달을 수 있었습니다, 깊이 체감했습니다, ~의 일환으로, 가시화되다
+- **낱말이 아니라 반복을 잡는 것 넷.** 메인테이너가 직접 고친 문장에 "다양한", "즉", "이러한", "중요한 것은"을 그대로 남겼습니다. 한 번 쓰는 건 괜찮고, 한 문장에 되풀이하거나 겹칠 때가 어색하다는 뜻입니다. 그래서 이 넷은 "다양한 기능으로 다양한 사용자에게 다양한 가치를"처럼 반복될 때만 잡습니다.
+- **웹에서 많이 지목됐다고 어색한 것은 아니었습니다.** 가장 많이 지목된 "결론적으로"(12곳), "혁신적"(10곳), "이를 통해"(10곳)는 0점이었습니다. 과장 광고어 13개와 소설 클리셰 7개도 모두 0점입니다. 반대로 출처가 한두 곳뿐이던 Claude식 낱말은 거의 다 2점이었습니다. v2.4에서 "코퍼스 빈도와 어색함은 별개"였던 것과 같은 결과입니다.
+- **사람 글을 얼마나 건드리나.** 사람 글 85.7만 자(칼럼·위키·번역)에 새 정규식 68개를 돌리면 65곳(10만 자당 7.6곳)이 잡힙니다. 53개 항목은 한 곳도 잡지 않았고, 가장 많은 「진행하다」가 10만 자당 2곳입니다. 측정하면서 "레이어"가 "플레이어"를, "해자"가 "피해자"를 잡던 부분 일치 오탐 4건을 찾아 고쳤습니다.
+- **아직 재지 않은 것.** 새 낱말이 실제 윤문에서 얼마나 고쳐지는지(v2.4의 94%→34% 같은 A/B)는 아직 측정하지 않았습니다.
+- 동작 방식은 v2.4와 같습니다. 원문에서 발견된 항목만 `[어휘 점검]` 블록으로 넘겨 문맥으로 판단하고(일괄 치환 아님), 윤문이 새로 만든 '바꿈 우선' 낱말은 문장째 되돌립니다.
 
 ## v2.4.8 — 읽기 어려워지는 처방 세 곳 정정 (2026-11)
 
@@ -852,6 +926,10 @@ v1.3 발행 직후, 사용자께서 직접 Gemini API 키를 제공해 회차 3 
 
 ## v1.3 — 서브 패턴 발굴 운영 체계 + 본진 신규 1건·보강 3건 (2026-04-25)
 
+> 아래 이력에 나오는 `pattern-candidates.md`, `sample-collection.md`,
+> `promotion-checklist.md`는 v1.5에서 핫패스 비용을 줄이기 위해 삭제했습니다(`69229af`).
+> 현재 패턴 후보와 승격 이력은 [taxonomy-candidates.md](skills/humanize-korean/references/taxonomy-candidates.md)에 기록합니다.
+
 **에이전트들이 실전에서 만난 미분류 의심 패턴을 단일 풀에 누적·점검·승격하는 운영 인프라**를 도입하고, 발행 전 두 회차의 파일럿(회차 1 합성 샘플 인프라 검증 + 회차 2 외부 매체 진짜 GPT 출력 분석)에서 본진 신규 1건(`C-9` 숫자 괄호 인덱싱) + 본진 보강 3건(`I-2` 결합형 · `I-3` 결말 변종 · `H-3` 메타 진입 변종)을 영구 반영하고 hold 4건을 풀에 누적했습니다. v1.1까지는 패턴 추가가 사람의 1회성 결정이었고, v1.2에서는 voice profile 권한 위계가 들어왔다면, v1.3은 **분류 체계 자체가 시간을 따라 자라나는 구조**를 만듭니다.
 
 v1.3은 v1.2와 **하위 호환**입니다 — 에이전트 입출력 변경 없음, voice profile 동작 동일. 본진 신규 1건은 v1.2 이후 멈춰 있던 패턴 발굴이 새 인프라로 깨지는지 검증하는 파일럿 결과이며, 새로 추가된 풀 적재는 부수 효과이고 적재 실패가 메인 파이프라인을 막지 않습니다.
@@ -889,6 +967,8 @@ v1.1까지의 패턴 7건 승격은 사람이 한 번에 작업한 결과였습�
 전체 v1.3 변경 이력: [`ai-tell-taxonomy.md` 버전 관리](skills/humanize-korean/references/ai-tell-taxonomy.md#버전-관리)
 
 ## v1.2 — 작가 voice profile (2026-04-25)
+
+> 아래 이력에 나오는 `author-context-schema.md`는 v1.5에서 핫패스 비용을 줄이기 위해 삭제했습니다(`69229af`).
 
 작가/책마다 고유한 voice가 일반 분류 패턴과 충돌하는 경우(예: 단단한 서술체 voice의 의도된 종결어미 반복, em-dash 리듬 장치, 책 mandate "~수 있다 사용 권장")를 위한 **opt-in 명시 주입** 메커니즘을 추가했습니다. v1.2의 모든 변경은 v1.1과 **하위 호환**입니다 — voice profile 미주입 시 v1.1과 100% 동일하게 동작합니다.
 
