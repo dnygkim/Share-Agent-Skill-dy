@@ -360,6 +360,29 @@ class V20InterferenceTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertGreaterEqual(metrics_v2.by_passive_count(text), 1, text)
 
+    def test_by_passive_fourth_eojeol(self) -> None:
+        """#175 — 피동 동사가 「에 의해」 뒤 네 번째 어절에 와도 잡는다."""
+        for text in (
+            "AI에 의해 진단의 정확도가 크게 향상되었다.",
+            "의료 분야에서도 AI에 의해 진단의 정확도가 크게 향상되어지고 있다",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(metrics_v2.by_passive_count(text), 1, text)
+
+    def test_by_passive_window_stays_inside_clause(self) -> None:
+        """#175 — 창을 넓힌 대신 절(쉼표·문장부호·줄바꿈)을 넘지 않는다.
+
+        넘게 두면 「에 의해」와 무관한 다음 절·문장·목록 항목의 피동을 센다.
+        """
+        for text in (
+            "규정에 의해 정했다. 결과는 통보된다.",
+            "규정에 의해 처리했고, 결과는 통보되었다.",
+            "규정에 의해 정했다.\" 결과는 통보된다.",
+            "- 규정에 의해 정함\n- 결과가 통보됨",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(metrics_v2.by_passive_count(text), 0, text)
+
     # T2b
     def test_double_passive_detected(self) -> None:
         text = "이 문제는 분석되어진다. 그 사실은 잊혀진 지 오래다."
@@ -370,6 +393,30 @@ class V20InterferenceTests(unittest.TestCase):
         # we deliberately avoid double-passive surface forms
         text = "이 문제는 분석된다. 그 사실은 잊혔다."
         self.assertEqual(metrics_v2.double_passive_count(text), 0)
+
+    def test_double_passive_conjugations(self) -> None:
+        """#175 — 종결·관형형 말고 연결·미래 관형 활용형도 센다."""
+        for text in (
+            "정확도가 향상되어지고 있다.",
+            "정확도가 향상되어지며 늘었다.",
+            "정확도가 향상되어질 것이다.",
+            "그렇게 보여지고 있다.",
+            "그 이름은 잊혀질 것이다.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(metrics_v2.double_passive_count(text), 1, text)
+
+    def test_double_passive_counts_each_occurrence_once(self) -> None:
+        """#175 — 겹치는 표층형(되어진다⊃되어진, 보여진다⊃여진다)을 한 번만 센다."""
+        for text in (
+            "정확도가 향상되어진다.",
+            "그렇게 보여진다.",
+            "그 사실은 잊혀진다.",
+            "책상 위에 놓여진 책.",
+            "제안이 받아들여진다.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(metrics_v2.double_passive_count(text), 1, text)
 
     # T3
     def test_pronoun_density_high(self) -> None:
@@ -593,5 +640,64 @@ class AntithesisCountTests(unittest.TestCase):
         self.assertEqual(result["v2_metrics"]["antithesis_count"], 2)
 
 
+class DeclarativeHeadingCountTests(unittest.TestCase):
+    """C-13 단언형 문장 헤딩. 소제목 줄만 세고 질문형과 명사형은 세지 않는다."""
+
+    def test_counts_declarative_subheadings(self) -> None:
+        text = (
+            "# 글쓰기 교육\n\n"
+            "## 글쓰기는 생각하는 훈련이다\n본문.\n\n"
+            "## 2.1 원두 선택이 맛의 절반이다\n본문.\n\n"
+            "### **처음이라면 이렇게 시작하세요**\n본문.\n"
+        )
+        self.assertEqual(metrics_v2.declarative_heading_count(text), 3)
+
+    def test_any_predicate_ending_in_da_counted(self) -> None:
+        # 끝 글자 목록에 없던 어간(하·선·긴·기)도 여러 어절 제목이면 센다
+        text = (
+            "## 검증하는 읽기 능력이 필요하다\n"
+            "## 실천은 계산을 넘어선다\n"
+            "## 환경이 의지를 이긴다\n"
+            "## 웨이퍼 제조: 실리콘 위에 회로를 새기다\n"
+            "## 나이는 숫자에 불과하다\n"
+        )
+        self.assertEqual(metrics_v2.declarative_heading_count(text), 5)
+
+    def test_noun_headings_not_counted(self) -> None:
+        text = "## 개요\n## 도입 효과\n## 바다\n## 캐나다\n## 결론 및 제언\n## 준비물 챙기기\n## 북태평양 바다\n"
+        self.assertEqual(metrics_v2.declarative_heading_count(text), 0)
+
+    def test_question_headings_not_counted(self) -> None:
+        text = "## 불법행위법이란 무엇인가?\n## 왜 공급망이 중요할까\n## 합격률이 왜 낮은 건가요?\n"
+        self.assertEqual(metrics_v2.declarative_heading_count(text), 0)
+
+    def test_document_title_and_body_not_counted(self) -> None:
+        text = "# 원가계산이 완료되었습니다\n\n본문에서 원가계산이 완료되었다.\n"
+        self.assertEqual(metrics_v2.declarative_heading_count(text), 0)
+
+    def test_exposed_in_compute_all_v2(self) -> None:
+        result = metrics_v2.compute_all_v2(
+            "## 교육의 방향이 달라져야 한다\n본문이다.\n",
+            baseline_path=BASELINE_PATH,
+            baseline_v2_path=BASELINE_V2_PATH,
+        )
+        self.assertEqual(result["v2_metrics"]["declarative_heading_count"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShortTextChangeRateThresholdTests(unittest.TestCase):
+    """짧은 글 변경률 예외(2026-12-09): 세 문장짜리 글은 표현 몇 개만 고쳐도 30/50%를 넘는다."""
+
+    def test_long_text_keeps_defaults(self) -> None:
+        self.assertEqual(metrics_v2.change_rate_thresholds("가" * 500), (metrics_v2.CHANGE_RATE_WARN, metrics_v2.CHANGE_RATE_ABORT))
+
+    def test_short_text_raises_thresholds(self) -> None:
+        self.assertEqual(metrics_v2.change_rate_thresholds("공식 문서가 좋은 다음 걸음입니다."), (metrics_v2.SHORT_WARN, metrics_v2.SHORT_ABORT))
+
+    def test_mid_length_interpolates(self) -> None:
+        w, a = metrics_v2.change_rate_thresholds("가" * 275)
+        self.assertTrue(metrics_v2.CHANGE_RATE_WARN < w < metrics_v2.SHORT_WARN)
+        self.assertTrue(metrics_v2.CHANGE_RATE_ABORT < a < metrics_v2.SHORT_ABORT)
