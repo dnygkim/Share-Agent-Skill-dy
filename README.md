@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 26종 · 릴리즈노트 227건(최신 2026.12.11)
+**현재 반영본** — 원본 `ee36032`(2026.12.07 커밋) · 하네스 5종 · 스킬 26종 · 릴리즈노트 228건(최신 2026.12.12)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -177,7 +177,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 227건 · 최신 2026.12.11). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 228건 · 최신 2026.12.12). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -198,6 +198,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 
 | <sub>일자</sub> | <sub>공통</sub> | <sub>하네스</sub> | <sub>스킬</sub> |
 |:---:|:---|:---|:---|
+| <sub>2026.12.12</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.11</sub> |  |  | <sub>[im-not-ai](skills/im-not-ai/README.md)</sub> |
 | <sub>2026.12.10</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.09</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -251,10 +252,11 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 37건</summary>
+<summary><b>2026.12</b> · 38건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
+| <sub>2026.12.12</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(d638695까지): CLI 전역 AutoClaw 설치 경로 감지 수정 · 브랜드 에셋 검증 시 최소 크기 확인 추가</sub> | <sub>김단영</sub> |
 | <sub>2026.12.11</sub> | <sub>스킬</sub> | <sub>[im-not-ai](skills/im-not-ai/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.4.8 → v2.5.4 · 커밋 56건(06e8c3d까지): 어색한 낱말 사전 115개에서 197개로 확대, 영어 직역 표현과 바퀴 비유 탐지 추가 · 단언형 문장 헤딩 패턴(C-13) 신설, 피동 · 쉼표 카운터와 각주 오탐 수정 · 짧은 글의 변경률 경고 임계 완화, 서법 복원을 finalize보다 우선하도록 규정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.10</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(95b29e8까지): 디자인 시스템 모드에서 무시되는 검색 옵션 안내 추가 · Jetpack Compose 참고 링크 두 곳 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.09</sub> | <sub>하네스</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>**준비에 프로젝트 폴더 구조 생성 단계 추가** — 프로젝트 시작 때 프로젝트 폴더(받은 자료 · 계약 · 보고 · 확정 산출물을 두는 곳)의 구조를 질문: 구축 프로젝트형(단계별 폴더 55개 · 문서 폴더마다 99. History) / 기본형(Resource · Work · Business · Output · Backup · 폴더 11개) / 내 구조(기준 폴더의 구조 복제) / 생성 생략 · 만들 위치 = 로컬 PC / GitLab / 둘 다 · `project_folders.py`(list · show · create · git) 신설 · 구조 정본 `templates/project-folders/`(파일 추가로 구조 확장) · Git 저장소는 맨 끝 폴더에 `.gitkeep`을 두고 그 파일만 커밋 · 올리기(push)는 확인 뒤 `--push` · 저장소 주소의 토큰 · 비밀번호 거절 · 기존 폴더 · 파일 무변경(없는 폴더만 생성) · 확정본을 둘 자리 기본 대응안(`rules/project-kickoff.md` Step 0.5) · 진행 기록에 「프로젝트 폴더」 칸 추가</sub> | <sub>김단영</sub> |
