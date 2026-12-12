@@ -38,3 +38,8 @@
 | R-0032 | 2026-12-05 | 2026-01 | 건설(주택) | 입주 고객 앱 경험 설계(여정 · 서비스 블루프린트) | PDF(생성 도구 슬라이드) 약 15장 | expressions · diagrams · infographics · design-elements |
 | R-0033 | 2026-12-05 | 2026-01 | 건설(주택) | 입주 앱 챗봇 구축 방식 선택(2안 결정 덱) | PDF 약 10장 | expressions · diagrams · infographics · design-elements |
 | R-0034 | 2026-12-05 | 2026-12 | 자산운용(상품 정보 플랫폼) | 운영 · 유지보수 재입찰(경쟁입찰 · 결과 전) 제출본 — R-0001 · R-0017과 같은 건 | PDF 제출본 약 115쪽 중 앞 57쪽(뒤 잘림) + HTML 발표자 콘솔 토큰 | expressions · diagrams · infographics · design-elements |
+| R-0035 | 2026-12-08 | 2026-12 | 자산운용 | 홈페이지 재구축(경쟁입찰 · 컨소시엄 · 결과 전) PT 발표본 — R-0016 · R-0024 · R-0025와 같은 건 | PDF 발표본 56쪽(글자 층 없는 이미지 PDF · 쪽 이미지 판독) + 같은 건 요약서 52쪽 대조 | expressions · diagrams · infographics · design-elements |
+| R-0036 | 2026-12-12 | 2026-12 | 자산운용(상품 정보 플랫폼) | 운영 · 유지보수 재입찰 보강 덱 — 회원 확보 액션플랜(결과 전) · R-0001 · R-0017 · R-0034와 같은 건 | PDF 17장 + 같은 건 HTML 발표본 토큰 · 본문 | expressions · diagrams · infographics · design-elements |
+| R-0037 | 2026-12-12 | 2026-05 | 배달 플랫폼(IT 운영) | IT 운영 위탁 제안(컨소시엄 · 협력사) — AX 실행 역량 부문 | PPTX 4장(부문 단독) | expressions · diagrams · infographics · design-elements |
+| R-0038 | 2026-12-12 | 2025-12 | 보험(공제) | 모바일 UIUX 리뉴얼 제안 — 수행 방안 장 발표 대본 | PPTX 대본 덱 27장 | expressions · diagrams · infographics · design-elements |
+| R-0039 | 2026-12-12 | 2025-07 | 항공 | 운영 제안 — 유지관리 방안 중 업무 자동화 절(작성 중 판) | PDF 5장 | expressions · diagrams · infographics · design-elements |
