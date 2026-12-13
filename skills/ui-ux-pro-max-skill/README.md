@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(dc79809까지): RTL 옵션 사용 시 검색 결과가 사라지던 문제 수정 · 디자인 감사 포커스 검사에서 포커스 불가 요소 제외 | 2026-12-13 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(d638695까지): CLI 전역 AutoClaw 설치 경로 감지 수정 · 브랜드 에셋 검증 시 최소 크기 확인 추가 | 2026-12-12 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(95b29e8까지): 디자인 시스템 모드에서 무시되는 검색 옵션 안내 추가 · Jetpack Compose 참고 링크 두 곳 수정 | 2026-12-10 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(9ea32ac까지): 슬라이드 도메인 키워드를 단어 단위로 일치시키도록 수정 · 「다크 모드 없이」 요청을 다크 모드 요청으로 오인하는 문제 수정 · 제거 시 사용자가 만든 같은 이름 스킬 폴더를 보존하도록 개선 | 2026-12-09 | 김단영 |
@@ -48,9 +49,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`d638695`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/d638695a5f42a9ccf347025b6703872183d86f1d)(2026-12-12) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`dc79809`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/dc798091282c826f85948d65968ac75492e62b9d)(2026-12-13) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: d638695a5f42a9ccf347025b6703872183d86f1d -->
+<!-- upstream-sha: dc798091282c826f85948d65968ac75492e62b9d -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
