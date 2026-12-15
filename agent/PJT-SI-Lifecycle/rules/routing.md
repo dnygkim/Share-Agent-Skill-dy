@@ -48,8 +48,10 @@
 | 「회의록 써줘」 「이 녹취록 정리」 「미팅 내용 정리」 | **H-2 회의록** | `meeting-minutes` 스킬 | 녹취록 · 메모 | `rules/communication.md` §2 |
 | 「주간보고 만들어줘」 「정기보고」 「이번 주 실적 보고」 | **H-3 정기보고** | `weekly-report` 스킬 | 진척률 · 실적(진행 기록에서 초안) · 지난 보고서 | `rules/communication.md` §3 |
 | 「WBS 만들어줘」 「작업분해구조」 「작업 일정표 짜줘」 「WBS 진척 갱신」 | **H-4 WBS** | `wbs-generator` 스킬 · `scripts/pm_ledger.py wbs` | 프로젝트 기간 · 작업 목록(없으면 단계 구성에서 초안) · 담당자 | `rules/communication.md` §4 |
+| 「WBS 상세 버전 만들어줘」 「WBS 디테일 버전」 「화면별 진척표 만들어줘」 「화면코드 기준 WBS」 「담당자별 진척 체크표」 | **H-4 WBS 상세판** | `scripts/wbs_detail.py`(init · check · build · read) | D-2 화면 목록(`screen-list.json` — 없으면 D-2 먼저) · 공정 목록 · 공정별 일정 · 담당자 | `rules/communication.md` §4.3 |
 | 「통합관리대장 만들어줘」 「이슈 관리 대장」 「이슈 등록해줘」 「인력 현황 · 투입 현황 정리」 | **H-5 통합관리대장** | `scripts/pm_ledger.py ledger`(이슈 관리 대장 · WBS · 인력 현황) | WBS 입력 · 이슈 목록 · 투입 인력 | `rules/communication.md` §5 |
 | 「프로젝트 폴더 만들어줘」 「폴더 구조 잡아줘」 「깃랩에 폴더 구조 올려줘」 | **준비 Step 0.5 프로젝트 폴더 구조** (단독) | `scripts/project_folders.py`(list · show · create · git) · 구조 정본 `templates/project-folders/` | 구조 선택 · 만들 위치(로컬 경로 · 저장소 주소) · 폴더 이름 | `rules/project-kickoff.md` Step 0.5 |
+| 「이슈 보드 만들어줘」 「깃랩 칸반 단계 잡아줘」 「이슈 보드 단계 바꿔줘」 | **준비 Step 0.5 이슈 보드 단계** (단독) | `scripts/issue_board.py`(show · init · gitlab) · 단계 정본 `templates/issue-board/default.json` | 저장소 주소 · 고객사 표기 · 단계(기본 그대로 / 변경) · 적용 확인 | `rules/project-kickoff.md` Step 0.5 |
 | 「처음부터 진행해줘」 「프로젝트 착수」 「새 서비스 기획」 | **준비 → (H-1 안내) → A부터 순서대로** | 위 전부 | 서비스 설명 · 받은 자료 | `rules/project-kickoff.md` |
 | 「어디까지 했지」 「다음 뭐 해」 「진행 상황」 | (단계 밖) 진행 기록 읽기 | `output/{slug}/progress.md` | — | `rules/output-contract.md` |
 

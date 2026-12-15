@@ -892,6 +892,20 @@ def c_ledger(d):
     return (PASS if all(v == 0 for v in ran) else FAIL), "pm_ledger.py check · " + " · ".join(parts), value, {}
 
 
+def c_wbs_detail(d):
+    if d.args.no_samples:
+        return SKIP, "--no-samples 지정", {}, {}
+    script = HERE / "wbs_detail.py"
+    if not script.is_file():
+        return SKIP, "scripts/wbs_detail.py 부재", {}, {}
+    p = child(SAMPLES, "H_communication") / "wbs-detail.data.json"
+    if not p.is_file():
+        return SKIP, "견본 입력 부재 (%s)" % rel(p), {}, {}
+    rc, so, se = run_py(script, ["check", p.relative_to(ROOT)])
+    note = "wbs_detail.py check · %s 종료 코드 %s%s" % (p.name, rc, "" if rc == 0 else " — " + last_line(se or so))
+    return (PASS if rc == 0 else FAIL), note, {p.name: rc}, {}
+
+
 def c_seo(d):
     """SEO · GEO 점검 견본 재현 — 견본의 측정 원본에 적힌 인자로 다시 재서 내용이 같은지 본다(파싱한 JSON 끼리 비교)."""
     if d.args.no_samples:
@@ -970,6 +984,7 @@ CHECKS = (
         ("code.py39", "Python 3.9 호환(scripts)", c_code),
         ("code.py39.copies", "Python 3.9 호환(사본 폴더)", c_code_copies),
         ("sample.ledger", "WBS · 통합관리대장 입력 점검", c_ledger),
+        ("sample.wbs_detail", "WBS 상세판 입력 점검", c_wbs_detail),
         ("sample.seo", "SEO · GEO 점검 견본 재현", c_seo),
     )),
 )

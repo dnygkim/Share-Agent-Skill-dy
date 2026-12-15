@@ -94,6 +94,7 @@ flowchart TD
 | 「회의록 써줘」 | H-2 회의록 |
 | 「주간보고 만들어줘」 | H-3 정기보고 |
 | 「WBS 만들어줘」 「작업 일정표 짜줘」 | H-4 WBS |
+| 「WBS 상세 버전 만들어줘」 「화면별 진척표 만들어줘」 | H-4 WBS 상세판 |
 | 「통합관리대장 만들어줘」 「이슈 등록해줘」 「인력 현황 정리해줘」 | H-5 통합관리대장 |
 
 해석 기준 전체 = `rules/routing.md`
@@ -223,6 +224,7 @@ flowchart LR
 - H-2: 회의에서 나온 결정 · 요구사항 변경을 해당 단계 산출물로 되돌리는 표 제안
 - H-3: 진행 기록에서 실적 · 계획 초안을 뽑아 제안, 진척률 수치는 사용자 입력
 - H-4: 기간 · 작업 목록 확인 → 일정 · 담당 확인 뒤 구글 스프레드시트용 엑셀 + HTML 생성 · 진척 갱신은 말단 작업의 진척률 · 상태만 수정
+- H-4 상세판: D-2 화면 목록 확인 → 공정 · 일정 · 담당 확인 뒤 구글 스프레드시트용 엑셀 생성(화면코드 한 줄마다 기획 · 디자인 · 퍼블리싱 · 개발) · 진척 갱신은 작업 상태 목록 선택 · 담당자별 확인은 6행 필터
 - H-5: 이슈 관리 대장 · WBS · 인력 현황을 한 파일로 관리 · 구글 스프레드시트에서 상시 갱신 · 공유용 HTML은 기준일 스냅샷 · 구글 드라이브에 올릴 위치는 요청 때 확인
 
 ## 4. 구성
@@ -279,6 +281,7 @@ output/{slug}/
 |---|---|
 | `scripts/init_project.py` | 작업 폴더(A ~ H 단계 폴더)와 진행 기록 생성 · SEO · GEO 적용 값 기입(`--seo`) |
 | `scripts/project_folders.py` | 프로젝트 폴더 구조 생성(준비 Step 0.5) — 구조 보기 `list` · `show` · 로컬 PC `create` · Git 저장소(GitLab) `git`(커밋까지 · 올리기는 확인 뒤 `--push`) |
+| `scripts/issue_board.py` | GitLab 이슈 보드 단계 생성(준비 Step 0.5 · 위치가 GitLab일 때) — 단계 보기 `show` · 고쳐 쓸 사본 `init` · GitLab 맞추기 `gitlab`(미리보기 · 적용은 확인 뒤 `--apply`) · 점검 `selftest` |
 | `scripts/build_prd.py` | PRD 원고(md) → 단일 HTML · 연결 점검 · 화면 대응 방식과 SEO · GEO 적용 기재 점검 |
 | `scripts/req_to_prd.py` · `ia_to_prd.py` · `sb_to_prd.py` | 요구사항 · IA · 화면설계서를 PRD 원고에 반영 |
 | `scripts/build_frd.py` · `frd_to_figma.py` | 화면설계서(FRD 시트) HTML · Figma |
@@ -290,6 +293,7 @@ output/{slug}/
 | `scripts/seo_geo.py` | SEO · GEO — 설계 점검(`plan` · D-3 화면설계서 입력의 「검색 · AI 노출」 정의) · 시안 구조 점검(`check --stage design` · E) · 퍼블리싱 화면의 12항목 측정과 사람 확인 병합(`check` · `--frd` = 화면설계서 정의 대조 · F 자체 점검과 G-4) · 리포트 원고(`report` · `--prev` = 앞 판 개정 이력 승계) · 외부 SEO · GEO 스킬 준비 점검(`skills`) |
 | `scripts/build_doc.py` | md 원고 → 문서형 HTML(전용 도구가 없는 단계에서 HTML을 고른 경우 · Mermaid 포함) |
 | `scripts/pm_ledger.py` | WBS · 통합관리대장 — 구글 시트 호환 엑셀 + HTML 생성(`wbs` · `ledger`) · 입력 점검(`check`) · 엑셀에서 입력 되읽기(`read`) · 공휴일 고정(`--pin-holidays`) |
+| `scripts/wbs_detail.py` | WBS 상세판(화면별 진척) — 화면 목록에서 입력 생성(`init`) · 입력 점검(`check`) · 구글 시트 호환 엑셀 생성(`build`) · 엑셀에서 입력 되읽기(`read`) · 점검 `selftest` |
 | `scripts/doctor.py` | 실행 환경 점검(Windows · macOS 공통) — Python · 패키지 · Chrome · 글꼴 · 견본 재생성 비교 |
 
 ### 4.4 mod — 저장 직후 점검과 단계 표시 줄 (선택)
@@ -313,7 +317,7 @@ output/{slug}/
 2. 준비 질문에 답변 — 서비스명 · 프로젝트 코드 · 디바이스와 화면 대응 방식 · 작성자
 3. 산출물 규정을 먼저 정할지 선택(H-1) — 건너뛰면 기본 규정
 4. A ~ D 산출물 형태를 한 표로 확인 — 「전부 기본으로」 가능 · 이어서 SEO · GEO 적용 대상 여부 답변(대상 / 대상 제외 / 나중에)
-5. 프로젝트 폴더 구조 선택 — 구축 프로젝트형 / 기본형 / 내 구조 / 생성 생략 · 만들 위치(로컬 PC / GitLab)
+5. 프로젝트 폴더 구조 선택 — 구축 프로젝트형 / 기본형 / 내 구조 / 생성 생략 · 만들 위치(로컬 PC / GitLab) · GitLab이면 이슈 보드 단계 선택(기본 단계 그대로 / 변경 / 생략)
 6. 단계마다 결과를 보고 확정(GATE) → 다음 단계 제안을 고르는 방식으로 진행
 6. 도중에 회의록 · 주간보고 · WBS · 통합관리대장이 필요하면 말로 요청(H-2 ~ H-5)
 7. 끊겼다가 이어 할 때는 「어디까지 했지」 — 진행 기록을 읽어 이어서 진행

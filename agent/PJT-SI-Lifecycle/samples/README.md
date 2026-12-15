@@ -26,6 +26,7 @@
 | <sub>H-2 회의록</sub> | <sub>`pipeline/H_communication/TCM-PM-회의록(디자인시안리뷰)-v0.1-20261203.xlsx` (`meeting-minutes` 표준 양식 · 회의 개요 · 회의 내용 · TO-DO · 이슈)</sub> | <sub>스킬 결과 예시 = `.claude/skills/meeting-minutes/samples/결과_예시.xlsx`</sub> | <sub>수록(2026.12.03 · 가상 회의)</sub> |
 | <sub>H-3 정기보고</sub> | <sub>`pipeline/H_communication/TCM-PM-주간보고서(12월1주차)-v0.1-20261203.pptx` (`weekly-report` W1 양식)</sub> | <sub>W1 · W2 결과 예시 = `.claude/skills/weekly-report/samples/주간보고서_결과예시_W1.pptx` · `주간보고서_결과예시_W2.pptx`</sub> | <sub>수록(2026.12.03 · W1 · 가상 실적)</sub> |
 | <sub>H-4 WBS</sub> | <sub>`pipeline/H_communication/TCM-PM-WBS-v0.1-20261203.xlsx` · `.html` (엑셀 = 표지 · 사용안내 · 개정이력 · 요약 · WBS · 공휴일 / HTML = 진척 요약 · 일정표 · 작업 목록 · 계산 기준 · 입력 `wbs.data.json`)</sub> | <sub>양식 = `templates/communication/wbs.json` · 스킬 = `.claude/skills/wbs-generator`</sub> | <sub>수록(2026.12.03 · 작업 50행 · 가상 일정 · 구글 스프레드시트 변환은 미실시)</sub> |
+| <sub>H-4 WBS 상세판</sub> | <sub>`pipeline/H_communication/TCM-PM-WBS_상세-v0.1-20261215.xlsx` (시트 = 01.단위진척 · A.사용자(PC) · B.관리자(PC) / 화면코드 한 줄마다 기획 · 디자인 · 퍼블리싱 · 개발 일정 · 진척 · 담당자 · 입력 `wbs-detail.data.json`)</sub> | <sub>양식 = `templates/communication/wbs-detail.json` · 도구 = `scripts/wbs_detail.py`</sub> | <sub>수록(2026.12.15 · 화면 11개 · 가상 일정 · 가상 담당자 · 구글 스프레드시트 변환은 미실시)</sub> |
 | <sub>H-5 통합관리대장</sub> | <sub>`pipeline/H_communication/TCM-PM-통합관리대장-v0.1-20261203.xlsx` · `.html` (엑셀 = WBS 양식 + 이슈 관리 대장 · 인력 현황 / HTML = 현황 요약 · WBS · 이슈 관리 대장 · 인력 현황 · 입력 `ledger.data.json`)</sub> | <sub>양식 = `templates/communication/ledger.json`</sub> | <sub>수록(2026.12.03 · 이슈 9건 · 인력 10명 · 가상 자료 · 구글 스프레드시트 변환은 미실시)</sub> |
 
 - 샘플 = 기본 규격으로 실제 만든 결과물 · 기본 규격을 바꾸면 그 단계 샘플도 함께 재생성
@@ -75,6 +76,7 @@
 | <sub>`pipeline/H_communication/TCM-PM-회의록(디자인시안리뷰)-v0.1-20261203.xlsx`</sub> | <sub>H-2 견본 · `meeting-minutes` 표준 양식으로 만든 회의록(회의 개요 · 회의 내용 · TO-DO · 이슈)</sub> |
 | <sub>`pipeline/H_communication/TCM-PM-주간보고서(12월1주차)-v0.1-20261203.pptx`</sub> | <sub>H-3 견본 · `weekly-report` W1 양식으로 만든 주간보고서</sub> |
 | <sub>`pipeline/H_communication/TCM-PM-WBS-v0.1-20261203.xlsx` · `.html` · `wbs.data.json`</sub> | <sub>H-4 견본 · `pm_ledger.py wbs`로 만든 WBS(구글 시트 호환 엑셀 + HTML)와 그 입력</sub> |
+| <sub>`pipeline/H_communication/TCM-PM-WBS_상세-v0.1-20261215.xlsx` · `wbs-detail.data.json`</sub> | <sub>H-4 상세판 견본 · `wbs_detail.py build`로 만든 화면별 진척 체크표(구글 시트 호환 엑셀)와 그 입력 — D-2 견본의 화면 목록 11개 기준</sub> |
 | <sub>`pipeline/H_communication/TCM-PM-통합관리대장-v0.1-20261203.xlsx` · `.html` · `ledger.data.json`</sub> | <sub>H-5 견본 · `pm_ledger.py ledger`로 만든 통합관리대장(이슈 관리 대장 · WBS · 인력 현황)과 그 입력</sub> |
 
 - B 시점의 PRD는 IA · 화면 상세 장이 없는 10장 구성 · 견본은 뒤 단계 결과까지 반영한 모습

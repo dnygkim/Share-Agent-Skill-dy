@@ -65,6 +65,7 @@ ETRIBE 사내 서버 최신본을, 없거나 서버에 못 닿으면 리포의 `
 | "회의록" | H-2 회의록 | `meeting-minutes` | `rules/communication.md` |
 | "주간보고" · "정기보고" | H-3 정기보고 | `weekly-report` | `rules/communication.md` |
 | "WBS" · "작업분해구조" · "작업 일정표" | H-4 WBS | `wbs-generator` · `scripts/pm_ledger.py` | `rules/communication.md` |
+| "WBS 상세 버전" · "화면별 진척표" · "화면코드 기준 WBS" | H-4 WBS 상세판 | `scripts/wbs_detail.py` | `rules/communication.md` §4.3 |
 | "통합관리대장" · "이슈 관리 대장" · "인력 현황" | H-5 통합관리대장 | `scripts/pm_ledger.py` | `rules/communication.md` |
 | "처음부터" · "착수" · "전체 진행" | A부터 순서대로 | — | §9 · `rules/project-kickoff.md` |
 
@@ -492,7 +493,7 @@ FRD 시트는 입력(frd-*.json · wire/)을 고쳐 `build_frd.py`로 다시 만
 
 §1에서 (0) 프로젝트 착수로 분류된 요청은 `rules/project-kickoff.md`를 읽고 그 절차를 따른다.
 
-**준비(서비스명·프로젝트 코드 → 산출물 규정 안내 → 디바이스 · 화면 대응 방식 → 작성자명 → 산출물 형태 일괄 확인 → 프로젝트 폴더 구조 확인 · 생성) →
+**준비(서비스명·프로젝트 코드 → 산출물 규정 안내 → 디바이스 · 화면 대응 방식 → 작성자명 → 산출물 형태 일괄 확인 → 프로젝트 폴더 구조 확인 · 생성 → (GitLab이면) 이슈 보드 단계 확인 · 적용) →
 A 요구사항 정의 → B PRD — 서비스 기능 및 정책정의 → C Service Flow →
 D IA & 화면코드 & 화면설계(D-1 IA `ia-builder` 스킬 호출 → D-2 화면코드 `screen-spec-id/` 절차 → D-3 화면설계 HTML + Figma) →
 E 디자인(E-1 디자인 방향 수립 → E-2 시안 제작 → E-3 상세 디자인 제작) →
@@ -552,7 +553,7 @@ G 검수(G-1 PRD · 화면설계 · Service Flow 검수 → G-2 테스트케이�
   G-4 SEO · GEO 점검(검색 · AI 답변 노출 12항목)은 퍼블리싱 화면이 생긴 뒤 하고, SEO · GEO 적용이 「대상 제외」인 프로젝트는 건너뛴다(「미정」이면 묻는다) —
   `rules/seo-geo.md`, 도구는 `scripts/seo_geo.py`.
 - **H 커뮤니케이션**은 수시 단계다 — H-1 산출물 관리계획서(양식 `templates/communication/산출물관리계획서.md`),
-  H-2 회의록(`meeting-minutes` 스킬), H-3 정기보고(`weekly-report` 스킬), H-4 WBS(`wbs-generator` 스킬), H-5 통합관리대장(이슈 관리 대장 · WBS · 인력 현황). 진행 기록의 서비스명 · 코드 · 작성자를 다시 묻지 않는다.
+  H-2 회의록(`meeting-minutes` 스킬), H-3 정기보고(`weekly-report` 스킬), H-4 WBS(`wbs-generator` 스킬 · 화면코드별 공정 진척을 보는 상세판은 `scripts/wbs_detail.py`), H-5 통합관리대장(이슈 관리 대장 · WBS · 인력 현황). 진행 기록의 서비스명 · 코드 · 작성자를 다시 묻지 않는다.
   사용자가 산출물 규정을 물으면("파일명 어떻게 해" · "산출물 규정 알려줘" · "버전 어떻게 올려") H-1로 해석한다.
   회의에서 나온 결정 · 요구사항 변경은 A · B(PRD 원고의 변경 이력 · 미결)로 되돌리고 할 일은 진행 기록 「다음 할 일」에 옮긴다.
   정기보고의 실적 · 계획 초안은 진행 기록 「단계 현황」에서 뽑아 제안한다. `rules/communication.md`.

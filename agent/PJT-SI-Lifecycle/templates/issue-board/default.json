@@ -1,0 +1,61 @@
+{
+  "name": "기본 단계",
+  "desc": "기획 저장소의 이슈 보드 — 일감 유형별 보드 + 담당 대상별 보드",
+  "source": "사내 프로젝트 기획 저장소의 이슈 보드 설정 (2026-12-15 확인 · 사용자 지정 기본값)",
+  "boards": [
+    {
+      "name": "Development",
+      "hide_backlog": true,
+      "hide_closed": true,
+      "lists": [
+        {
+          "label": "유형:요청",
+          "color": "#108548"
+        },
+        {
+          "label": "유형:협의",
+          "color": "#1f75cb"
+        },
+        {
+          "label": "유형:결정",
+          "color": "#6e49cb"
+        },
+        {
+          "label": "유형:리스크",
+          "color": "#c91c00"
+        },
+        {
+          "label": "완료",
+          "color": "#36454f",
+          "description": "일감 종료"
+        }
+      ]
+    },
+    {
+      "name": "담당자별",
+      "hide_backlog": true,
+      "hide_closed": true,
+      "lists": [
+        {
+          "label": "대상:기획",
+          "color": "#2980b9"
+        },
+        {
+          "label": "대상:개발",
+          "color": "#27ae60"
+        },
+        {
+          "label": "대상:{고객사}",
+          "color": "#e67e22"
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "label": "상태:개발 검토 중",
+      "color": "#6E5C8A",
+      "description": "개발이 답·결정을 받아 영향·보완·검증·공수 회신을 진행 중(착수 여부와 무관)"
+    }
+  ]
+}
