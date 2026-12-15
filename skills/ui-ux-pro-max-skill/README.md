@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(2fb3173까지): 디자인 시스템 검색 시 파일 저장 옵션은 persist·preview 지정 필수로 수정 · three.js 참고 문서 링크 최신화 · Spectrum 2 출처 URL 수정 | 2026-12-15 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(dc79809까지): RTL 옵션 사용 시 검색 결과가 사라지던 문제 수정 · 디자인 감사 포커스 검사에서 포커스 불가 요소 제외 | 2026-12-13 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(d638695까지): CLI 전역 AutoClaw 설치 경로 감지 수정 · 브랜드 에셋 검증 시 최소 크기 확인 추가 | 2026-12-12 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(95b29e8까지): 디자인 시스템 모드에서 무시되는 검색 옵션 안내 추가 · Jetpack Compose 참고 링크 두 곳 수정 | 2026-12-10 | 김단영 |
@@ -49,9 +50,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`dc79809`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/dc798091282c826f85948d65968ac75492e62b9d)(2026-12-13) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`2fb3173`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/2fb3173ce9dced5df78755fd71c1bbee421c6701)(2026-12-15) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: dc798091282c826f85948d65968ac75492e62b9d -->
+<!-- upstream-sha: 2fb3173ce9dced5df78755fd71c1bbee421c6701 -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
