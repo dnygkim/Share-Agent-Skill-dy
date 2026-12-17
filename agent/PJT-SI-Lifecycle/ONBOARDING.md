@@ -1,253 +1,131 @@
-# 🎉 ETRIBE 기획 자동화 도구 설치 안내
+# PJT-SI-Lifecycle 설치 · 시작 안내
 
-안녕하세요! 이 도구는 **공통 기능 PRD/SB를 Claude Desktop 앱으로 자동 생성**하는 사내 도구입니다.
+> 처음 쓰는 사람을 위한 설치부터 첫 요청까지의 절차 (2026-12-17 기준)
+> 단계 구성 · 흐름 · 요청 방법 = [`GUIDE.md`](GUIDE.md) · 업데이트 = [`UPDATE-GUIDE.md`](UPDATE-GUIDE.md) · 전체 소개 = [`README.md`](README.md)
 
-한 번만 설정해두면, 이후엔 Claude Desktop 앱의 **Code 탭**에서 *"A-02 PRD 만들어줘"* 같이 말하면 자동으로 작성됩니다.
+- 계정 · 접속 정보 설정 불필요 — 작성 규칙(`guides/`) · 양식 · 생성 스크립트 · 스킬 사본이 모두 리포 안에 포함
+- 설치 소요 시간 약 10분(선택 도구 제외)
 
-⏱️ 설치 소요 시간: **약 10분**
+## 1. 준비물
 
----
+| <div align="center"><sub>준비물</sub></div> | <sub>내용</sub> |
+|:---|:---:|
+| <sub>Claude Code</sub> | <sub>터미널(CLI) · 데스크톱 앱 · IDE 확장 중 하나 · Claude Code를 쓸 수 있는 계정으로 로그인</sub> |
+| <sub>Git</sub> | <sub>macOS = 기본 포함(없으면 `xcode-select --install`) · Windows = [Git for Windows](https://git-scm.com/download/win)(Git Bash 포함)</sub> |
+| <sub>Python 3.9 이상</sub> | <sub>생성 · 점검 스크립트 실행 · macOS · Linux는 `python3` · Windows는 [python.org](https://www.python.org/downloads/) 설치본</sub> |
 
-## 📦 준비물
+- 명령 예시 = bash 기준(macOS 터미널 · Windows Git Bash) · Windows PowerShell의 `bash`는 WSL일 수 있어 사용 금지
+- 명령의 `python` 낱말 = macOS · Linux에서 `python3` · Windows에서 스토어 안내로 넘어가면 `py -3`
 
-**토큰 없이 바로 쓸 수 있습니다.** 작성 규칙이 리포 안(`guides/`)에 들어 있어서,
-설치만 하면 명세서·화면설계서를 만들 수 있어요.
+## 2. 설치 (처음 한 번)
 
-토큰은 **선택 사항**입니다. 관리자에게 개인 토큰을 받아 설정해두면 사내 서버의
-최신 규칙을 계속 받아볼 수 있습니다(Step 3). 없어도 산출물은 똑같이 나옵니다.
-
-- **개인 토큰**(선택) — 길고 이상한 문자열 (예: `xYz...`)
-⚠️ 비밀번호와 같음. 다른 사람에게 공유 X
-
----
-
-## ✅ 사전 체크 (꼭 확인)
-
-1. **Claude Pro 또는 Max 구독** 필요 — 무료 플랜은 Claude Code 기능 사용 불가
-2. **macOS** 또는 **Windows** PC
-
----
-
-## 🚀 설치 단계
-
-### Step 1. Claude Desktop 앱 설치
-
-1. https://claude.ai/download 접속
-2. 본인 OS에 맞는 버전 다운로드 (macOS / Windows)
-3. 설치 후 앱 실행 → **본인 Claude 계정으로 로그인** (Pro/Max 구독된 계정)
-
-✅ 로그인 후 상단 메뉴에 **`Code`** 탭이 보이면 정상입니다.
-
-❌ Code 탭이 안 보이면: 본인 계정의 구독 상태(Pro/Max)를 확인하세요. https://claude.ai/settings/billing
-
----
-
-### Step 2. 스킬 폴더 설치
-
-
-### macOS 사용자
-
-클로드 코드에서 한 줄씩 복붙:
+### 2.1 리포 받기 · 내 Claude Code에 반영
 
 ```bash
-# 1) git 설치 확인 (대부분 이미 있음)
-git --version
-# 없다면: xcode-select --install
+# 1) 받기 — 처음 한 번 GitHub 로그인 창 표시
+cd ~/Documents
+git clone https://github.com/dnygkim/Share-Agent-Skill-dy.git
+cd Share-Agent-Skill-dy
 
-# 2) 스킬 받기
-mkdir -p ~/.claude/skills
-git clone <관리자에게 받은 저장소 주소> ~/.claude/skills/feature-spec
-
-# 3) 받아온 파일 확인
-ls ~/.claude/skills/feature-spec
+# 2) 반영 — 스킬 · 공유 규칙 · 하네스용 스킬 사본
+bash share/update.sh
 ```
 
-마지막 줄 결과에 `SKILL.md`, `scripts`, `templates` 가 보이면 ✅
+- `update.sh`가 이 하네스의 스킬 사본 7종(`agent/PJT-SI-Lifecycle/.claude/skills/`)까지 함께 준비
+- 원본 리포를 쓰는 관리자 = 원본 리포의 같은 폴더(`agent/PJT-SI-Lifecycle/`)에서 시작 · 스킬 사본은 `bash ./sync-linked.sh`(Windows PowerShell `./sync-linked.ps1`)로 준비
+
+### 2.2 주 1회 자동 업데이트 등록 (권장)
+
+```powershell
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File share\schedule-weekly-windows.ps1
+```
 
 ```bash
-# 4) 엑셀 워크북 기반 기능(A식품 어드민 SB, 챗봇 SB)용 파이썬 패키지
-python3 -m pip install openpyxl
+# Mac (터미널)
+bash share/schedule-weekly-mac.sh
 ```
 
-### Windows 사용자
+- 등록 후 매주 월요일 09:00에 새 내용이 있을 때만 받아서 반영 · 업데이트 방법 전체는 `UPDATE-GUIDE.md`
 
-[Git for Windows](https://git-scm.com/download/win) 설치 후 **Git Bash** 실행:
+### 2.3 Python 패키지 · 환경 점검
 
 ```bash
-mkdir -p ~/.claude/skills
-git clone <관리자에게 받은 저장소 주소> ~/.claude/skills/feature-spec
-ls ~/.claude/skills/feature-spec
-python -m pip install openpyxl
+cd ~/Documents/Share-Agent-Skill-dy/agent/PJT-SI-Lifecycle
+python -m pip install -r requirements.txt
+python scripts/doctor.py
 ```
 
-> **스킬 업데이트를 받고 싶을 때** (가이드가 갱신되면 관리자가 안내해드림):
-> 
-> 
-> ```bash
-> cd ~/.claude/skills/feature-spec && git pull
-> ```
-> 
+- 패키지 4종 = `openpyxl`(엑셀 산출물) · `python-pptx`(주간보고 PPT) · `python-docx`(Service Flow 검토 리포트) · `holidays`(WBS 공휴일 · 없어도 실행)
+- macOS에서 `externally-managed-environment` 오류 = 가상 환경 안에서 설치(`python3 -m venv .venv` → `source .venv/bin/activate` → `python -m pip install -r requirements.txt`)
+- `doctor.py` 결과 = 항목마다 한 줄([통과] · [주의] · [실패] · [생략]) · 실패 0건이면 준비 완료 · 주의는 선택 도구 미설치처럼 진행 가능한 항목
+- `doctor.py` 옵션 = `--offline`(인터넷이 필요한 점검 생략) · `--no-chrome`(Chrome 점검 생략) · `--no-samples`(견본 재생성 점검 생략)
 
----
-
-### Step 3. 토큰 저장 (선택 — 건너뛰어도 됩니다)
-
-**이 단계를 건너뛰면 리포에 들어 있는 규칙으로 동작합니다.** 산출물은 동일합니다.
-사내 서버의 최신 규칙까지 받아보려면 아래를 설정하세요.
-
-받은 토큰을 미리 카피해두세요. 아래 내용을 먼저 실행하고,
-
-### macOS
+## 3. 시작하기
 
 ```bash
-mkdir -p ~/.etribe
-nano ~/.etribe/config.json
+cd ~/Documents/Share-Agent-Skill-dy/agent/PJT-SI-Lifecycle
+claude
 ```
 
-### Windows (Git Bash)
+- 데스크톱 앱 · IDE에서는 이 하네스 폴더를 작업 폴더로 선택 · 다른 폴더에서 열면 하네스 규칙(`CLAUDE.md`) 미로딩
+- 처음 열 때 폴더 신뢰 확인이 뜨면 허용 · 세션 시작 때 외부 연동 스킬의 최신 판 확인이 뒤에서 하루 1회 실행(`.claude/settings.json`)
 
-```bash
-mkdir -p ~/.etribe
-notepad ~/.etribe/config.json
-```
+### 3.1 첫 요청 예시
 
-다음 내용을 **그대로** 붙여넣고, **`여기에_받은_토큰_붙여넣기`** 부분만 본인 토큰으로 교체:
+| <div align="center"><sub>하려는 일</sub></div> | <sub>요청 예시</sub> |
+|:---|:---:|
+| <sub>신규 서비스를 처음부터</sub> | <sub>`테스트커머스 서비스 기획해줘` · `새 프로젝트 시작`</sub> |
+| <sub>한 단계만</sub> | <sub>`이 회의록으로 요구사항 정의서 만들어줘` · `화면코드 생성` · `TC 뽑아줘`</sub> |
+| <sub>기능 하나의 PRD · SB</sub> | <sub>`A-02 PRD 만들어줘` · `A-04 기획해줘` · `A-01 PRD에서 SB 생성`</sub> |
+| <sub>어드민 · 챗봇 화면</sub> | <sub>`관리자 화면 SB` · `어드민 정의서로 PRD` · `챗봇 SB 만들고 싶어`</sub> |
+| <sub>수시 문서</sub> | <sub>`산출물 규정 정해줘` · `회의록 작성해줘` · `이번 주 주간보고 만들어줘` · `WBS 만들어줘`</sub> |
+| <sub>이어서</sub> | <sub>`테스트커머스 이어서 진행해줘` · `어디까지 했지`</sub> |
 
-```json
-{
-  "server_url": "<https://etribe-feature-spec-server.vercel.app>",
-  "token": "여기에_받은_토큰_붙여넣기"
-}
-```
+- 응답 순서 = 해석한 단계와 쓰는 스킬 · 도구 제시 → 앞 단계 산출물 확인 → 산출물 형태 확인 → 실행 · 단계마다 결과 확인 후 확정(GATE)
+- 기능 ID 요청(기본 모드)은 작성자명부터 확인
+- 단계 전체 표 · 흐름 도식 = `GUIDE.md` · 요청 예시 전체 = `README.md` 「이렇게 요청」 · 견본 = `samples/README.md`
 
-> 큰따옴표(`"`)는 그대로 남겨두세요. 토큰만 교체.
-> 
+### 3.2 산출물 저장 위치
 
-저장: `Ctrl+O` → Enter → `Ctrl+X`
+| <div align="center"><sub>모드</sub></div> | <sub>저장 위치</sub> |
+|:---|:---:|
+| <sub>프로젝트 착수 · 단계 단독 작업</sub> | <sub>`output/{slug}/` · 진행 중인 프로젝트가 없는 단독 작업은 `output/_single/` · 리포 반영 제외 폴더</sub> |
+| <sub>기능 단위(기본 모드)</sub> | <sub>작업 폴더의 `01. 공통 기능/{카테고리}/PRD/` · `SB/`</sub> |
+| <sub>어드민 SB</sub> | <sub>`~/Downloads/SB_어드민/` + 작업 폴더의 `90. 어드민/SB/`</sub> |
 
-메모장 창이 열리면 위 JSON 내용 붙여넣기 → 토큰 교체 → 저장 후 닫기.
+## 4. 선택 도구 — 필요한 단계에서만
 
----
+| <div align="center"><sub>도구</sub></div> | <sub>쓰는 단계</sub> | <sub>준비</sub> |
+|:---|:---:|:---:|
+| <sub>Node.js</sub> | <sub>F 퍼블리싱 SCSS 컴파일 · G-3 테스트 실행</sub> | <sub>SCSS = `npm install --save-dev sass` · 테스트 실행 = `test-runner/scripts`에서 `npm install` · `npx playwright install chromium webkit`</sub> |
+| <sub>Chrome</sub> | <sub>Figma 전송 파일의 글자 측정 · 화면 캡처(발송용 이미지 · 레퍼런스)</sub> | <sub>다른 위치의 설치본은 환경 변수 `CHROME_PATH`</sub> |
+| <sub>Figma MCP</sub> | <sub>C 플로우차트 · D-3 화면설계서의 Figma 파일 생성</sub> | <sub>Claude Code에 Figma MCP 서버 연결 · 미연결이면 Mermaid 문서 · HTML까지만 생성</sub> |
+| <sub>디자인 스킬 6종</sub> | <sub>E 디자인</sub> | <sub>설치 명령 `LINKED.md` · 설치 여부와 없을 때의 대체 방법 `python scripts/design_track.py skills` · 최신 판 확인 · 갱신은 하루 1회 자동</sub> |
+| <sub>Astryx</sub> | <sub>E 디자인의 작업 화면(틀 · 부품)</sub> | <sub>npm 패키지 · 디자인 작업 폴더마다 `python scripts/design_track.py astryx setup --ws "{작업 폴더}"` · Node.js 22.13 이상</sub> |
+| <sub>SEO · GEO 스킬 7종</sub> | <sub>G-4 SEO · GEO 점검 보조</sub> | <sub>없어도 진행 · 설치는 확인 뒤 `python scripts/skills_update.py install --only {스킬 이름}` · 목록 `rules/seo-geo.md` §5</sub> |
+| <sub>`si-lifecycle` mod</sub> | <sub>저장 직후 규칙 점검(경고만) · 입력창 위 단계 표시 줄</sub> | <sub>하네스 폴더에서 `claude plugin install si-lifecycle --marketplace ./` · 범위별 명령 `GUIDE.md` 4.4</sub> |
+| <sub>Static Pretendard</sub> | <sub>종전 2560 시트의 Figma 임포트 때 볼드 유지</sub> | <sub>Static OTF/TTF 설치 후 Figma 재시작</sub> |
 
-### Step 4. Claude Desktop 앱 재시작
+## 5. 문제 해결
 
-스킬 폴더(`~/.claude/skills/`)를 처음 생성했기 때문에 앱을 한 번 닫았다가 다시 켜야 인식됩니다.
+| <div align="center"><sub>증상</sub></div> | <sub>해결</sub> |
+|:---|:---:|
+| <sub>`python` 명령 없음</sub> | <sub>macOS · Linux = `python3` · Windows = python.org 설치(설치 화면의 「Add python.exe to PATH」 선택) · 스토어 안내로 넘어가면 `py -3`</sub> |
+| <sub>`externally-managed-environment`</sub> | <sub>가상 환경 안에서 설치(2.3)</sub> |
+| <sub>`ModuleNotFoundError`(openpyxl 등)</sub> | <sub>하네스 폴더에서 `python -m pip install -r requirements.txt` 재실행</sub> |
+| <sub>`share/update.sh` 없음</sub> | <sub>리포 맨 위 폴더(`Share-Agent-Skill-dy`)에서 실행</sub> |
+| <sub>Windows에서 `bash` 실행 시 WSL 안내</sub> | <sub>Git Bash에서 실행</sub> |
+| <sub>요청에 반응 없음 · 단계 해석 없이 일반 답변</sub> | <sub>하네스 폴더(`agent/PJT-SI-Lifecycle`)에서 세션을 열었는지 확인</sub> |
+| <sub>스킬 사본(요구사항 · IA · 회의록 등) 없음</sub> | <sub>`bash share/update.sh --force`로 다시 준비 · 원본 리포는 `bash ./sync-linked.sh`</sub> |
+| <sub>`[ERROR] 작성 규칙 파일 부재`</sub> | <sub>`guides/` 폴더 누락 · `bash share/update.sh --force`</sub> |
+| <sub>`doctor.py`의 [실패]</sub> | <sub>그 줄의 근거대로 조치 후 재실행</sub> |
+| <sub>Figma 임포트 후 볼드 해제</sub> | <sub>Static Pretendard 설치 후 Figma 재시작(`HISTORY.md` §10.3)</sub> |
 
-1. Claude Desktop 앱 완전 종료
-    - macOS: `Cmd+Q` 또는 상단 메뉴 → Quit
-    - Windows: 작업 표시줄 우클릭 → 종료
-2. 다시 실행
+- 그 밖의 질문 = `README.md` 「자주 묻는 질문」
 
-> 이후 스킬 파일을 수정하거나 업데이트(`git pull`)할 때는 **재시작 없이** 자동 반영됩니다.
-> 
+## 6. 주의
 
----
-
-### Step 5. 동작 확인
-
-Claude Desktop 앱에서:
-
-1. 상단 **`Code`** 탭 클릭
-2. 작업 폴더를 선택 (또는 새 폴더 생성)
-3. 채팅창에 다음을 그대로 입력:
-    
-    ```
-    /feature-spec
-    ```
-    
-    또는 자연어로:
-    
-    ```
-    A-01 PRD 만들어줘
-    ```
-    
-
-✅ Claude가 *"작성자명을 입력해 주세요"* 라고 묻기 시작하면 **설치 성공!** 🎉
-
-❌ 아무 반응이 없거나 스킬을 못 찾는다고 하면 → Step 4(재시작)를 다시 시도, 그래도 안 되면 관리자에게 문의.
-
----
-
-## ✅ 사용하기
-
-Claude Desktop 앱의 **Code 탭**에서 자연어로 요청하세요:
-
-| 원하는 작업 | 이렇게 말하면 됨 |
-| --- | --- |
-| 회원가입 명세서(PRD) 생성 | `A-01 PRD 만들어줘` |
-| 명세서 + 화면 설계서(SB) 모두 | `A-02 기획해줘` |
-| 화면 설계서만 (PRD 이미 있을 때) | `A-01 PRD에서 SB 생성` |
-| 부분 수정 | `A-01-003 화면 4번 항목 문구 수정` |
-| **챗봇 어드민 SB** (기능정의 엑셀 기반) | `챗봇 SB 만들고 싶어` |
-
-### 챗봇 어드민 SB 흐름 (참고)
-
-```
-"챗봇 SB 만들고 싶어"
-    ↓
-① 작성자명 입력
-    ↓
-② 기능정의 엑셀(세부기능정의 워크북 xlsx) 첨부
-    ↓
-③ PRD 자동 생성 (워크북 커버리지 기계 검증 포함) → 내용 확인 후 "컨펌"
-    ↓
-④ SB 자동 생성 (챗봇 어드민 템플릿 · PC)
-    → 저장: ~/Downloads/SB_어드민/ + 작업 폴더의 "90. 어드민/SB/"
-```
-
-### 동작 흐름 (참고)
-
-```
-"A-02 PRD 만들어줘"  (Code 탭 채팅창)
-    ↓
-Claude가 "작성자명을 입력해 주세요" 라고 물어봄
-    ↓
-본인 이름 입력 (예: 김기획, 박PM)  ★ 매 작업 시작 시 한 번
-    ↓
-Claude가 "프로세스 알려주세요 (A/B/C/D/E)" 라고 물어봄
-    ↓
-[A] 단계별 글  /  [B] 그림  /  [C] 비슷한 PRD 참고  /  [D] 일반 패턴(자동)  /  [E] 다른 PRD 차용
-    ↓
-Claude가 Mermaid 플로우차트 먼저 보여줌 → 확인 후 "OK" 답하기
-    ↓
-9섹션 PRD 자동 생성 → 작업 폴더에 .md 파일로 저장
-```
-
-> **작성자명**은 사용 로그에 기록되어 누가 어떤 작업을 했는지 추적합니다.
-같은 이름으로 일관되게 입력해주세요 (예: 항상 "김기획").
-> 
-
-기능 ID 목록은 사내 가이드(서버에 있음)의 91개 중에서 선택하면 됩니다.
-
----
-
-## 🛠️ 문제 해결
-
-| 증상 | 원인 / 해결 |
-| --- | --- |
-| Code 탭이 안 보임 | Pro/Max 구독 확인 (https://claude.ai/settings/billing). 또는 앱 최신 버전인지 확인 |
-| Claude가 스킬을 못 찾음 | Step 4 (앱 재시작) 누락. 한 번만 재시작하면 이후 자동 인식 |
-| `git clone` 시 비밀번호 물어봄 / 거부됨 | 인터넷 확인. 그래도 안 되면 관리자에게 문의 |
-| `[INFO] 로컬 가이드 사용` | 정상입니다. 토큰 없이 리포의 규칙으로 동작 중이라는 뜻 |
-| `[WARN] 서버에 닿지 못했습니다` | 정상 동작합니다(로컬 규칙으로 자동 전환). 서버 규칙이 필요하면 네트워크·URL 확인 |
-| `HTTP 401 unauthorized` | 토큰 오타이거나 만료됨(작업은 로컬 규칙으로 계속 진행됨). 카피 다시 해서 config.json 수정. 안 되면 관리자에게 새 토큰 요청 |
-| `서버 연결 실패` | 인터넷 확인. 또는 server_url 오타 (`https://` 빠짐 등) |
-| `python3` 없음 (macOS) | macOS에 기본 설치되어 있음. 안 되면 `brew install python3` |
-| Windows에서 `python3` 없음 | https://www.python.org/downloads/ 에서 설치 |
-
----
-
-## 🔐 보안 주의
-
-- 토큰은 **비밀번호와 동등**. 메모장이나 개인 위키에 보관
-- 메시지로 받은 토큰은 **메신저에서 삭제** (개인 위키에 옮겨 저장한 후)
-- 다른 팀원에게 본인 토큰 **공유 금지**
-- 의심스러운 활동(예: 본인이 안 한 fetch가 발생) 또는 PC 분실 시 → 관리자에게 즉시 알림 (즉시 차단 가능)
-
----
-
-## 📞 도움이 필요하면
-
-- 설치 막힘 / 에러 / 사용법 질문 → **관리자 연락**
-- 가이드 자체에 대한 질문 → 관리자에게 의견 전달
-- 토큰 분실/유출 의심 → **즉시** 관리자에게 알림
+- 리포 폴더 안의 파일 직접 수정 금지 — 업데이트 때 리포 내용으로 복원 · 새로 만든 산출물 폴더(`output/` · `01. 공통 기능/` · `90. 어드민/`)는 유지 · `screen-spec-id/` · `test-runner/` 안에 새로 만든 파일은 업데이트 때 삭제
+- 고객 자료(RFP · 회의록 · 산출물)는 `output/`에 보관 — 리포 반영 제외 폴더 · 기본 모드 산출물 폴더(`01. 공통 기능/` · `90. 어드민/`)도 리포에 올리지 않기
+- 규칙 · 양식 개선 제안은 관리자에게 전달 — 정본 수정은 원본 리포에서 진행

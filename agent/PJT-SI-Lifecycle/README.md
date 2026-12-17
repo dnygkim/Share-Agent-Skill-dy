@@ -2,7 +2,7 @@
 
 > 처음 쓰는 사람은 **[사용 가이드 `GUIDE.md`](GUIDE.md)** 부터 — 단계 구성 · 흐름 도식 · 요청 방법 · 폴더 구조
 
-기능 ID(예 `A-02`)나 신규 서비스명을 말로 요청하면 PC/모바일 B2C 웹사이트의 PRD(명세서 `.md`)와 SB(화면설계서 · 와이어프레임 HTML)를 만드는 에이전트 하네스. 신규 서비스는 A 요구사항 정의 → B PRD(추적형 · HTML 한 파일) → C Service Flow(플로우차트 · Mermaid + Figma) → D IA & 화면코드 & 화면설계(IA → 화면명세서 → 화면설계서 HTML + Figma) → E 디자인(방향 수립 → 시안 제작 → 전체 화면 상세 디자인) → F 퍼블리싱(마크업 환경 확인 → 전체 화면 퍼블리싱 → 코딩리스트) → G 검수(문서 검수 → 테스트케이스 생성 → 테스트 실행)를 한 흐름으로 진행 · H 커뮤니케이션(산출물 관리계획서 · 회의록 · 정기보고)은 수시 · 프로젝트 시작 때 산출물 규정(H-1)을 먼저 정할지 안내 · 단계 이름을 몰라도 자연어 요청에서 단계와 스킬을 제시한 뒤 진행 · 단계 하나만 따로 요청 가능 · 모든 단계에서 산출물 형태(기존 규격 문서 / HTML / 내 양식 · 제작 사이즈)를 먼저 확인(양식이 없으면 기본 규격 + 샘플 제시), 토큰 · 계정 설정 없이 동작
+기능 ID(예 `A-02`)나 신규 서비스명을 말로 요청하면 PC/모바일 B2C 웹사이트의 PRD(명세서 `.md`)와 SB(화면설계서 · 와이어프레임 HTML)를 만드는 에이전트 하네스. 신규 서비스는 A 요구사항 정의 → B PRD(추적형 · HTML 한 파일) → C Service Flow(플로우차트 · Mermaid + Figma) → D IA & 화면코드 & 화면설계(IA → 화면명세서 → 화면설계서 HTML + Figma) → E 디자인(방향 수립 → 시안 제작 → 전체 화면 상세 디자인) → F 퍼블리싱(마크업 환경 확인 → 전체 화면 퍼블리싱 → 코딩리스트) → G 검수(문서 검수 → 테스트케이스 생성 → 테스트 실행)를 한 흐름으로 진행 · H 커뮤니케이션(산출물 관리계획서 · 회의록 · 정기보고)은 수시 · 프로젝트 시작 때 산출물 규정(H-1)을 먼저 정할지 안내 · 단계 이름을 몰라도 자연어 요청에서 단계와 스킬을 제시한 뒤 진행 · 단계 하나만 따로 요청 가능 · 모든 단계에서 산출물 형태(기존 규격 문서 / HTML / 내 양식 · 제작 사이즈)를 먼저 확인(양식이 없으면 기본 규격 + 샘플 제시), 별도 계정 · 접속 설정 없이 리포만으로 동작
 
 ## 한눈에 보기
 
@@ -13,7 +13,7 @@
 | <sub>넣는 것</sub> | <sub>기능 ID 또는 기능명(`guides/features-list.md` 14분류 91개) · 기존 PRD `.md` 경로 · 신규 서비스명 · (어드민) 시안 이미지 · 설명 또는 세부기능정의 워크북 xlsx</sub> |
 | <sub>나오는 것</sub> | <sub>9섹션 PRD `.md`(Mermaid 플로우차트 포함) · 화면별 SB HTML(FRD 시트 · ETRIBE 화면설계 가이드, 화면 1개 = 파일 1개) · (착수) 요구사항 정의서 `.xlsx` · 추적형 PRD `.html` · 플로우차트 `.md` + Figma · IA `.xlsx` · 화면명세서 `.xlsx` · 화면설계서 HTML + Figma · (E 디자인) 디자인 시안 프롬프트 `.md` · 시안 HTML · 시안 보드 · 시안 검사 리포트 `.md` · (F 퍼블리싱) 화면별 퍼블리싱 HTML · SCSS · JavaScript · 코딩리스트 `.html` · (G 검수) QA 검토 리포트 `.md` · 테스트케이스 `.xlsx` · 테스트 실행 결과 `.xlsx` + `.html` · SEO · GEO 점검 리포트 `.md` · (H 커뮤니케이션) 산출물 관리계획서 `.html` · 회의록 `.xlsx` · 주간보고 `.pptx`</sub> |
 | <sub>저장 위치</sub> | <sub>기본 모드 = 작업 폴더의 `01. 공통 기능/{카테고리}/PRD/` · `SB/` · 착수 = `output/{slug}/` · 어드민 SB = `~/Downloads/SB_어드민/`</sub> |
-| <sub>시작 방법</sub> | <sub>이 리포 폴더에서 Claude Code 실행 → `CLAUDE.md` 자동 로딩 → 자연어 요청</sub> |
+| <sub>시작 방법</sub> | <sub>설치 = [`ONBOARDING.md`](ONBOARDING.md) · 하네스 폴더에서 Claude Code 실행 → `CLAUDE.md` 자동 로딩 → 자연어 요청 · 업데이트 = [`UPDATE-GUIDE.md`](UPDATE-GUIDE.md)</sub> |
 | <sub>연계</sub> | <sub>`.claude/skills/requirements-generator`(사본) = A 요구사항 정의 · `.claude/skills/flowchart-defense`(사본) = C Service Flow 방어설계 점검 · `.claude/skills/ia-builder`(제작 신지은 · 사본) = D-1 IA · `screen-spec-id/`(사본) = D-2 화면코드(화면ID 채번 · 화면명세서 엑셀) · `.claude/skills/qa-master`(사본) = G-1 검수 · G-2 테스트케이스 생성 · `test-runner/`(사본) = G-3 테스트 실행 · `templates/communication/산출물관리계획서.md`(양식) = H-1 산출물 관리계획서 · `.claude/skills/meeting-minutes`(사본) = H-2 회의록 · `.claude/skills/weekly-report`(사본) = H-3 정기보고 · `.claude/skills/wbs-generator`(사본) + `scripts/pm_ledger.py` = H-4 WBS · H-5 통합관리대장 · 디자인 스킬 6종(외부 연동) = E 디자인 · `scripts/publish_track.py` = F 퍼블리싱(코딩리스트 생성 · 누락 점검) · `scripts/seo_geo.py` = G-4 SEO · GEO 점검(12항목 측정 · 리포트 원고) · 외부 SEO · GEO 스킬(선택 설치) = G-4 보조 · 사본 출처와 갱신은 `LINKED.md` · Figma MCP = C 플로우차트 · D-3 화면설계서의 Figma 파일 생성</sub> |
 
 ## 이렇게 요청
@@ -392,7 +392,8 @@ Figma 「[기획][ETRIBE] 화면설계 가이드」의 시트 양식 · 작성 �
 
 ## 준비 (처음 한 번)
 
-- 토큰 · 계정 설정 불필요 · 기본 모드(SB · PRD · 통합)는 Python만으로 바로 사용
+- 설치 · 첫 실행 절차 = [`ONBOARDING.md`](ONBOARDING.md) · 업데이트 = [`UPDATE-GUIDE.md`](UPDATE-GUIDE.md)
+- 계정 · 접속 설정 불필요 · 기본 모드(SB · PRD · 통합)는 Python만으로 바로 사용
 
 | <div align="center"><sub>준비</sub></div> | <sub>필요한 경우</sub> | <sub>방법</sub> |
 |:---|:---:|:---:|
@@ -411,28 +412,20 @@ Figma 「[기획][ETRIBE] 화면설계 가이드」의 시트 양식 · 작성 �
 | <sub>SEO · GEO 스킬 7종 (선택)</sub> | <sub>G-4 SEO · GEO 점검(사람 확인의 판단 · 고칠 내용의 초안 보조) · B PRD(대표 질의 정리)</sub> | <sub>리포 미포함 · 없어도 `seo_geo.py`만으로 G-4 진행 · 설치 = 사용자 확인 뒤 스킬 폴더 단위 `python scripts/skills_update.py install --only {스킬 이름}`(이 리포의 `.claude/skills/`에 그 폴더만 수록 · 추적 제외 · LICENSE 사본과 출처 표시 동봉) · 저장소의 플러그인 통째 설치 금지 · 준비 점검 `python scripts/seo_geo.py skills` · 설치한 폴더는 하루 1회 자동 갱신(판 고정 `.pin`) · 목록과 사유 `rules/seo-geo.md` §5 · `LINKED.md`</sub> |
 | <sub>`si-lifecycle` mod (선택)</sub> | <sub>저장 직후 규칙 점검(경고만) · 입력창 위 단계 표시 줄</sub> | <sub>리포 폴더에서 `claude plugin install si-lifecycle --marketplace ./`(이 리포에서만 쓰려면 `--scope local` 추가) · 세션 안에서는 `/plugin install si-lifecycle --marketplace ./` · 한 세션만 `claude --plugin-dir mods/si-lifecycle` · Windows · macOS 같은 명령 · 상세 `mods/si-lifecycle/README.md`</sub> |
 | <sub>Figma MCP 연결</sub> | <sub>플로우차트 · 화면설계서의 Figma 파일 생성</sub> | <sub>Claude Code에 Figma MCP 서버 연결 · 미연결 시 Mermaid 문서 · HTML까지만 생성</sub> |
-| <sub>토큰 (선택)</sub> | <sub>사내 서버 최신 규칙 수신</sub> | <sub>`~/.etribe/config.json`에 서버 URL · 토큰 저장 (`ONBOARDING.md` Step 3)</sub> |
 | <sub>Static Pretendard (선택)</sub> | <sub>Figma 임포트 시 볼드 유지</sub> | <sub>Static OTF/TTF 설치 후 Figma 재시작 (`HISTORY.md` §10.3)</sub> |
 
 ```bash
-./sync-linked.ps1        # 또는 bash ./sync-linked.sh — 원본 리포(Dykim-Agents-Skills)가 옆 폴더에 있을 때
+./sync-linked.ps1        # 또는 bash ./sync-linked.sh — 기본 원본 = 이 폴더가 든 리포(../..) · 다른 경로면 첫 인자로 전달
 ```
 
-- 사본 8종(스킬 6 · 하네스 2)의 정본 = 원본 리포 · 이 리포에는 사본 수록 · 원본이 바뀌었을 때만 실행 · 기준 커밋은 `LINKED.md`
+- 사본 9종(스킬 7 · 하네스 2)의 정본 = 원본 리포 · 이 리포에는 사본 수록 · 원본이 바뀌었을 때만 실행 · 기준 커밋은 `LINKED.md`
 - 사본 직접 수정 금지 · 수정은 원본 리포에서 진행한 뒤 동기화
 
-### 작성 규칙 출처 (토큰 선택)
+### 작성 규칙 출처
 
-- `SKILL.md` = 절차 · `guides/` = 무슨 내용을 채울지 · 규칙은 두 곳 중 자동 선택
-
-| <div align="center"><sub>상황</sub></div> | <sub>쓰는 것</sub> |
-|:---|:---:|
-| <sub>`~/.etribe/config.json`에 서버 URL · 토큰 보유</sub> | <sub>ETRIBE 사내 서버 최신본</sub> |
-| <sub>설정 부재 또는 서버 접속 실패</sub> | <sub>리포의 `guides/` 로컬 정본</sub> |
-
-- 토큰 유무와 무관하게 같은 단계 · 같은 산출물 · 차이는 서버 쪽 규칙 업데이트 수신 여부뿐
-- 서버를 건너뛰고 로컬만 쓰려면 `fetch_guide.py --offline`
-- 어느 쪽을 썼는지는 stderr에 표시(`[INFO] 로컬 가이드 사용` 또는 서버 응답)
+- `SKILL.md` = 절차 · `guides/` = 무슨 내용을 채울지 · 규칙의 위치는 `guides/` 한 곳
+- `python scripts/fetch_guide.py --mode {모드} --author "{작성자}"` = 모드별 규칙 파일을 묶어 출력 · stderr에 `[INFO] 작성 규칙: {폴더 경로}` 표시
+- 규칙 수정 = `guides/` 파일 수정 · 다음 요청부터 반영(모드별 파일 목록 `guides/README.md`)
 
 ## 폴더 구성
 
@@ -441,10 +434,10 @@ PJT-SI-Lifecycle/
 ├── README.md                    이 문서
 ├── CLAUDE.md                    진입 안내 (폴더를 열면 자동 로딩)
 ├── SKILL.md                     동작 규칙 정본 (기본 = PC/모바일 B2C 화면설계)
-├── ONBOARDING.md                설치 · 사용법 (토큰 설정은 선택)
+├── ONBOARDING.md                설치 · 시작 안내 (공유 리포 받기 → 반영 → 패키지 · 환경 점검 → 첫 요청)
 ├── HISTORY.md                   구축 맥락 · 결정사항 · 트러블슈팅 (인수인계용)
 ├── GUIDE.md                     사용 가이드 · 단계 구성(A ~ H) · 흐름 도식 · 요청 방법 · 폴더 구조
-├── UPDATE-GUIDE.md              기존 설치 PC 업데이트 절차 (챗봇 어드민 SB 추가분)
+├── UPDATE-GUIDE.md              기존 설치 PC 업데이트 절차 (자동 · 수동 · 업데이트 뒤 점검 · 예전 방식 설치 PC 정리)
 ├── THIRD-PARTY-NOTICES.md       차용 출처 · 라이선스 고지
 ├── LINKED.md                    포함한 사본(스킬 7종 · 하네스 2종)의 출처 · 기준 커밋 · 갱신 방법 · 외부 연동 스킬(디자인 6종)의 출처 · 설치
 ├── sync-linked.sh · .ps1        원본 리포에서 사본 갱신
@@ -459,9 +452,10 @@ PJT-SI-Lifecycle/
 ├── .claude/skills/qa-master/    (사본) 테스트케이스 생성 · QA 검토 스킬 · G-1 검수 · G-2 테스트케이스 생성
 ├── .claude/skills/meeting-minutes/  (사본) 회의록 작성 스킬 · H-2 회의록
 ├── .claude/skills/weekly-report/  (사본) 주간보고 PPT 작성 스킬 · H-3 정기보고
+├── .claude/skills/wbs-generator/  (사본) WBS 엑셀 생성 스킬 · H-4 WBS · H-5 통합관리대장
 ├── screen-spec-id/              (사본) 화면ID 채번 · 화면명세서 생성 하네스 · D-2 화면코드
 ├── test-runner/                 (사본) 테스트케이스 브라우저 실행 하네스 · G-3 테스트 실행
-├── guides/                      작성 규칙 로컬 정본 (토큰 없을 때 사용 · guides/README.md)
+├── guides/                      작성 규칙 정본 (fetch_guide.py가 읽는 대상 · guides/README.md)
 │   ├── features-list.md         기능 ID ↔ 기능명 · 카테고리 (14분류 91개)
 │   ├── prd-structure.md         PRD 9섹션 + 화면 타입 17종 체크리스트
 │   ├── prd-trace-guide.md       추적형 PRD(B PRD 기본 규격) · 장 구성 · 원고별 표 열 · ID와 연결 · 빌드와 점검
@@ -481,7 +475,7 @@ PJT-SI-Lifecycle/
 │   ├── communication.md         H 커뮤니케이션 (H-1 산출물 관리계획서 · H-2 회의록 · H-3 정기보고 · 수시)
 │   └── stage-single.md          단계 단독 작업 (한 단계만 따로 요청받았을 때의 준비 · 저장 위치)
 ├── scripts/
-│   ├── fetch_guide.py           작성 규칙 로드 (서버 → 실패 시 guides/ 자동 전환 · --offline)
+│   ├── fetch_guide.py           작성 규칙 로드 (guides/ 정본을 모드별로 묶어 출력)
 │   ├── build_frd.py             화면설계서 입력(frd-*.json · wire/) → FRD 시트 HTML + 목록 · 작성 규칙 점검(--check) · 화면 플로우맵(--screen-flow)
 │   ├── frd_to_figma.py          화면설계서 입력 → Figma 전송 파일(시트마다 하나 · --screen-flow 면 시트 사이 연결선 파일 추가)
 │   ├── flow_to_figma.py         플로우차트 문서(Mermaid) → Figma 전송 파일 (플로우차트 템플릿 스타일)
@@ -536,7 +530,7 @@ PJT-SI-Lifecycle/
 │   └── admin-common-design-system.html  공통 어드민 디자인 시스템 사본
 └── samples/                     단계별 제작 샘플 (색인 samples/README.md 「단계별 샘플」)
     ├── pipeline/                단계를 잇는 견본 (가상 서비스 테스트커머스) · A_requirements = 요구사항 정의서 · B_prd = 추적형 PRD 원고 + 결과 HTML · C_service-flow = 플로우차트 문서 · D1_ia = IA · D2_screen-code = 화면명세서 · D3_screen-design = 화면설계서(FRD 시트 HTML + 입력) · E_design = 디자인(디자인 시안 프롬프트 · 시안 · 시안 검사 리포트) · F_publishing = 퍼블리싱(화면 HTML · SCSS · JavaScript · 코딩리스트) · G1_review = QA 검토 리포트 · G2_testcase = 테스트케이스 · G3_testrun = 테스트 실행 결과(엑셀 기입본 · HTML 리포트 · 증적) · G4_seo-geo = SEO · GEO 점검 리포트(원고 · HTML · 측정 원본 · 사람 확인 입력) · H_communication = 산출물 관리계획서 · 회의록 · 주간보고 · WBS · 통합관리대장
-    ├── admin/                   어드민 화면 본문 src 12장 (메인 관리 화면 견본만)
+    ├── admin/                   어드민 화면 본문 src 12장 (메인 관리 견본 · 화면 코드 DEMO)
     └── b2c/                     범용 B2C 완성 예시 · mobile 4 · pc 4 · long-page 1 + 입력 json
 ```
 
@@ -550,7 +544,7 @@ PJT-SI-Lifecycle/
 | <sub>`reference/`</sub> | <sub>**기존 산출물 레퍼런스** (디자인 시스템 등)</sub> | <sub>사람이 열어 보는 참고물 · 생성물 미포함</sub> |
 | <sub>`templates/`</sub> | <sub>출력에 **실제로 삽입 · 복사되는** 골격 · 에셋</sub> | <sub>생성물의 일부 (스타일 블록 · 로고 · 어드민 템플릿 · 진행 기록 양식)</sub> |
 | <sub>`rules/`</sub> | <sub>분기 · 계약 **규칙 문서** (`*.md`)</sub> | <sub>`output-contract.md` = 모든 모드 공통 · `routing.md` = 자연어 요청 해석 · 어드민 · 프로젝트 착수 · 디자인 · 퍼블리싱 · 검수 · 커뮤니케이션 문서는 해당 요청일 때만 읽는 지시문</sub> |
-| <sub>`guides/`</sub> | <sub>**작성 규칙 정본** (`*.md`)</sub> | <sub>모든 요청의 기본 규칙 · 토큰이 없을 때 `fetch_guide.py`의 읽기 대상</sub> |
+| <sub>`guides/`</sub> | <sub>**작성 규칙 정본** (`*.md`)</sub> | <sub>모든 요청의 기본 규칙 · `fetch_guide.py`의 읽기 대상</sub> |
 
 - 새 어드민 화면 패턴 = `samples/admin/DEMO-AD-MN01-0000.src.html` · 범용 B2C 화면 패턴 = `samples/b2c/` 완성 예시
 
@@ -604,11 +598,10 @@ PJT-SI-Lifecycle/
 | <sub>파일명 · 버전 규칙을 프로젝트에 맞게 정하고 싶은 경우</sub> | <sub>`산출물 규정 정해줘` 요청 또는 프로젝트 시작 때의 안내에 응답 → H-1 산출물 관리계획서 작성 · 건너뛰면 `rules/output-contract.md`의 기본 규정 적용</sub> |
 | <sub>퍼블리싱 결과를 한눈에 보고 싶은 경우</sub> | <sub>`00_코딩리스트.html` 열람 · 화면ID별 디자인 화면 · 퍼블리싱 화면 링크는 새 탭으로 연결 · 견본 `samples/pipeline/F_publishing/`</sub> |
 | <sub>테스트 결과가 적히는 곳</sub> | <sub>G-2 TC 엑셀(qa-master 양식)의 복제본 · 「테스트케이스」 시트 실행 컬럼 · 회차마다 새 파일 · 원본 TC 엑셀 보존</sub> |
-| <sub>착수 PRD 샘플 위치</sub> | <sub>견본 = `samples/pipeline/B_prd/`(가상 서비스 · 원고 + 결과 HTML) · 기준 샘플 원본 페이지 주소는 `samples/README.md` 「단계별 샘플」(열람 비밀번호 필요)</sub> |
-| <sub>토큰 필요 여부</sub> | <sub>불필요 · `guides/` 로컬 정본으로 같은 단계 · 같은 산출물 · 토큰은 사내 서버 최신 규칙 수신용</sub> |
-| <sub>`[INFO] 로컬 가이드 사용` 표시</sub> | <sub>정상 · 토큰 없이 리포 규칙으로 동작 중</sub> |
-| <sub>`[WARN] 서버에 닿지 못했습니다` 표시</sub> | <sub>로컬 규칙으로 자동 전환 · 작업 계속 · 서버 규칙이 필요하면 네트워크 · URL 확인</sub> |
-| <sub>`HTTP 401` 표시</sub> | <sub>토큰 오타 또는 만료 · 작업은 로컬 규칙으로 계속 · `config.json` 수정 또는 관리자에게 새 토큰 요청</sub> |
+| <sub>착수 PRD 샘플 위치</sub> | <sub>견본 = `samples/pipeline/B_prd/`(가상 서비스 · 원고 + 결과 HTML) · 기준 샘플 원본 = 사내 프로젝트의 PRD 페이지(주소 · 열람 정보는 관리자 보관 · 열람 비밀번호 필요)</sub> |
+| <sub>설치 · 업데이트 방법</sub> | <sub>처음 설치 = `ONBOARDING.md` · 업데이트 = `UPDATE-GUIDE.md`(주 1회 자동 · `bash share/update.sh` 수동)</sub> |
+| <sub>계정 · 접속 설정 필요 여부</sub> | <sub>불필요 · 작성 규칙 · 양식 · 스크립트 · 스킬 사본 모두 리포 안에 포함</sub> |
+| <sub>`[ERROR] 작성 규칙 파일 부재` 표시</sub> | <sub>`guides/` 폴더 누락 · 공유 리포는 `bash share/update.sh --force` · 원본 리포는 `git status`로 확인</sub> |
 | <sub>PC · 모바일 둘 다 필요</sub> | <sub>한쪽 완료 후 별도 요청으로 다른 쪽 · 화면 분리 결과와 콘텐츠는 두 양식 동일</sub> |
 | <sub>긴 화면 잘림 여부</sub> | <sub>잘림 미발생 · 캔버스 높이는 하한만 지정 · 예시 `samples/b2c/long-page/`</sub> |
 | <sub>모달 · 다이얼로그 파일 분리 여부</sub> | <sub>별도 파일 금지 · 메인 캔버스 우측 서브 캔버스(예시 `samples/b2c/*/A-01-003.html`) · 공통 어드민 템플릿만 팝업 = 별도 SB 페이지(알럿 · 토스트는 서브 캔버스)</sub> |
@@ -620,9 +613,9 @@ PJT-SI-Lifecycle/
 
 ## 주의
 
-- 토큰 없이 동작 · 토큰 설정 시 ETRIBE 사내 서버(Vercel) 최신본 우선, 서버본은 디스크 저장 금지(메모리에서만 사용) · 토큰 발급 · 회전은 `HISTORY.md` §6
-- 규칙 수정 시 양쪽 동기화 · `guides/`만 고치면 토큰 사용자에게 미반영
-- `samples/admin/`에는 메인 관리 화면 견본만 수록 · 타 고객 샘플 미수록
+- 작성 규칙의 위치 = `guides/` 한 곳 · 규칙 수정은 원본 리포에서 진행 후 공유 리포 업데이트로 반영
+- 공유 리포를 받은 PC에서 리포 폴더 안 파일 직접 수정 금지 — 업데이트 때 리포 내용으로 복원(`UPDATE-GUIDE.md`)
+- `samples/admin/`에는 메인 관리 화면 견본만 수록(화면 코드 `DEMO`) · 고객사 표기 · 타 고객 샘플 미수록
 - 기본 모드 산출물 폴더(`01. 공통 기능/` · `90. 어드민/`)는 `.gitignore` 미등록 · 고객 자료가 담기면 커밋 전 확인
 - 착수 산출물 폴더 `output/`은 `.gitignore` 등록 · 고객 자료가 담기는 폴더라 리포 반영 금지
 
@@ -630,6 +623,7 @@ PJT-SI-Lifecycle/
 
 | <div align="center"><sub>요약내용</sub><img width="1" height="1"></div> | <sub>업데이트 일자</sub><img width="1" height="1"> | <sub>소유자</sub><img width="45" height="1"> |
 |:---|:---:|:---:|
+| <sub>**설치 · 업데이트 안내와 문서 최신화 · 고객사 표기 정리** — 설치 안내(`ONBOARDING.md`)를 지금 설치 방식으로 새로 작성(공유 리포 받기 → `share/update.sh` → 패키지 · 환경 점검 → 하네스 폴더에서 시작 → 첫 요청 · 선택 도구 · 문제 해결) · 업데이트 안내(`UPDATE-GUIDE.md`)를 자동 · 수동 업데이트 · 업데이트 뒤 점검 · 예전 방식 설치 PC 정리로 교체 · 사내 서버 · 접속 설정 안내 삭제(작성 규칙 = `guides/` 한 곳 · `fetch_guide.py`는 `guides/`만 읽는 도구로 단순화 · 출력은 규칙 파일 머리 줄 외 동일 · 이전 판 인자는 호환용으로 유지) · `SKILL.md` · `CLAUDE.md` · `README.md` · `GUIDE.md` · `HISTORY.md` · `guides/` 안내 문구를 지금 구성 기준으로 정리(사본 9종 표기 · 없는 규칙 문서 참조 정리 · 어드민 작성자 기본값 표기) · 고객사 표기 삭제(어드민 견본 화면 코드를 중립 코드 `DEMO`로 · 파일 9개 이름 변경 · 견본 글자 · 주소 정리 · 어드민 SB 결과물은 바꾼 글자 외 동일) · 기준 PRD 샘플 페이지의 주소 표기를 일반 표기로</sub> | <sub>2026.12.17</sub> | <sub>김단영</sub> |
 | <sub>**H-4 WBS 상세판(화면별 진척) 추가** — 작업 · 마일스톤을 보는 기존 WBS는 그대로 두고, 화면코드 기준으로 기획 · 디자인 · 퍼블리싱 · 개발 진척을 담당자별로 체크하는 상세판을 별도 파일로 추가 · 받은 WBS 견본의 단위진척 · 채널별 시트 구성 반영(시트 = 「01.단위진척」 + 단위마다 한 장 · 공정마다 7칸 · 작업 상태 → 진척율 환산 · 예정 진척율 수식 · 묶음별 소계 · 합계 · 변경 이력 색 표시) · `wbs_detail.py`(init · check · build · read · selftest) 신설 · 입력은 D-2 화면 목록에서 생성 · 입력 양식 `templates/communication/wbs-detail.json` · 형태 = 구글 스프레드시트용 엑셀(HTML 판 없음) · 견본 `samples/pipeline/H_communication/TCM-PM-WBS_상세-v0.1-20261215.xlsx` · 시험: 자체 점검 19항목 통과 · 엑셀 재계산 값과 도구 계산 일치(구글 스프레드시트 변환 · macOS 미확인)</sub> | <sub>2026.12.15</sub> | <sub>김단영</sub> |
 | <sub>**준비 Step 0.5에 GitLab 이슈 보드 단계 질문 추가** — 프로젝트 폴더를 GitLab에 만들 때 이슈 보드(칸반)의 단계도 질문: 기본 단계 그대로 / 단계 변경 / 생략 · 기본 단계 = 보드 「Development」(유형:요청 → 유형:협의 → 유형:결정 → 유형:리스크 → 완료) + 보드 「담당자별」(대상:기획 → 대상:개발 → 대상:{고객사}) + 추가 라벨 1개 · `issue_board.py`(show · init · gitlab · selftest) 신설 · 단계 정본 `templates/issue-board/default.json` · 단계 변경은 프로젝트 사본(`output/{slug}/issue-board.json`)을 고쳐 적용 · 미리보기(읽기만) → 확인 뒤 `--apply` · 없는 라벨 · 보드 · 단계만 생성(삭제 동작 없음 · 단계가 있는 보드의 순서 · 설정은 `--align`일 때만 맞춤) · 토큰은 환경 변수 `GITLAB_TOKEN`에서만 읽고 주소 · 명령줄 · 진행 기록 기재 금지 · 진행 기록에 「이슈 보드」 칸 추가 · 시험: 모의 서버 13항목 통과(실제 GitLab 적용 미확인)</sub> | <sub>2026.12.15</sub> | <sub>김단영</sub> |
 | <sub>**준비에 프로젝트 폴더 구조 생성 단계 추가** — 프로젝트 시작 때 프로젝트 폴더(받은 자료 · 계약 · 보고 · 확정 산출물을 두는 곳)의 구조를 질문: 구축 프로젝트형(단계별 폴더 55개 · 문서 폴더마다 99. History) / 기본형(Resource · Work · Business · Output · Backup · 폴더 11개) / 내 구조(기준 폴더의 구조 복제) / 생성 생략 · 만들 위치 = 로컬 PC / GitLab / 둘 다 · `project_folders.py`(list · show · create · git) 신설 · 구조 정본 `templates/project-folders/`(파일 추가로 구조 확장) · Git 저장소는 맨 끝 폴더에 `.gitkeep`을 두고 그 파일만 커밋 · 올리기(push)는 확인 뒤 `--push` · 저장소 주소의 토큰 · 비밀번호 거절 · 기존 폴더 · 파일 무변경(없는 폴더만 생성) · 확정본을 둘 자리 기본 대응안(`rules/project-kickoff.md` Step 0.5) · 진행 기록에 「프로젝트 폴더」 칸 추가</sub> | <sub>2026.12.09</sub> | <sub>김단영</sub> |

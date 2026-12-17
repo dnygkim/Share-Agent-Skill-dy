@@ -44,7 +44,7 @@ SOFTWARE.
 
 ## 추적형 PRD 표시 계층 (사내 자산)
 
-- 출처: 사내 프로젝트의 PRD 페이지 `https://21gram-prd.pages.dev/` (열람 비밀번호 필요 · 2026-11-30 열람)
+- 출처: 사내 프로젝트의 PRD 페이지(주소 · 열람 정보는 관리자 보관 · 열람 비밀번호 필요 · 2026-11-30 열람)
 - 채택 근거: 사용자 지시(2026-11-30) 「PRD 샘플은 아래 페이지를 샘플이자 기본으로」
 - 가져온 것: 화면 모양과 동작을 만드는 표시 계층 — 스타일(`base.css` · `trace.css`) · 연결 계산 스크립트(`trace.js`) · 글꼴 블록(`font.css`). 위치 `templates/prd-trace/assets/`
 - 따른 것: 장 구성 · 장 이름 · 원고 구성(`01_PRD` · `02_DATA_MODEL` · `04_PROJECT_SPEC` · `05_POLICY` · `README`) · 표 열 · 블록 표기

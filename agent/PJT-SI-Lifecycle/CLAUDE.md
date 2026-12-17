@@ -38,18 +38,11 @@
 
 **기본 대상은 PC/모바일 B2C 웹사이트다.** 챗봇·어드민은 그 위에 얹는 특수 분기이며, 해당 키워드가 명시된 요청일 때만 `rules/`의 문서를 읽는다 (`SKILL.md` §8).
 
-## 작성 규칙은 어디서 오나 — 토큰 없이도 된다
+## 작성 규칙은 어디서 오나
 
-`fetch_guide.py`가 두 곳 중에서 자동으로 고른다.
-
-1. `~/.etribe/config.json`에 서버 URL·토큰이 **있으면** → ETRIBE 사내 서버 최신본
-2. **없거나 서버에 못 닿으면** → 리포의 `guides/` 로컬 정본
-
-**토큰이 없어도 같은 단계로 같은 산출물이 나온다.** 사용자에게 토큰 설정을 요구하지 말 것.
-어느 쪽을 썼는지는 stderr에 `[INFO] 로컬 가이드 사용` 또는 서버 응답으로 표시된다.
-서버를 건너뛰려면 `--offline`을 붙인다.
-
-fetch 출력이 비어 있을 때만 사용자에게 알린다. **규칙을 지어내지 않는다.**
+- `fetch_guide.py` = 리포의 `guides/` 정본을 모드별로 묶어 출력 · 네트워크 · 계정 설정 불필요 → 사용자에게 별도 설정 요구 금지
+- stderr 표시 = `[INFO] 작성 규칙: {폴더 경로}`
+- 사용자 알림은 fetch 출력이 비거나 `[NOT FOUND]`일 때만 · **규칙 창작 금지**
 
 ## 단계별 실행 (신규 서비스 정의 — 프로젝트 착수)
 
@@ -208,9 +201,12 @@ Step 4   저장
 PJT-SI-Lifecycle/
 ├── SKILL.md            # 동작 규칙 정본 (기본 = PC/모바일 B2C 화면설계)
 ├── CLAUDE.md           # 이 파일 (진입 안내)
-├── ONBOARDING.md       # 설치·토큰 설정·사용법
+├── README.md           # 소개 · 요청 예시 · 산출물 · 폴더 구성 · 자주 묻는 질문 · 릴리즈노트
+├── GUIDE.md            # 사용 가이드 — 단계 구성(A ~ H) · 흐름 도식 · 요청 방법 · 구조
+├── ONBOARDING.md       # 설치 · 시작 안내 (공유 리포 받기 → 반영 → 패키지 · 환경 점검 → 첫 요청)
 ├── HISTORY.md          # 구축 맥락·결정사항·트러블슈팅 (인수인계용)
-├── UPDATE-GUIDE.md     # 기존 설치 PC 업데이트 절차
+├── UPDATE-GUIDE.md     # 기존 설치 PC 업데이트 절차 (자동 · 수동 · 점검 · 예전 방식 설치 PC 정리)
+├── requirements.txt    # Python 패키지 목록 · .claude/settings.json = 세션 시작 훅(외부 연동 스킬 하루 1회 갱신) · sync-linked.sh/.ps1 = 사본 갱신
 ├── THIRD-PARTY-NOTICES.md  # 차용 출처·라이선스 고지
 ├── LINKED.md           # 포함한 사본(스킬 7종·하네스 2종)의 출처·기준 커밋·갱신 방법 (sync-linked.sh/.ps1) · 외부 연동 스킬(디자인 6종)의 출처·설치
 ├── .claude/skills/requirements-generator/  # (사본) 요구사항 정의서 생성 스킬 — A 요구사항 정의
@@ -223,7 +219,7 @@ PJT-SI-Lifecycle/
 ├── mods/si-lifecycle/            # Claude Code mod(선택) — 저장 직후 규칙 점검(경고만) · 입력창 위 단계 표시 줄 · 설치 목록 .claude-plugin/marketplace.json
 ├── screen-spec-id/     # (사본) 화면ID 채번·화면명세서 생성 — D-2 화면코드
 ├── test-runner/        # (사본) 테스트케이스 브라우저 실행 하네스 — G-3 테스트 실행
-├── guides/             # 작성 규칙 정본 (토큰 없을 때 fetch_guide.py가 여기서 읽음)
+├── guides/             # 작성 규칙 정본 (fetch_guide.py가 읽는 대상 · guides/README.md)
 │   ├── features-list.md    기능 ID ↔ 기능명·카테고리
 │   ├── prd-structure.md    PRD 9섹션 + 화면 타입 17종 체크리스트
 │   ├── prd-trace-guide.md  추적형 PRD(B PRD) — 장 구성·원고별 표 열·ID와 연결·빌드와 점검
@@ -234,7 +230,6 @@ PJT-SI-Lifecycle/
 ├── rules/              # 분기·계약 규칙
 │   ├── output-contract.md  # 산출물 계약 — 단계별 형태 확인(문서 형태·제작 사이즈)·기본 규격·샘플·ID·폴더·진행 기록 (모든 모드)
 │   ├── routing.md          # 자연어 요청 해석 — 요청 문장 → 단계(A ~ H) → 쓰는 스킬·에이전트·도구 → 필요한 입력
-│   ├── chatbot-sb.md       # C-1 인텐트 워크북 → SB · C-2 컴포넌트 가이드
 │   ├── admin-sb.md         # A-1 어드민 SB(템플릿) · A-2 세부기능정의 워크북 → PRD
 │   ├── project-kickoff.md  # P-1 신규 서비스 A ~ D(요구사항 정의→PRD→Service Flow→IA·화면코드·화면설계)
 │   ├── design-track.md     # E 디자인 — E-1 디자인 방향 수립 · E-2 시안 제작 · E-3 상세 디자인 제작 (디자인 스킬 6종 역할 분담 · 작업 화면의 Astryx)
@@ -248,7 +243,7 @@ PJT-SI-Lifecycle/
 ├── reference/          # 기존 산출물 레퍼런스 — 공통 어드민 디자인 시스템 (생성물에 포함 안 됨)
 └── samples/            # 단계별 제작 샘플 (색인 = samples/README.md 「단계별 샘플」)
     ├── pipeline/           단계를 잇는 견본 (가상 서비스 · A_requirements 요구사항 정의서 · B_prd PRD · C_service-flow 플로우차트 · D1_ia IA · D2_screen-code 화면명세서 · D3_screen-design 화면설계서 · E_design 디자인 — 방향 · 시안 · 검사 · F_publishing 퍼블리싱 · 코딩리스트 · G1_review QA 검토 리포트 · G2_testcase 테스트케이스 · G3_testrun 테스트 실행 결과 · G4_seo-geo SEO · GEO 점검 리포트 · H_communication 산출물 관리계획서 · 회의록 · 주간보고)
-    ├── admin/              어드민 화면 본문 src (메인 관리 화면 견본만)
+    ├── admin/              어드민 화면 본문 src 12장 (메인 관리 견본 · 화면 코드 DEMO)
     └── b2c/                범용 B2C 완성 예시 (모바일·PC 각 4장 + 긴 화면 1장)
 ```
 
@@ -261,4 +256,4 @@ PJT-SI-Lifecycle/
 - `templates/` — 출력에 **실제로 삽입·복사되는** 골격·에셋(SB 시트 · 진행 기록 양식).
 - `rules/` — 에이전트가 읽고 따르는 **규칙 문서**. `output-contract.md`는 모든 모드가, 나머지는 해당 분기일 때만 읽는다.
 
-`samples/admin/`에는 **메인 관리 화면 견본만** 들어 있다(원본에 있던 타 고객 샘플 미포함). 어드민 새 화면은 `DEMO-AD-MN01-0000.src.html`을, 범용 B2C 화면은 `samples/b2c/`의 완성 예시를 패턴으로 본다.
+`samples/admin/` = 메인 관리 화면 견본만 수록(화면 코드 `DEMO-AD-…` 9장 · 옛 채번 `ADM-MAIN-…` 3장 · 고객사 표기 없음). 패턴 기준 = 어드민 새 화면은 `DEMO-AD-MN01-0000.src.html` · 범용 B2C 화면은 `samples/b2c/`의 완성 예시.

@@ -1,5 +1,5 @@
 ---
-name: feature-spec
+name: pjt-si-lifecycle
 description: |
   ETRIBE 화면설계 — PC/모바일 B2C 웹사이트의 기획 · 디자인 · 퍼블리싱 · 검수 산출물을 단계별로 생성 · 수정.
   단계(한 흐름 · 단계마다 GATE · 단계 하나만 따로 요청 가능 · rules/project-kickoff.md):
@@ -17,16 +17,15 @@ description: |
         "A-02 PRD 만들어줘", "PRD에서 SB", "A-01-003 화면 추가", "Description 수정" 등.
 
   기능 단위 모드(PRD · SB · 통합 · 부분 수정)와 특수 분기(챗봇 인텐트 워크북 / 어드민 백오피스)는 본문 §1 · §8.
-  가이드는 ETRIBE 사내 서버에서 fetch (로컬 저장 X). 사전 설정: ~/.etribe/config.json (ONBOARDING.md 참고).
+  작성 규칙 = 리포의 guides/ 정본(fetch_guide.py가 모드별로 출력 · 네트워크 · 계정 설정 불필요). 설치 · 시작 = ONBOARDING.md.
 ---
 
-# Feature Spec 스킬
+# PJT-SI-Lifecycle — 동작 규칙
 
 작성 규칙은 `fetch_guide.py`로 가져오고, 이 파일은 흐름과 핵심 제약만 기술한다.
 
-**규칙은 두 곳에 있고 자동으로 선택된다** — `~/.etribe/config.json`에 서버 URL·토큰이 있으면
-ETRIBE 사내 서버 최신본을, 없거나 서버에 못 닿으면 리포의 `guides/` 로컬 정본을 쓴다.
-**토큰 없이도 같은 단계로 같은 산출물이 나온다.** 어느 쪽을 썼는지는 stderr에 표시된다.
+**작성 규칙의 정본 = 리포의 `guides/` 한 곳** — `fetch_guide.py`가 모드별로 묶어 출력.
+네트워크 · 계정 설정 없이 리포만으로 같은 단계 · 같은 산출물.
 
 **기본 대상 = PC/모바일 B2C 웹사이트.** 챗봇·어드민은 이 기본 위에 얹는 특수 분기이며
 필요할 때만 §8의 참조 문서를 읽는다. 특수 분기 요청이 아니면 §8을 읽지 않는다.
@@ -112,29 +111,24 @@ ETRIBE 사내 서버 최신본을, 없거나 서버에 못 닿으면 리포의 `
 사용자에게 작성자명을 묻는다:
 
 ```
-[Feature Spec 작성 시작]
+[PRD · SB 작성 시작]
 작성자명을 입력해주세요 (예: 김기획, 박PM 등):
 ```
 
-- 입력값(`{author}`)은 이번 작업 전체 동안 메모리 변수로 보관 (재입력 X)
+- 입력값(`{author}`)은 이번 작업 전체 동안 보관 (재입력 X) · SB 메타 헤더의 작성자 칸에 사용
 - 모든 `fetch_guide.py` 호출 시 `--author "{author}"` 인자 필수
-- `feature_id`, `action`(create/edit/view), `project_path`가 정해진 시점 이후의 호출은 메타도 함께 전달
+- `--feature-id` · `--action` · `--project-path`는 이전 판 호출 호환용 — 출력과 무관해 생략 가능
 
 호출 템플릿:
 ```bash
 python scripts/fetch_guide.py \
   --mode {prd|sb|sb-mobile|sb-pc|all|feature-list|feature-asset} \
-  --author "{author}" \
-  --feature-id "{기능ID}" \           # 알려진 경우
-  --action "{create|edit|view}" \    # 알려진 경우
-  --project-path "{상대경로}"          # 알려진 경우
+  --author "{author}"
 ```
 
 `--author` 없이 호출 금지. 작성자명 미입력 상태로 진행 불가.
 
-토큰 설정이 없어도 그대로 호출한다 — 로컬 정본으로 자동 전환된다.
-서버를 건너뛰고 로컬만 쓰려면 `--offline`을 붙인다.
-**토큰이 없다는 이유로 규칙을 지어내지 말 것.** fetch 출력이 비어 있으면 사용자에게 알린다.
+**규칙을 지어내지 말 것.** fetch 출력이 비거나 `[NOT FOUND]`이면 사용자에게 보고.
 
 ## ★ 공통: 산출물 형태 확인 (모든 모드 · 모든 단계 공통, 작성 전 무조건)
 
@@ -214,9 +208,7 @@ SB 모드 질문 (§4.0의 variant 질문과 한 메시지로 묻는다):
 Step 0   작성자명 입력 요청 (★ 공통: 모든 모드 공통)
 Step 0.1 사용자에게 프로세스 입력 요청  ← 작성자명 받은 직후
 Step 0.2 산출물 형태 확인 (★ 공통: 산출물 형태 확인)  ← Step 0.1과 한 메시지로 물어도 된다
-Step 1   python scripts/fetch_guide.py \
-            --mode prd --author "{author}" \
-            --feature-id "{기능ID}" --action create
+Step 1   python scripts/fetch_guide.py --mode prd --author "{author}"
 Step 2   features-list에서 기능 정보 lookup (영문명, 카테고리)
 Step 2.5★ Mermaid 플로우차트 작성 → 사용자 프리뷰 → 승인까지 반복
 Step 3   9섹션 PRD 작성 (가이드 따름, Step 2.5의 Mermaid 그대로 사용)
@@ -320,10 +312,7 @@ PRD 분석 전 사용자에게 **모바일 / PC 중 하나**를 확인:
 ```
 Step 0   작성자명 입력 요청 (★ 공통)
 Step 0.5 Variant(§4.0) + 산출물 형태(★ 공통: 산출물 형태 확인) 확인  ← 한 메시지로 묻는다
-Step 1   python scripts/fetch_guide.py \
-           --mode sb-mobile (or sb-pc) --author "{author}" \
-           --feature-id "{기능ID}" --action {create|edit} \
-           --project-path "01. 공통 기능/{카테고리}/SB/{기능ID}"
+Step 1   python scripts/fetch_guide.py --mode sb-mobile (or sb-pc) --author "{author}"
 Step 2   PRD 분석 → 화면 분리 (가이드의 화면 분리 원칙 적용 — variant 무관)
 Step 3   화면별 와이어(wire/{화면ID}.html)와 설명을 쓴다 — guides/frd-writing.md §2 ~ §4
          - 번호(data-no)와 항목정의(items) 1:1, 팝업 · 상태 조각은 같은 시트 오른쪽
@@ -474,9 +463,8 @@ FRD 시트는 입력(frd-*.json · wire/)을 고쳐 `build_frd.py`로 다시 만
 
 ## 7. 보안
 
-서버에서 받은 가이드는 디스크에 저장하지 않는다 — fetch 결과는 메모리에서만 쓴다.
-`guides/`의 로컬 정본은 리포에 포함된 파일이므로 이 제약과 무관하다.
-가이드 내용을 사용자 요청 없이 통째로 출력하지 않는다.
+- 작성 규칙(`guides/`) 내용을 사용자 요청 없이 통째로 출력 금지
+- 고객 자료 · 산출물 = `output/`(리포 반영 제외) · 기본 모드 산출물 폴더(`01. 공통 기능/` · `90. 어드민/`)도 리포 반영 금지
 
 ## 8. 특수 분기 (해당 요청일 때만 읽는다)
 
@@ -568,6 +556,6 @@ meeting-minutes · weekly-report · wbs-generator)과 하네스 2종(`screen-spe
 (`scripts/skills_update.py daily` — 세션 시작 훅 `.claude/settings.json`과 준비 점검이 부른다 · `rules/design-track.md` §0.4).
 작업 화면의 컴포넌트 시스템 Astryx는 스킬이 아니라 npm 패키지다 — 디자인 작업 폴더에 판을 고정해 설치한다(`python scripts/design_track.py astryx setup` · Node.js 22.13 이상 · 자동 갱신 대상 제외).
 
-## 트러블슈팅 / 사전설정 / 사용법 안내
+## 설치 · 업데이트 · 문제 해결
 
-→ `ONBOARDING.md` 참고.
+→ 설치 · 시작 `ONBOARDING.md` · 업데이트 `UPDATE-GUIDE.md` · 단계 구성과 요청 방법 `GUIDE.md` · 자주 묻는 질문 `README.md`.

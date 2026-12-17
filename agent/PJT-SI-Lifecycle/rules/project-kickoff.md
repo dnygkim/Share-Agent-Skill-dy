@@ -827,11 +827,11 @@ H-3 정기보고(`weekly-report` 스킬) · H-4 WBS(`wbs-generator` 스킬) · H
 ## 전제 조건
 
 - 단계가 쓰는 스킬 7종(`requirements-generator` · `flowchart-defense` · `ia-builder` · `qa-master` · `meeting-minutes` ·
-  `weekly-report`)과 하네스 2종(`screen-spec-id` · `test-runner`)은 이 리포에 사본으로 들어 있다(`.claude/skills/` ·
+  `weekly-report` · `wbs-generator`)과 하네스 2종(`screen-spec-id` · `test-runner`)은 이 리포에 사본으로 들어 있다(`.claude/skills/` ·
   `screen-spec-id/` · `test-runner/`). 따로 설치하지 않는다. 정본은 원본 리포이고, 원본이 바뀌었을 때만 사본을 갱신한다.
 
   ```bash
-  ./sync-linked.ps1        # 또는 bash ./sync-linked.sh  (원본 리포가 옆 폴더에 있을 때 · LINKED.md)
+  ./sync-linked.ps1        # 또는 bash ./sync-linked.sh  (기본 원본 = 이 폴더가 든 리포 · LINKED.md)
   ```
 
   사본을 이 리포에서 직접 고치지 않는다 — 고칠 것이 있으면 원본 리포에서 고치고 동기화한다.

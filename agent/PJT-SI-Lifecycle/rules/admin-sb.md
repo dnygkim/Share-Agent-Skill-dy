@@ -37,7 +37,7 @@ Step 0.1b (admin-krds만) Variant 선택 — "PC 또는 Mobile?"
 Step 0.2 화면 지정 질문 — "어떤 화면을 만들까요?"
            - 등록된 화면(예: 배너목록) → 바로 생성
            - 새 화면 → 시안 이미지/설명을 받아 본문 작성 (아래 Step 1.5)
-Step 1   fetch_guide.py --mode sb-pc|sb-mobile --author "{author}" --feature-id "{ID}" --action create
+Step 1   fetch_guide.py --mode sb-pc|sb-mobile --author "{author}"
            # (admin-krds Mobile 선택 시 --mode sb-mobile, 나머지는 --mode sb-pc)
 Step 1.5 (새 화면만) 본문 작성:
            - templates/admin-<템플릿>.html 의 클래스(.adm-*)로 .wf-canvas 본문 + .desc-panel 작성
@@ -60,7 +60,7 @@ Step 2   python scripts/build_admin_sb.py {화면키} [--template common|chatbot
 - 컴포넌트 룩 변경/추가는 `templates/admin-<템플릿>.html` 한 곳에서. 새 화면은 본문 src만 추가.
 - 챗봇과 달리 워크북이 없으므로 **새 화면은 시안(이미지/설명) 또는 PRD**가 입력 소스.
   프로젝트에 기존 PRD가 있어도 **소스로 쓸지 사용자에게 반드시 확인** 후 진행.
-- 환경변수: `ADMIN_OUT`(출력 루트, 기본 ~/Downloads/SB_어드민) · `ADMIN_AUTHOR`(작성자 기본 'AX Pilot').
+- 환경변수: `ADMIN_OUT`(출력 루트, 기본 ~/Downloads/SB_어드민) · `ADMIN_AUTHOR`(작성자 기본 '-' = 미지정 표시 · 보통은 받은 작성자명을 `--author`로 전달).
 
 ### A-1.1 ★ 챗봇 SB 표준 프로세스 (사용자 확정 2026-07-07)
 

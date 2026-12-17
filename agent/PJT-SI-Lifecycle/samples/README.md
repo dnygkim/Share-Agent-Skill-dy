@@ -9,7 +9,7 @@
 | <div align="center"><sub>단계</sub></div> | <sub>기본 규격 샘플</sub> | <sub>다른 선택지 샘플</sub> | <sub>상태</sub> |
 |:---|:---:|:---:|:---:|
 | <sub>A 요구사항 정의</sub> | <sub>요구사항 정의서 = `.claude/skills/requirements-generator/samples/요구사항정의서_예시.xlsx` · 테스트커머스 정의서 = `pipeline/A_requirements/TCM-AN-요구사항정의서-v0.1-20261130.xlsx` · 확정 요구사항 = `pipeline/A_requirements/requirements.json`</sub> | <sub>—</sub> | <sub>수록 · 가상 서비스 요구사항 11건</sub> |
-| <sub>B PRD</sub> | <sub>PRD 견본 = `pipeline/B_prd/TCM-AN-PRD-v0.3-20261204.html` (가상 서비스 · 원고 `pipeline/B_prd/원고/`) · 기준 샘플 원본 = https://21gram-prd.pages.dev/ (열람 비밀번호 필요)</sub> | <sub>—</sub> | <sub>수록 · 기준 샘플은 사용자 지정 페이지(2026.11.30) · 고객 프로젝트 문서라 리포에 사본 미보관 · 견본은 같은 규격(추적형 PRD)으로 만든 가상 서비스 · v0.3(2026.12.04) = SEO · GEO 적용 명시판(본문 머리 줄 · 성공 기준 · 프로젝트 스펙 9절 · 정책 `POL-SEO` 4건 · 화면 상세 「검색 · AI 노출」 행 · 미결 Q-006 · Q-007)</sub> |
+| <sub>B PRD</sub> | <sub>PRD 견본 = `pipeline/B_prd/TCM-AN-PRD-v0.3-20261204.html` (가상 서비스 · 원고 `pipeline/B_prd/원고/`) · 기준 샘플 원본 = 사내 프로젝트의 PRD 페이지(주소 · 열람 정보는 관리자 보관 · 열람 비밀번호 필요)</sub> | <sub>—</sub> | <sub>수록 · 기준 샘플은 사용자 지정 페이지(2026.11.30) · 고객 프로젝트 문서라 리포에 사본 미보관 · 견본은 같은 규격(추적형 PRD)으로 만든 가상 서비스 · v0.3(2026.12.04) = SEO · GEO 적용 명시판(본문 머리 줄 · 성공 기준 · 프로젝트 스펙 9절 · 정책 `POL-SEO` 4건 · 화면 상세 「검색 · AI 노출」 행 · 미결 Q-006 · Q-007)</sub> |
 | <sub>C Service Flow</sub> | <sub>`pipeline/C_service-flow/TCM-AN-플로우차트-v0.2-20261203.md` (플로우 2개 · Mermaid + 방어설계 점검 표 + 화면 연결 표 + 화면 후보 목록)</sub> | <sub>고객 제공 플로우차트 검토 리포트 예시 = `.claude/skills/flowchart-defense/samples/배송일정변경_검토리포트_예시.md`</sub> | <sub>문서 견본 수록 · Figma 생성 확인(2026.12.01 · 플로우차트 템플릿 스타일) · Figma 파일은 리포 미수록</sub> |
 | <sub>D-1 IA</sub> | <sub>`.claude/skills/ia-builder/samples/결과_예시.xlsx` (기본형 헤더)</sub> | <sub>플랫폼형 = `.claude/skills/ia-builder/references/`의 실전 예시 엑셀</sub> | <sub>양식 샘플 수록 · 4단계 연결형 헤더(`No.` · `화면타입`)의 입력 견본 = `pipeline/D1_ia/ia-input.json` · 그 입력으로 만든 엑셀 = `pipeline/D1_ia/TCM-DG-IA-v0.3-20261204.xlsx` · v0.3 = 비고에 색인 대상 / 제외 표기(SEO · GEO 적용 대상 견본)</sub> |
 | <sub>D-2 화면코드</sub> | <sub>`screen-spec-id/samples/화면명세서-샘플타입2.xlsx`</sub> | <sub>`screen-spec-id/samples/화면명세서-샘플타입1.xlsx`</sub> | <sub>수록 (정본 폴더의 파일 참조 · 사본 미보관) · 테스트커머스 설정 견본 = `pipeline/D2_screen-code/config.json` · 화면 목록 = `pipeline/D2_screen-code/screen-list.json` · 그 설정으로 만든 엑셀 = `pipeline/D2_screen-code/TCM-DG-화면명세서-v0.2-20261203.xlsx`</sub> |
@@ -86,7 +86,7 @@
 
 ### admin/ — 어드민 화면 본문 12장
 
-- 메인 관리 화면 견본만 수록 · 타 고객 샘플 미포함
+- 메인 관리 화면 견본만 수록 · 화면 코드 `DEMO` · 고객사 표기 없음
 - 새 어드민 화면 패턴 = `DEMO-AD-MN01-0000.src.html` (영역마다 `.adm-num` 배지 1:1)
 
 | <div align="center"><sub>파일</sub></div> | <sub>내용</sub> |

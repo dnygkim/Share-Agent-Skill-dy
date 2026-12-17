@@ -1,7 +1,6 @@
 # SB(화면설계서) 작성 규칙
 
-> 원본 가이드의 SB 작성 규칙 중 **이 리포에 없던 것만** 옮긴 문서다.
-> 서버 토큰이 있으면 `fetch_guide.py`가 서버 최신본을 우선 사용한다.
+> SB 작성 규칙의 정본(리포 안 한 곳) · 시트 레이아웃 · CSS처럼 생성기에 이미 들어 있는 것은 제외(`guides/README.md` 「여기 없는 것」) · `fetch_guide.py --mode sb`가 읽는 파일
 
 `SKILL.md` §4 SB 모드의 Step 2~3에서 이 문서를 따른다.
 
@@ -17,7 +16,7 @@
 | 컴포넌트 생김새 · 디자인 토큰 · 타이포 | `templates/Commom-sb-styleguide.md` |
 | 와이어프레임 필수 골격 · 모달 서브 캔버스 구조 | `SKILL.md` §4.2 · §4.3 |
 | Description desc-block 마크업 | `SKILL.md` §4.4 |
-| 챗봇 · 어드민 분기 | `rules/chatbot-sb.md` · `rules/admin-sb.md` |
+| 챗봇 · 어드민 분기 | `rules/admin-sb.md` (챗봇 = A-1.1 · 인텐트 워크북 도구는 `scripts/build_chatbot_sb.py` · `chatbot_to_sb.py`) |
 | 완성 예시 | `samples/b2c/` · `samples/admin/` |
 
 ---

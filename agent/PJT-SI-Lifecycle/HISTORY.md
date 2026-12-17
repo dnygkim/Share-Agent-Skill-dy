@@ -1,132 +1,54 @@
-# Feature Spec 스킬 — 프로젝트 인수인계 문서
+# PJT-SI-Lifecycle — 프로젝트 인수인계 문서
 
-> 이 문서는 ETRIBE 기획 자동화 도구(`feature-spec` Claude Code 스킬)의 전체 구축 맥락을 정리합니다.
-> 로컬 PC가 바뀌어도, 새로운 담당자가 이 문서만 보면 전체 맥락을 이해할 수 있도록 설계되었습니다.
+> 이 하네스의 구축 맥락 · 주요 결정 · 변경 이력을 모은 문서 — PC나 담당자가 바뀌어도 이 문서로 전체 맥락 파악
+> 설치 = `ONBOARDING.md` · 업데이트 = `UPDATE-GUIDE.md` · 사용 = `GUIDE.md` · 소개 · 릴리즈노트 = `README.md`
 >
-> **마지막 업데이트**: 2026-12-06
+> **마지막 업데이트**: 2026-12-17
 
 ---
 
 ## 1. 한 줄 요약
 
-ETRIBE 사내 기획자가 **"A-02 PRD 만들어줘"** 같이 자연어로 말하면 Claude Code가 ETRIBE 표준 양식의 PRD(명세서) + SB(와이어프레임)를 자동 생성하는 도구. 가이드/규칙은 **외부 서버(Vercel)**에 두어 IP 보호.
+말로 요청하면 SI 프로젝트 산출물을 요구사항 정의부터 PRD · Service Flow · IA · 화면코드 · 화면설계 · 디자인 · 퍼블리싱 · 검수까지(A ~ G) 한 흐름으로 만들고, 커뮤니케이션 문서(H)는 수시로 만드는 Claude Code 하네스. 기능 ID 단위의 PRD · SB(기본 모드)와 어드민 · 챗봇 분기도 함께 수록. 작성 규칙 · 양식 · 스크립트 · 스킬 사본이 모두 리포 안에 있어 계정 · 접속 설정 없이 동작.
 
 ---
 
-## 2. 산출물 — 무엇을 만들었나
+## 2. 구성 — 어디에 무엇이 있나
 
-### 2.1 클라이언트 (이 워크스페이스 안)
+| 찾는 것 | 있는 곳 |
+|---|---|
+| 동작 규칙 정본 | `SKILL.md` (기본 = PC/모바일 B2C 화면설계 · 모드 판별 · 작성자명 · 산출물 형태 확인) |
+| 진입 안내 · 폴더 표 | `CLAUDE.md` |
+| 단계 규칙 | `rules/` — 요청 해석 `routing.md` · 산출물 계약 `output-contract.md` · 착수 A ~ D `project-kickoff.md` · E `design-track.md` · F `publishing.md` · G `qa-track.md` · SEO · GEO `seo-geo.md` · H `communication.md` · 단독 작업 `stage-single.md` · 어드민 · 챗봇 `admin-sb.md` |
+| 작성 규칙 | `guides/` (`fetch_guide.py`가 읽는 대상 · 목록 `guides/README.md`) |
+| 양식 · 에셋 | `templates/` |
+| 생성 · 점검 도구 | `scripts/` (목록 `README.md` 「폴더 구성」 · `GUIDE.md` 4.3) |
+| 사본(스킬 7 · 하네스 2) | `.claude/skills/` · `screen-spec-id/` · `test-runner/` (출처 · 기준 커밋 `LINKED.md`) |
+| 견본 | `samples/` (색인 `samples/README.md` · 가상 서비스 테스트커머스) |
+| mod(선택) | `mods/si-lifecycle/` · 설치 목록 `.claude-plugin/marketplace.json` |
 
-```
-common_source/.claude/skills/feature-spec/
-├── SKILL.md              # 스킬 본체 (Claude가 읽고 따름) — 기본 = PC/모바일 B2C 화면설계
-├── ONBOARDING.md         # 팀원 설치 안내문
-├── HISTORY.md            # 이 파일 (인수인계용)
-├── rules/                # 특수 분기 규칙 (SKILL.md §8에서 링크, 해당 요청일 때만 읽음)
-│   ├── chatbot-sb.md         # C-1 인텐트 워크북 → SB · C-2 컴포넌트 가이드
-│   └── admin-sb.md           # A-1 어드민 SB(템플릿) · A-2 세부기능정의 워크북 → PRD
-├── scripts/
-│   ├── fetch_guide.py        # 서버에서 가이드 fetch
-│   ├── generate_sb.py        # SB HTML 일괄 생성
-│   ├── build_chatbot_sb.py   # 챗봇 SB 일체 생성 (인텐트# → IT### 폴더)
-│   ├── chatbot_to_sb.py      # 인텐트 워크북(xlsx) → screens.json 변환
-│   ├── chatbot_components.py # KRDS 아키타입 12종 렌더러 (가이드 §13 구현체)
-│   ├── build_admin_sb.py     # 어드민 SB 생성 (템플릿+본문 → PC SB)
-│   └── parse_admin_spec.py   # 어드민 세부기능정의 워크북 파서 + PRD/SB 커버리지 검증기
-├── templates/            # 시트 골격·에셋·어드민 룩 (SB 출력에 실제로 들어가는 것)
-│   ├── sb-style-block.html   # SB의 인라인 <style> 전체
-│   ├── sb-logo-data-url.txt  # ETRIBE 로고 base64 data URL
-│   ├── etribe-logo.png       # 위 data URL의 원본 (MD5 검증 대상)
-│   └── admin-{common,pulmuone,krds}.html  # 어드민 템플릿 <style>
-├── reference/            # 기존 산출물 레퍼런스 (생성물에 포함되지 않음)
-│   └── admin-common-design-system.html  # 공통 어드민 디자인 시스템 사본
-└── samples/              # HTML로 추출된 화면설계 파일
-    └── admin/
-        └── DEMO-AD-MN01-0000.src.html  # 어드민 화면 본문(템플릿 제외)
-```
-
-### 2.2 서버 (별도 GitHub repo + Vercel)
-
-```
-~/projects/etribe-feature-spec-server/
-├── api/
-│   ├── index.py                # Vercel Serverless 함수 (인증+가이드 fetch)
-│   └── _data/guides/           # 가이드 6종 (HTTP 직접 노출 X)
-│       ├── 0-workflow.md
-│       ├── 1-features-list.md
-│       ├── 2-flowchart-rules.md
-│       ├── 3-prd-structure.md
-│       ├── 4a-sb-guide-mobile.md
-│       └── 5-feature-asset-table.md
-├── vercel.json
-├── requirements.txt
-├── .gitignore
-├── README.md
-└── dev_server.py               # 로컬 개발용 (배포 X)
-```
-
-- **GitHub**: `etribe-feature-spec-server` (Private)
-- **Vercel 배포 URL**: https://etribe-feature-spec-server.vercel.app
-- **환경변수**: `VALID_TOKENS` (Sensitive, 콤마 구분)
-
-### 2.3 배포용 zip
-
-```
-~/Downloads/feature-spec.zip   # 팀원 배포용 (스킬 폴더만 압축)
-```
-
-zip 갱신 명령:
-```bash
-cd "{common_source}/.claude/skills"
-zip -r ~/Downloads/feature-spec.zip feature-spec -x "*.DS_Store" "*__pycache__*" "*.pyc"
-```
+- 위치: 원본 리포(비공개)의 `agent/PJT-SI-Lifecycle/` = 정본 · 공유 리포(공개) `Share-Agent-Skill-dy`의 같은 경로 = 팀 배포용 미러
+- 이름 · 위치 변경 경과 = §11(2026-11-30 · 2026-12-01 · 2026-12-03 행)
 
 ---
 
-## 3. 핵심 아키텍처
+## 3. 작성 규칙의 위치 — 리포 한 곳
 
-### 3.1 IP 보호 모델 (옵션 D — 가이드 서버 보관 + 클라이언트 추론)
-
-```
-[ETRIBE 사내 IP — Vercel 서버]
-   가이드 6종 (private repo + sensitive env var 보호)
-            ↑ Bearer token 인증
-            │
-[팀원 PC]
-   Claude Code
-     └─ feature-spec 스킬 (thin client, IP 없음)
-         └─ 트리거 시: 서버 fetch → 메모리에서만 사용 → 결과 파일 저장
-            (디스크에 가이드 영구 저장 안 됨)
-```
-
-### 3.2 보호되는 것 / 노출되는 것
-
-| 항목 | 위치 | 노출 여부 |
-|------|------|----------|
-| 가이드 6종 (작성 규칙) | 서버 `_data/guides/` | ❌ Bearer 인증 필요 |
-| Anthropic API 키 | (사용 안 함) | — |
-| 토큰 (VALID_TOKENS) | Vercel env var (Sensitive) | ❌ 대시보드에서도 *** |
-| `SKILL.md` | 클라이언트 | ✅ (절차만, IP 아님) |
-| `templates/` (CSS, base64) | 클라이언트 | ✅ (output에 어차피 포함됨) |
-| 생성된 PRD/SB | 사용자 워크스페이스 | ✅ (산출물) |
-
-### 3.3 LLM 추론 위치
-
-**서버가 아니라 클라이언트(팀원의 Claude Code)에서 추론**.
-이유: Anthropic API 키 비용 없음, 팀원 본인 Claude Code 구독 활용.
-한계: 가이드가 메모리에 잠시 로드됨 (작정한 유출은 못 막음, NDA 보완).
+- 정본 = `guides/` · `python scripts/fetch_guide.py --mode {모드} --author "{작성자}"`가 모드별로 묶어 출력 · 네트워크 · 계정 설정 불필요
+- 경과: 첫 판(2026-05)은 작성 규칙을 사내 서버에 두고 접속 설정을 마친 PC만 받아 쓰는 구조 → 2026-08-03 규칙 정본을 `guides/`에 수록해 서버를 선택 경로로 전환 → 2026-12-17 서버 · 접속 설정 경로 삭제(§14.17)
+- 옛 서버 · 배포 · 접속 관리 절차(옛 §2.2 · §2.3 · §3 · §5 · §6 · §7.2 · §8)는 쓰지 않는 경로라 이 문서에서 삭제
 
 ---
 
 ## 4. 주요 결정사항 (Why)
 
 ### 4.1 Static Pretendard 1순위
-- **이유**: HTML to Figma 플러그인이 Variable Font의 weight axis를 매핑 못 해 볼드가 풀림
+- **이유**: HTML to Figma 플러그인이 Variable Font의 weight axis를 매핑하지 못해 볼드 해제
 - **결정**: `Pretendard, 'Pretendard GOV', 'Pretendard Variable', ...` 순서
 - **참고**: 사용자 시스템에 Static Pretendard 설치 필요
 
 ### 4.2 Description 인라인 구조 (`<p class="desc-block">` + `<br>` + `<span>`)
-- **이유**: HTML to Figma가 `<div>`마다 별도 텍스트 박스로 쪼갬 → 한 항목 = 한 텍스트 박스 위해
+- **이유**: HTML to Figma가 `<div>`마다 별도 텍스트 박스로 분할 → 한 항목 = 한 텍스트 박스 유지 목적
 - **결정**: 한 번호 항목을 하나의 `<p>` 안에 `<span class="lvl1|lvl2|...">` + `<br>` + `&nbsp;`(들여쓰기) 조합
 - **금지**: `<div>` 분리, CSS `::before`, padding 들여쓰기
 
@@ -141,187 +63,86 @@ zip -r ~/Downloads/feature-spec.zip feature-spec -x "*.DS_Store" "*__pycache__*"
 - **이유**: 자동 생성 PRD가 ETRIBE 고유 정책 누락하는 문제 + 플로우 단계에서 수정이 PRD 단계 수정보다 cheap
 - **PRD/SB 본문**: 프리뷰 없이 바로 저장 (확정된 Mermaid가 일관성 보장)
 
-### 4.5 SB 양식 v2 (ETRIBE 표준)
+### 4.5 SB 양식 v2 — 지금의 종전 2560 시트
 - 2560px 고정 폭 + 외곽 프레임(gray-30)
 - 8컬럼 × 2행 메타 헤더 테이블
 - 우측 Description 패널 640px (섹션 박스 2개: 화면 설명 / Description)
 - 하단 ETRIBE 푸터 (full-width, 로고 background-image)
 - 폰트 16px+ (메타 헤더, Description 패널)
-- 샘플: `99. Sample/SB/C-01-001_etribe.html`
+- 샘플: `samples/b2c/` (모바일 · PC 각 4장 + 긴 화면 1장)
+- 2026-12-01부터 화면설계서 기본 양식 = FRD 시트(`guides/frd-writing.md`) · 2560 시트는 선택지 · 어드민 · 챗봇 분기는 2560 시트 사용
+
+### 4.6 이후 결정
+- 단계 구성(A ~ H) · 산출물 형태 확인 · 추적형 PRD · FRD 시트 · 디자인 · 퍼블리싱 · 검수 · SEO · GEO · 커뮤니케이션의 결정 = §14 각 절의 「결정」 표
 
 ---
 
-## 5. 배포 정보
+## 5. 실행 환경
 
-### 5.1 Vercel
-
-| 항목 | 값 |
-|------|-----|
-| URL | https://etribe-feature-spec-server.vercel.app |
-| 프로젝트명 | etribe-feature-spec-server |
-| Framework | Other (Python serverless) |
-| Runtime | Python 3.x (`@vercel/python@4.3.0`) |
-| 환경변수 | `VALID_TOKENS` (Sensitive) — 콤마 구분 토큰 목록 |
-| 자동 배포 | GitHub `main` 브랜치 push 시 |
-
-### 5.2 GitHub
-
-| 항목 | 값 |
-|------|-----|
-| 저장소 | `etribe-feature-spec-server` |
-| 가시성 | Private |
-| 기본 브랜치 | main |
-| Collaborator | 추가 시 팀원도 코드 접근 가능 |
-
-### 5.3 git config (글로벌)
-
-```
-user.name  = <서버 저장소 계정>
-user.email = <그 계정의 GitHub noreply 이메일>
-```
-
-→ 다른 PC에서 git 사용 시에도 같은 noreply 이메일 설정해야 Vercel 배포 차단 안 됨.
+- 필수 = Claude Code · Git · Python 3.9 이상 · 패키지 `requirements.txt`(openpyxl · python-pptx · python-docx · holidays)
+- 선택 = Node.js · Chrome · Figma MCP · 디자인 스킬 6종 · Astryx · SEO · GEO 스킬 · mod(`ONBOARDING.md` 4절)
+- 점검 = `python scripts/doctor.py` — Windows · macOS · Linux에서 같은 항목 · 실패 0건이면 준비 완료
+- 원칙 = Windows · macOS 동일 동작(스크립트 · 문서에 한쪽 OS 전용 경로 · 명령 금지) · macOS 실제 실행은 미확인
 
 ---
 
-## 6. 인증 / 토큰 관리
+## 6. 사본 · 외부 연동 스킬
 
-### 6.1 토큰 발급
-
-```bash
-python3 -c 'import secrets; print(secrets.token_urlsafe(32))'
-```
-
-### 6.2 토큰 등록 (관리자)
-
-Vercel 대시보드 → 프로젝트 → Settings → Environment Variables → `VALID_TOKENS` 수정 → Redeploy.
-
-### 6.3 토큰 사용 (팀원)
-
-`~/.etribe/config.json`:
-```json
-{
-  "server_url": "https://etribe-feature-spec-server.vercel.app",
-  "token": "발급받은-토큰"
-}
-```
-
-### 6.4 토큰 회전 / 차단
-
-1. Vercel `VALID_TOKENS`에서 차단할 토큰 제거 + 새 토큰 추가
-2. **Redeploy** → 즉시 적용 (옛 토큰은 그 순간부터 401)
-3. 영향받은 팀원에게 새 토큰 전달
-
-### 6.5 토큰 보관 위치
-
-- **관리자 본인 토큰**: 메모장 또는 1Password (절대 git에 commit X)
-- **팀원 토큰**: 1:1 카톡으로 전달 → 받은 사람이 1Password 등에 보관
+- 사본 9종(스킬 7 · 하네스 2) = 정본은 원본 리포 · 갱신 `sync-linked.sh` · `.ps1` · 기준 커밋 `LINKED.md` · 사본 직접 수정 금지(이 리포에서 달라지는 것은 `rules/`의 「달라지는 것」 표)
+- 외부 연동 스킬(디자인 6종 · 설치한 SEO · GEO 스킬) = 리포 미포함 · 하루 1회 최신 판 확인 · 갱신(`scripts/skills_update.py daily` · 세션 시작 훅 `.claude/settings.json`)
+- Astryx = npm 패키지 · 디자인 작업 폴더마다 판 고정 · 자동 갱신 대상 제외
+- 공유 리포를 받은 PC = `share/update.sh`가 사본까지 준비(`UPDATE-GUIDE.md`)
 
 ---
 
-## 7. 사용 방법 (관리자 본인)
+## 7. 사용 방법 (관리자)
 
-### 7.1 일반 사용
-
-워크스페이스(common_source) 안에서:
-
-```bash
-cd "/Users/<사용자>/Library/CloudStorage/GoogleDrive-.../common_source"
-claude
-```
-
-자연어 요청:
-- `A-02 PRD 만들어줘` — PRD만
-- `A-04 기획해줘` — PRD + SB 통합
-- `A-01 PRD에서 SB 생성` — SB만
-- `A-01-003 화면 4번 항목 수정` — 부분 수정
-
-### 7.2 가이드 수정
-
-`00. Assets/`의 원본을 수정하고 → 수동으로 `~/projects/etribe-feature-spec-server/api/_data/guides/`에 복사 → git commit + push → Vercel 자동 재배포.
-
-⚠️ 현재 두 위치가 **수동 동기화** 상태. 자동화하려면 향후 git submodule 또는 동기화 스크립트 추가 필요 (§9 참고).
-
-### 7.3 SKILL.md 수정
-
-`common_source/.claude/skills/feature-spec/SKILL.md` 직접 수정. 본인 사용엔 즉시 반영. 팀원에게 배포하려면 zip 다시 만들어 배포.
+- 시작 = 원본 리포의 하네스 폴더에서 Claude Code 실행 → 말로 요청(`GUIDE.md` 2.2)
+- 규칙 · 양식 수정 = 원본 리포에서 수정 · 커밋 → 공유 리포 미러로 팀원 PC에 반영
+- 변경 기록 = 이 문서 §11 한 줄 + §14 상세 절 · `README.md` 릴리즈노트 한 줄
+- 견본 재생성 확인 = `python scripts/doctor.py`(PRD · 화면설계서 견본 재생성 비교 포함)
 
 ---
 
-## 8. 워크스페이스 옵션 (팀원 배포 시)
+## 8. 산출물 보관
 
-### 옵션 1. 구글 드라이브 공유 (현재 본인 방식, 추천)
-`common_source` 폴더를 팀원과 공유 → 팀원도 Google Drive로 동기화 → 같은 폴더에서 작업.
-**장점**: 결과물 자동 동기화. 추가 셋업 0.
-
-### 옵션 2. GitHub Private Repo
-`common_source`를 GitHub repo로 만들어 팀원 clone. 수동 push/pull.
-
-### 옵션 3. 빈 워크스페이스 (각자 작업)
-팀원이 본인 PC에 빈 폴더 만들어 작업. 결과물 별도 공유.
+- 프로젝트 산출물 = `output/{slug}/`(리포 반영 제외) · 기본 모드 산출물 = 작업 폴더의 `01. 공통 기능/` · `90. 어드민/`(리포에 올리지 않기)
+- 확정본을 둘 프로젝트 폴더 = 준비 Step 0.5(`scripts/project_folders.py` · GitLab이면 `scripts/issue_board.py`)
+- 고객 자료 · 내부 문서 · 접속 정보는 리포 반입 금지 · 견본은 가상 서비스 · 받은 양식은 구조만 반영
 
 ---
 
-## 9. 향후 작업 거리 (TODO)
+## 9. 남은 일
 
-### 9.1 가이드 동기화 자동화
-현재 `00. Assets/`의 가이드 수정 후 서버 repo로 수동 복사. 다음 중 선택:
-- `git submodule`로 가이드만 별도 repo로 분리
-- `make sync` 같은 단일 명령으로 자동 복사 + push 자동화 스크립트
-- GitHub Actions로 가이드 변경 감지 시 자동 PR
-
-### 9.2 PC variant 추가 ✅ 완료 (2026-05-16)
-- ✅ `00. Assets/1-4. SB-WIREFRAME-GUIDE-PC.md` 추가 (diff 형태, §6/§11.2만 PC 사양)
-- ✅ 서버 `api/_data/guides/4b-sb-guide-pc.md` 배포 + `sb-pc` mode 추가
-- ✅ `fetch_guide.py`에 `sb-mobile`/`sb-pc` choices 추가 (`sb`는 mobile 별칭)
-- ✅ `generate_sb.py`의 `--variant pc` 차단 해제 (보일러플레이트 공유, 화면 body의 .wf-canvas 사양만 다름)
-- ✅ `SKILL.md` §4에 Variant 결정 단계(Step 0) + PC/모바일 차이 매트릭스 추가
-- PC 양식 출력 경로: `01. 공통 기능/{cat}/SB/{기능ID}_PC/` (모바일 폴더와 분리)
-- 콘텐츠(컴포넌트 정의, 동작, 예외) 동일성 강제 — 양식만 다름
-
-### 9.3 어드민(ADM-XX) 카테고리 매핑 정리
-SKILL.md §2 카테고리 매핑에 ADM-XX 명시적 디렉토리 매핑 추가 필요.
-
-### 9.4 Anthropic API 직결 옵션 (보호 강화)
-현재는 LLM 추론을 클라이언트 Claude Code가 함. 더 강한 IP 보호 원하면:
-- Vercel function에서 직접 Anthropic API 호출
-- 클라이언트는 결과만 수신
-- 비용: 월 $50-100 (팀 10명, 100세트 기준)
-- 트레이드오프: 가이드 메모리 노출도 차단되지만 API 비용 발생
-
-### 9.5 클라이언트 자동 업데이트
-SKILL.md/scripts 변경 시 팀원에게 zip 재배포해야 함. 자동 업데이트 메커니즘 (예: fetch 시 버전 체크) 추가 가능.
-
-### 9.6 팀원별 사용 통계
-Vercel 로그에서 각 토큰별 fetch 횟수/시간 분석 가능. 향후 대시보드 만들면 유용.
+- 디자인 방향 확정 뒤: E-3 상세 디자인 · F 전체 화면 견본 · G-3 · G-4 재실행
+- 첫 실전에서: 구글 스프레드시트 올리기(H-4 · H-5 · WBS 상세판) · GitLab 실제 적용(프로젝트 폴더 · 이슈 보드)
+- macOS 실제 실행 확인(`python scripts/doctor.py --json`으로 Windows 결과와 비교)
+- 어드민 확장 기능 ID(`ADM-XX`)의 카테고리 디렉토리 매핑 미정(`SKILL.md` §2 「별도」 표기)
+- 상세 = §14 각 절의 「확인하지 못한 것 · 남긴 것」 · 옛 TODO 가운데 서버 쪽 항목(동기화 · 보호 강화 · 사용 통계 · 배포 파일 자동 업데이트)은 서버 경로 삭제와 공유 리포 업데이트로 종료 · PC variant는 2026-05-16 완료
 
 ---
 
 ## 10. 트러블슈팅 (자주 만난 이슈들)
 
 ### 10.1 base64 PNG 손상
-**증상**: SB의 ETRIBE 로고 잘리거나 깨짐
+**증상**: SB의 ETRIBE 로고 손상(잘리거나 깨진 표시)
 **원인**: Edit 툴이나 다른 편집 과정에서 base64 문자열 일부 변형
 **해결**: `generate_sb.py`가 PNG MD5 자동 검증. 손상 시 `templates/sb-logo-data-url.txt` 재생성:
 ```bash
 base64 -i templates/etribe-logo.png | tr -d '\n' > templates/sb-logo-data-url.txt
 ```
 
-### 10.2 Figma에서 Description이 줄별 분리됨
+### 10.2 Figma에서 Description이 줄별로 나뉘는 현상
 **원인**: `<div class="desc-l1">` 등 div 분리 사용했거나 CSS `::before` 사용
 **해결**: §4.2 Description 인라인 구조 원칙 준수 (한 항목 = 하나의 `<p class="desc-block">`)
 
-### 10.3 Figma 임포트 시 볼드 풀림
+### 10.3 Figma 임포트 시 볼드 해제
 **원인**: 시스템에 Static Pretendard 미설치
 **해결**: https://github.com/orioncactus/pretendard/releases 에서 Static OTF/TTF 설치 후 Figma 재시작
 
-### 10.4 Vercel "commit author email is not valid"
-**원인**: git config가 macOS 기본값(`<사용자>@<PC이름>.local`)으로 commit됨
-**해결**: §5.3 noreply 이메일로 git config 수정 후 commit amend + force push
-
-### 10.5 Python 3.9 호환 에러 (`dict | str`)
-**원인**: Vercel runtime이 Python 3.9 또는 3.10
-**해결**: type hint에서 `|` syntax 대신 typing 모듈 사용 또는 type hint 제거
+### 10.4 Python 3.9 호환 오류 (`dict | str`)
+**원인**: Python 3.9 PC에서 3.10 이상 전용 표기의 실행 오류
+**해결**: 타입 힌트의 `|` 표기 대신 `typing` 모듈 사용 또는 힌트 제거 · `python scripts/doctor.py`가 scripts · 사본 폴더의 3.9 호환 검사
 
 ---
 
@@ -329,6 +150,9 @@ base64 -i templates/etribe-logo.png | tr -d '\n' > templates/sb-logo-data-url.tx
 
 | 날짜 | 내용 |
 |------|------|
+| 2026-12-17 | ★ 설치 · 업데이트 안내와 문서 최신화 · 고객사 표기 정리 — 사용자 지시 「온보딩, 가이드 등등 모든 md 최신 기준으로 전체 업데이트」(공유 리포의 설치 안내에 예전 판의 접속 설정 안내가 남아 있다는 지적)와 고객사 표기 삭제 지시. `ONBOARDING.md`를 공유 리포 설치 방식으로 · `UPDATE-GUIDE.md`를 상시 업데이트 절차로 새로 작성 · 이 문서 §1 ~ §13을 지금 구성 기준으로 재작성(절 번호 유지). `fetch_guide.py`는 `guides/`만 읽는 도구로 단순화(서버 · 접속 설정 경로 삭제 · 이전 판 인자는 호환용 · 출력은 규칙 파일 머리 줄 외 동일). 어드민 견본의 화면 코드를 중립 코드 `DEMO`로 바꾸고 파일 9개 이름 변경 · 견본 글자 정리(어드민 SB 결과물은 바꾼 글자 외 동일). 기준 PRD 샘플 페이지의 주소 표기를 일반 표기로. 결정 · 바꾼 것 · 시험은 §14.17 |
+| 2026-12-15 | ★ H-4 WBS 상세판(화면별 진척) 추가 — 사용자 지시 「WBS 디테일버전으로 추가해줬으면 좋겠어 … 화면코드 기준으로 기획/디자인/퍼블리싱/개발 진척단계를 담당자별로 체크할 수 있도록 디테일 버전을 별도로 하나 더 생성」. 작업 · 마일스톤을 보는 기존 WBS는 그대로 두고, 화면코드 한 줄마다 공정별 일정 · 진척 · 담당자를 체크하는 구글 스프레드시트용 엑셀을 별도 파일(`WBS_상세`)로 추가. 도구 `scripts/wbs_detail.py`(init · check · build · read · selftest) · 입력 양식 `templates/communication/wbs-detail.json` · 견본 `TCM-PM-WBS_상세-v0.1-20261215.xlsx` · `doctor.py` 입력 점검 항목. 결정 · 시험 · 확인하지 못한 것은 §14.16 |
+| 2026-12-15 | ★ 준비 Step 0.5에 GitLab 이슈 보드 단계 질문 추가 — 사용자 지시 「… 깃랩으로 기본 저장공간 셋팅할 경우 이슈칸반보드도 단계를 문의하고 적용될 수 있도록 질문단계에 추가」. 만들 위치가 GitLab일 때 기본 단계 그대로 / 단계 변경 / 생략을 묻고, 미리보기 뒤 확인을 받아 적용(`--apply`). 도구 `scripts/issue_board.py`(show · init · gitlab · selftest) · 단계 정본 `templates/issue-board/default.json` · GitLab 접근 토큰은 환경 변수에서만. 결정 · 시험 · 확인하지 못한 것은 §14.15 |
 | 2026-12-09 | ★ 준비에 프로젝트 폴더 구조 생성 단계(Step 0.5) 추가 — 사용자 지시 「프로젝트 시작 시, 폴더구조 생성 단계도 추가 … 2개 구조를 기준으로 문의하고 선택한 폴더구조로 로컬PC 또는 깃랩에 셋팅」. 사용자 제공 샘플 2종(「@ 구축프로젝트 샘플」 · 「@ 폴더구조 샘플」)의 폴더 이름을 구조 정본(`templates/project-folders/build.txt` 55개 · `basic.txt` 11개)으로 옮기고, 착수 때 구조(구축 프로젝트형 / 기본형 / 내 구조 / 생성 생략)와 위치(로컬 PC / GitLab / 둘 다)를 묻는다. 도구 `scripts/project_folders.py`(list · show · create · git — 기존 폴더 · 파일 무변경 · Git 저장소는 `.gitkeep`만 커밋 · 올리기는 `--push`를 붙였을 때만 · 주소의 토큰 거절). 진행 기록 「프로젝트 폴더」 칸 · 확정본을 둘 자리 기본 대응안. 결정 · 시험 · 확인하지 못한 것은 §14.14 |
 | 2026-12-09 | ★ E 디자인에 Astryx 추가 — 사용자 지시 「디자인 단계에 위 깃허브도 적용 … 지금 디자인 단계에 어떻게 추가하면 좋을지 검토해서 적용」(meta/astryx)으로, Meta의 컴포넌트 시스템 Astryx를 **작업 화면의 틀 · 부품** 자리에 넣었다. 스킬이 아니라 npm 패키지(React 19 컴포넌트 · 페이지 템플릿 · 테마 · CLI)라 디자인 스킬 6종과 따로 두고, 사용 방식을 퍼블리싱 방식으로 갈랐다 — 퍼블리싱 방식이 React거나 사용자가 지정하면 제작(화면 원본 `.tsx` → 한 파일 HTML · 원본이 F 퍼블리싱의 출발점), 정적 · 미정이면 참고(화면마다 맞는 템플릿 · 부품 문서를 구성의 기준으로 삼고 제작은 impeccable). 같은 날 사용자 정정 「퍼블리싱은 리액트로 작업할 수도 있어. 확정된 언어가 아니야」로 퍼블리싱 방식을 프로젝트마다 확정하는 값으로 뒀다(기본값 미지정 · F-1 확인 표 · `publish_track.py init --method` · `rules/publishing.md` §2.1). 도구 `design_track.py astryx`(setup · run · export · status) · 양식 `templates/design/astryx/` · 규칙 `rules/design-track.md` §0.1 · §0.4 · §1 · §2 · §3 · §4 · §5 · §6 · `guides/design-draft.md` · F-1 마크업 환경 행(React 원본 인계 / 다시 짜기). 스크래치 화면 한 장으로 설치 → 테마 빌드 → 내보내기 → 추적 점검 → 측정 → 시안 보드를 돌려 봤다. 결정 · 확인한 것 · 남긴 것은 §14.13 |
 | 2026-12-06 | ★ E 디자인에 taste-skill 추가 — 사용자 지시 「디자인 작업단계에 taste-skill 추가해줘. 적용할 순서나 확인 후 진행 등 최적의 방향으로 적용」. 설득 화면(메인 · 랜딩 · 소개 · 프로모션)의 제작을 taste-skill에 두고, 작업 · 읽기 화면의 제작과 기준 문서 · 검사는 impeccable에 그대로 둔다(한 화면의 제작 스킬은 하나 · 화면 계약의 `mode`로 나눈다 · 디자인 스킬 6종). 순서 = E-1 방향 정하기(키트 복사 → 브리프 → 문구 → 화면 계획 → 뽑기 → 첫 화면 미리보기) → E-2 설득 대표 화면 + 마감 게이트 → `DESIGN.md` → 작업 대표 화면 → 다섯 렌즈 검사 → E-3. 확인 지점 = 형태 확인의 「제작 스킬 배정」 · E-1 GATE의 뽑기 결과 · 구역 계획 · 첫 화면 미리보기 확정 · E-2 GATE의 게이트 결과 · 면제 · 대체 사진(`GATE: PASS`는 시안 확정을 갈음하지 못한다). 도구: `design_track.py kit`(키트 복사 · 판 대조) · 모듈 스크립트 화면의 측정 · 캡처 경로(127.0.0.1) · 발송용 이미지 이어 붙이기 · `skills` 6종 · `skills_update.py` 플러그인 5종. 스크래치 화면 한 장으로 뽑기 → 제작 → 게이트 → 추적 점검 → 측정 → 내보내기를 돌려 봤고, 견본은 다시 만들지 않았다(디자인 방향 답 대기). 결정 · 확인한 것 · 남긴 것은 §14.12 |
@@ -388,60 +212,46 @@ base64 -i templates/etribe-logo.png | tr -d '\n' > templates/sb-logo-data-url.tx
 
 ## 12. 빠른 참조 (Quick Reference)
 
-### 12.1 자주 쓰는 명령어
+### 12.1 자주 쓰는 명령 (하네스 폴더 기준 · macOS · Linux는 `python3`)
 
 ```bash
-# 가이드 fetch 테스트
-python3 ".claude/skills/feature-spec/scripts/fetch_guide.py" --mode prd
-
-# zip 재생성 (팀원 배포용)
-cd "{common_source}/.claude/skills"
-zip -r ~/Downloads/feature-spec.zip feature-spec -x "*.DS_Store" "*__pycache__*" "*.pyc"
-
-# 토큰 생성 (관리자)
-python3 -c 'import secrets; print(secrets.token_urlsafe(32))'
-
-# 가이드 수정 후 서버 push
-cd ~/projects/etribe-feature-spec-server
-git add api/_data/guides/
-git commit -m "Update guide: ..."
-git push
-# → Vercel 자동 재배포 (~30초)
+python scripts/doctor.py                                   # 실행 환경 · 견본 재생성 점검
+python scripts/fetch_guide.py --mode prd --author "시험"    # 작성 규칙 출력 확인
+python scripts/build_prd.py "…/B. PRD/원고"                 # 추적형 PRD 빌드 · 연결 점검
+python scripts/build_admin_sb.py 배너목록                    # 어드민 SB 견본 생성 (출력 ~/Downloads/SB_어드민)
+python scripts/design_track.py skills                      # 디자인 스킬 준비 점검
+python scripts/skills_update.py status                     # 외부 연동 스킬 현황
+bash ./sync-linked.sh                                      # 사본 갱신 (원본 리포 · Windows PowerShell ./sync-linked.ps1)
 ```
 
 ### 12.2 자주 보는 파일
 
 | 파일 | 용도 |
 |------|------|
-| `common_source/.claude/skills/feature-spec/SKILL.md` | Claude가 읽는 스킬 본체 |
-| `common_source/.claude/skills/feature-spec/ONBOARDING.md` | 팀원 안내문 |
-| `common_source/00. Assets/0. ai-enhanced-workflow.md` | 워크플로우 개요 |
-| `common_source/99. Sample/SB/C-01-001_etribe.html` | SB 양식 완성 샘플 |
-| `~/projects/etribe-feature-spec-server/api/index.py` | Vercel 함수 본체 |
+| `SKILL.md` | 동작 규칙 정본 |
+| `rules/routing.md` | 요청 문장 → 단계 해석 |
+| `rules/output-contract.md` | 산출물 형태 확인 · ID · 폴더 · 진행 기록 |
+| `rules/project-kickoff.md` | 착수 흐름 · A ~ D 절차 |
+| `guides/README.md` | 작성 규칙 목록 · 모드별로 읽는 파일 |
+| `samples/README.md` | 단계별 견본 색인 |
+| `LINKED.md` | 사본 출처 · 기준 커밋 · 외부 연동 스킬 설치 |
 
 ### 12.3 외부 링크
 
-- **GitHub repo (server)**: `etribe-feature-spec-server` (Private)
-- **Vercel 배포**: https://etribe-feature-spec-server.vercel.app
-- **Vercel 대시보드**: https://vercel.com/dashboard
-- **GitHub 이메일 설정**: https://github.com/settings/emails
-- **Anthropic Console** (현재 미사용, 향후 보호 강화 시): https://console.anthropic.com
+- 공유 리포(공개 · 팀 배포용): https://github.com/dnygkim/Share-Agent-Skill-dy
+- Static Pretendard: https://github.com/orioncactus/pretendard/releases
+- 외부 연동 스킬 출처 = `LINKED.md` · SEO · GEO 스킬 목록 = `rules/seo-geo.md` §5
 
 ---
 
 ## 13. 다음 담당자에게
 
-1. **이 문서를 먼저 읽으세요**. 특히 §3 아키텍처와 §4 결정사항.
-2. **`common_source/.claude/skills/feature-spec/SKILL.md`** 와 **`ONBOARDING.md`** 도 함께 읽으세요.
-3. **로컬 셋업**: `~/.etribe/config.json` 작성 (관리자 본인 토큰으로). §6.3 참고.
-4. **서버 코드 접근**: GitHub `etribe-feature-spec-server` repo collaborator 권한 받으세요. Vercel 프로젝트도 팀 추가.
-5. **첫 시도**: `A-04 로그아웃 PRD 만들어줘`(분기 적은 기능)로 흐름 익히세요.
-6. **수정 시**: §4 결정사항을 보고 "왜 그렇게 했는지" 이해한 후 변경.
-7. **TODO**: §9에 향후 개선 거리 정리되어 있습니다.
-
-질문은 이 문서의 §10 트러블슈팅 또는 §12 빠른 참조에서 90% 해결됩니다.
-
-행운을 빕니다 🚀
+1. 이 문서 §1 ~ §4로 구조와 결정 배경 파악
+2. `ONBOARDING.md`로 설치 → `python scripts/doctor.py` 실패 0건 확인
+3. `GUIDE.md` → `SKILL.md` → `rules/routing.md` 순서로 읽기
+4. 첫 시도 = 견본 흐름 재현(「테스트커머스 쇼핑몰 기획 처음부터 진행해줘」) 또는 분기가 적은 기능(`A-04 로그아웃 PRD 만들어줘`)
+5. 규칙 변경 전 = §4 · §14의 결정 배경 확인 · 변경 뒤 = §11 한 줄 + `README.md` 릴리즈노트 한 줄
+6. 남은 일 = §9 · §14 각 절의 「확인하지 못한 것 · 남긴 것」
 
 ---
 
@@ -1027,3 +837,37 @@ G-4를 더한 날 사용자가 방향을 바로잡았다 — 「검수아래에 
 | 순서 | 단계 | 검증할 것 | 상태 |
 |---|---|---|---|
 | 26 | H-4 WBS 상세판 | D-2 화면 목록 → 입력 생성 → 공정 · 일정 · 담당 확인 → 엑셀 생성 → 구글 스프레드시트 변환 → 담당자 갱신 → 되읽기 | 도구 · 규칙 반영과 엑셀 재계산 대조 2026-12-15 · 구글 스프레드시트 변환은 첫 실전 |
+
+### 14.17 설치 · 업데이트 안내와 문서 최신화 · 고객사 표기 정리 (2026-12-17)
+
+사용자 지시 「온보딩, 가이드 등등 모든 md 최신 기준으로 전체 업데이트」(공유 리포의 설치 안내에 예전 판의 접속 설정 안내가 그대로 남아 있다는 지적)와 고객사 표기 삭제 지시. 같은 날 「원본리포, 공유용리포 모두 커밋까지 완료」.
+
+**결정**
+
+| 결정 | 내용 | 근거 |
+|---|---|---|
+| 작성 규칙 경로 | `fetch_guide.py`를 `guides/`만 읽는 도구로 단순화 · 서버 · 접속 설정 경로 삭제 · 이전 판 인자(`--feature-id` · `--action` · `--project-path` · `--offline`)는 받기만 하는 호환용으로 유지 | 2026-08-03부터 규칙 정본은 리포 · 서버는 선택 경로 · 문서에 남은 설정 안내 탓에 처음 쓰는 사람의 불필요한 설정 · 인자 삭제 시 옛 호출과 다른 문서 예시의 오류 중단 |
+| 설치 안내 | `ONBOARDING.md`를 공유 리포 설치 방식으로 새로 작성 — 받기 → `share/update.sh` → 패키지 · `doctor.py` → 하네스 폴더에서 시작 → 첫 요청 · 저장 위치 · 선택 도구 · 문제 해결 · 주의 | 예전 안내는 스킬 폴더에 받아 쓰는 방식이라 지금 구조(하네스 폴더에서 시작 · 스킬 사본 · 외부 연동 스킬)와 맞지 않았다 |
+| 업데이트 안내 | `UPDATE-GUIDE.md`를 상시 절차로 교체 — 자동 · 수동 업데이트 · 업데이트 뒤 점검 · 원본 리포 관리자 · 예전 방식 설치 PC 정리 · 문제 해결 | 예전 문서는 특정 시기의 기능 추가 안내였다 |
+| 인수인계 문서 | 이 문서 §1 ~ §13을 지금 구성 기준으로 재작성 · 절 번호 유지(다른 문서의 §10.1 · §10.3 참조) · §11 변경 이력과 §14 기록은 유지 | 옛 §2 · §3 · §5 ~ §8 · §12 · §13은 쓰지 않는 서버 · 배포 경로의 설명 · 변경 이력은 이력이라 보존 |
+| 고객사 표기 | 어드민 견본의 화면 코드를 중립 코드 `DEMO`로 · 파일 9개 이름 변경 · 견본 안 고객사 이름 · 문구 · 주소(예시 주소 `www.example.com`으로) 정리 · 빌더 레지스트리 · 규칙 · 안내 문서 갱신 | 공개 리포에 고객사 이름을 남기지 않는 목적 · 파일 이름과 화면 코드에도 고객사 약칭이 있어 글자만 고치면 잔존 · 견본 파일 이름 변경은 사용자 지시에 따른 예외 |
+| PRD 견본 주소 | 기준 PRD 샘플 페이지의 주소 표기를 「사내 프로젝트의 PRD 페이지(주소 · 열람 정보는 관리자 보관)」로 | 주소에 고객사 이름이 들어 있고, 이 폴더는 공개 리포로 미러된다 |
+
+**바꾼 것**
+
+- 새로 작성: `ONBOARDING.md` · `UPDATE-GUIDE.md` · 이 문서 §1 ~ §13(§11에 2026-12-15 두 행 · 이 행 추가 · 옛 행의 고객사 표기 정리)
+- 도구: `scripts/fetch_guide.py`(`guides/`만 읽기 · 같은 모드 · 같은 출력 형식) · `scripts/build_admin_sb.py`(레지스트리 화면 코드 · 주석)
+- 견본: `samples/admin/` 12개 파일(이름 변경 9 · 글자 정리 12 · 고객사 도메인 주소 7곳 교체)
+- 안내: `SKILL.md`(머리 · 작성자명 절차 · 보안 · 끝 절) · `CLAUDE.md`(작성 규칙 절 · 폴더 표 — 없는 `rules/chatbot-sb.md` 줄 삭제 · `README.md` · `GUIDE.md` · `requirements.txt` 줄 추가) · `README.md`(머리 · 준비 표 · 작성 규칙 출처 · 폴더 구성 — 사본 9종 · `wbs-generator` 줄 · 자주 묻는 질문 · 주의 · 릴리즈노트) · `GUIDE.md`(기준일 · 준비 · 구조 · 처음 써 보기 번호) · `guides/README.md`(제목 · 쓰는 법 · 「여기 없는 것」 표) · `guides/` 규칙 4종 머리 줄 · `guides/sb-writing.md`(없는 문서 참조) · `rules/admin-sb.md`(작성자 기본값 표기 · 견본 경로 · 규칙 읽기 명령) · `samples/README.md` · `THIRD-PARTY-NOTICES.md` · `templates/prd-trace/README.md` · `guides/prd-trace-guide.md`
+
+**시험 (2026-12-17 · Windows)**
+
+- `fetch_guide.py` 모드 7종 × 출력 형식 2종을 바꾸기 전후로 비교 — 차이는 규칙 파일 머리 줄(이번에 바꾼 줄)뿐 · 이전 판 인자를 붙인 호출도 같은 출력 · `--author` 없는 호출은 종전처럼 거절
+- 어드민 견본 9화면을 바꾸기 전후로 생성해 비교 — 바꾼 글자 외 동일 · 결과물에 고객사 표기 0건
+- 하네스 폴더 전체 검색 — 고객사 표기 0건 · 서버 접속 설정 안내는 §11 · §14의 이력 기록에만 잔존
+- `doctor.py` — 통과 22 · 주의 3 · 실패 0(주의 = 선택 패키지 · Sass 미설치 · 셸 스크립트 실행 권한 — 이번 변경과 무관) · PRD · 화면설계서 견본 재생성 바이트 동일
+
+**확인하지 못한 것 · 남긴 것**
+
+- macOS에서 설치 · 시작 절차 실제 실행 미확인(공유 리포 안내와 같은 명령)
+- 예전 방식으로 설치한 PC의 정리(옛 스킬 폴더 · 설정 폴더 삭제) = 각 PC에서 `UPDATE-GUIDE.md` 5절대로 진행

@@ -1,7 +1,7 @@
 # PJT-SI-Lifecycle 사용 가이드
 
-> 작업 단계 · 구성 · 사용 방법을 한 문서로 정리한 안내서 (2026-12-03 · A ~ H 단계 구성 기준)
-> 규칙의 정본은 `rules/` 문서 · 이 문서는 처음 쓰는 사람을 위한 길잡이
+> 작업 단계 · 구성 · 사용 방법을 한 문서로 정리한 안내서 (2026-12-17 기준 · A ~ H 단계 구성)
+> 규칙의 정본은 `rules/` 문서 · 이 문서는 처음 쓰는 사람을 위한 길잡이 · 설치 = [`ONBOARDING.md`](ONBOARDING.md) · 업데이트 = [`UPDATE-GUIDE.md`](UPDATE-GUIDE.md)
 
 ## 1. 한눈에 보기
 
@@ -41,9 +41,11 @@ flowchart LR
 
 ### 2.1 준비
 
+- 설치 절차(공유 리포 받기 → 반영 → 패키지 · 환경 점검 → 첫 요청) = `ONBOARDING.md` · 계정 · 접속 설정 불필요
+
 | 필요한 것 | 용도 |
 |---|---|
-| Claude Code에서 이 리포 폴더 열기 | 스킬(`.claude/skills/`)과 규칙 자동 로드 |
+| Claude Code에서 이 하네스 폴더 열기 | 스킬(`.claude/skills/`)과 규칙 자동 로드 |
 | Python 3.9 이상 · `openpyxl` · `python-pptx` · `holidays` | 엑셀 · PPT 산출물, 생성 스크립트 — 한 번에 `python -m pip install -r requirements.txt` · 환경 점검 `python scripts/doctor.py`(실패 0건이면 준비 완료) |
 | Node.js | F 퍼블리싱의 SCSS 컴파일(`npm install --save-dev sass`) · G-3 테스트 실행 |
 | Chrome | 화면 캡처(발송용 이미지) |
@@ -236,6 +238,8 @@ PJT-SI-Lifecycle/
 ├── GUIDE.md                 이 문서
 ├── README.md                소개 · 단계 표 · 산출물 · 릴리즈노트
 ├── SKILL.md · CLAUDE.md     하네스 진입점 · 작업 규칙
+├── ONBOARDING.md · UPDATE-GUIDE.md   설치 · 업데이트 안내
+├── HISTORY.md · LINKED.md   결정 배경 · 사본 출처와 갱신 방법
 ├── rules/                   단계 규칙 (정본)
 │   ├── routing.md           자연어 요청 해석
 │   ├── project-kickoff.md   전체 흐름 · A ~ D 절차 · G-1 검수
@@ -245,8 +249,9 @@ PJT-SI-Lifecycle/
 │   ├── qa-track.md          G 검수 (G-2 · G-3)
 │   ├── seo-geo.md           G-4 SEO · GEO 점검
 │   ├── communication.md     H 커뮤니케이션
+│   ├── admin-sb.md          어드민 · 챗봇 분기 (해당 요청일 때만)
 │   └── stage-single.md      단계 단독 요청
-├── guides/                  작성 가이드 (PRD · 화면설계서 · 플로우차트 · 디자인 시안)
+├── guides/                  작성 규칙 정본 (PRD · 화면설계서 · 플로우차트 · 디자인 시안 · fetch_guide.py가 읽는 대상)
 ├── templates/               양식 (PRD 원고 · FRD 시트 · 디자인 · 퍼블리싱 · 커뮤니케이션 · 진행 기록)
 ├── scripts/                 생성 · 점검 도구
 ├── samples/pipeline/        단계별 견본 (A_requirements ~ H_communication)
@@ -319,7 +324,7 @@ output/{slug}/
 4. A ~ D 산출물 형태를 한 표로 확인 — 「전부 기본으로」 가능 · 이어서 SEO · GEO 적용 대상 여부 답변(대상 / 대상 제외 / 나중에)
 5. 프로젝트 폴더 구조 선택 — 구축 프로젝트형 / 기본형 / 내 구조 / 생성 생략 · 만들 위치(로컬 PC / GitLab) · GitLab이면 이슈 보드 단계 선택(기본 단계 그대로 / 변경 / 생략)
 6. 단계마다 결과를 보고 확정(GATE) → 다음 단계 제안을 고르는 방식으로 진행
-6. 도중에 회의록 · 주간보고 · WBS · 통합관리대장이 필요하면 말로 요청(H-2 ~ H-5)
-7. 끊겼다가 이어 할 때는 「어디까지 했지」 — 진행 기록을 읽어 이어서 진행
+7. 도중에 회의록 · 주간보고 · WBS · 통합관리대장이 필요하면 말로 요청(H-2 ~ H-5)
+8. 끊겼다가 이어 할 때는 「어디까지 했지」 — 진행 기록을 읽어 이어서 진행
 
 견본으로 먼저 살펴볼 것: `samples/pipeline/E_design/…/index.html`(시안 보드) · `samples/pipeline/F_publishing/…/00_코딩리스트.html`(코딩리스트) · `samples/pipeline/H_communication/`(산출물 관리계획서 · 회의록 · 주간보고)

@@ -35,7 +35,7 @@ SKILL = os.path.dirname(HERE)
 BUILD_DIR = os.path.join(HERE, '_build')
 
 # 설계 완료 어드민 화면 레지스트리 (키 → 메타 + 본문 소스)
-# 이 리포에는 메인 관리 화면 견본만 수록한다 (타 고객 샘플 제외).
+# 이 리포에는 메인 관리 화면 견본 9장만 수록한다 (화면 코드 DEMO · 고객사 표기 없는 견본).
 SCREENS = {
     # 메인 관리 — IA v0.3 «TO-BE 관리자» 채번 (공통 템플릿, --template common)
     # (구 ADM-MAIN-001~003 체계는 2026-07-22 IA 재구성으로 폐기)
