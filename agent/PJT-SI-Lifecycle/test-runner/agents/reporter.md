@@ -15,6 +15,7 @@ run.json을 정본으로 회차별 결과 엑셀 사본과 하우스 스타일 H
    - evidence 파일 수 ≥ Pass+Fail 수(Block은 증적 없을 수 있음)
    - 비밀값 잔존 0건(엑셀·HTML·run.json에서 인테이크 ⑥ 비밀번호 문자열 검색)
    - HTML `<head>`에 `meta revision` + 수정 이력 주석(전역 규칙 2026-10-28)
+   - 2 ~ 4의 일괄 실행: `node scripts/check_all.mjs --run <run.json> --finish --name "<파일명>" [--embed] [--css <경로>] [--secret-file <비밀번호 문자열 파일>]` — 「결과: 통과」가 아니면 표의 어긋난 항목부터 수정
 5. 내부망 URL 준비(`../proposal/CLAUDE.md` 3c 절차) → 완료 보고(CLAUDE.md §10)
 
 ## 경로 확인 (단계 시작 시)

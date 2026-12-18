@@ -55,3 +55,4 @@ p:b76b7c03a8931ba673cd
 p:ab353a78339b23fedf04
 p:2ce178a7fd64d533d1ce
 p:d59edcde5c91318d21b0
+bb5a0ccdbfae3be96778  # 자사 화이트 로고 이미지(견적 리포트 헤더 · Mini GNB 기본 로고) · 사용자 확인 2026-12-18

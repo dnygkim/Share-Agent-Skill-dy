@@ -1,4 +1,4 @@
-# capture_window.ps1 — 창 제목으로 브라우저 창을 찾아 PNG 로 저장 (claude-in-chrome 회차의 증적용)
+﻿# capture_window.ps1 — 창 제목으로 브라우저 창을 찾아 PNG 로 저장 (claude-in-chrome 회차의 증적용)
 #   powershell -NoProfile -File scripts\capture_window.ps1 -TitleContains "ACME" -Out "output\acme-shop\evidence\20261104-PC-01\TC-ORD-001.png"
 #   -ProcessName 기본 chrome. -TitleContains 를 비우면 그 프로세스의 첫 번째 주 창.
 param(

@@ -14,7 +14,7 @@
 | `.claude/skills/weekly-report/` | `skills/weekly-report/` | H-3 정기보고 — 주간보고 PPT(W1 / W2 양식) |
 | `.claude/skills/wbs-generator/` | `skills/wbs-generator/` | H-4 WBS — 작업 분해 구조 엑셀(표지 · 사용안내 · 개정이력 · 요약 · WBS · 공휴일) · `scripts/pm_ledger.py`가 이 양식을 불러 구글 시트 호환으로 다듬고 HTML 판 추가 · H-5 통합관리대장의 WBS 시트도 같은 양식 |
 
-- 기준 커밋: `0cee409` (2026-12-03 동기화)
+- 기준 커밋: `570ae68` (2026-12-18 동기화)
 - 2026-12-03 사본 9종 전부 기준 커밋의 추적 파일과 내용 일치 확인(줄바꿈 차이 제외)
 - 갱신: 이 폴더가 든 원본 리포(`../..` — 2026-12-03 원본 리포의 `agent/PJT-SI-Lifecycle/`로 이동)를 기준으로 `./sync-linked.ps1` 또는 `bash ./sync-linked.sh` 실행 · 원본 경로가 다르면 첫 인자로 전달
 - 원본 리포는 `agent/*/.claude/skills/`를 추적하지 않음 — 스킬 사본 7종(`.claude/skills/`)은 원본 리포를 새로 받은 뒤 위 동기화로 다시 채우기(`scripts/pm_ledger.py`는 `wbs-generator` 사본이 있어야 엑셀 생성 가능)

@@ -1,4 +1,4 @@
-# sync-skills.ps1
+﻿# sync-skills.ps1
 # 정본 skills/ 를 각 에이전트의 .claude/skills/ 로 복사해 자동 로드하도록 한다.
 # agent/<이름>/.claude/skills/ 는 .gitignore 처리되어 있으므로(생성물), 클론 후 한 번 실행한다.
 #   PowerShell:  ./sync-skills.ps1

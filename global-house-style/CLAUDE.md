@@ -143,6 +143,7 @@ CI 적용은 **명시적으로 요청받았을 때만**(컬러 질문 단계에�
 
 - **Chrome 은 항상 새 창**(2026-10-28 지시): Chrome 브라우저를 동작시킬 때는 사용자의 기존 Chrome 창에 탭을 끼워 넣지 않고, **서브모니터에 새 Chrome 창을 열어 그 창 안에서만 진행**한다. claude-in-chrome 으로 작업할 때도 첫 단계에서 새 창을 만들어 서브모니터로 옮긴 뒤(또는 `--new-window --window-position=<서브 X>,<서브 Y>` 로 띄운 뒤) 그 창의 탭만 쓰고, 작업이 끝나면 그 창을 닫는다. 사용자의 기존 창·탭은 건드리지 않는다.
   **Handlus 도 같다**(2026-11-26 지시): `chrome_navigate`에 `newWindow:true`로 새 창을 연 뒤 PowerShell `SetWindowPos`로 서브모니터 WorkingArea에 옮기고(창 제목으로 핸들 찾기 · 좌표 확인), 그 창(`windowId`)의 탭만 쓰고, 끝나면 그 창의 탭을 닫고 `chrome_done`. 기존 창에 뒤 탭으로 끼워 넣지 않는다.
+  **ego lite 도 같다**(2026-12-09): 작업 창이 주 모니터에 새로 뜨면 `SetWindowPos`로 서브모니터 WorkingArea에 옮긴 뒤 진행하고, 끝나면 `finish({ keep: [] })`로 작업 탭을 정리한다.
 
 - **모니터 확인**: 창을 열기 전 `[System.Windows.Forms.Screen]::AllScreens`로 `Primary=False`인 디스플레이의 Bounds를 읽어 그 좌표로 옮긴다. 배치는 바뀔 수 있으니 값을 외워 쓰지 않고 매번 조회한다. 2026-10-28 기준 배치: 주 `DISPLAY2` 2560×1440 (0,0) · 서브 `DISPLAY1` 1920×1080 (-1920,0, 왼쪽).
 - **옮기는 방법**: 새 창은 실행 옵션으로 위치를 지정(예 Chrome `--window-position=-1920,0 --window-size=1920,1032`), 이미 뜬 창은 PowerShell에서 `user32.dll`의 `SetWindowPos`/`MoveWindow`로 핸들을 잡아 서브모니터 Bounds로 이동한다. 옮긴 뒤 창이 실제로 서브모니터에 있는지 좌표로 한 번 확인한다.
@@ -180,4 +181,12 @@ CI 적용은 **명시적으로 요청받았을 때만**(컬러 질문 단계에�
 - **범위**: 이름 · 경로 · 크기 · 수정일만(파일 내용은 색인하지 않음). 내용으로 찾아야 하면 후보 폴더를 좁힌 뒤 그 파일만 연다
 - **도구가 없는 환경**(다른 PC · 클라우드 세션): 이 규칙은 건너뛰고 드라이브 커넥터 검색으로 찾는다
 
-웹사이트에서 하는 일(API 키 발급, 대시보드 설정, 관리자 페이지 확인)은 CLI 를 설치하거나 나에게 넘기기 전에 Handlus 로 내 브라우저에서 먼저 한다. 브라우저 도구가 여럿이면 Handlus 를 쓴다. 내 컴퓨터의 프로그램 일(앱 열기, 엑셀, 카카오톡, Finder)은 Handlus 의 desktop_* 도구로 먼저 한다. 컴퓨터 조작 도구가 여럿이면 Handlus 를 쓴다.
+# 전역 규칙 — 브라우저 = ego lite 기본 (2026-12-09 「handlus > egolite로 전역 변경」 · 2026-12-10 「egolite 브라우저가 기본으로 사용되도록」)
+
+**브라우저가 필요한 일은 전부 ego lite(`ego-browser` 스킬)가 기본이다.** 사이트 열기 · 확인, 로그인된 사내 시스템(다우오피스 · etweek · 노션 · GitLab 등) 조회 · 입력, API 키 발급, 대시보드 설정, 관리자 페이지 확인, 폼 입력, 캡처, 웹앱 시험 모두 같다. CLI 를 설치하거나 나에게 넘기기 전에 ego lite 로 먼저 한다.
+- **「브라우저」 = ego lite**: 「브라우저에 열어뒀어」「띄워 놨어」처럼 따로 지목하지 않은 브라우저는 ego lite 를 가리킨다. 다른 브라우저 도구로 탭을 찾지 않는다
+- **열어 둔 탭 찾기**: 사용자 탭은 사용자 소유 space 0 에 있다. `claimTaskSpace(0)` → `await task.tabs()`로 전체 탭 URL 을 보고 찾는다. `listTaskSpaces()`의 `recentTabTitles`는 최근 3개뿐이니 그것만 보고 「없다」고 판단하지 않는다. 사용자 탭은 그대로 두고 `task.newPage()`로 같은 사이트 주소를 열어 읽는다(로그인 공유)
+- **예비 도구**: Handlus `chrome_*` · claude-in-chrome 은 ego lite 가 설치돼 있지 않거나 실행이 실패한 경우, 또는 사용자가 「크롬에서」「핸들러스로」처럼 지목한 경우에만. 예비로 넘어가면 완료 보고에 이유 한 줄
+- 시작 전 `ego-browser skill` 안내를 따른다(스킬 문서 `~/.claude/skills/ego-browser/SKILL.md`). 명령을 못 찾으면 실행 경로 `%USERPROFILE%\.local\share\ego\active_version_dir`를 PATH 앞에 붙여 실행(설치 전에 연 터미널은 새 PATH 를 모름)
+- 작업은 TaskSpace 안의 Page 로만 하고, 끝나면 별도 마지막 스크립트로 `finish({ keep: [] })`. 사용자 탭(`openedBy: "unknown"`)은 닫지 않고 `release`(보호돼 남음)
+- 내 컴퓨터의 프로그램 일(앱 열기, 엑셀, 카카오톡, 탐색기)은 지금처럼 Handlus 의 desktop_* 도구로 먼저 한다. 컴퓨터 조작 도구가 여럿이면 Handlus 를 쓴다(ego lite 는 브라우저 전용).

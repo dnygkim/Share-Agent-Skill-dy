@@ -50,14 +50,15 @@ MIRROR_EXCLUDE = (
 PRIVATE_ONLY = ('.share-exclude',)                         # 미러 스크립트가 따로 빼는 파일
 PUBLIC_ANYWAY = ('README.md',)                             # 미러에서 빠지지만 릴리즈노트 행이 공유 README 로 옮겨지는 파일 — public 수준
 VENDOR = ('skills/ui-ux-pro-max-skill', 'skills/im-not-ai', 'skills/impeccable', 'skills/toss-design-skill',
-          'skills/frontend-design', 'skills/hallmark', 'skills/web-design-guidelines', 'skills/taste-skill')   # 2026-12-09 디자인 스킬 백업 4종 추가(공유 전환 · 관리자 확인)
+          'skills/frontend-design', 'skills/hallmark', 'skills/web-design-guidelines', 'skills/taste-skill',
+          'skills/eli5')   # 2026-12-18 eli5 추가(strip-persona.py VENDOR 와 일치 · 사용자 확인)
 VENDOR_OURS = ('사용가이드.html',)                         # 외부 스킬 폴더 안의 우리 문서 — public 수준
 GUARD_FILES = ('.githooks/', 'guard-private/')
 SOURCE_MARK = '.share-exclude'                             # 이 파일이 있으면 원본 리포
 DENY_FILE = 'guard-private/denylist.txt'
 DENY_STATE = 'agent/proposal/deck-references/_state.json'  # 제안서 레퍼런스 학습이 쌓는 거부 목록(자동 반영)
 ALLOW_FILE = '.githooks/guard-allow.txt'
-CANON_REMOTE = re.compile(r'github\.com[:/]+dnygkim/(dykim-claude-agents-skills|Share-Agent-Skill-dy)(\.git)?/?$', re.I)
+CANON_REMOTE = re.compile(r'github\.com[:/]+dnygkim/(dykim-claude-agents-skills|Dykim-Agents-Skills|Share-Agent-Skill-dy)(\.git)?/?$', re.I)
 
 OFFICE_EXT = ('.pptx', '.xlsx', '.docx', '.pptm', '.xlsm', '.docm')
 BINARY_EXT = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.ico', '.tif', '.tiff', '.heic', '.psd', '.ai', '.fig', '.sketch',
@@ -319,7 +320,9 @@ def deny_candidates(explicit, source):
         roots.append(os.environ['GUARD_SOURCE'])
     roots.append(C.root)
     roots.append(os.path.join(os.path.dirname(C.root), 'dykim-claude-agents-skills'))
+    roots.append(os.path.join(os.path.dirname(C.root), 'Dykim-Agents-Skills'))
     roots.append(os.path.join(os.path.expanduser('~'), 'Documents', 'Claude', 'dykim-claude-agents-skills'))
+    roots.append(os.path.join(os.path.expanduser('~'), 'Documents', 'Claude', 'Dykim-Agents-Skills'))
     out = []
     if explicit:
         out.append((explicit, None))
