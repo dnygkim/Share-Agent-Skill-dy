@@ -19,10 +19,12 @@
 set -euo pipefail
 
 share="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-src="${SOURCE_REPO:-$HOME/Documents/Claude/dykim-claude-agents-skills}"
+default_src="$HOME/Documents/Claude/dykim-claude-agents-skills"
+[ -d "$default_src/.git" ] || default_src="$HOME/Documents/Claude/Dykim-Agents-Skills"
+src="${SOURCE_REPO:-$default_src}"
 hook_file="${SLACK_SHARE_WEBHOOK_FILE:-$HOME/.claude/secrets/slack-share-webhook.url}"
 state="${SLACK_SHARE_STATE_FILE:-$HOME/.claude/state/share-slack-last}"
-EXCL_RE='^(agent/danibot/|skills/danjr/|persona/|memory/|\.claude/|CLAUDE\.md$|install-global\.sh$|push-memory\.sh$)'
+EXCL_RE='^(agent/danibot/|agent/feature-spec-sb/|skills/danjr/|persona/|memory/|\.claude/|guard-private/|upstream-skills/|CLAUDE\.md$|install-global\.sh$|push-memory\.sh$|\.share-exclude$)'
 
 dry=0; since=""; daily=0; cutoff=""
 while [ $# -gt 0 ]; do

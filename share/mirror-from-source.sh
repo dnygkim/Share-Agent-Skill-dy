@@ -39,7 +39,9 @@ while [ $# -gt 0 ]; do
 done
 
 share="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-src="${args[0]:-$HOME/Documents/Claude/dykim-claude-agents-skills}"
+default_src="$HOME/Documents/Claude/dykim-claude-agents-skills"
+[ -d "$default_src/.git" ] || default_src="$HOME/Documents/Claude/Dykim-Agents-Skills"
+src="${args[0]:-$default_src}"
 [ -d "$src/.git" ] || { echo "원본 클론이 없습니다: $src" >&2; exit 1; }
 
 # 원본에서 빼는 경로 (공유 대상 아님)
@@ -155,6 +157,18 @@ fix_links_index() {  # git add 직후: 인덱스 모드를 링크(120000) · 실
     [ "$(git -C "$share" -c core.quotepath=off ls-files -s -- "$path" | awk '{ print $1 }')" = 100644 ] || continue
     git -C "$share" update-index --chmod=+x -- "$path"
   done < "$execs"
+  # 원본이 100644 인데 공유 인덱스에 100755 로 남은 파일(공유 고유 파일 제외)을 100644 로 되돌린다
+  if [ "$(git -C "$share" config --bool core.filemode 2>/dev/null || echo true)" != true ]; then
+    git -C "$share" -c core.quotepath=off ls-files -s ${only:+-- "$only"} \
+      | awk -F'\t' '{ split($1, a, " "); if (a[1] == "100755") print $2 }' \
+      | { grep -vE "$OWN_RE" || true; } \
+      | while IFS= read -r path; do
+          [ -n "$path" ] || continue
+          if ! awk -F'\t' -v p="$path" '$2 == p { found=1; exit } END { exit !found }' "$execs"; then
+            git -C "$share" update-index --chmod=-x -- "$path"
+          fi
+        done
+  fi
 }
 
 # 3) 전역 규칙에서 단이(옛 이름 Dan Jr.) 페르소나 조항을 뺀다 (하우스 스타일 · 문체 · 파일명 · 창 위치 · 수정 이력 규칙은 유지)
@@ -175,7 +189,7 @@ if [ -f "$rules" ]; then
         -e 's/ · (단이|Dan Jr\.) 후보 N건//' \
         -e 's/ · persona [A-Z]-[0-9]+\)/)/g' \
         -e 's/\(persona [A-Z]-[0-9]+\)//g' \
-        -e 's#dykim-claude-agents-skills/agent/#Share-Agent-Skill-dy/agent/#g' > "$rules.tmp"
+        -e 's#(dykim-claude-agents-skills|Dykim-Agents-Skills)/agent/#Share-Agent-Skill-dy/agent/#g' > "$rules.tmp"
   mv "$rules.tmp" "$rules"
   left="$(grep -nE '단이 ?(등급|후보|페르소나)|Dan Jr|단영 2세|persona|제2의 나' "$rules" | cut -c1-120 || true)"
   if [ -n "$left" ]; then

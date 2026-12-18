@@ -9,6 +9,7 @@
 # - skills/<이름>/          → ~/.claude/skills/<이름>/      (이 리포가 설치한 스킬만 교체 · 삭제)
 #                             맨 위에 SKILL.md 가 없는 폴더(외부 리포 백업 ui-ux-pro-max-skill)는 설치하지 않는다
 # - global-house-style/     → ~/.claude/house-style/        (house-style.css · base_template_doc.html · global-rules.md)
+#                             → ~/.claude/design/             (design-playbook.md · 변경 시 .bak 백업)
 # - ~/.claude/CLAUDE.md     → 맨 끝에 「@~/.claude/house-style/global-rules.md」 한 줄만 추가 (기존 내용은 그대로)
 # - agent/<이름>/.claude/skills/ → sync-skills.sh 로 다시 생성 (하네스용)
 #
@@ -34,7 +35,7 @@ if [ "$cur" = "$new" ] && [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$new" ] && [
 fi
 git -C "$repo" reset -q --hard origin/main
 
-mkdir -p "$dest/skills" "$dest/house-style"
+mkdir -p "$dest/skills" "$dest/house-style" "$dest/design"
 
 # 2) 스킬
 old_list=""
@@ -66,9 +67,16 @@ n="$(printf '%s' "$new_list" | grep -c . || true)"
 echo "skills ($n) -> $dest/skills/"
 [ -n "$backup" ] && echo "원래 있던 같은 이름 스킬 보관 -> $backup"
 
-# 3) 하우스 스타일 + 전역 규칙
+# 3) 하우스 스타일 + 전역 규칙 + 디자인 플레이북
 cp "$repo/global-house-style/house-style.css" "$repo/global-house-style/base_template_doc.html" "$dest/house-style/"
 cp "$repo/global-house-style/CLAUDE.md" "$dest/house-style/global-rules.md"
+if [ -f "$repo/global-house-style/design-playbook.md" ]; then
+  if [ -f "$dest/design/design-playbook.md" ] && ! cmp -s "$repo/global-house-style/design-playbook.md" "$dest/design/design-playbook.md"; then
+    cp "$dest/design/design-playbook.md" "$dest/design/design-playbook.md.bak-$(date +%Y%m%d-%H%M%S)"
+  fi
+  cp "$repo/global-house-style/design-playbook.md" "$dest/design/"
+  echo "design-playbook -> $dest/design/"
+fi
 line='@~/.claude/house-style/global-rules.md'
 touch "$dest/CLAUDE.md"
 if ! grep -qxF "$line" "$dest/CLAUDE.md"; then

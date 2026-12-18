@@ -44,6 +44,7 @@ EFFORT="${UIUX_EFFORT:-high}"
 
 cmd="run"; dry=0; reseed=0; base=""; inplace=0
 SRC="$HOME/Documents/Claude/dykim-claude-agents-skills"
+[ -d "$SRC/.git" ] || SRC="$HOME/Documents/Claude/Dykim-Agents-Skills"
 STATE="$HOME/.claude/state/uiux-upstream"
 while [ $# -gt 0 ]; do
   case "$1" in

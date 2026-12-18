@@ -45,6 +45,7 @@ EFFORT="${IMNOTAI_EFFORT:-medium}"
 
 cmd="run"; dry=0; init=0; base=""; inplace=0
 SRC="$HOME/Documents/Claude/dykim-claude-agents-skills"
+[ -d "$SRC/.git" ] || SRC="$HOME/Documents/Claude/Dykim-Agents-Skills"
 STATE="$HOME/.claude/state/imnotai-upstream"
 while [ $# -gt 0 ]; do
   case "$1" in
