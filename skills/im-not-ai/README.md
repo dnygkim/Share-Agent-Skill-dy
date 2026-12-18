@@ -4,13 +4,14 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.5.4 · 커밋 1건(2b38e63까지): 필자가 직접 쓴 연결어미 쉼표를 지우지 않도록 수정 · 주입된 쉼표만 골라 제거하도록 쉼표 제거 스크립트 개선 · 진단 규칙 · 빠른 규칙 문서에 쉼표 판정 기준 반영 | 2026-12-18 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.4.8 → v2.5.4 · 커밋 56건(06e8c3d까지): 어색한 낱말 사전 115개에서 197개로 확대, 영어 직역 표현과 바퀴 비유 탐지 추가 · 단언형 문장 헤딩 패턴(C-13) 신설, 피동 · 쉼표 카운터와 각주 오탐 수정 · 짧은 글의 변경률 경고 임계 완화, 서법 복원을 finalize보다 우선하도록 규정 | 2026-12-11 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.4.7 → v2.4.8 · 커밋 4건(e9793d7까지): 명사 연쇄와 긴 관형절을 만드는 F-5·E-5 처방 수정 · F-5 '-적' 탈락을 굳은 두 낱말 합성어로만 한정 · C-8 해체 예시 하나에 대조 표지를 남기도록 플레이북 정리 | 2026-11-27 | 김단영 |
 | 백업 등록 — 원본 깃허브 epoko77-ai/im-not-ai v2.4.7(MIT) 1:1 백업, 매주 금 23:00 원본 확인 후 자동 반영 | 2026-11-20 | 김단영 |
 
-> **참고:** [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.5.4** · 커밋 [`06e8c3d`](https://github.com/epoko77-ai/im-not-ai/commit/06e8c3d63007343b04bc2640420b551dce3d27c0)(2026-12-09) · 매주 금요일 23:00 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 줄 아래 = 원본 README.md(한국어) 그대로 · 설치는 아래 「설치 (Install)」의 Claude Code 플러그인 방식
+> **참고:** [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.5.4 이후 최신** · 커밋 [`2b38e63`](https://github.com/epoko77-ai/im-not-ai/commit/2b38e63cbb48ac23d2909bce6d8206e214f90b20)(2026-12-15) · 매주 금요일 23:00 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 줄 아래 = 원본 README.md(한국어) 그대로 · 설치는 아래 「설치 (Install)」의 Claude Code 플러그인 방식
 
-<!-- upstream-sha: 06e8c3d63007343b04bc2640420b551dce3d27c0 -->
+<!-- upstream-sha: 2b38e63cbb48ac23d2909bce6d8206e214f90b20 -->
 <!-- upstream-readme:start — 이 줄 아래 = 원본 README.md 그대로 (공유 리포 share/imnotai-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <img src="assets/hero-before-after.png" alt="im-not-ai — AI가 쓴 문장과 고친 문장 다섯 쌍 (어휘 3 · 문장 구조 2)" width="820">
