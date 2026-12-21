@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 6건(52f80ca까지): 슬라이드 목표 추론이 --context 검색 전체에 적용되도록 수정 · 슬라이드 차트 막대에서 소수 · 퍼센트 값 지원 · 값이 0이거나 비어 있는 토큰 참조 해석 오류 수정 | 2026-12-21 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 5건(c0bde09까지): 브랜드 에셋 검증에서 .mp4 파일명 허용 및 올바른 파일명 제안 · 디자인 토큰 검증에서 여러 줄 블록 주석 건너뛰기 수정 · 저장한 덱에서 design-tokens.css 상대 경로 연결 수정 | 2026-12-20 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(0e3b53b까지): 디자인 시스템 토큰 검증기에 단일 폰트 패밀리 · 따옴표 누락 경고 추가 · 문자 참조(&#9670; 등)를 16진수 색상으로 잘못 읽던 오류 수정 · components.json의 tsx 설정이 꺼진 경우 .jsx 컴포넌트 탐색 개선 | 2026-12-19 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(0c17f2c까지): 디자인 로고 제공처 MartLLM 주소 수정 · 동기화 시 브랜드명과 코랄·퍼플·민트 팔레트 유지 수정 | 2026-12-18 | 김단영 |
@@ -55,9 +56,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`c0bde09`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/c0bde09e2d215e6572682ee278f78f8676465a54)(2026-12-20) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`52f80ca`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/52f80ca2a9afda6bd8496ef2dfc51185c6f89034)(2026-12-21) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: c0bde09e2d215e6572682ee278f78f8676465a54 -->
+<!-- upstream-sha: 52f80ca2a9afda6bd8496ef2dfc51185c6f89034 -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
