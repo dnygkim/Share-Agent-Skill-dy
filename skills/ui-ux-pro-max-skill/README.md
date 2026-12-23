@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 5건(8b5fb8c까지): 갤러리 상태 변경 시 선택 불가 유형·복잡도 필터 해제 · 갤러리 구현 체크리스트에 단계별 체크박스 표시 · 디자인 시스템 검사에서 HTML 속성 경계 내 인라인 스타일 확인 | 2026-12-23 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(1752d28까지): 로고 생성에 WorldRouter 선택 제공자 추가 · 디자인 시스템 BM25 재학습 시 상태 초기화 수정 · 평균 문서 길이 0일 때 오류 방지 처리 개선 | 2026-12-22 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(80b938e까지): 알려진 스택의 컴포넌트 버그 작업 시 Query Contract 순서 명확화 수정 · 한글 등 비ASCII 프로젝트·페이지 이름이 저장 slug에서 구분되도록 수정 | 2026-12-22 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 6건(52f80ca까지): 슬라이드 목표 추론이 --context 검색 전체에 적용되도록 수정 · 슬라이드 차트 막대에서 소수 · 퍼센트 값 지원 · 값이 0이거나 비어 있는 토큰 참조 해석 오류 수정 | 2026-12-21 | 김단영 |
@@ -58,9 +59,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`1752d28`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/1752d28c14474ef8e2240e8732898e0fe8de7c71)(2026-12-22) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`8b5fb8c`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/8b5fb8cac306bca82d2842e99231f3ff561955ef)(2026-12-23) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: 1752d28c14474ef8e2240e8732898e0fe8de7c71 -->
+<!-- upstream-sha: 8b5fb8cac306bca82d2842e99231f3ff561955ef -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>

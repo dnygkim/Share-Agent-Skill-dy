@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `dc6f493`(2026.12.18 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 244건(최신 2026.12.22)
+**현재 반영본** — 원본 `dc6f493`(2026.12.18 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 245건(최신 2026.12.23)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -177,7 +177,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 244건 · 최신 2026.12.22). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 245건 · 최신 2026.12.23). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -199,6 +199,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 
 | <sub>일자</sub> | <sub>공통</sub> | <sub>하네스</sub> | <sub>스킬</sub> |
 |:---:|:---|:---|:---|
+| <sub>2026.12.23</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.22</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.21</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.20</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -262,10 +263,11 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 54건</summary>
+<summary><b>2026.12</b> · 55건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
+| <sub>2026.12.23</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 5건(8b5fb8c까지): 갤러리 상태 변경 시 선택 불가 유형·복잡도 필터 해제 · 갤러리 구현 체크리스트에 단계별 체크박스 표시 · 디자인 시스템 검사에서 HTML 속성 경계 내 인라인 스타일 확인</sub> | <sub>김단영</sub> |
 | <sub>2026.12.22</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(1752d28까지): 로고 생성에 WorldRouter 선택 제공자 추가 · 디자인 시스템 BM25 재학습 시 상태 초기화 수정 · 평균 문서 길이 0일 때 오류 방지 처리 개선</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(80b938e까지): 알려진 스택의 컴포넌트 버그 작업 시 Query Contract 순서 명확화 수정 · 한글 등 비ASCII 프로젝트·페이지 이름이 저장 slug에서 구분되도록 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.21</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 6건(52f80ca까지): 슬라이드 목표 추론이 --context 검색 전체에 적용되도록 수정 · 슬라이드 차트 막대에서 소수 · 퍼센트 값 지원 · 값이 0이거나 비어 있는 토큰 참조 해석 오류 수정</sub> | <sub>김단영</sub> |
