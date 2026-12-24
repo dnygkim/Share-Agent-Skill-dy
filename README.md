@@ -22,7 +22,7 @@
 |:---|:---:|:---:|:---:|
 | <sub>**스킬** `skills/`</sub> | <sub>한 가지 일을 끝내는 단독 도구</sub> | <sub>`share/update.sh`가 `~/.claude/skills/`에 설치 → 어느 폴더에서든 요청 한 줄</sub> | <sub>`회의록 작성해줘` · `이 프로젝트 WBS 짜줘`</sub> |
 | <sub>**하네스** `agent/`</sub> | <sub>여러 단계 · 승인 게이트(GATE)를 거치는 업무 파이프라인</sub> | <sub>이 리포의 `agent/<이름>/` 폴더에서 Claude Code 실행 → 요청</sub> | <sub>`이 RFP로 제안서 만들어줘` · `테스트커머스 서비스 기획해줘`</sub> |
-| <sub>**공유 규칙** `global-house-style/`</sub> | <sub>HTML 하우스 스타일 · 거버닝 메시지 문체 · 산출물 파일명 · 자동화 창 위치 · HTML 수정 이력</sub> | <sub>`share/update.sh`가 `~/.claude/house-style/`에 설치 → `~/.claude/CLAUDE.md`에서 불러오기</sub> | <sub>모든 HTML 산출물의 기본 스타일</sub> |
+| <sub>**공유 규칙** `global-house-style/`</sub> | <sub>전역 규칙 10종 — 한국어 답변 · 완료 보고 전 검증 · HTML 하우스 스타일 · 거버닝 메시지 문체 · 산출물 파일명 · 자동화 창 위치 · HTML 수정 이력 · 디자인 작업 기록 · 드라이브 색인 · 브라우저 · 하위 에이전트 분담 (목록은 아래 「공통 반영 사항」)</sub> | <sub>`share/update.sh`가 `~/.claude/house-style/`에 설치 → `~/.claude/CLAUDE.md`에서 불러오기</sub> | <sub>모든 HTML 산출물의 기본 스타일</sub> |
 
 - 하네스 · 스킬마다 폴더 안 `README.md`가 사용 설명서 — 한눈에 보기 → 이렇게 요청 → 진행 단계 → 산출물 → 준비 · 설치 → 릴리즈노트 순
 - 아래 「들어 있는 것」 표의 「이렇게 요청」 문장을 그대로 입력하면 바로 시작
@@ -134,6 +134,7 @@ A ~ H 단계 대부분은 추가 설치 없이 동작. 아래 단계만 도구 �
 | <sub>G-4 SEO · GEO 점검</sub> | <sub>(선택) 외부 SEO · GEO 스킬 7종 — 목록 `python scripts/seo_geo.py skills`</sub> | <sub>하네스 자체 점검(12항목)으로 진행</sub> |
 
 - 견본 `samples/pipeline/` = 가상 서비스 「테스트커머스」로 A ~ H 전 단계를 돌린 결과물(실제 고객 자료 없음)
+- 단계별 입력 폼(A2UI) 템플릿 `templates/a2ui/` = 단계 질문을 웹 화면 입력 폼으로 받는 연동 개발용 계약(질문 유형 10종 · 폼 14종) — Claude Code 대화 진행에는 불필요, 사용법은 `GUIDE.md` §4.5
 - 하네스용 스킬 사본(`.claude/skills/` 7종 · `screen-spec-id/` · `test-runner/`) 출처와 갱신은 [`LINKED.md`](agent/PJT-SI-Lifecycle/LINKED.md)
 
 ## 업무 흐름으로 잇기
@@ -161,10 +162,12 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 |:---|:---:|
 | <sub>`~/.claude/skills/<스킬>`</sub> | <sub>이 리포의 스킬 설치 · 교체. 리포에서 빠진 스킬은 이 리포가 설치했던 것만 삭제. 원래 있던 같은 이름 스킬은 처음 한 번 `~/.claude/skills-backup-날짜시각/`으로 이동</sub> |
 | <sub>`~/.claude/house-style/`</sub> | <sub>HTML 산출물 기본 스타일(`house-style.css` · `base_template_doc.html`)과 공유 규칙(`global-rules.md`) 교체</sub> |
+| <sub>`~/.claude/design/`</sub> | <sub>디자인 작업 기준(`design-playbook.md`) 교체 — 내 PC 사본과 내용이 다르면 `.bak` 백업 뒤 교체</sub> |
 | <sub>`~/.claude/CLAUDE.md`</sub> | <sub>기존 내용 유지, 맨 끝에 공유 규칙 불러오기 한 줄(`@~/.claude/house-style/global-rules.md`)만 1회 추가. 공유 규칙을 끄려면 이 줄 삭제</sub> |
-| <sub>`agent/*/.claude/skills/`</sub> | <sub>하네스가 쓰는 스킬 사본 재생성(`sync-skills.sh` · PJT-SI-Lifecycle은 폴더 안 `sync-linked.sh`)</sub> |
+| <sub>`agent/*/.claude/`</sub> | <sub>하네스가 쓰는 스킬 사본 재생성(`sync-skills.sh` · PJT-SI-Lifecycle은 폴더 안 `sync-linked.sh`) + 하네스 mod(`mods/dy-harness` — 산출물 저장 점검 · 단계 표시 줄) 설치본 갱신</sub> |
 
 - 지금 바로 받기 `bash share/update.sh` · 변경이 없어도 다시 반영 `bash share/update.sh --force`
+- 받기 · 되돌리기 중에는 이 리포 안의 git 훅을 끈 채 실행(2026.12.24 보안 점검) — 리포 쪽 스크립트가 받는 순간 실행되는 경로 차단
 - 자동 업데이트 해제: Windows `Unregister-ScheduledTask -TaskName 'dykim-share-update' -Confirm:$false` · Mac은 `share/schedule-weekly-mac.sh` 머리말 참고
 
 ## 알아 둘 점
@@ -172,7 +175,8 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 - `agent/*/input/` · `output/`에 넣은 고객 자료는 Git 업로드 제외(`.gitignore`)
 - `agent/*/examples/`의 완성본은 형식 참고용 — 고객명 · 수치 · 문장을 다른 문서에 재사용 금지
 - `agent/proposal/deck-references/`는 관리자 클라우드 예약 작업이 매주 토요일 드라이브 제안서를 학습해 갱신하는 사례 모음(문장 · 도식 · 인포그래픽 · 디자인 요소) — 고객 고유명사 · 수치는 자리 표시로만 남고 학습 상태 파일은 공유 제외. 받는 PC는 읽기만 하면 되고, proposal 하네스가 작업 시작 때 자동으로 참고
-- 업데이트 소식은 슬랙 채널에 **매일 09:10 전일분을 한 건으로** 게시 — 항목별 변경 요약 불릿 · 업데이트 없는 날은 생략
+- 업데이트 소식은 슬랙 릴리즈노트 채널에 **매일 09:10 전일분을 한 건으로** 게시(2026.12.18 채널 이전) — 항목별 변경 요약 불릿 · 업데이트 없는 날은 생략. 같은 채널에서 봇(dan-i-bot)을 멘션하면 사용법 문의 답변 · 기능 추가 검토 요청 접수(진행 표시 👀 확인 → ⏳ 진행 중 → ✅ 완료)
+- **보안**: 이 리포의 모든 브랜치 · 태그 변경은 관리자만 가능, Dependabot · CodeQL · 비밀값 검사 상시 동작. 보안 문제는 공개 이슈 대신 비공개 제보로 — 방법은 [`SECURITY.md`](SECURITY.md)
 
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
