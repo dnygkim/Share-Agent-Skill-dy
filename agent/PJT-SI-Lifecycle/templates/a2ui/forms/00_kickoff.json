@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "kickoff_init",
+  "stage": "Step 0~0.3",
+  "stageLabel": "착수 준비",
+  "title": "프로젝트 착수 기본 정보 · 산출물 형태 · SEO/GEO 확인",
+  "description": "서비스명 · 프로젝트 코드 · 디바이스 · 화면 대응 방식 · SEO/GEO 적용 · A~D 산출물 형태 계약을 한 번에 확정합니다.",
+  "gateType": "input",
+  "sourceRules": [
+    "rules/project-kickoff.md",
+    "rules/output-contract.md",
+    "rules/seo-geo.md"
+  ],
+  "sections": [
+    {
+      "id": "basic",
+      "title": "기본 정보 (Step 0 ~ 0.2)"
+    },
+    {
+      "id": "device_seo",
+      "title": "디바이스 · 화면 대응 · SEO/GEO (Step 0.1 · 0.3)"
+    },
+    {
+      "id": "contracts",
+      "title": "A ~ D 산출물 형태 계약 (Step 0.3)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "service_name",
+      "section": "basic",
+      "type": "text",
+      "label": "서비스명 (프로젝트명)",
+      "prompt": "어떤 서비스를 만드시나요? 서비스명(프로젝트명)을 알려주세요.",
+      "required": true,
+      "allowAutoDefault": false,
+      "placeholder": "예: 테스트커머스 쇼핑몰",
+      "sourceRef": "rules/project-kickoff.md Step 0"
+    },
+    {
+      "id": "project_code",
+      "section": "basic",
+      "type": "text",
+      "label": "프로젝트 코드",
+      "prompt": "정해 둔 영문 약어(3~5자, 파일명 첫 조각)를 입력해 주세요. 없으면 제안받아 확정합니다.",
+      "required": true,
+      "allowAutoDefault": false,
+      "pattern": "^[A-Z0-9]{2,8}$",
+      "placeholder": "예: SSBP, TCM",
+      "sourceRef": "rules/project-kickoff.md Step 0"
+    },
+    {
+      "id": "author",
+      "section": "basic",
+      "type": "text",
+      "label": "작성자명",
+      "prompt": "산출물 표지·개정이력에 적을 작성자명을 입력해 주세요.",
+      "required": true,
+      "allowAutoDefault": false,
+      "placeholder": "예: 김기획, 박PM",
+      "sourceRef": "rules/project-kickoff.md Step 0.2"
+    },
+    {
+      "id": "define_h1_first",
+      "section": "basic",
+      "type": "single_select",
+      "label": "산출물 규정(H-1) 사전 수립 여부",
+      "prompt": "산출물 규정(파일명 · 버전 · 단계코드 · 단계별 문서 형태)을 먼저 정해 둘까요?",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "skip_default",
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "skip_default",
+          "label": "건너뛰기 (기본 규정 적용)",
+          "description": "rules/output-contract.md 기본 규정으로 바로 진행",
+          "badge": "기본"
+        },
+        {
+          "value": "define_h1",
+          "label": "먼저 정하기 (H-1 산출물 관리계획서 작성)",
+          "description": "고객 규정이 있거나 별도 파일명·버전 규칙을 확정할 때"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md Step 0"
+    },
+    {
+      "id": "device",
+      "section": "device_seo",
+      "type": "single_select",
+      "label": "대상 디바이스",
+      "prompt": "어떤 디바이스로 만드시나요?",
+      "required": true,
+      "allowAutoDefault": true,
+      "default": "both",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "pc",
+          "label": "PC"
+        },
+        {
+          "value": "mo_web",
+          "label": "모바일 웹 (MO WEB)"
+        },
+        {
+          "value": "both",
+          "label": "둘 다 (PC + 모바일 웹)",
+          "badge": "기본"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md Step 0.1"
+    },
+    {
+      "id": "responsive_mode",
+      "section": "device_seo",
+      "type": "select_or_text",
+      "label": "화면 대응 방식",
+      "prompt": "PRD · 화면설계 · 디자인 · 퍼블리싱 전체에 쓰이는 값입니다. 임의 결정 금지 항목입니다.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "responsive",
+          "label": "반응형",
+          "description": "한 화면이 폭에 따라 배치를 바꿉니다",
+          "extraInput": {
+            "key": "breakpoints",
+            "label": "분기점 (px)",
+            "placeholder": "예: 768 · 1200 또는 1080 · 760",
+            "required": false
+          }
+        },
+        {
+          "value": "adaptive",
+          "label": "적응형",
+          "description": "PC 화면과 모바일 화면을 따로 만듭니다"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md Step 0.1"
+    },
+    {
+      "id": "need_admin",
+      "section": "device_seo",
+      "type": "toggle",
+      "label": "관리자(Admin / BO) 화면 필요 여부",
+      "prompt": "운영자용 관리자 채널이 포함되는 서비스인가요?",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": true,
+      "uiHint": "switch",
+      "sourceRef": "rules/project-kickoff.md Step 0.1"
+    },
+    {
+      "id": "seo_geo",
+      "section": "device_seo",
+      "type": "select_or_text",
+      "label": "SEO · GEO (검색 · AI 답변 노출) 적용 여부",
+      "prompt": "검색 결과나 AI 답변을 거쳐 들어오는 공개 화면이 있는 서비스입니까? ('기본으로/알아서' 불가)",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "target",
+          "label": "대상",
+          "description": "공개 화면 존재 — PRD·IA·화면설계·디자인·퍼블리싱·G-4 전체 연동"
+        },
+        {
+          "value": "excluded",
+          "label": "대상 제외",
+          "description": "사내 시스템·로그인 전용 등 비공개 서비스",
+          "extraInput": {
+            "key": "exclude_reason",
+            "label": "제외 사유",
+            "placeholder": "예: 사내 임직원 로그인 전용 백오피스",
+            "required": true
+          }
+        },
+        {
+          "value": "later",
+          "label": "나중에 (미정)",
+          "description": "B PRD까지 보류 · D/E/F 진입 시 재확인 필수"
+        }
+      ],
+      "sourceRef": "rules/seo-geo.md §3.1"
+    },
+    {
+      "id": "output_contracts_ad",
+      "section": "contracts",
+      "type": "editable_table",
+      "label": "A ~ D 단계별 산출물 형태 계약",
+      "prompt": "단계마다 문서 형태(기존 규격 문서 / HTML / 내 양식)와 제작 사이즈를 확인합니다.",
+      "required": true,
+      "allowAutoDefault": true,
+      "columns": [
+        {
+          "key": "stage",
+          "label": "단계",
+          "editor": "readonly",
+          "width": "130px"
+        },
+        {
+          "key": "format",
+          "label": "문서 형태",
+          "editor": "select",
+          "options": [
+            "기존 규격 문서",
+            "HTML (문서형)",
+            "내 양식"
+          ]
+        },
+        {
+          "key": "size",
+          "label": "제작 사이즈 · 매체",
+          "editor": "text"
+        },
+        {
+          "key": "customPath",
+          "label": "내 양식 경로 (선택)",
+          "editor": "text"
+        }
+      ],
+      "defaultRows": [
+        {
+          "stage": "A 요구사항 정의",
+          "format": "기존 규격 문서",
+          "size": "엑셀 · 표준 17항목",
+          "customPath": ""
+        },
+        {
+          "stage": "B PRD",
+          "format": "기존 규격 문서",
+          "size": "추적형 PRD (HTML 한 파일)",
+          "customPath": ""
+        },
+        {
+          "stage": "C Service Flow",
+          "format": "기존 규격 문서",
+          "size": "Mermaid + Figma (방어설계 포함)",
+          "customPath": ""
+        },
+        {
+          "stage": "D-1 IA",
+          "format": "기존 규격 문서",
+          "size": "엑셀 · 4단계 연결형 헤더",
+          "customPath": ""
+        },
+        {
+          "stage": "D-2 화면코드",
+          "format": "기존 규격 문서",
+          "size": "화면명세서 엑셀 · 샘플타입2 표준 채번형",
+          "customPath": ""
+        },
+        {
+          "stage": "D-3 화면설계",
+          "format": "기존 규격 문서",
+          "size": "HTML + Figma · FRD 시트 (3840×2173)",
+          "customPath": ""
+        }
+      ],
+      "sourceRef": "rules/output-contract.md §3"
+    },
+    {
+      "id": "screen_flow",
+      "section": "contracts",
+      "type": "toggle",
+      "label": "D-3 화면 플로우 적용 (선택 사항)",
+      "prompt": "화면설계서 시트 사이를 잇는 연결선 + 플로우맵을 적용할까요? (C 업무 플로우차트와 별개)",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": false,
+      "uiHint": "switch",
+      "sourceRef": "rules/output-contract.md §3"
+    },
+    {
+      "id": "figma_url",
+      "section": "contracts",
+      "type": "text",
+      "label": "Figma 파일 · 페이지 주소 (선택)",
+      "prompt": "C · D-3에서 Figma를 쓰는 경우 생성할 파일·페이지 주소를 입력해 주세요. 비워 두면 생성 직전 다시 확인합니다.",
+      "required": false,
+      "allowAutoDefault": true,
+      "placeholder": "https://www.figma.com/design/...",
+      "sourceRef": "rules/project-kickoff.md Step 0.3"
+    },
+    {
+      "id": "html_style",
+      "section": "contracts",
+      "type": "select_or_text",
+      "label": "HTML 문서 스타일",
+      "prompt": "HTML 산출물 생성 시 적용할 스타일을 고르세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "house_default",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "house_default",
+          "label": "기본 스타일 (흑백 문서 스타일)",
+          "badge": "기본"
+        },
+        {
+          "value": "ci_color",
+          "label": "고객사 CI / 지정 HEX 컬러",
+          "extraInput": {
+            "key": "color_spec",
+            "label": "Primary · Secondary · Default HEX 또는 CI",
+            "placeholder": "예: #0047AB / #D97706 / 기본",
+            "required": false
+          }
+        }
+      ],
+      "sourceRef": "rules/output-contract.md §3.5"
+    }
+  ],
+  "actions": [
+    {
+      "id": "apply_defaults",
+      "label": "기본값 채우기 (필수 항목 제외)",
+      "kind": "secondary",
+      "behavior": "apply_defaults",
+      "validateRequired": false
+    },
+    {
+      "id": "submit_kickoff",
+      "label": "착수 설정 확정 및 프로젝트 초기화",
+      "kind": "primary",
+      "behavior": "submit",
+      "validateRequired": true
+    }
+  ]
+}

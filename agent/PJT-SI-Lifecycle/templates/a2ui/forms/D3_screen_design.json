@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_d3_screen_design",
+  "stage": "D-3",
+  "stageLabel": "화면설계",
+  "title": "화면설계서(FRD) 형태 확인 · 확정 GATE · 다음 단계 선택",
+  "description": "ETRIBE 표준 FRD 시트(3840×2173) 구성 · 화면 플로우 선택 여부 및 D-3 완료 후 후속 단계를 선택합니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/project-kickoff.md",
+    "rules/output-contract.md",
+    "rules/seo-geo.md"
+  ],
+  "questions": [
+    {
+      "id": "frd_media",
+      "type": "select_or_text",
+      "label": "화면설계서 산출물 형태 · 시트 규격",
+      "required": true,
+      "allowAutoDefault": true,
+      "default": "frd_html_figma",
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "frd_html_figma",
+          "label": "HTML + Figma · FRD 시트 (3840×2173)",
+          "badge": "기본"
+        },
+        {
+          "value": "frd_html_only",
+          "label": "HTML만 · FRD 시트 (3840×2173)"
+        },
+        {
+          "value": "frd_figma_only",
+          "label": "Figma만 · FRD 시트"
+        },
+        {
+          "value": "legacy_2560",
+          "label": "종전 2560 시트"
+        },
+        {
+          "value": "custom",
+          "label": "내 양식",
+          "extraInput": {
+            "key": "custom_path",
+            "label": "참고 화면설계서 경로",
+            "placeholder": "파일 경로 입력",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/output-contract.md §3"
+    },
+    {
+      "id": "screen_flow",
+      "type": "toggle",
+      "label": "화면 플로우 적용 여부 (선택 사항)",
+      "prompt": "화면설계서 시트 사이 연결선 + 플로우맵을 함께 만들까요? (C 업무 플로우차트와 별개)",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": false,
+      "uiHint": "switch",
+      "sourceRef": "rules/project-kickoff.md D-3"
+    },
+    {
+      "id": "figma_url",
+      "type": "text",
+      "label": "Figma 파일 · 페이지 주소",
+      "prompt": "Figma에 생성할 대상 주소를 입력해 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "visibleWhen": {
+        "field": "frd_media",
+        "in": [
+          "frd_html_figma",
+          "frd_figma_only"
+        ]
+      },
+      "placeholder": "https://www.figma.com/design/...",
+      "sourceRef": "rules/project-kickoff.md D-3"
+    },
+    {
+      "id": "next_step_after_d3",
+      "type": "single_select",
+      "label": "D-3 완료 후 이어서 할 작업 선택 (GATE)",
+      "prompt": "묻지 않고 E · F · G를 시작하지 않습니다. 다음 진행 방향을 골라 주세요.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "cards",
+      "options": [
+        {
+          "value": "G-1",
+          "label": "A) G-1 검수 먼저 (권장)",
+          "description": "PRD · 화면설계 · Service Flow 검토 — 디자인 전에 누락·모순을 먼저 잡습니다",
+          "badge": "권장"
+        },
+        {
+          "value": "E",
+          "label": "B) E 디자인으로 진행",
+          "description": "디자인 방향 수립(E-1) → 시안 제작(E-2) → 상세 디자인(E-3)"
+        },
+        {
+          "value": "stop",
+          "label": "C) 여기서 멈춤",
+          "description": "화면설계서 확정 및 요약 보고로 마무리"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md D-3 GATE"
+    }
+  ],
+  "actions": [
+    {
+      "id": "approve_frd",
+      "label": "화면설계서 확정 및 선택 방향 진행",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}

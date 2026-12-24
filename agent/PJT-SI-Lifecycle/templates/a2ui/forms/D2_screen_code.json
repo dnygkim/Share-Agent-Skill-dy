@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_d2_screen_code",
+  "stage": "D-2",
+  "stageLabel": "화면코드",
+  "title": "화면코드 채번 · 화면명세서 3단계 승인 GATE",
+  "description": "screen-spec-id 절차에 따라 채번규칙 · 공통영역 · 메뉴별 코드표를 승인합니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/project-kickoff.md",
+    "rules/output-contract.md"
+  ],
+  "questions": [
+    {
+      "id": "ia_file",
+      "type": "file_upload",
+      "label": "입력 IA 엑셀 파일",
+      "prompt": "D-1에서 확정된 IA 엑셀이 있으면 자동 연결되며, 단독 실행 시 파일을 첨부해 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "allowPathText": true,
+      "accept": [
+        ".xlsx"
+      ],
+      "sourceRef": "rules/project-kickoff.md D-2"
+    },
+    {
+      "id": "spec_template_type",
+      "type": "single_select",
+      "label": "화면명세서 양식",
+      "required": true,
+      "allowAutoDefault": true,
+      "default": "type2",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "type2",
+          "label": "샘플타입2 · 표준 채번형 (엑셀)",
+          "badge": "기본"
+        },
+        {
+          "value": "type1",
+          "label": "샘플타입1"
+        },
+        {
+          "value": "html_doc",
+          "label": "HTML (문서형)"
+        }
+      ],
+      "sourceRef": "rules/output-contract.md §3"
+    },
+    {
+      "id": "code_table",
+      "type": "editable_table",
+      "label": "메뉴별 대분류 코드표 확인 · 편집 (STEP 5 GATE)",
+      "prompt": "채번규칙(STEP 3) · 공통영역(STEP 4) · 메뉴별 코드표(STEP 5)를 검토해 주세요.",
+      "required": true,
+      "allowAutoDefault": true,
+      "allowAddRow": true,
+      "allowRemoveRow": true,
+      "columns": [
+        {
+          "key": "channel",
+          "label": "채널",
+          "editor": "select",
+          "options": [
+            "FO",
+            "BO"
+          ]
+        },
+        {
+          "key": "code",
+          "label": "대분류 코드",
+          "editor": "text",
+          "width": "110px"
+        },
+        {
+          "key": "menu",
+          "label": "1Depth 메뉴명",
+          "editor": "text"
+        },
+        {
+          "key": "prefix",
+          "label": "화면ID 접두사",
+          "editor": "text"
+        }
+      ],
+      "defaultRows": [
+        {
+          "channel": "FO",
+          "code": "MA",
+          "menu": "메인",
+          "prefix": "FO-SB-PW-MA"
+        },
+        {
+          "channel": "FO",
+          "code": "PD",
+          "menu": "상품",
+          "prefix": "FO-SB-PW-PD"
+        },
+        {
+          "channel": "FO",
+          "code": "OR",
+          "menu": "주문/결제",
+          "prefix": "FO-SB-PW-OR"
+        },
+        {
+          "channel": "BO",
+          "code": "OR",
+          "menu": "주문 관리",
+          "prefix": "BO-SB-PW-OR"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md D-2 GATE"
+    },
+    {
+      "id": "gate_decision",
+      "type": "single_select",
+      "label": "채번규칙 · 공통영역 · 코드표 승인",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "approve",
+          "label": "승인 및 화면명세서 생성",
+          "badge": "GATE"
+        },
+        {
+          "value": "revise",
+          "label": "코드표 수정 후 재확인",
+          "extraInput": {
+            "key": "revision_note",
+            "label": "수정 사항",
+            "placeholder": "예: PD를 PR로 변경",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md D-2 GATE"
+    }
+  ],
+  "actions": [
+    {
+      "id": "request_revision",
+      "label": "코드표 수정 요청",
+      "kind": "secondary",
+      "behavior": "request_revision",
+      "validateRequired": false
+    },
+    {
+      "id": "approve_codes",
+      "label": "승인 및 채번 실행",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}

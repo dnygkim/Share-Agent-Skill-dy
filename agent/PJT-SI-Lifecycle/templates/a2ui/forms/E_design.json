@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_e_design",
+  "stage": "E",
+  "stageLabel": "디자인",
+  "title": "디자인 착수 확인(레퍼런스 · 스킬 · 퍼블리싱 방식) 및 방향/시안 GATE",
+  "description": "E-1 방향 수립 · E-2 대표 화면 시안 · E-3 전체 화면 상세 디자인에 필요한 입력과 확정 게이트입니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/design-track.md",
+    "rules/seo-geo.md",
+    "rules/output-contract.md"
+  ],
+  "sections": [
+    {
+      "id": "e_setup",
+      "title": "착수 조건 · 스킬 배정 · 퍼블리싱 방식"
+    },
+    {
+      "id": "e_refs",
+      "title": "레퍼런스 · 실제 자료 · 피할 것 (E-1)"
+    },
+    {
+      "id": "e_gate",
+      "title": "방향 · 시안 확정 GATE (E-1 ~ E-3)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "seo_geo",
+      "section": "e_setup",
+      "type": "select_or_text",
+      "label": "SEO · GEO 적용 확인",
+      "prompt": "미정이면 답을 받기 전 E 단계를 시작하지 않습니다.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "target",
+          "label": "대상",
+          "description": "시안 단계에서 시맨틱·제목 위계 구조 점검 포함"
+        },
+        {
+          "value": "excluded",
+          "label": "대상 제외",
+          "extraInput": {
+            "key": "exclude_reason",
+            "label": "제외 사유",
+            "placeholder": "사유 입력",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/design-track.md §1"
+    },
+    {
+      "id": "design_scope_format",
+      "section": "e_setup",
+      "type": "select_or_text",
+      "label": "디자인 산출물 형태 · 범위",
+      "required": true,
+      "allowAutoDefault": true,
+      "default": "standard_e",
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "standard_e",
+          "label": "표준 흐름 (E-1 방향 → E-2 대표 시안 → E-3 전 화면 HTML + 시안 보드)",
+          "badge": "기본"
+        },
+        {
+          "value": "single_shot",
+          "label": "한 장만 (빠른 시안 — 화면 계약 없이 제작 계획 1회 확인)"
+        },
+        {
+          "value": "html_figma",
+          "label": "HTML + Figma 시안"
+        },
+        {
+          "value": "existing_design_md",
+          "label": "기존 DESIGN.md 기준 사용",
+          "extraInput": {
+            "key": "design_md_path",
+            "label": "DESIGN.md 경로",
+            "placeholder": "파일 경로 입력",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/design-track.md §1"
+    },
+    {
+      "id": "publish_mode_for_astryx",
+      "section": "e_setup",
+      "type": "select_or_text",
+      "label": "퍼블리싱 방식 (작업 화면 Astryx 적용 기준 — 기본값 없음)",
+      "prompt": "범위에 작업 화면이 있을 때 Astryx 제작/참고 방식을 정하기 위해 확인합니다.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "react",
+          "label": "React (19 이상) — 작업 화면 Astryx 원본 제작"
+        },
+        {
+          "value": "static",
+          "label": "정적 (HTML · SCSS · JavaScript) — Astryx 참고 + impeccable 제작"
+        },
+        {
+          "value": "undecided",
+          "label": "미정 (시안 단계는 참고로 진행 · 확정 시 재판단)"
+        },
+        {
+          "value": "design_only",
+          "label": "시안만 필요 (퍼블리싱 범위 밖)"
+        }
+      ],
+      "sourceRef": "rules/design-track.md §1"
+    },
+    {
+      "id": "skill_assignment",
+      "section": "e_setup",
+      "type": "select_or_text",
+      "label": "제작 스킬 배정",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "default_split",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "default_split",
+          "label": "기본 배정 (설득 taste-skill · 작업/읽기 impeccable)",
+          "badge": "기본"
+        },
+        {
+          "value": "all_impeccable",
+          "label": "전 화면 impeccable"
+        },
+        {
+          "value": "custom_skill",
+          "label": "직접 지정",
+          "extraInput": {
+            "key": "skill_note",
+            "label": "지정 스킬",
+            "placeholder": "예: Hallmark로 만들어줘 / taste-skill 제외",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/design-track.md §1"
+    },
+    {
+      "id": "references",
+      "section": "e_refs",
+      "type": "url_list",
+      "label": "레퍼런스 1~3개 (사이트 주소 · 구분 · 마음에 드는 점)",
+      "prompt": "참고할 사이트 주소를 입력해 주세요. 비워 두면 같은 업종 실제 서비스 3곳을 캡처해 후보로 제시합니다.",
+      "required": false,
+      "allowAutoDefault": true,
+      "minItems": 0,
+      "maxItems": 3,
+      "urlItemSchema": {
+        "urlPlaceholder": "https://example.com 또는 Figma 주소",
+        "notePlaceholder": "마음에 드는 점 (구성 · 사진 · 글자 · 여백 · 색 · 움직임)",
+        "modeOptions": [
+          "지정 (이 사이트처럼)",
+          "참고 (수준 기준)"
+        ]
+      },
+      "sourceRef": "rules/design-track.md §1"
+    },
+    {
+      "id": "real_assets",
+      "section": "e_refs",
+      "type": "file_upload",
+      "label": "실제 자료 첨부 (로고 · 브랜드 가이드 · 사진 · 수치)",
+      "prompt": "확보된 브랜드 자산이 있으면 올려 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "multiple": true,
+      "allowPathText": true,
+      "accept": [
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".svg",
+        ".pdf",
+        ".md"
+      ],
+      "sourceRef": "rules/design-track.md §1"
+    },
+    {
+      "id": "fallback_image_source",
+      "section": "e_refs",
+      "type": "single_select",
+      "label": "대체 이미지 조달처 (실제 사진 미보유 시)",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "open_stock",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "upcoming_real",
+          "label": "곧 받을 실제 자료"
+        },
+        {
+          "value": "open_stock",
+          "label": "오픈 라이선스 스톡",
+          "badge": "기본"
+        },
+        {
+          "value": "generated",
+          "label": "직접 만든 이미지"
+        }
+      ],
+      "sourceRef": "rules/design-track.md §1"
+    },
+    {
+      "id": "avoid_notes",
+      "section": "e_refs",
+      "type": "text",
+      "label": "피할 것 (닮으면 안 되는 사이트 · 싫은 표현)",
+      "required": false,
+      "allowAutoDefault": true,
+      "multiline": true,
+      "placeholder": "예: 과한 그라데이션, 네온 컬러, 뻔한 AI 카드 나열 금지",
+      "sourceRef": "rules/design-track.md §1"
+    },
+    {
+      "id": "direction_gate",
+      "section": "e_gate",
+      "type": "single_select",
+      "label": "방향 · 시안 확정 GATE 선택",
+      "prompt": "방향 확정(E-1) / 시안 확정(E-2, 지적 상 0건) / 상세 디자인 확정(E-3, 누락 0) 단계에서 선택합니다.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "approve",
+          "label": "그대로 확정",
+          "badge": "GATE"
+        },
+        {
+          "value": "redraw_partial",
+          "label": "다시 뽑기 / 부분 수정",
+          "extraInput": {
+            "key": "redraw_scope",
+            "label": "범위 (전체 · 팔레트만 · 서체만 · 첫 화면만 등)",
+            "placeholder": "수정 범위 입력",
+            "required": true
+          }
+        },
+        {
+          "value": "switch_impeccable",
+          "label": "impeccable 경로로 전환"
+        }
+      ],
+      "sourceRef": "rules/design-track.md §1~§3 GATE"
+    }
+  ],
+  "actions": [
+    {
+      "id": "request_revision",
+      "label": "수정 · 재추출 요청",
+      "kind": "secondary",
+      "behavior": "request_revision",
+      "validateRequired": false
+    },
+    {
+      "id": "approve_design",
+      "label": "확인 / 확정",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}

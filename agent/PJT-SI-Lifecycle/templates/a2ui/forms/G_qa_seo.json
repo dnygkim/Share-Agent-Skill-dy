@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_g_qa_seo",
+  "stage": "G",
+  "stageLabel": "검수",
+  "title": "검수 · 테스트케이스 · 테스트 실행 · SEO/GEO 점검 입력",
+  "description": "G-1 문서 QA · G-2 TC 생성 · G-3 테스트 실행(접속정보 비저장) · G-4 SEO/GEO 점검의 입력을 구성합니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/qa-track.md",
+    "rules/seo-geo.md"
+  ],
+  "questions": [
+    {
+      "id": "g_substage",
+      "type": "single_select",
+      "label": "진행할 검수 하위 단계",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "G-1",
+          "label": "G-1 문서 QA 검수 (PRD · 화면설계 · Flow)"
+        },
+        {
+          "value": "G-2",
+          "label": "G-2 테스트케이스 생성 (qa-master)"
+        },
+        {
+          "value": "G-3",
+          "label": "G-3 테스트 실행 및 결과 기입 (test-runner)"
+        },
+        {
+          "value": "G-4",
+          "label": "G-4 SEO · GEO 점검 (12항목)"
+        }
+      ],
+      "sourceRef": "rules/qa-track.md"
+    },
+    {
+      "id": "g1_report_format",
+      "type": "single_select",
+      "label": "G-1 QA 검토 리포트 형식",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "md",
+      "visibleWhen": {
+        "field": "g_substage",
+        "equals": "G-1"
+      },
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "md",
+          "label": "Markdown (.md)",
+          "badge": "기본"
+        },
+        {
+          "value": "html",
+          "label": "문서형 HTML (.html)"
+        }
+      ],
+      "sourceRef": "rules/qa-track.md §1"
+    },
+    {
+      "id": "g2_extra_outputs",
+      "type": "multi_select",
+      "label": "G-2 추가 산출물 선택 (기본 TC 엑셀 3시트·19열 고정)",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": [],
+      "visibleWhen": {
+        "field": "g_substage",
+        "equals": "G-2"
+      },
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "html_copy",
+          "label": "문서형 HTML 함께 생성"
+        },
+        {
+          "value": "client_copy",
+          "label": "고객 제출용 사본 (_제출용)"
+        },
+        {
+          "value": "test_plan",
+          "label": "테스트 계획서 (qa-master 모드 3)"
+        }
+      ],
+      "sourceRef": "rules/qa-track.md §2"
+    },
+    {
+      "id": "g3_target_url",
+      "type": "text",
+      "label": "테스트 대상 URL (G-3)",
+      "prompt": "접속 가능한 개발·검수 URL 또는 퍼블리싱 로컬 주소를 입력해 주세요.",
+      "required": true,
+      "allowAutoDefault": false,
+      "visibleWhen": {
+        "field": "g_substage",
+        "equals": "G-3"
+      },
+      "placeholder": "https://dev.example.com 또는 http://127.0.0.1:8080",
+      "sourceRef": "rules/qa-track.md §3"
+    },
+    {
+      "id": "g3_account_id",
+      "type": "text",
+      "label": "테스트 계정 ID (선택 · 파일 미저장)",
+      "required": false,
+      "allowAutoDefault": true,
+      "visibleWhen": {
+        "field": "g_substage",
+        "equals": "G-3"
+      },
+      "placeholder": "예: test_user01",
+      "sourceRef": "rules/qa-track.md §3"
+    },
+    {
+      "id": "g3_account_pw",
+      "type": "text",
+      "label": "테스트 계정 비밀번호 (선택 · 마스킹 및 파일 저장 금지)",
+      "required": false,
+      "allowAutoDefault": true,
+      "secret": true,
+      "visibleWhen": {
+        "field": "g_substage",
+        "equals": "G-3"
+      },
+      "placeholder": "대화로만 전달 · progress.md 등에 기록 금지",
+      "sourceRef": "rules/qa-track.md §3"
+    },
+    {
+      "id": "g4_report_format",
+      "type": "single_select",
+      "label": "G-4 SEO · GEO 점검 리포트 형태",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "md_raw",
+      "visibleWhen": {
+        "field": "g_substage",
+        "equals": "G-4"
+      },
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "md_raw",
+          "label": "리포트 md + 측정 원본",
+          "badge": "기본"
+        },
+        {
+          "value": "md_raw_html",
+          "label": "리포트 md + 측정 원본 + 문서형 HTML"
+        }
+      ],
+      "sourceRef": "rules/seo-geo.md §4"
+    },
+    {
+      "id": "g4_exclude_screens",
+      "type": "text",
+      "label": "색인 제외 화면 목록 (G-4)",
+      "required": false,
+      "allowAutoDefault": true,
+      "visibleWhen": {
+        "field": "g_substage",
+        "equals": "G-4"
+      },
+      "placeholder": "예: 장바구니, 주문서, 마이페이지, 관리자 전체",
+      "sourceRef": "rules/seo-geo.md §4"
+    },
+    {
+      "id": "g4_defect_revert_stage",
+      "type": "multi_select",
+      "label": "검출 지적 되돌리기 대상 단계 (결과 GATE 시)",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": [],
+      "visibleWhen": {
+        "field": "g_substage",
+        "in": [
+          "G-1",
+          "G-4"
+        ]
+      },
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "B",
+          "label": "B PRD (정책 · 범위)"
+        },
+        {
+          "value": "D-1",
+          "label": "D-1 IA"
+        },
+        {
+          "value": "D-3",
+          "label": "D-3 화면설계"
+        },
+        {
+          "value": "E",
+          "label": "E 디자인"
+        },
+        {
+          "value": "F",
+          "label": "F 퍼블리싱"
+        },
+        {
+          "value": "handover",
+          "label": "개발 · 운영 인계"
+        }
+      ],
+      "sourceRef": "rules/seo-geo.md §4"
+    }
+  ],
+  "actions": [
+    {
+      "id": "run_qa_stage",
+      "label": "검수 실행 / GATE 승인",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}
