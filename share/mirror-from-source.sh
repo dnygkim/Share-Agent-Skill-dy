@@ -10,7 +10,7 @@
 #   + 제안서 레퍼런스 학습 상태 agent/proposal/deck-references/_state.json(드라이브 파일 ID · 제목 · 고객 거부 목록, 2026-11-20)
 #   + 원본 리포 맨 위 .share-exclude 에 적힌 경로(원본 리포 전용으로 둘 폴더, 2026-11-25) — 이름을 이 공개 스크립트에 적지 않고
 #     원본 리포가 정한다. 그 파일 자체도 옮기지 않는다.
-# - 공유 리포 고유 파일(README.md · share/)은 원본에 없어도 지우지 않는다.
+# - 공유 리포 고유 파일(README.md · SECURITY.md · share/)은 원본에 없어도 지우지 않는다.
 # - 원본에서 지운 파일은 공유 리포에서도 지운다.
 # - 슬랙 채널 게시는 하지 않는다 — 매일 09:10 share/notify-slack.sh --daily 가 전일분을 한 건으로 묶어 게시(2026-11-19 변경)
 # - 부분 반영(--only, 2026-11-19 신설): 외부 스킬 원본 깃허브 일일 동기화(~/.claude/tools/uiux-upstream-sync.sh)가
@@ -59,7 +59,7 @@ EXCLUDE=(
   guard-private          # 민감정보 가드 거부 목록 — 비공개(.share-exclude 에도 있으나 여기서 한 번 더 막는다)
 )
 # 공유 리포에만 있는 파일 (미러가 지우지 않음)
-OWN_RE='^(README\.md|share/)'
+OWN_RE='^(README\.md|SECURITY\.md|share/)'   # SECURITY.md = 보안 정책 · 취약점 제보 안내(2026-12-24)
 
 # 1) 공유 리포를 원격 최신으로 맞춘다 (다른 PC에서 먼저 미러했어도 충돌 없이)
 self="$share/share/mirror-from-source.sh"

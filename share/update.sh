@@ -24,16 +24,18 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dest="${CLAUDE_HOME:-$HOME/.claude}"
 stamp="$dest/.dykim-share-installed"
 manifest="$dest/skills/.dykim-share-manifest"
+# 이 리포에 대한 git 호출은 훅 없이 실행 — 받기 · 되돌리기 중 리포 쪽 훅이 돌지 않게(2026-12-24 보안 점검)
+gitr() { git -c core.hooksPath=/dev/null -C "$repo" "$@"; }
 
 # 1) 받기
-git -C "$repo" fetch -q origin main
-cur="$(git -C "$repo" rev-parse HEAD)"
-new="$(git -C "$repo" rev-parse origin/main)"
+gitr fetch -q origin main
+cur="$(gitr rev-parse HEAD)"
+new="$(gitr rev-parse origin/main)"
 if [ "$cur" = "$new" ] && [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$new" ] && [ "$force" -eq 0 ]; then
-  echo "$(date '+%F %T') 변경 없음 ($(git -C "$repo" rev-parse --short HEAD))"
+  echo "$(date '+%F %T') 변경 없음 ($(gitr rev-parse --short HEAD))"
   exit 0
 fi
-git -C "$repo" reset -q --hard origin/main
+gitr reset -q --hard origin/main
 
 mkdir -p "$dest/skills" "$dest/house-style" "$dest/design"
 
@@ -90,9 +92,9 @@ bash "$repo/sync-skills.sh" >/dev/null && echo "agent/*/.claude/skills 재생성
 # PJT-SI-Lifecycle 하네스는 자기 사본 도구(sync-linked.sh)로 .claude/skills 7종 준비 — 추적 파일(LINKED.md · 사본 폴더)은 리포 상태로 되돌려 다음 업데이트를 막지 않게 함
 if [ -f "$repo/agent/PJT-SI-Lifecycle/sync-linked.sh" ]; then
   bash "$repo/agent/PJT-SI-Lifecycle/sync-linked.sh" "$repo" >/dev/null && echo "agent/PJT-SI-Lifecycle/.claude/skills 재생성"
-  git -C "$repo" checkout -- agent/PJT-SI-Lifecycle 2>/dev/null || true
-  git -C "$repo" clean -fdq -- agent/PJT-SI-Lifecycle/screen-spec-id agent/PJT-SI-Lifecycle/test-runner 2>/dev/null || true
+  gitr checkout -- agent/PJT-SI-Lifecycle 2>/dev/null || true
+  gitr clean -fdq -- agent/PJT-SI-Lifecycle/screen-spec-id agent/PJT-SI-Lifecycle/test-runner 2>/dev/null || true
 fi
 
 printf '%s' "$new" > "$stamp"
-echo "$(date '+%F %T') 반영 완료 ($(git -C "$repo" log -1 --format='%h %ad' --date=short))"
+echo "$(date '+%F %T') 반영 완료 ($(gitr log -1 --format='%h %ad' --date=short))"
