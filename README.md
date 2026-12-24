@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 슬랙 릴리즈노트 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략 · 같은 채널에서 봇 멘션으로 문의 · 기능 추가 검토 요청</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `9b4c7c5`(2026.12.24 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 253건(최신 2026.12.24)
+**현재 반영본** — 원본 `9b4c7c5`(2026.12.24 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 254건(최신 2026.12.24)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -181,7 +181,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 253건 · 최신 2026.12.24). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 254건 · 최신 2026.12.24). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -269,7 +269,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 63건</summary>
+<summary><b>2026.12</b> · 64건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
@@ -279,6 +279,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>보안 점검 반영 — 1600 덱 템플릿(`deck_1600_template.html`) 메시지 수신을 덱 안 iframe이 보낸 이동 키 8종으로 한정(다른 창이 보낸 메시지로 장이 넘어가던 문제 차단 · CodeQL js/missing-origin-check), 헤드리스 크롬으로 키보드 · iframe 이동 유지 확인, 사내 GitLab 주소를 자리 표시로 일반화(`README` · `README-estimate` · `.env.example`)</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md)</sub> | <sub>보안 점검 반영 — 소켓 연결에 TLS 1.2 미만 차단 설정 추가(`scripts/slack_mention_bot.py` · CodeQL py/insecure-protocol)</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[ia-builder](skills/ia-builder/README.md)</sub> | <sub>보안 점검 반영 — 결과 예시 엑셀(`samples/결과_예시.xlsx`)의 숨은 외부 연결(다른 PC 파일 경로) · 작성 위치 경로 · 프린터 설정 제거, 시트 · 서식 · 셀 값 동일 · 엑셀 열기 확인</sub> | <sub>김단영</sub> |
+|  | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(813772f까지): CIP 프레젠테이션에 JPEG · WebP 목업 포함 · 검색 시 필수 데이터 파일이 없으면 오류로 중단 · MCP 사전 승인 범위를 번들 서버로 한정</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>사용 가이드 `사용가이드.html` v2.15.0 기준 최신화 — 검색 DB 수치(스타일 80 · 컬러 194 · 서체 조합 74 · 제품 유형 194 · UX 지침 141 · 스택 23 · 추론 규칙 194) · 컬러 토큰 16종 · 추천 예시 재실행 결과 · 스택 감지 불가 시 질문 · 0건 재시도 문구 반영</sub> | <sub>김단영</sub> |
 | <sub>2026.12.23</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 5건(8b5fb8c까지): 갤러리 상태 변경 시 선택 불가 유형·복잡도 필터 해제 · 갤러리 구현 체크리스트에 단계별 체크박스 표시 · 디자인 시스템 검사에서 HTML 속성 경계 내 인라인 스타일 확인</sub> | <sub>김단영</sub> |
 | <sub>2026.12.22</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(1752d28까지): 로고 생성에 WorldRouter 선택 제공자 추가 · 디자인 시스템 BM25 재학습 시 상태 초기화 수정 · 평균 문서 길이 0일 때 오류 방지 처리 개선</sub> | <sub>김단영</sub> |
