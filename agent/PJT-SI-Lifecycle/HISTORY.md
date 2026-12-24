@@ -3,7 +3,7 @@
 > 이 하네스의 구축 맥락 · 주요 결정 · 변경 이력을 모은 문서 — PC나 담당자가 바뀌어도 이 문서로 전체 맥락 파악
 > 설치 = `ONBOARDING.md` · 업데이트 = `UPDATE-GUIDE.md` · 사용 = `GUIDE.md` · 소개 · 릴리즈노트 = `README.md`
 >
-> **마지막 업데이트**: 2026-12-17
+> **마지막 업데이트**: 2026-12-24
 
 ---
 
@@ -150,6 +150,7 @@ base64 -i templates/etribe-logo.png | tr -d '\n' > templates/sb-logo-data-url.tx
 
 | 날짜 | 내용 |
 |------|------|
+| 2026-12-24 | ★ A2UI 입력 폼 템플릿 추가(웹 화면 연동용) · 문서 반영 — 단계마다 묻는 질문을 웹 화면의 입력 폼으로 받는 선언형 계약 `templates/a2ui/`(질문 유형 10종 스키마 `question-types.schema.json` · 폼 색인 `catalog.json` · 단계 · 분기별 폼 14종 `forms/` · 연동 개발 안내 `README.md`)와 검증 도구 `scripts/validate_a2ui.py`(표준 라이브러리) 추가(커밋 8a64f0c). 터미널 대화의 질문은 기존 `rules/*.md` 그대로 · 웹 화면 쪽 정본은 폼 JSON · 「기본으로」로 정할 수 없는 질문은 `allowAutoDefault: false` · 민감 입력은 `secret: true`(파일 기록 금지). 같은 날 문서 반영 — `GUIDE.md` 4.5 A2UI 입력 폼 신설 · 준비 · 구조 · 도구 표 · `README.md` 폴더 구성 · 용어 · 자주 묻는 질문 · 릴리즈노트 · `CLAUDE.md` 폴더 표 · `UPDATE-GUIDE.md` 점검 표, 문서에 빠져 있던 도구 · 양식(`tc_from_json.py` · `admin_screen.py` · `wirekit.py` · `templates/html/` · 관리자 화면 스타일 3종 · WBS · 대장 입력 양식)과 H-4 · H-5 · `python-docx` 표기 보강. 시험: `validate_a2ui.py` 폼 14종 · 질문 88개 통과 |
 | 2026-12-17 | ★ 설치 · 업데이트 안내와 문서 최신화 · 고객사 표기 정리 — 사용자 지시 「온보딩, 가이드 등등 모든 md 최신 기준으로 전체 업데이트」(공유 리포의 설치 안내에 예전 판의 접속 설정 안내가 남아 있다는 지적)와 고객사 표기 삭제 지시. `ONBOARDING.md`를 공유 리포 설치 방식으로 · `UPDATE-GUIDE.md`를 상시 업데이트 절차로 새로 작성 · 이 문서 §1 ~ §13을 지금 구성 기준으로 재작성(절 번호 유지). `fetch_guide.py`는 `guides/`만 읽는 도구로 단순화(서버 · 접속 설정 경로 삭제 · 이전 판 인자는 호환용 · 출력은 규칙 파일 머리 줄 외 동일). 어드민 견본의 화면 코드를 중립 코드 `DEMO`로 바꾸고 파일 9개 이름 변경 · 견본 글자 정리(어드민 SB 결과물은 바꾼 글자 외 동일). 기준 PRD 샘플 페이지의 주소 표기를 일반 표기로. 결정 · 바꾼 것 · 시험은 §14.17 |
 | 2026-12-15 | ★ H-4 WBS 상세판(화면별 진척) 추가 — 사용자 지시 「WBS 디테일버전으로 추가해줬으면 좋겠어 … 화면코드 기준으로 기획/디자인/퍼블리싱/개발 진척단계를 담당자별로 체크할 수 있도록 디테일 버전을 별도로 하나 더 생성」. 작업 · 마일스톤을 보는 기존 WBS는 그대로 두고, 화면코드 한 줄마다 공정별 일정 · 진척 · 담당자를 체크하는 구글 스프레드시트용 엑셀을 별도 파일(`WBS_상세`)로 추가. 도구 `scripts/wbs_detail.py`(init · check · build · read · selftest) · 입력 양식 `templates/communication/wbs-detail.json` · 견본 `TCM-PM-WBS_상세-v0.1-20261215.xlsx` · `doctor.py` 입력 점검 항목. 결정 · 시험 · 확인하지 못한 것은 §14.16 |
 | 2026-12-15 | ★ 준비 Step 0.5에 GitLab 이슈 보드 단계 질문 추가 — 사용자 지시 「… 깃랩으로 기본 저장공간 셋팅할 경우 이슈칸반보드도 단계를 문의하고 적용될 수 있도록 질문단계에 추가」. 만들 위치가 GitLab일 때 기본 단계 그대로 / 단계 변경 / 생략을 묻고, 미리보기 뒤 확인을 받아 적용(`--apply`). 도구 `scripts/issue_board.py`(show · init · gitlab · selftest) · 단계 정본 `templates/issue-board/default.json` · GitLab 접근 토큰은 환경 변수에서만. 결정 · 시험 · 확인하지 못한 것은 §14.15 |
@@ -192,7 +193,7 @@ base64 -i templates/etribe-logo.png | tr -d '\n' > templates/sb-logo-data-url.tx
 | 2026-07-20 | KRDS 기본 어드민 템플릿 추가 (`templates/admin-krds.html`, 레지스트리 `챗봇대화내역KRDS`) — .adm-* 계약 동일, 룩만 KRDS 토큰 |
 | 2026-06-29 | 어드민 세부기능정의 워크북 분기 추가 (SKILL §5.1 + `parse_admin_spec.py`) — 워크북 → 체크리스트 → PRD(§3) → SB(§4.4), 라벨·규칙·예외 커버리지 기계 검증(--verify) |
 | 2026-06-29 | §5.1 간소화 — 산출물 PRD만(SB 별도 요청), 프로세스 입력·Mermaid 프리뷰·체크리스트 질문 등 검토 절차 생략, 미정의 항목은 «(제안)» 표기로 자동 보완 |
-| 2026-06-28 | 어드민 SB 분기 추가 (SKILL §4.4 + `build_admin_sb.py` + `templates/admin-pulmuone.html`) — PC 고정, 템플릿 선택 → 화면 본문 → PC SB. 첫 화면 주문상세(`samples/admin/`) |
+| 2026-06-28 | 어드민 SB 분기 추가 (SKILL §4.4 + `build_admin_sb.py` + `templates/admin-<고객사>.html`) — PC 고정, 템플릿 선택 → 화면 본문 → PC SB. 첫 화면 주문상세(`samples/admin/`) |
 | 2026-06-03 | 가이드 §13 «챗봇 컴포넌트 카탈로그»(KRDS 아키타입 12종 + 데이터 주도 렌더 계약) 서버 승격 |
 | 2026-06-03 | 챗봇 SB 분기 추가 (SKILL §4.2 + `build_chatbot_sb.py`/`chatbot_to_sb.py`/`chatbot_components.py`) — 인텐트 워크북(xlsx) → SB 자동 생성 |
 | 2026-05-16 | PC variant 추가 (`4b-sb-guide-pc.md`, `sb-pc` mode, `generate_sb --variant pc`) — 콘텐츠 동일, 양식만 분리 |

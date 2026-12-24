@@ -312,6 +312,7 @@ skills/Slack-Bot/
 
 | <div align="center"><sub>요약내용</sub><img width="1" height="1"></div> | <sub>업데이트 일자</sub><img width="1" height="1"> | <sub>소유자</sub><img width="45" height="1"> |
 |:---|:---:|:---:|
+| <sub>보안 점검 반영 — 소켓 연결에 TLS 1.2 미만 차단 설정 추가(`scripts/slack_mention_bot.py` · CodeQL py/insecure-protocol)</sub> | <sub>2026.12.24</sub> | <sub>김단영</sub> |
 | <sub>진행 표시 추가 — 멘션을 받으면 그 글에 ⏳(내용 확인 중), 답글을 단 뒤 ✅(답변 완료)로 교체, 답변 · 게시 실패면 ⚠️. 이모지 · 켜고 끄기를 `config.json`에서 지정, `reactions:write` 권한이 없으면 표시만 생략하고 답변 유지, `--check` 권한 표시 · `--sim` 반응 출력, 매니페스트에 `reactions:write` 추가</sub> | <sub>2026.11.17</sub> | <sub>김단영</sub> |
 | <sub>스레드 맥락 · 멘션 전달 추가 — 스레드 안 멘션이면 앞선 대화를 보고 답변(오답 정정 포함), 「@이름 에게 알려 줘」 · 「이 분한테 답변 드려」로 대상을 멘션해 답변(스레드 참여자 · @멘션만 · 3명까지 · 채널 전체 호출 제거), 질문자 권한(관리자 · 팀원) 전달, 다른 사람 멘션을 지워 전달 대상이 사라지던 문제 수정, `--check` 권한 표시 · `--sim` 시험 명령, 매니페스트에 `channels:history` · `users:read` 추가</sub> | <sub>2026.11.16</sub> | <sub>김단영</sub> |
 | <sub>README 전면 개편 — 목적 · 넣는 것 · 산출물 형태 · 요청 예시 · 진행 단계 순으로 재구성, 릴리즈노트 맨 아래로 이동</sub> | <sub>2026.11.13</sub> | <sub>김단영</sub> |

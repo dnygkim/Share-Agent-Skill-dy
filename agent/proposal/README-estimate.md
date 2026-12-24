@@ -350,7 +350,7 @@ corpus 데이터는 별도 `corpus` 브랜치 — `corpus.py`가 git 미추적 `
 - 인프라 기본 = AWS 형식 · AWS 공식 아이콘(외부 PNG) — 사용자 선호
 - 렌더 기본 = 전역 정본 문서형(2026.11.30), `build_report.py`는 검산 전용 — 구세대 CSS 사본으로 인한 2026.11.27 사고와, 최근 작업(2026.11)이 모두 문서형인 점을 문서 기본값에 반영
 - `agent/prd` 통합(2026.11.30): 고유 기능(STATE.md · 업데이트 절차 · 산정 단위 GATE · RRD 10섹션)만 옮기고 겹치는 규칙은 이 하네스 기준으로 정리, 대조표 `references/rrd-spec.md` 「통합 기준」
-- 배포 원격: 사내 GitLab `code.etribe.co.kr/smart-technology/harness_st` — `etribe` 브랜치(도구 코드 · clone 대상) · `corpus` 브랜치(데이터, orphan) · main은 protected(미사용)
+- 배포 원격: 사내 GitLab `<사내 GitLab 주소>/<그룹>/<프로젝트>` — `etribe` 브랜치(도구 코드 · clone 대상) · `corpus` 브랜치(데이터, orphan) · main은 protected(미사용)
 
 ### 표기 규칙
 

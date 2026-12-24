@@ -1,6 +1,6 @@
 # PJT-SI-Lifecycle 업데이트 안내
 
-> 이미 설치한 PC의 업데이트 방법 (2026-12-17 기준)
+> 이미 설치한 PC의 업데이트 방법 (2026-12-24 기준)
 > 처음 설치 = [`ONBOARDING.md`](ONBOARDING.md) · 바뀐 내용 = [`README.md`](README.md) 「릴리즈노트」
 
 ## 1. 자동 업데이트 (권장)
@@ -34,6 +34,7 @@ python scripts/doctor.py                    # 실패 0건이면 정상
 | <sub>외부 연동 스킬(디자인 6종 · 설치한 SEO · GEO 스킬)</sub> | <sub>세션 시작 때 하루 1회 자동 확인 · 갱신 · 현황 `python scripts/skills_update.py status` · 바로 갱신 `python scripts/skills_update.py update`</sub> |
 | <sub>Astryx</sub> | <sub>자동 갱신 대상 제외 · 디자인 작업 폴더마다 판 고정 · 현황 `python scripts/design_track.py astryx status --ws "{작업 폴더}"`</sub> |
 | <sub>`si-lifecycle` mod(설치한 PC)</sub> | <sub>mod가 바뀐 업데이트 뒤 제거 → 다시 설치(`GUIDE.md` 4.4 명령)</sub> |
+| <sub>A2UI 입력 폼(웹 화면 연동을 쓰는 경우)</sub> | <sub>폼 템플릿(`templates/a2ui/`)이 바뀐 업데이트 뒤 `python -X utf8 scripts/validate_a2ui.py` → `[PASS]` 확인 · 바뀐 폼 = `README.md` 「릴리즈노트」 · 사용 규칙 `GUIDE.md` 4.5</sub> |
 
 - 무엇이 바뀌었는지 = `README.md` 「릴리즈노트」 · 결정 배경 = `HISTORY.md`
 

@@ -2,19 +2,19 @@
 
 > 처음 쓰는 사람은 **[사용 가이드 `GUIDE.md`](GUIDE.md)** 부터 — 단계 구성 · 흐름 도식 · 요청 방법 · 폴더 구조
 
-기능 ID(예 `A-02`)나 신규 서비스명을 말로 요청하면 PC/모바일 B2C 웹사이트의 PRD(명세서 `.md`)와 SB(화면설계서 · 와이어프레임 HTML)를 만드는 에이전트 하네스. 신규 서비스는 A 요구사항 정의 → B PRD(추적형 · HTML 한 파일) → C Service Flow(플로우차트 · Mermaid + Figma) → D IA & 화면코드 & 화면설계(IA → 화면명세서 → 화면설계서 HTML + Figma) → E 디자인(방향 수립 → 시안 제작 → 전체 화면 상세 디자인) → F 퍼블리싱(마크업 환경 확인 → 전체 화면 퍼블리싱 → 코딩리스트) → G 검수(문서 검수 → 테스트케이스 생성 → 테스트 실행)를 한 흐름으로 진행 · H 커뮤니케이션(산출물 관리계획서 · 회의록 · 정기보고)은 수시 · 프로젝트 시작 때 산출물 규정(H-1)을 먼저 정할지 안내 · 단계 이름을 몰라도 자연어 요청에서 단계와 스킬을 제시한 뒤 진행 · 단계 하나만 따로 요청 가능 · 모든 단계에서 산출물 형태(기존 규격 문서 / HTML / 내 양식 · 제작 사이즈)를 먼저 확인(양식이 없으면 기본 규격 + 샘플 제시), 별도 계정 · 접속 설정 없이 리포만으로 동작
+기능 ID(예 `A-02`)나 신규 서비스명을 말로 요청하면 PC/모바일 B2C 웹사이트의 PRD(명세서 `.md`)와 SB(화면설계서 · 와이어프레임 HTML)를 만드는 에이전트 하네스. 신규 서비스는 A 요구사항 정의 → B PRD(추적형 · HTML 한 파일) → C Service Flow(플로우차트 · Mermaid + Figma) → D IA & 화면코드 & 화면설계(IA → 화면명세서 → 화면설계서 HTML + Figma) → E 디자인(방향 수립 → 시안 제작 → 전체 화면 상세 디자인) → F 퍼블리싱(마크업 환경 확인 → 전체 화면 퍼블리싱 → 코딩리스트) → G 검수(문서 검수 → 테스트케이스 생성 → 테스트 실행 · SEO · GEO 점검)를 한 흐름으로 진행 · H 커뮤니케이션(산출물 관리계획서 · 회의록 · 정기보고 · WBS · 통합관리대장)은 수시 · 프로젝트 시작 때 산출물 규정(H-1)을 먼저 정할지 안내 · 단계 이름을 몰라도 자연어 요청에서 단계와 스킬을 제시한 뒤 진행 · 단계 하나만 따로 요청 가능 · 모든 단계에서 산출물 형태(기존 규격 문서 / HTML / 내 양식 · 제작 사이즈)를 먼저 확인(양식이 없으면 기본 규격 + 샘플 제시), 별도 계정 · 접속 설정 없이 리포만으로 동작
 
 ## 한눈에 보기
 
 | <div align="center"><sub>항목</sub></div> | <sub>내용</sub> |
 |:---|:---:|
-| <sub>목적</sub> | <sub>기능 단위 PRD(명세서)와 SB(화면설계서 · 와이어프레임) 작성 자동화 · 신규 서비스는 요구사항 정의부터 디자인 · 퍼블리싱 · 검수까지 A ~ H 단계 · 착수 PRD = 요구사항 · 정책 · 화면 · 데이터를 이은 추적형 PRD(HTML 한 파일 · 화면 대응 방식 · SEO · GEO 적용 명시) · 플로우차트 = Mermaid + Figma · 화면설계서 = HTML 파일 + Figma 파일(Figma MCP 즉시 생성) · 디자인 = 방향 수립 → 시안 제작 → 전체 화면 상세 디자인 · 퍼블리싱 = 마크업 환경 확인 → 전체 화면 퍼블리싱(HTML · SCSS · JavaScript) → 코딩리스트 · 검수 = 문서 검수 → 테스트케이스 엑셀 → 브라우저 실행 결과를 같은 엑셀에 기입 → SEO · GEO 점검(검색 · AI 답변 노출 12항목 · SEO · GEO 적용 대상일 때) · SEO · GEO = PRD · 설계 · 디자인 · 퍼블리싱 진입 때 적용 대상 여부 먼저 확인 후 단계마다 반영 · 커뮤니케이션 = 산출물 관리계획서 · 회의록 · 정기보고(수시)</sub> |
+| <sub>목적</sub> | <sub>기능 단위 PRD(명세서)와 SB(화면설계서 · 와이어프레임) 작성 자동화 · 신규 서비스는 요구사항 정의부터 디자인 · 퍼블리싱 · 검수까지 A ~ H 단계 · 착수 PRD = 요구사항 · 정책 · 화면 · 데이터를 이은 추적형 PRD(HTML 한 파일 · 화면 대응 방식 · SEO · GEO 적용 명시) · 플로우차트 = Mermaid + Figma · 화면설계서 = HTML 파일 + Figma 파일(Figma MCP 즉시 생성) · 디자인 = 방향 수립 → 시안 제작 → 전체 화면 상세 디자인 · 퍼블리싱 = 마크업 환경 확인 → 전체 화면 퍼블리싱(HTML · SCSS · JavaScript) → 코딩리스트 · 검수 = 문서 검수 → 테스트케이스 엑셀 → 브라우저 실행 결과를 같은 엑셀에 기입 → SEO · GEO 점검(검색 · AI 답변 노출 12항목 · SEO · GEO 적용 대상일 때) · SEO · GEO = PRD · 설계 · 디자인 · 퍼블리싱 진입 때 적용 대상 여부 먼저 확인 후 단계마다 반영 · 커뮤니케이션 = 산출물 관리계획서 · 회의록 · 정기보고 · WBS · 통합관리대장(수시)</sub> |
 | <sub>이럴 때 사용</sub> | <sub>공통 기능(회원가입 · 로그인 등) PRD 작성 · 기존 PRD에서 화면설계서 추출 · 신규 서비스 착수(요구사항 정의 → PRD → Service Flow → IA → 화면코드 → 화면설계 → 디자인 → 퍼블리싱 → 검수) · 어드민(백오피스) 화면설계 · 요구사항 정의서 · 플로우차트 검토 · IA · 화면명세서 · 디자인 시안 · 퍼블리싱 · 코딩리스트 · 테스트케이스 · 테스트 실행 · SEO · GEO 점검 · 산출물 규정 · 회의록 · 주간보고 같은 단계 단독 작업</sub> |
 | <sub>넣는 것</sub> | <sub>기능 ID 또는 기능명(`guides/features-list.md` 14분류 91개) · 기존 PRD `.md` 경로 · 신규 서비스명 · (어드민) 시안 이미지 · 설명 또는 세부기능정의 워크북 xlsx</sub> |
-| <sub>나오는 것</sub> | <sub>9섹션 PRD `.md`(Mermaid 플로우차트 포함) · 화면별 SB HTML(FRD 시트 · ETRIBE 화면설계 가이드, 화면 1개 = 파일 1개) · (착수) 요구사항 정의서 `.xlsx` · 추적형 PRD `.html` · 플로우차트 `.md` + Figma · IA `.xlsx` · 화면명세서 `.xlsx` · 화면설계서 HTML + Figma · (E 디자인) 디자인 시안 프롬프트 `.md` · 시안 HTML · 시안 보드 · 시안 검사 리포트 `.md` · (F 퍼블리싱) 화면별 퍼블리싱 HTML · SCSS · JavaScript · 코딩리스트 `.html` · (G 검수) QA 검토 리포트 `.md` · 테스트케이스 `.xlsx` · 테스트 실행 결과 `.xlsx` + `.html` · SEO · GEO 점검 리포트 `.md` · (H 커뮤니케이션) 산출물 관리계획서 `.html` · 회의록 `.xlsx` · 주간보고 `.pptx`</sub> |
+| <sub>나오는 것</sub> | <sub>9섹션 PRD `.md`(Mermaid 플로우차트 포함) · 화면별 SB HTML(FRD 시트 · ETRIBE 화면설계 가이드, 화면 1개 = 파일 1개) · (착수) 요구사항 정의서 `.xlsx` · 추적형 PRD `.html` · 플로우차트 `.md` + Figma · IA `.xlsx` · 화면명세서 `.xlsx` · 화면설계서 HTML + Figma · (E 디자인) 디자인 시안 프롬프트 `.md` · 시안 HTML · 시안 보드 · 시안 검사 리포트 `.md` · (F 퍼블리싱) 화면별 퍼블리싱 HTML · SCSS · JavaScript · 코딩리스트 `.html` · (G 검수) QA 검토 리포트 `.md` · 테스트케이스 `.xlsx` · 테스트 실행 결과 `.xlsx` + `.html` · SEO · GEO 점검 리포트 `.md` · (H 커뮤니케이션) 산출물 관리계획서 `.html` · 회의록 `.xlsx` · 주간보고 `.pptx` · WBS `.xlsx` + `.html` · WBS 상세판 `.xlsx` · 통합관리대장 `.xlsx` + `.html`</sub> |
 | <sub>저장 위치</sub> | <sub>기본 모드 = 작업 폴더의 `01. 공통 기능/{카테고리}/PRD/` · `SB/` · 착수 = `output/{slug}/` · 어드민 SB = `~/Downloads/SB_어드민/`</sub> |
 | <sub>시작 방법</sub> | <sub>설치 = [`ONBOARDING.md`](ONBOARDING.md) · 하네스 폴더에서 Claude Code 실행 → `CLAUDE.md` 자동 로딩 → 자연어 요청 · 업데이트 = [`UPDATE-GUIDE.md`](UPDATE-GUIDE.md)</sub> |
-| <sub>연계</sub> | <sub>`.claude/skills/requirements-generator`(사본) = A 요구사항 정의 · `.claude/skills/flowchart-defense`(사본) = C Service Flow 방어설계 점검 · `.claude/skills/ia-builder`(제작 신지은 · 사본) = D-1 IA · `screen-spec-id/`(사본) = D-2 화면코드(화면ID 채번 · 화면명세서 엑셀) · `.claude/skills/qa-master`(사본) = G-1 검수 · G-2 테스트케이스 생성 · `test-runner/`(사본) = G-3 테스트 실행 · `templates/communication/산출물관리계획서.md`(양식) = H-1 산출물 관리계획서 · `.claude/skills/meeting-minutes`(사본) = H-2 회의록 · `.claude/skills/weekly-report`(사본) = H-3 정기보고 · `.claude/skills/wbs-generator`(사본) + `scripts/pm_ledger.py` = H-4 WBS · H-5 통합관리대장 · 디자인 스킬 6종(외부 연동) = E 디자인 · `scripts/publish_track.py` = F 퍼블리싱(코딩리스트 생성 · 누락 점검) · `scripts/seo_geo.py` = G-4 SEO · GEO 점검(12항목 측정 · 리포트 원고) · 외부 SEO · GEO 스킬(선택 설치) = G-4 보조 · 사본 출처와 갱신은 `LINKED.md` · Figma MCP = C 플로우차트 · D-3 화면설계서의 Figma 파일 생성</sub> |
+| <sub>연계</sub> | <sub>`.claude/skills/requirements-generator`(사본) = A 요구사항 정의 · `.claude/skills/flowchart-defense`(사본) = C Service Flow 방어설계 점검 · `.claude/skills/ia-builder`(제작 신지은 · 사본) = D-1 IA · `screen-spec-id/`(사본) = D-2 화면코드(화면ID 채번 · 화면명세서 엑셀) · `.claude/skills/qa-master`(사본) = G-1 검수 · G-2 테스트케이스 생성 · `test-runner/`(사본) = G-3 테스트 실행 · `templates/communication/산출물관리계획서.md`(양식) = H-1 산출물 관리계획서 · `.claude/skills/meeting-minutes`(사본) = H-2 회의록 · `.claude/skills/weekly-report`(사본) = H-3 정기보고 · `.claude/skills/wbs-generator`(사본) + `scripts/pm_ledger.py` = H-4 WBS · H-5 통합관리대장 · `scripts/wbs_detail.py` = H-4 WBS 상세판 · 디자인 스킬 6종(외부 연동) = E 디자인 · `scripts/publish_track.py` = F 퍼블리싱(코딩리스트 생성 · 누락 점검) · `scripts/seo_geo.py` = G-4 SEO · GEO 점검(12항목 측정 · 리포트 원고) · 외부 SEO · GEO 스킬(선택 설치) = G-4 보조 · 사본 출처와 갱신은 `LINKED.md` · Figma MCP = C 플로우차트 · D-3 화면설계서의 Figma 파일 생성</sub> |
 
 ## 이렇게 요청
 
@@ -155,7 +155,7 @@ Claude: D-2 화면코드 — 형태: 기존 규격 문서(화면명세서 엑셀
 - 상세 절차 정본 `rules/project-kickoff.md`(A ~ D) · `rules/design-track.md`(E) · `rules/publishing.md`(F) · `rules/qa-track.md`(G) · `rules/seo-geo.md`(SEO · GEO 적용 확인 · 단계별 반영 · G-4) · `rules/communication.md`(H) · 요청 해석 정본 `rules/routing.md` · 산출물 형태 · ID · 폴더 · 진행 기록 정본 `rules/output-contract.md`
 
 ```
-준비(서비스명 · 코드 → 산출물 규정 안내(정하면 H-1 먼저) → 디바이스 · 화면 대응 방식 → 작성자명 → 산출물 형태 확인 · SEO · GEO 적용 확인 → 폴더 · 진행 기록)
+준비(서비스명 · 코드 → 산출물 규정 안내(정하면 H-1 먼저) → 디바이스 · 화면 대응 방식 → 작성자명 → 산출물 형태 확인 · SEO · GEO 적용 확인 → 폴더 · 진행 기록 → 프로젝트 폴더 구조 · (GitLab이면) 이슈 보드 단계)
 → A 요구사항 정의(requirements-generator · GATE)
 → B PRD — 서비스 기능 및 정책정의(req_to_prd · build_prd · 화면 대응 방식 · SEO · GEO 적용 명시 · GATE)
 → C Service Flow(Mermaid · flowchart-defense 방어설계 점검 · GATE → Figma)
@@ -220,7 +220,7 @@ H 커뮤니케이션(수시 · 어느 시점이든 요청 시) — H-1 산출물
 - PRD = 살아 있는 문서 · C · D-1 · D-2 · D-3 승인 때마다 결과(플로우 · IA · 화면 ID · 화면 상세)를 원고에 옮겨 재빌드 · HTML 직접 수정 금지
 - 기능 묶음이 기존 공통기능(`guides/features-list.md`)과 성격이 겹치면 이름 뒤에 그 기능 ID 병기
 - 착수에서는 기능별 9섹션 PRD 미작성 · 화면별 규칙은 PRD 화면 상세 장에 수록 · 9섹션 PRD가 필요하면 PRD 모드로 별도 요청
-- 전제 = `openpyxl`(A · D-1 · D-2 · G-2 · H-2 · H-4 · H-5) · `python-pptx`(H-3) · `holidays`(H-4 · H-5 공휴일) — 한 번에 `python -m pip install -r requirements.txt` · 환경 점검 `python scripts/doctor.py`(macOS는 `python3`) · Node.js + `npm install`(G-3) · 스킬 7종 · 하네스 2종은 리포에 포함 · 디자인 스킬 6종(E)은 외부 연동(`taste-skill`은 Node.js 22 이상 · Chrome 필요) · Astryx(E 작업 화면)는 디자인 작업 폴더에 npm 설치(Node.js 22.13 이상 · 없어도 진행) · SEO · GEO 스킬(G-4)은 선택 설치(없어도 `seo_geo.py`로 진행) · Figma MCP 연결(C · D-3 Figma 파일, 미연결 시 Mermaid 문서 · HTML까지만)
+- 전제 = `openpyxl`(A · D-1 · D-2 · G-2 · H-2 · H-4 · H-5) · `python-pptx`(C 고객 PPT 플로우차트 읽기 · H-3) · `python-docx`(C 검토 리포트) · `holidays`(H-4 · H-5 공휴일) — 한 번에 `python -m pip install -r requirements.txt` · 환경 점검 `python scripts/doctor.py`(macOS는 `python3`) · Node.js + `npm install`(G-3) · 스킬 7종 · 하네스 2종은 리포에 포함 · 디자인 스킬 6종(E)은 외부 연동(`taste-skill`은 Node.js 22 이상 · Chrome 필요) · Astryx(E 작업 화면)는 디자인 작업 폴더에 npm 설치(Node.js 22.13 이상 · 없어도 진행) · SEO · GEO 스킬(G-4)은 선택 설치(없어도 `seo_geo.py`로 진행) · Figma MCP 연결(C · D-3 Figma 파일, 미연결 시 Mermaid 문서 · HTML까지만)
 
 **산출물 형태 확인 (모든 단계)** — A ~ H 모든 단계(하위 단계 포함)의 시작 절차 · 확인 항목 셋: 문서 형태(「기존 규격 문서」 = 그 단계에 미리 정의된 규격 / 「HTML」 = 같은 내용의 HTML / 「내 양식」 = 양식 파일 경로) · 제작 사이즈(그 형태에 사이즈가 있을 때) · 그 밖의 단계별 선택(Mermaid만 · Figma 생성 여부 · 화면 플로우 적용 여부 · 발송용 이미지 등) · 규칙 정본 `rules/output-contract.md`
 
@@ -401,9 +401,10 @@ Figma 「[기획][ETRIBE] 화면설계 가이드」의 시트 양식 · 작성 �
 | <sub>마크업 환경 확인</sub> | <sub>F 퍼블리싱(F-1)</sub> | <sub>퍼블리싱 방식(정적 HTML · SCSS · JavaScript / React / 그 밖 — 기본값 미지정) · 템플릿 엔진 · CSS 방식 · JS 라이브러리 · 지원 브라우저 · 폴더와 파일 이름 규칙 · 접근성 수준 · 화면 대응 방식과 분기점을 F-1에서 확정 · 도구 `scripts/publish_track.py`(표준 라이브러리) · 규칙 `rules/publishing.md`</sub> |
 | <sub>Node.js + Sass 컴파일러</sub> | <sub>F-2 SCSS 컴파일(SCSS를 쓰는 구성일 때)</sub> | <sub>`npm install --save-dev sass` · 준비 점검 `python scripts/publish_track.py env` · 설치하지 않기로 하면 CSS 직접 작성(구성 = HTML · CSS · JavaScript로 기록)</sub> |
 | <sub>Chrome + 인터넷</sub> | <sub>Figma 전송 파일 생성(`flow_to_figma.py` · `frd_to_figma.py`)</sub> | <sub>헤드리스로 글자 크기와 자리 측정 · 글꼴 · Mermaid · ELK를 CDN에서 로드 · 다른 위치의 Chrome은 환경변수 `CHROME_PATH`</sub> |
-| <sub>스킬 7종 · 하네스 2종 사본</sub> | <sub>프로젝트 착수 A · C · D-1 · D-2 · G · H-2 · H-3 · H-4</sub> | <sub>리포에 포함(`.claude/skills/` requirements-generator · flowchart-defense · ia-builder · qa-master · meeting-minutes · weekly-report · wbs-generator / `screen-spec-id/` · `test-runner/`) · 별도 설치 불필요 · 원본 갱신 반영은 `./sync-linked.ps1`(또는 `bash ./sync-linked.sh`)</sub> |
-| <sub>`openpyxl`</sub> | <sub>엑셀 생성 단계(요구사항 정의서 · IA · 화면명세서 · 테스트케이스 · 회의록) · 어드민 워크북 → PRD · 챗봇 빌더 스크립트</sub> | <sub>`pip install openpyxl`</sub> |
-| <sub>`python-pptx`</sub> | <sub>H-3 정기보고(주간보고 PPT)</sub> | <sub>`pip install python-pptx`</sub> |
+| <sub>스킬 7종 · 하네스 2종 사본</sub> | <sub>프로젝트 착수 A · C · D-1 · D-2 · G · H-2 · H-3 · H-4 · H-5</sub> | <sub>리포에 포함(`.claude/skills/` requirements-generator · flowchart-defense · ia-builder · qa-master · meeting-minutes · weekly-report · wbs-generator / `screen-spec-id/` · `test-runner/`) · 별도 설치 불필요 · 원본 갱신 반영은 `./sync-linked.ps1`(또는 `bash ./sync-linked.sh`)</sub> |
+| <sub>`openpyxl`</sub> | <sub>엑셀 생성 단계(요구사항 정의서 · IA · 화면명세서 · 테스트케이스 · 회의록 · WBS · WBS 상세판 · 통합관리대장) · 어드민 워크북 → PRD · 챗봇 빌더 스크립트</sub> | <sub>`pip install openpyxl`</sub> |
+| <sub>`python-pptx`</sub> | <sub>C Service Flow(고객 PPT 플로우차트 읽기) · H-3 정기보고(주간보고 PPT)</sub> | <sub>`pip install python-pptx`</sub> |
+| <sub>`python-docx`</sub> | <sub>C Service Flow 검토 리포트(docx)</sub> | <sub>`pip install python-docx`</sub> |
 | <sub>`holidays`</sub> | <sub>H-4 WBS · H-5 통합관리대장(공휴일 계산 · 입력에 `holidays`를 고정해 두면 패키지 없이 같은 결과 · 고정값도 패키지도 없으면 경고 뒤 공휴일 없이 진행)</sub> | <sub>`pip install holidays`</sub> |
 | <sub>패키지 한 번에 · 환경 점검</sub> | <sub>모든 모드(Windows · macOS 공통)</sub> | <sub>`python -m pip install -r requirements.txt`(필수 openpyxl · 선택 python-pptx · python-docx · holidays) → `python scripts/doctor.py` — 실패 0건이면 준비 완료(Python · 패키지 · Node · Chrome · 글꼴 · 견본 재생성 점검) · 명령의 `python` 낱말은 macOS · Linux에서 `python3` · Windows에서 스토어 안내로 넘어가면 `py -3` · macOS는 가상 환경 권장(`python3 -m venv .venv` → `source .venv/bin/activate` → 이후 `python` 그대로) · 명령 예시는 bash 기준(macOS 터미널 · Windows Git Bash) · macOS 실제 실행은 미확인(2026.12.03)</sub> |
 | <sub>Node.js + `npm install`</sub> | <sub>G-3 테스트 실행</sub> | <sub>`test-runner/scripts`에서 `npm install`(exceljs · playwright) · Playwright 엔진 회차는 `npx playwright install chromium webkit` 추가</sub> |
@@ -472,7 +473,7 @@ PJT-SI-Lifecycle/
 │   ├── publishing.md            F 퍼블리싱 (F-1 마크업 환경 확인 · F-2 퍼블리싱 제작 · F-3 코딩리스트)
 │   ├── qa-track.md              G 검수 (G-1 PRD · 화면설계 · Service Flow 검수 · G-2 테스트케이스 생성 · G-3 테스트 실행 및 결과 기입)
 │   ├── seo-geo.md               SEO · GEO 적용 (단계 착수 전 적용 확인 · B PRD · D 설계 · E 디자인 · F 퍼블리싱 단계별 반영 · G-4 점검 12항목 · 점검 절차 · 외부 스킬 · 개발 · 운영 인계)
-│   ├── communication.md         H 커뮤니케이션 (H-1 산출물 관리계획서 · H-2 회의록 · H-3 정기보고 · 수시)
+│   ├── communication.md         H 커뮤니케이션 (H-1 산출물 관리계획서 · H-2 회의록 · H-3 정기보고 · H-4 WBS · 상세판 · H-5 통합관리대장 · 수시)
 │   └── stage-single.md          단계 단독 작업 (한 단계만 따로 요청받았을 때의 준비 · 저장 위치)
 ├── scripts/
 │   ├── fetch_guide.py           작성 규칙 로드 (guides/ 정본을 모드별로 묶어 출력)
@@ -488,7 +489,7 @@ PJT-SI-Lifecycle/
 │   ├── issue_board.py           GitLab 이슈 보드 단계 생성 (준비 Step 0.5) · show · init(고쳐 쓸 사본) · gitlab(미리보기 — 적용은 --apply) · selftest
 │   ├── req_to_prd.py            확정 요구사항(JSON) → PRD 요구사항 원고 · 요구 ID 채움
 │   ├── ia_to_prd.py             확정 IA(+ D-2 채번 결과) → PRD IA 원고 · 본문 화면 목록 · 화면 목록(screen-list.json)
-│   ├── sb_to_prd.py             화면설계서 입력(frd-*.json · 종전 screens.json) → PRD 화면 상세 원고 초안 · --seo = 이미 있는 화면의 「검색 · AI 노출」 행만 맞춤
+│   ├── sb_to_prd.py             화면설계서 입력(frd-*.json · 종전 screens.json) → PRD 화면 상세 원고 초안 · --seo = 이미 있는 화면의 「검색 · AI 노출」 행만 갱신
 │   ├── build_prd.py             추적형 PRD 원고(md) → 단일 HTML · 연결 점검(--check · SEO · GEO 적용 기재 점검 포함) · 블록 번호 기입(--assign-ids)
 │   ├── build_doc.py             md 원고 → 문서형 HTML (전용 도구가 없는 단계의 HTML 형태 · 장 헤드라인 · 큰 숫자 줄 · Mermaid · 원고 점검 --check)
 │   ├── design_track.py          E 디자인 도구 · skills(스킬 준비 점검 · 최신 판 확인) · kit(taste-skill 키트 복사 · 판 대조) · astryx(작업 화면 컴포넌트 시스템 — setup 작업 폴더 설치 · run 명령 실행 · export 시안 파일로 내보내기 · status 현황) · init(화면 계약) · check(요소 번호 ↔ 시안 추적 · 전 화면 누락 점검 · 화면 목록 대조) · measure(화면 깨짐 측정 — 문서 폭 넘침 · 화면 밖 요소 · 작은 누르는 영역) · export(시안 보드 · trace.json · 발송용 이미지 PNG / JPG / WebP) · ref(레퍼런스 캡처 · 목록 · 등록 취소 · 대조)
@@ -500,6 +501,10 @@ PJT-SI-Lifecycle/
 │   ├── doctor.py                실행 환경 · 견본 재생성 점검(Windows · macOS · Linux 에서 같은 항목) · envtools.py = OS 차이를 감싼 공통 도구 · 측정 · 캡처용 127.0.0.1 임시 서버
 │   ├── publish_track.py         F 퍼블리싱 도구 · env(Node · Sass 준비 점검) · init(화면코드 → 코딩리스트 원본 publish.json) · sass(SCSS → CSS) · check(화면코드 ↔ 디자인 ↔ 퍼블리싱 대조) · list(00_코딩리스트.html)
 │   ├── seo_geo.py               SEO · GEO 도구 · plan(D-3 화면설계서 입력의 「검색 · AI 노출」 정의 점검) · check --stage design(E 시안 구조 점검 → seo-geo.design.json) · check(퍼블리싱 화면 12항목 측정 + 사람 확인 병합 → seo-geo.json · seo-geo.manual.json · --frd = 화면설계서 정의 대조) · report(리포트 원고 md · --prev = 앞 판 개정 이력 승계) · skills(외부 SEO · GEO 스킬 준비 점검)
+│   ├── tc_from_json.py          G-2 테스트케이스 입력(JSON) → 테스트케이스 엑셀(qa-master 양식 고정) · 입력 점검 · 만든 엑셀 되읽기 대조 · 추적 커버리지 요약
+│   ├── validate_a2ui.py         A2UI 입력 폼 점검 — templates/a2ui/ 의 스키마 · 색인(catalog.json) · 폼 전체(forms/*.json)의 필수 키 · 질문 유형 · 선택지 · 조건부 표시 대상 · 색인 누락 · 불일치(표준 라이브러리)
+│   ├── admin_screen.py          관리자 화면 — 화면설계서의 관리자 템플릿 와이어 → E-3 디자인 · F-2 퍼블리싱 화면 파일(--design · --publish)
+│   ├── wirekit.py               관리자 화면에 와이어 키트 부품을 섞어 쓸 때의 도우미 — build_frd.py(섞어 쓴 부품 안내 줄) · admin_screen.py(키트 스타일 · 아이콘 동봉)가 사용
 │   ├── build_admin_sb.py        어드민 템플릿 + 화면 본문 → 어드민 SB
 │   ├── parse_admin_spec.py      어드민 세부기능정의 워크북 파서 + 커버리지 검증
 │   ├── build_chatbot_sb.py      (내부용) 인텐트 워크북 → 챗봇 SB 일체 생성
@@ -508,7 +513,7 @@ PJT-SI-Lifecycle/
 │   ├── build_component_guide.py (내부용) 챗봇 컴포넌트 카탈로그 HTML
 │   └── serve.py                 (내부용) 산출물 폴더 로컬 미리보기 서버 — 챗봇 SB 출력 · 퍼블리싱 화면(G-3 테스트 대상) · taste-skill 키트 시안(모듈 스크립트 화면) 보기 · `--port 0` = 빈 포트
 ├── templates/                   출력에 실제로 삽입 · 복사되는 것
-│   ├── frd/                     화면설계서 FRD 시트 · frd.css(시트) · wire.css(와이어 키트) · icons.svg · frd.js · screens.json(입력 양식) · route.js(시트 배치 · 연결선 길 찾기) · flowmap.js · flowmap.css(화면 플로우맵)
+│   ├── frd/                     화면설계서 FRD 시트 · frd.css(시트) · wire.css(와이어 키트) · icons.svg · frd.js · screens.json(입력 양식) · route.js(시트 배치 · 연결선 길 찾기) · flowmap.js · flowmap.css(화면 플로우맵) · admin-fit.css(시트 안 관리자 템플릿 보정 스타일) · admin-mix.css(관리자 화면에 키트 부품을 섞을 때의 정리 스타일)
 │   ├── sb-style-block.html      (종전 2560 시트) SB 인라인 <style> 전체 (시트 골격 · 메타 헤더 · 캔버스 · 푸터)
 │   ├── sb-logo-data-url.txt     ETRIBE 로고 base64 (생성 시 MD5 검증 · 수정 금지)
 │   ├── etribe-logo.png          로고 원본
@@ -522,9 +527,12 @@ PJT-SI-Lifecycle/
 │   ├── flow/플로우차트.md        C 플로우차트 문서 양식 (Mermaid · 방어설계 점검 표 · 화면 연결 표 · 화면 후보 목록)
 │   ├── ia/ia-input.json         D-1 IA 입력 양식 (4단계 연결형 헤더 · ia-builder 입력 JSON)
 │   ├── design/                  E 디자인 양식 · contract.json(화면 계약) · 디자인시안프롬프트.md · 시안검사리포트.md · board.css(시안 보드) · astryx/(Astryx 테마 시작 파일 · 웹폰트 조각 · 화면 예시)
-│   ├── publish/                 F 퍼블리싱 양식 · list.css(코딩리스트 스타일)
+│   ├── publish/                 F 퍼블리싱 양식 · list.css(코딩리스트 스타일) · admin-page.css(관리자 화면을 한 장 페이지로 낼 때의 페이지 틀 스타일 — admin_screen.py)
+│   ├── html/문서형.html          문서형 HTML 골격 (전용 도구가 없는 단계의 HTML 형태 · build_doc.py가 사용)
 │   ├── communication/산출물관리계획서.md  H-1 산출물 관리계획서 양식
+│   ├── communication/wbs.json · ledger.json  H-4 WBS · H-5 통합관리대장 입력 양식 · ledger.css = 두 문서 HTML 판 전용 스타일
 │   ├── communication/wbs-detail.json      H-4 WBS 상세판(화면별 진척) 입력 양식
+│   ├── a2ui/                    A2UI 입력 폼 (웹 화면 연동용 · 출력 미포함) · question-types.schema.json(질문 유형 10종 · 조건부 표시 · 버튼 동작) · catalog.json(폼 색인) · forms/(단계 · 분기별 폼 14종) · README.md(연동 개발 안내) — GUIDE.md 4.5
 │   └── prd-trace/               추적형 PRD 양식 · docs/ = 원고 양식 · assets/ = 표시 계층(스타일 · 연결 스크립트 · 글꼴)
 ├── reference/                   기존 산출물 레퍼런스 (생성물 미포함)
 │   └── admin-common-design-system.html  공통 어드민 디자인 시스템 사본
@@ -542,7 +550,7 @@ PJT-SI-Lifecycle/
 |:---|:---:|:---:|
 | <sub>`samples/`</sub> | <sub>기본 규격으로 만든 **단계별 샘플**</sub> | <sub>형태 질문 때 제시 · `admin/` = 본문 src · `b2c/` = 완성 결과물 · 새 산출물의 패턴 참고</sub> |
 | <sub>`reference/`</sub> | <sub>**기존 산출물 레퍼런스** (디자인 시스템 등)</sub> | <sub>사람이 열어 보는 참고물 · 생성물 미포함</sub> |
-| <sub>`templates/`</sub> | <sub>출력에 **실제로 삽입 · 복사되는** 골격 · 에셋</sub> | <sub>생성물의 일부 (스타일 블록 · 로고 · 어드민 템플릿 · 진행 기록 양식)</sub> |
+| <sub>`templates/`</sub> | <sub>출력에 **실제로 삽입 · 복사되는** 골격 · 에셋</sub> | <sub>생성물의 일부 (스타일 블록 · 로고 · 어드민 템플릿 · 진행 기록 양식) · 예외 `a2ui/` = 웹 화면 연동용 입력 폼 계약(출력 미포함)</sub> |
 | <sub>`rules/`</sub> | <sub>분기 · 계약 **규칙 문서** (`*.md`)</sub> | <sub>`output-contract.md` = 모든 모드 공통 · `routing.md` = 자연어 요청 해석 · 어드민 · 프로젝트 착수 · 디자인 · 퍼블리싱 · 검수 · 커뮤니케이션 문서는 해당 요청일 때만 읽는 지시문</sub> |
 | <sub>`guides/`</sub> | <sub>**작성 규칙 정본** (`*.md`)</sub> | <sub>모든 요청의 기본 규칙 · `fetch_guide.py`의 읽기 대상</sub> |
 
@@ -564,7 +572,8 @@ PJT-SI-Lifecycle/
 | <sub>**화면 대응 방식**</sub> | <sub>「반응형」(한 화면이 폭에 따라 배치 변경 · 분기점) 또는 「적응형」(PC · 모바일 화면 따로 제작) · PRD 프로젝트 스펙에 명시 · D-3 화면설계 · E 디자인 · F 퍼블리싱이 같은 값 사용</sub> |
 | <sub>**G 검수**</sub> | <sub>G-1 문서 검수(`qa-master`의 QA 검토로 PRD · 화면설계서 · 플로우차트의 누락 · 모순 · 모호 · 테스트 불가 표현 점검 · D-3 직후 먼저 진행 가능) · G-2 테스트케이스 생성 · G-3 테스트 실행 및 결과 기입(결과는 G-2 TC 엑셀에 기입)(`rules/qa-track.md`) · G-4 SEO · GEO 점검(검색 · AI 답변 노출 12항목 · SEO · GEO 적용 대상일 때)(`rules/seo-geo.md`)</sub> |
 | <sub>**SEO · GEO**</sub> | <sub>SEO = 검색 결과 노출 최적화 · GEO = AI 답변(생성형 검색) 노출 최적화 · 적용 대상 여부(대상 / 대상 제외 / 미정)를 준비 단계와 B PRD · D 설계 · E 디자인 · F 퍼블리싱 진입 때 먼저 확인 · 대상이면 PRD에 명시하고 단계마다 반영(`rules/seo-geo.md` §3) · G-4에서 12항목으로 점검 · 결과는 자동 점검(도구 측정) · 사람 확인(문서 · 화면 판단) · 개발 · 운영 인계(퍼블리싱에서 정할 수 없는 것) 세 갈래로 기록</sub> |
-| <sub>**H 커뮤니케이션**</sub> | <sub>순서에 묶이지 않는 수시 단계 · H-1 산출물 관리계획서(프로젝트 시작 때 먼저 안내) · H-2 회의록(`meeting-minutes`) · H-3 정기보고(`weekly-report`)(`rules/communication.md`)</sub> |
+| <sub>**H 커뮤니케이션**</sub> | <sub>순서에 묶이지 않는 수시 단계 · H-1 산출물 관리계획서(프로젝트 시작 때 먼저 안내) · H-2 회의록(`meeting-minutes`) · H-3 정기보고(`weekly-report`) · H-4 WBS(`wbs-generator` · 화면별 진척 상세판) · H-5 통합관리대장(이슈 관리 대장 · WBS · 인력 현황)(`rules/communication.md`)</sub> |
+| <sub>**A2UI 입력 폼**</sub> | <sub>단계마다 묻는 질문을 웹 화면의 입력 폼으로 받을 때의 선언형 계약(`templates/a2ui/` · 질문 유형 10종 · 단계별 폼 14종) · Claude Code 대화 진행에는 불필요 · 터미널 대화의 질문은 기존 `rules/*.md` 그대로(`GUIDE.md` 4.5)</sub> |
 | <sub>**산출물 관리계획서**</sub> | <sub>H-1의 산출물 · 프로젝트의 산출물 규정(프로젝트 코드 · 단계코드 · 파일명 · 버전 부여 기준 · 개정이력 양식 · 적용 제외 · 단계별 산출물 목록과 문서 형태 · 저장 폴더)을 정한 문서 · 정한 값은 뒤 단계 형태 확인의 기본값</sub> |
 | <sub>**자연어 요청 해석**</sub> | <sub>요청 문장 → 해당 단계(A ~ H) → 쓰는 스킬 · 에이전트 · 도구 → 필요한 입력 순서의 해석 · 단계와 스킬을 먼저 제시한 뒤 진행(`rules/routing.md`)</sub> |
 | <sub>**화면 계약**</sub> | <sub>시안이 담아야 하는 화면별 요소 번호 · 이름 · 규칙 · 상태 · 이동(`contract.json`) · 화면설계서 입력에서 추출 · 시안 요소의 `data-sb="번호"`와 1:1 대조(추적 점검)</sub> |
@@ -601,6 +610,7 @@ PJT-SI-Lifecycle/
 | <sub>착수 PRD 샘플 위치</sub> | <sub>견본 = `samples/pipeline/B_prd/`(가상 서비스 · 원고 + 결과 HTML) · 기준 샘플 원본 = 사내 프로젝트의 PRD 페이지(주소 · 열람 정보는 관리자 보관 · 열람 비밀번호 필요)</sub> |
 | <sub>설치 · 업데이트 방법</sub> | <sub>처음 설치 = `ONBOARDING.md` · 업데이트 = `UPDATE-GUIDE.md`(주 1회 자동 · `bash share/update.sh` 수동)</sub> |
 | <sub>계정 · 접속 설정 필요 여부</sub> | <sub>불필요 · 작성 규칙 · 양식 · 스크립트 · 스킬 사본 모두 리포 안에 포함</sub> |
+| <sub>웹 화면에서 단계 질문을 입력 폼으로 받고 싶은 경우</sub> | <sub>`templates/a2ui/`의 폼 JSON이 정본(질문 유형 10종만 구현하면 단계별 폼 14종 표시) · 연동 개발 안내 `templates/a2ui/README.md` · 사용 시점과 규칙 `GUIDE.md` 4.5 · 폼을 고치거나 업데이트를 받은 뒤 `python -X utf8 scripts/validate_a2ui.py`로 `[PASS]` 확인</sub> |
 | <sub>`[ERROR] 작성 규칙 파일 부재` 표시</sub> | <sub>`guides/` 폴더 누락 · 공유 리포는 `bash share/update.sh --force` · 원본 리포는 `git status`로 확인</sub> |
 | <sub>PC · 모바일 둘 다 필요</sub> | <sub>한쪽 완료 후 별도 요청으로 다른 쪽 · 화면 분리 결과와 콘텐츠는 두 양식 동일</sub> |
 | <sub>긴 화면 잘림 여부</sub> | <sub>잘림 미발생 · 캔버스 높이는 하한만 지정 · 예시 `samples/b2c/long-page/`</sub> |
@@ -623,6 +633,8 @@ PJT-SI-Lifecycle/
 
 | <div align="center"><sub>요약내용</sub><img width="1" height="1"></div> | <sub>업데이트 일자</sub><img width="1" height="1"> | <sub>소유자</sub><img width="45" height="1"> |
 |:---|:---:|:---:|
+| <sub>**A2UI 입력 폼 템플릿 추가(웹 화면 연동용)** — 단계마다 묻는 질문을 웹 화면의 입력 폼으로 받는 선언형 계약 `templates/a2ui/` 신설(질문 유형 10종 스키마 `question-types.schema.json` · 폼 색인 `catalog.json` · 단계 · 분기별 폼 14종 `forms/` = 준비 Step 0 ~ 0.3 · Step 0.5 · 갈리는 요청의 후보 선택 · A ~ H · 기능 ID / 어드민 분기 · 연동 개발 안내 `README.md`) · 「기본으로」로 정할 수 없는 질문(SEO · GEO 적용 · 화면 대응 방식 · 퍼블리싱 방식 등)은 자동 기입 금지 표기(`allowAutoDefault: false`) · 테스트 계정 비밀번호 같은 민감 입력은 파일 기록 금지 표기(`secret: true`) · 터미널 대화의 질문은 기존 `rules/*.md` 그대로 · 검증 도구 `scripts/validate_a2ui.py`(표준 라이브러리 · 필수 키 · 질문 유형 · 선택지 · 조건부 표시 대상 · 색인 누락 · 불일치 점검) · 문서 반영 = `GUIDE.md`(준비 · 4.1 구조 · 4.3 도구 · 4.5 A2UI 입력 폼 신설) · `README.md`(폴더 구성 · 용어 · 자주 묻는 질문) · `CLAUDE.md` 폴더 표 · `UPDATE-GUIDE.md` 점검 표 · 함께 정리 = 문서에 빠져 있던 도구 · 양식(`tc_from_json.py` · `admin_screen.py` · `wirekit.py` · `templates/html/` · 관리자 화면 스타일 3종 · WBS · 대장 입력 양식)과 H-4 WBS · H-5 통합관리대장 · `python-docx` 표기 보강 · 시험: 폼 14종 · 질문 88개 검증 통과</sub> | <sub>2026.12.24</sub> | <sub>김단영</sub> |
+| <sub>보안 점검 반영 — 어드민 템플릿 주석(`admin-common` · `admin-krds`) · 이력(`HISTORY.md`)의 고객사 영문 표기를 일반 명칭으로 교체</sub> | <sub>2026.12.24</sub> | <sub>김단영</sub> |
 | <sub>**설치 · 업데이트 안내와 문서 최신화 · 고객사 표기 정리** — 설치 안내(`ONBOARDING.md`)를 지금 설치 방식으로 새로 작성(공유 리포 받기 → `share/update.sh` → 패키지 · 환경 점검 → 하네스 폴더에서 시작 → 첫 요청 · 선택 도구 · 문제 해결) · 업데이트 안내(`UPDATE-GUIDE.md`)를 자동 · 수동 업데이트 · 업데이트 뒤 점검 · 예전 방식 설치 PC 정리로 교체 · 사내 서버 · 접속 설정 안내 삭제(작성 규칙 = `guides/` 한 곳 · `fetch_guide.py`는 `guides/`만 읽는 도구로 단순화 · 출력은 규칙 파일 머리 줄 외 동일 · 이전 판 인자는 호환용으로 유지) · `SKILL.md` · `CLAUDE.md` · `README.md` · `GUIDE.md` · `HISTORY.md` · `guides/` 안내 문구를 지금 구성 기준으로 정리(사본 9종 표기 · 없는 규칙 문서 참조 정리 · 어드민 작성자 기본값 표기) · 고객사 표기 삭제(어드민 견본 화면 코드를 중립 코드 `DEMO`로 · 파일 9개 이름 변경 · 견본 글자 · 주소 정리 · 어드민 SB 결과물은 바꾼 글자 외 동일) · 기준 PRD 샘플 페이지의 주소 표기를 일반 표기로</sub> | <sub>2026.12.17</sub> | <sub>김단영</sub> |
 | <sub>**H-4 WBS 상세판(화면별 진척) 추가** — 작업 · 마일스톤을 보는 기존 WBS는 그대로 두고, 화면코드 기준으로 기획 · 디자인 · 퍼블리싱 · 개발 진척을 담당자별로 체크하는 상세판을 별도 파일로 추가 · 받은 WBS 견본의 단위진척 · 채널별 시트 구성 반영(시트 = 「01.단위진척」 + 단위마다 한 장 · 공정마다 7칸 · 작업 상태 → 진척율 환산 · 예정 진척율 수식 · 묶음별 소계 · 합계 · 변경 이력 색 표시) · `wbs_detail.py`(init · check · build · read · selftest) 신설 · 입력은 D-2 화면 목록에서 생성 · 입력 양식 `templates/communication/wbs-detail.json` · 형태 = 구글 스프레드시트용 엑셀(HTML 판 없음) · 견본 `samples/pipeline/H_communication/TCM-PM-WBS_상세-v0.1-20261215.xlsx` · 시험: 자체 점검 19항목 통과 · 엑셀 재계산 값과 도구 계산 일치(구글 스프레드시트 변환 · macOS 미확인)</sub> | <sub>2026.12.15</sub> | <sub>김단영</sub> |
 | <sub>**준비 Step 0.5에 GitLab 이슈 보드 단계 질문 추가** — 프로젝트 폴더를 GitLab에 만들 때 이슈 보드(칸반)의 단계도 질문: 기본 단계 그대로 / 단계 변경 / 생략 · 기본 단계 = 보드 「Development」(유형:요청 → 유형:협의 → 유형:결정 → 유형:리스크 → 완료) + 보드 「담당자별」(대상:기획 → 대상:개발 → 대상:{고객사}) + 추가 라벨 1개 · `issue_board.py`(show · init · gitlab · selftest) 신설 · 단계 정본 `templates/issue-board/default.json` · 단계 변경은 프로젝트 사본(`output/{slug}/issue-board.json`)을 고쳐 적용 · 미리보기(읽기만) → 확인 뒤 `--apply` · 없는 라벨 · 보드 · 단계만 생성(삭제 동작 없음 · 단계가 있는 보드의 순서 · 설정은 `--align`일 때만 맞춤) · 토큰은 환경 변수 `GITLAB_TOKEN`에서만 읽고 주소 · 명령줄 · 진행 기록 기재 금지 · 진행 기록에 「이슈 보드」 칸 추가 · 시험: 모의 서버 13항목 통과(실제 GitLab 적용 미확인)</sub> | <sub>2026.12.15</sub> | <sub>김단영</sub> |

@@ -178,6 +178,7 @@ skills/ia-builder/
 
 | <div align="center"><sub>요약내용</sub><img width="1" height="1"></div> | <sub>업데이트 일자</sub><img width="1" height="1"> | <sub>소유자</sub><img width="45" height="1"> |
 |:---|:---:|:---:|
+| <sub>보안 점검 반영 — 결과 예시 엑셀(`samples/결과_예시.xlsx`)의 숨은 외부 연결(다른 PC 파일 경로) · 작성 위치 경로 · 프린터 설정 제거, 시트 · 서식 · 셀 값 동일 · 엑셀 열기 확인</sub> | <sub>2026.12.24</sub> | <sub>김단영</sub> |
 | <sub>README 전면 개편 — 목적 · 넣는 것 · 산출물 형태 · 요청 예시 · 진행 단계 순으로 재구성, 릴리즈노트 맨 아래로 이동</sub> | <sub>2026.11.13</sub> | <sub>김단영</sub> |
 | <sub>기본형 결과 예시(samples/결과_예시.xlsx) 업데이트</sub> | <sub>2026.08.04</sub> | <sub>김단영</sub> |
 | <sub>플랫폼형 실전 예시 레퍼런스 등록·README 전면 개편</sub> | <sub>2026.07.21</sub> | <sub>김단영</sub> |

@@ -99,7 +99,9 @@ class WS:
         host, port = u.hostname, u.port or 443
         path = u.path + ("?" + u.query if u.query else "")
         raw = socket.create_connection((host, port), timeout=30)
-        self.s = ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+        ctx = ssl.create_default_context()
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2   # 2026-12-24 보안 점검 — TLS 1.2 미만 차단(CodeQL py/insecure-protocol)
+        self.s = ctx.wrap_socket(raw, server_hostname=host)
         key = base64.b64encode(os.urandom(16)).decode()
         self.s.sendall((f"GET {path} HTTP/1.1\r\nHost: {host}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
                         f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n").encode())

@@ -215,7 +215,7 @@ PJT-SI-Lifecycle/
 ├── .claude/skills/qa-master/  # (사본) 테스트케이스 생성·QA 검토 스킬 — G-1 검수·G-2 테스트케이스 생성
 ├── .claude/skills/meeting-minutes/  # (사본) 회의록 작성 스킬 — H-2 회의록
 ├── .claude/skills/weekly-report/  # (사본) 주간보고 PPT 작성 스킬 — H-3 정기보고
-├── .claude/skills/wbs-generator/  # (사본) WBS 엑셀 생성 스킬 — H-4 WBS
+├── .claude/skills/wbs-generator/  # (사본) WBS 엑셀 생성 스킬 — H-4 WBS · H-5 통합관리대장
 ├── mods/si-lifecycle/            # Claude Code mod(선택) — 저장 직후 규칙 점검(경고만) · 입력창 위 단계 표시 줄 · 설치 목록 .claude-plugin/marketplace.json
 ├── screen-spec-id/     # (사본) 화면ID 채번·화면명세서 생성 — D-2 화면코드
 ├── test-runner/        # (사본) 테스트케이스 브라우저 실행 하네스 — G-3 테스트 실행
@@ -238,11 +238,11 @@ PJT-SI-Lifecycle/
 │   ├── seo-geo.md          # SEO · GEO 적용 — 단계 착수 전 적용 확인 · 단계별 반영(B PRD · D 설계 · E 디자인 · F 퍼블리싱 · 개발은 추후) · G-4 점검 12항목 · 점검 도구 · 외부 SEO · GEO 스킬 역할 분담
 │   ├── communication.md    # H 커뮤니케이션 — H-1 산출물 관리계획서 · H-2 회의록 · H-3 정기보고 · H-4 WBS · H-5 통합관리대장 (수시)
 │   └── stage-single.md     # 단계 단독 작업 — 한 단계만 따로 요청받았을 때
-├── scripts/            # fetch_guide · generate_sb · init_project(착수 폴더·진행 기록·PRD 원고 · --seo 로 SEO · GEO 적용 값 기입) · project_folders(프로젝트 폴더 구조 — 로컬 PC · Git 저장소에 생성) · issue_board(GitLab 이슈 보드 단계 — 보드 · 목록 · 라벨 생성 · 미리보기 뒤 --apply) · req_to_prd(확정 요구사항 → PRD 요구사항 원고) · ia_to_prd(IA · 채번 결과 → PRD IA 원고 · 화면 목록) · sb_to_prd(화면설계서 → PRD 화면 상세 초안 · --seo 로 「검색 · AI 노출」 행만 맞춤) · build_prd(추적형 PRD 빌드·점검 — SEO · GEO 적용 기재 점검 포함) · build_frd(화면설계서 FRD 시트 HTML) · flow_to_figma/frd_to_figma(Figma 전송 파일) · figma_build.js(조립 코드) · figma_upload.sh · design_track(E 디자인 — 스킬 준비 점검 · 화면 계약 · 추적 점검 · 시안 보드 내보내기 · 레퍼런스 캡처) · chrome_cdp(레퍼런스 주소 캡처) · skills_update(외부 연동 스킬 최신 판 확인 · 갱신 — 하루 1회) · pm_ledger · pm_ledger_html(H-4 WBS · H-5 통합관리대장 — 구글 시트 호환 엑셀 · HTML) · wbs_detail(H-4 WBS 상세판 — 화면코드별 공정 진척 체크표 · 구글 시트 호환 엑셀) · seo_geo(SEO · GEO — D-3 설계 점검 plan · E 시안 구조 점검 check --stage design · F 자체 점검과 G-4 점검 check(12항목 측정 · --frd 화면설계서 대조) · 리포트 원고 · 외부 스킬 준비 점검) · doctor(실행 환경 점검 — Windows · macOS 공통) · publish_track(F 퍼블리싱 — 화면 대조 · 코딩리스트) · 챗봇/어드민 빌더
-├── templates/          # 출력에 삽입·복사되는 것 — 시트 골격 · 로고(png/base64) · 어드민 템플릿 3종 · pipeline/progress.md · prd-trace/(PRD 원고 양식 · 표시 계층) · flow/(플로우차트 문서 양식) · ia/(IA 입력 양식) · frd/(화면설계서 시트·와이어 키트·입력 양식) · design/(E 디자인 — 화면 계약 양식 · 디자인 시안 프롬프트 · 시안 검사 리포트 · 시안 보드 스타일) · communication/(H-1 산출물 관리계획서 양식 · H-4 · H-5 입력 양식 wbs.json · ledger.json · 대장 HTML 스타일 ledger.css)
+├── scripts/            # fetch_guide · generate_sb · init_project(착수 폴더·진행 기록·PRD 원고 · --seo 로 SEO · GEO 적용 값 기입) · project_folders(프로젝트 폴더 구조 — 로컬 PC · Git 저장소에 생성) · issue_board(GitLab 이슈 보드 단계 — 보드 · 목록 · 라벨 생성 · 미리보기 뒤 --apply) · req_to_prd(확정 요구사항 → PRD 요구사항 원고) · ia_to_prd(IA · 채번 결과 → PRD IA 원고 · 화면 목록) · sb_to_prd(화면설계서 → PRD 화면 상세 초안 · --seo 로 「검색 · AI 노출」 행만 갱신) · build_prd(추적형 PRD 빌드·점검 — SEO · GEO 적용 기재 점검 포함) · build_frd(화면설계서 FRD 시트 HTML) · flow_to_figma/frd_to_figma(Figma 전송 파일) · figma_build.js(조립 코드) · figma_upload.sh · design_track(E 디자인 — 스킬 준비 점검 · 화면 계약 · 추적 점검 · 시안 보드 내보내기 · 레퍼런스 캡처) · chrome_cdp(레퍼런스 주소 캡처) · skills_update(외부 연동 스킬 최신 판 확인 · 갱신 — 하루 1회) · pm_ledger · pm_ledger_html(H-4 WBS · H-5 통합관리대장 — 구글 시트 호환 엑셀 · HTML) · wbs_detail(H-4 WBS 상세판 — 화면코드별 공정 진척 체크표 · 구글 시트 호환 엑셀) · seo_geo(SEO · GEO — D-3 설계 점검 plan · E 시안 구조 점검 check --stage design · F 자체 점검과 G-4 점검 check(12항목 측정 · --frd 화면설계서 대조) · 리포트 원고 · 외부 스킬 준비 점검) · doctor(실행 환경 점검 — Windows · macOS 공통) · publish_track(F 퍼블리싱 — 화면 대조 · 코딩리스트) · admin_screen(관리자 화면 와이어 → E · F 화면 파일) · tc_from_json(G-2 테스트케이스 입력 → 엑셀) · build_doc(md 원고 → 문서형 HTML) · validate_a2ui(A2UI 입력 폼 템플릿 점검) · 챗봇/어드민 빌더
+├── templates/          # 출력에 삽입·복사되는 것 — 시트 골격 · 로고(png/base64) · 어드민 템플릿 3종 · pipeline/progress.md · prd-trace/(PRD 원고 양식 · 표시 계층) · flow/(플로우차트 문서 양식) · ia/(IA 입력 양식) · frd/(화면설계서 시트·와이어 키트·입력 양식) · design/(E 디자인 — 화면 계약 양식 · 디자인 시안 프롬프트 · 시안 검사 리포트 · 시안 보드 스타일) · communication/(H-1 산출물 관리계획서 양식 · H-4 · H-5 입력 양식 wbs.json · ledger.json · H-4 상세판 입력 양식 wbs-detail.json · 대장 HTML 스타일 ledger.css) · publish/(코딩리스트 · 관리자 화면 페이지 스타일) · html/(문서형 HTML 골격) · project-folders/(프로젝트 폴더 구조 정본) · issue-board/(GitLab 이슈 보드 기본 단계) · a2ui/(웹 화면 연동용 입력 폼 — 질문 유형 스키마 · 폼 색인 · 단계별 폼 14종 · 출력 미포함)
 ├── reference/          # 기존 산출물 레퍼런스 — 공통 어드민 디자인 시스템 (생성물에 포함 안 됨)
 └── samples/            # 단계별 제작 샘플 (색인 = samples/README.md 「단계별 샘플」)
-    ├── pipeline/           단계를 잇는 견본 (가상 서비스 · A_requirements 요구사항 정의서 · B_prd PRD · C_service-flow 플로우차트 · D1_ia IA · D2_screen-code 화면명세서 · D3_screen-design 화면설계서 · E_design 디자인 — 방향 · 시안 · 검사 · F_publishing 퍼블리싱 · 코딩리스트 · G1_review QA 검토 리포트 · G2_testcase 테스트케이스 · G3_testrun 테스트 실행 결과 · G4_seo-geo SEO · GEO 점검 리포트 · H_communication 산출물 관리계획서 · 회의록 · 주간보고)
+    ├── pipeline/           단계를 잇는 견본 (가상 서비스 · A_requirements 요구사항 정의서 · B_prd PRD · C_service-flow 플로우차트 · D1_ia IA · D2_screen-code 화면명세서 · D3_screen-design 화면설계서 · E_design 디자인 — 방향 · 시안 · 검사 · F_publishing 퍼블리싱 · 코딩리스트 · G1_review QA 검토 리포트 · G2_testcase 테스트케이스 · G3_testrun 테스트 실행 결과 · G4_seo-geo SEO · GEO 점검 리포트 · H_communication 산출물 관리계획서 · 회의록 · 주간보고 · WBS · WBS 상세판 · 통합관리대장)
     ├── admin/              어드민 화면 본문 src 12장 (메인 관리 견본 · 화면 코드 DEMO)
     └── b2c/                범용 B2C 완성 예시 (모바일·PC 각 4장 + 긴 화면 1장)
 ```
@@ -253,7 +253,7 @@ PJT-SI-Lifecycle/
 
 - `samples/` — 기본 규격으로 만든 **단계별 샘플**. 형태를 물을 때 보여 주고, 새 산출물을 만들 때 패턴으로 본다.
 - `reference/` — **기존 산출물 레퍼런스**. 사람이 열어보는 참고물이고 생성물에 들어가지 않는다.
-- `templates/` — 출력에 **실제로 삽입·복사되는** 골격·에셋(SB 시트 · 진행 기록 양식).
+- `templates/` — 출력에 **실제로 삽입·복사되는** 골격·에셋(SB 시트 · 진행 기록 양식 · 예외 `templates/a2ui/` = 웹 화면 연동용 입력 폼 계약 · 출력 미포함).
 - `rules/` — 에이전트가 읽고 따르는 **규칙 문서**. `output-contract.md`는 모든 모드가, 나머지는 해당 분기일 때만 읽는다.
 
 `samples/admin/` = 메인 관리 화면 견본만 수록(화면 코드 `DEMO-AD-…` 9장 · 옛 채번 `ADM-MAIN-…` 3장 · 고객사 표기 없음). 패턴 기준 = 어드민 새 화면은 `DEMO-AD-MN01-0000.src.html` · 범용 B2C 화면은 `samples/b2c/`의 완성 예시.

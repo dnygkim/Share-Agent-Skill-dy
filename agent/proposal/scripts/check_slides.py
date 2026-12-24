@@ -9,6 +9,10 @@
       다른 건의 수정 이력 · 제목 · 빌드 경로 · 다른 고객 이름, <title> 버전 ≠ 파일명 버전을 보완필요로 센다
       (평소에는 [주의]로만 보인다). --client 에 적은 이름은 이번 고객이라 세지 않는다.
       다른 고객 이름 목록 = 리포의 guard-private/denylist.txt + deck-references/_state.json(있을 때만 · 원본 리포).
+      (2026-12-18) 수정 이력에 「rNN 삭제」로 적었는데 남아 있는 <style id="rNN"> 블록도 집계.
+임시 수치(2026-12-18): data-tmp 표식이 남아 있으면 보완필요 — 근거 수치로 교체 또는 삭제.
+숨긴 문장 [주의](2026-12-18): CSS display:none(인쇄 전용 규칙 제외) · 인라인 display:none 안에 글자 존재 시 [주의] 표시
+      — 화면 밖이어도 복사 · 검색 · 파일로 노출. 확대 창 · 팝업 · 발표 메모처럼 일부러 숨긴 요소는 유지.
 PDF 호환 [주의]: PDF 뷰어에 따라 분홍색 · 투명으로 깨지는 배경(반복 · 원뿔 · 반투명 그라데이션)이 CSS에 있으면 알린다.
 종료코드: 잔존 플래그/미치환/(--release) 숨은 잔재가 있으면 1, 깨끗하면 0.
 """
@@ -125,6 +129,11 @@ def hidden_check(text, p, clients):
         found.append(f"숨은 수정 이력 {stray}줄 (<style> · 본문 주석 안 — 앞 건의 작업 이력인지 확인)")
     elif official:
         print(f"  [정보] 수정 이력 주석 {len(HIST.findall(official))}줄 — 제출용 사본에서 지울지 확인")
+    # 이력에 「r108 삭제」처럼 삭제로 적은 스타일 블록이 실제로 남은 경우(2026-12-18 사례)
+    gone = set(re.findall(r"\b([a-z]\d{2,3})\s*삭제", official))
+    left = sorted(g for g in gone if re.search(r'<style\b[^>]*\bid="%s"' % re.escape(g), lean, re.I))
+    if left:
+        found.append(f"이력에 삭제로 적은 스타일 블록 잔존: {', '.join(left)} — 블록 삭제 또는 이력 수정")
     b = sorted(set(BUILD.findall(hid)))
     if b:
         found.append(f"빌드 경로 · 스크립트 이름 {len(b)}종: {', '.join(b[:5])}{' …' if len(b) > 5 else ''}")
@@ -141,6 +150,60 @@ def hidden_check(text, p, clients):
         names.sort(key=lambda x: -x[1])
         found.append("숨은 영역의 다른 고객 · 서비스 이름: " + ", ".join(f"{n} {h}회(화면 {v})" for n, h, v in names[:8]) + (" …" if len(names) > 8 else ""))
     return found
+
+
+def hidden_css_text(text):
+    """CSS · 인라인 display:none 으로 숨긴 요소 안의 글자 — 인쇄 전용(@media print) 규칙은 제외. 휴리스틱이라 [주의]로만."""
+    lean = DATA.sub("data:", text)
+    css = " ".join(re.findall(r"<style\b[^>]*>(.*?)</style>", lean, re.S | re.I))
+    # @media print { … } 블록 제거(중괄호 짝 맞추기)
+    out, i = [], 0
+    for m in re.finditer(r"@media[^{]*\bprint\b[^{]*\{", css):
+        if m.start() < i:
+            continue
+        out.append(css[i:m.start()])
+        depth, j = 1, m.end()
+        while j < len(css) and depth:
+            depth += (css[j] == "{") - (css[j] == "}")
+            j += 1
+        i = j
+    css = "".join(out) + css[i:]
+    body = lean[lean.lower().find("<body"):] if "<body" in lean.lower() else lean
+    body = re.sub(r"<(style|script|template)\b.*?</\1>", " ", body, flags=re.S | re.I)
+    hits = []
+    for sel_list in re.findall(r"([^{}]+)\{[^{}]*display\s*:\s*none[^{}]*\}", css):
+        for sel in sel_list.split(","):
+            sel = sel.strip()
+            if not sel or re.search(r":(?:hover|focus|active|not|checked)|\[", sel):
+                continue
+            parts = sel.split()
+            last = parts[-1]
+            m = re.match(r"^([a-z0-9]*)((?:\.[\w-]+)*)$", last, re.I)
+            if not m:
+                continue
+            tag, cls = m.group(1), [c for c in m.group(2).split(".") if c]
+            scope = None
+            if not cls and len(parts) > 1:   # 「.lt-cc span」처럼 클래스 + 태그
+                pm = re.findall(r"\.([\w-]+)", parts[-2])
+                scope = pm[-1] if pm else None
+            if cls:
+                rx = r'<(%s)\b[^>]*class="[^"]*\b%s\b[^"]*"[^>]*>(.*?)</\1>' % (tag or r"\w+", re.escape(cls[-1]))
+                found = [(sel, x[1]) for x in re.findall(rx, body, re.S | re.I)]
+            elif scope and tag:
+                found = []
+                for x in re.findall(r'<(\w+)\b[^>]*class="[^"]*\b%s\b[^"]*"[^>]*>(.*?)</\1>' % re.escape(scope), body, re.S | re.I):
+                    found += [(sel, y) for y in re.findall(r"<%s\b[^>]*>(.*?)</%s>" % (tag, tag), x[1], re.S | re.I)]
+            else:
+                continue
+            for s, inner in found:
+                t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner))).strip()
+                if re.search(r"[가-힣A-Za-z]{2}", t):
+                    hits.append((s, t))
+    for inner in re.findall(r'<(\w+)\b[^>]*style="[^"]*display\s*:\s*none[^"]*"[^>]*>(.*?)</\1>', body, re.S | re.I):
+        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner[1]))).strip()
+        if re.search(r"[가-힣A-Za-z]{2}", t):
+            hits.append(("인라인 style", t))
+    return hits
 
 
 def pdf_risk(text):
@@ -231,6 +294,16 @@ def main():
     for f in hidden_check(text, p, clients):
         print(f"  [{'숨은 잔재' if release else '주의 · 숨은 잔재'}] {f}")
         issues += 1 if release else 0
+
+    # 4-1) 임시 수치 표식 · 숨긴 문장 (2026-12-18)
+    nt = len(re.findall(r"<[a-z][^<>]*\sdata-tmp\b", re.sub(r"<(style|script)\b.*?</\1>", " ", DATA.sub("data:", text), flags=re.S | re.I), re.I))
+    if nt:
+        print(f"  [임시 수치] data-tmp {nt}곳 — 근거 수치로 교체 또는 삭제(제출본 0)")
+        issues += nt
+    hc = hidden_css_text(text)
+    if hc:
+        sels = list(dict.fromkeys(s for s, _ in hc))
+        print(f"  [주의 · 숨긴 문장] {len(hc)}곳(선택자 {len(sels)}종: {', '.join(sels[:3])}{' …' if len(sels) > 3 else ''}) — 예: 「{hc[0][1][:40]}」 · 화면 밖이어도 복사 · 검색으로 노출 · 팝업 · 확대 창 · 발표 메모가 아니면 삭제")
 
     # 5) PDF 뷰어 호환
     risk = pdf_risk(text)

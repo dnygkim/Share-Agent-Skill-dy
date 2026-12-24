@@ -201,7 +201,7 @@ body.nocursor,body.nocursor *{cursor:none !important}
 <script>
 /* 발표용 iframe: Space = 안쪽 재생/정지(toggle) · 방향키는 postMessage 로 덱에 전달 */
 document.addEventListener('keydown',function(e){var a=document.querySelector('.slide.active.s-emb');if(a&&(e.code==='Space'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();var f=a.querySelector('iframe');var w=f&&f.contentWindow;if(w&&typeof w.toggle==='function')w.toggle()}},true);
-window.addEventListener('message',function(e){if(e.data&&e.data.deckKey){var ae=document.activeElement;if(ae&&ae.tagName==='IFRAME')ae.blur();document.dispatchEvent(new KeyboardEvent('keydown',{key:e.data.deckKey}))}});
+window.addEventListener('message',function(e){/* 덱 안 iframe 이 보낸 이동 키만 받음(2026-12-24 보안 점검 · CodeQL js/missing-origin-check) */var k=e.data&&e.data.deckKey;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageDown','PageUp','Home','End'].indexOf(k)<0)return;if(![].some.call(document.querySelectorAll('iframe'),function(f){return f.contentWindow===e.source}))return;var ae=document.activeElement;if(ae&&ae.tagName==='IFRAME')ae.blur();document.dispatchEvent(new KeyboardEvent('keydown',{key:k}))});
 /* 스테이지 핏 */
 (function(){var st=document.getElementById('stage');
  function fit(){var s=Math.min(window.innerWidth/1600,window.innerHeight/900);

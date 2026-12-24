@@ -5,10 +5,10 @@
 |:---|:---:|:---|
 | <sub>원본 일일 커밋</sub> | <sub>매일 00:00</sub> | <sub>관리자 PC의 그날 작업분을 원본 리포에 커밋 · 푸시</sub> |
 | <sub>공유 리포 반영</sub> | <sub>매주 금 24:00 (토 00:10)</sub> | <sub>원본 최신본을 이 리포에 1:1 반영 · 커밋 · 푸시 — 바뀐 게 없으면 건너뜀</sub> |
-| <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략</sub> |
+| <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 슬랙 릴리즈노트 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략 · 같은 채널에서 봇 멘션으로 문의 · 기능 추가 검토 요청</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `dc6f493`(2026.12.18 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 245건(최신 2026.12.23)
+**현재 반영본** — 원본 `9b4c7c5`(2026.12.24 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 253건(최신 2026.12.24)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -84,7 +84,7 @@ bash share/schedule-weekly-mac.sh
 |:---|:---|:---|
 | <sub>[`agent/proposal/`](agent/proposal/)</sub> | <sub>영업 대응 · 사업제안 통합 하네스(2026.12.03 견적 트랙 통합 — 가견적 → 제안 연계 · 라우터 `ORCHESTRATOR.md`) · 제안 트랙 = 제안서 작성 7단계 파이프라인 (RFP 분석 · 리서치 → 컨셉 · 스토리 GATE → 목차 GATE → 1차 추출 → 피드백 대장 GATE → n차 추출 + 변경분 HTML → 최종본) · 매주 드라이브 제안서를 학습한 레퍼런스(`deck-references/` — 문장 · 도식 · 인포그래픽 · 디자인 요소)를 작업 시작 때 참고</sub> | <sub>`이 RFP로 제안서 만들어줘` · `표지만 만들어줘`</sub> |
 | <sub>[`agent/screen-spec-id/`](agent/screen-spec-id/)</sub> | <sub>메뉴구조도(IA) 엑셀 → 화면ID 채번 → 화면명세서 v0.x 자동 생성</sub> | <sub>`이 IA로 화면명세서 만들어줘`</sub> |
-| <sub>[`agent/PJT-SI-Lifecycle/`](agent/PJT-SI-Lifecycle/)</sub> | <sub>SI 프로젝트 산출물 하네스 — A 요구사항 정의 → B PRD → C Service Flow → D IA · 화면코드 · 화면설계 → E 디자인 → F 퍼블리싱 → G 검수(문서 검수 · 테스트케이스 · 테스트 실행 · SEO · GEO 점검) 한 흐름 · H 커뮤니케이션(산출물 규정 · 회의록 · 정기보고 · WBS · 통합관리대장)은 수시 · 단계 하나만 요청 가능 · 기능 ID 단위 PRD · SB 작성 모드 포함 · 가상 서비스 견본 전 단계 수록</sub> | <sub>`테스트커머스 서비스 기획해줘` · `A-02 PRD 만들어줘` · `이 IA로 화면명세서부터 만들어줘`</sub> |
+| <sub>[`agent/PJT-SI-Lifecycle/`](agent/PJT-SI-Lifecycle/)</sub> | <sub>SI 프로젝트 산출물 하네스 — A 요구사항 정의 → B PRD → C Service Flow → D IA · 화면코드 · 화면설계 → E 디자인 → F 퍼블리싱 → G 검수(문서 검수 · 테스트케이스 · 테스트 실행 · SEO · GEO 점검) 한 흐름 · H 커뮤니케이션(산출물 규정 · 회의록 · 정기보고 · WBS · 통합관리대장)은 수시 · 단계 하나만 요청 가능 · 기능 ID 단위 PRD · SB 작성 모드 포함 · 가상 서비스 견본 전 단계 수록 · 웹 화면 연동용 단계별 입력 폼(A2UI) 템플릿 포함</sub> | <sub>`테스트커머스 서비스 기획해줘` · `A-02 PRD 만들어줘` · `이 IA로 화면명세서부터 만들어줘`</sub> |
 | <sub>[`agent/test-runner/`](agent/test-runner/)</sub> | <sub>qa-master TC 엑셀을 브라우저(claude-in-chrome · Playwright)에서 직접 수행 → Pass/Fail/Block·전수 증적 기입 → 회차별 결과 엑셀 + HTML 리포트. qa-master(설계)의 짝(실행)</sub> | <sub>`PC에서 이 TC 돌려줘` · `어제 Fail 난 것만 다시 확인해줘`</sub> |
 | <sub>[`agent/worker/`](agent/worker/)</sub> | <sub>단순작업 위임 로컬 서브에이전트(`~/.claude/agents/worker.md`)의 백업</sub> | <sub>요청 불필요 — 단순 작업이면 자동 위임</sub> |
 
@@ -109,10 +109,10 @@ bash share/schedule-weekly-mac.sh
 | <sub>[`wbs-generator`](skills/wbs-generator/README.md)</sub> | <sub>WBS 엑셀 생성 (L1~L3 작업 계층·일정·담당자·진척률·간트)</sub> | <sub>`이 프로젝트 WBS 짜줘`</sub> | <sub>신지은</sub> |
 | <sub>[`weekly-report`](skills/weekly-report/README.md)</sub> | <sub>주간업무 보고서(PPT) 자동 작성 (W1/W2 선택, 진척률 6칸 자동 계산)</sub> | <sub>`이번주 주간보고 작성해줘`</sub> | <sub>신지은</sub> |
 | <sub>[`eli5`](skills/eli5/README.md)</sub> | <sub>어떤 주제든 그림 위주·적은 텍스트의 HTML 아티팩트로 쉽게 설명 (`/eli5 <주제>`)</sub> | <sub>`/eli5 DNS가 뭐야`</sub> | <sub>외부 백업</sub> |
-| <sub>[`ui-ux-pro-max-skill`](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>UI 디자인 시스템 추천 — 제품 유형별 패턴 · 스타일 · 컬러 · 서체 · 안티패턴 → 스택별 UI 구현 → 납품 전 UX 점검, 스타일 84 · 컬러 161 · 서체 조합 73 · UX 지침 99 검색 DB(Python 3) · 디자인 스킬 6종 동봉</sub> | <sub>`내 SaaS 제품 랜딩 페이지 만들어줘` · `헬스케어 대시보드 디자인 시스템 추천해줘`</sub> | <sub>외부 백업</sub> |
-| <sub>[`im-not-ai`](skills/im-not-ai/README.md)</sub> | <sub>AI가 쓴 한글 윤문 — 번역투 · AI 티 10대 카테고리 85개 패턴 + 걸리는 낱말 111개 탐지 → 사실 · 수치는 그대로 두고 문체만 교정, AI 티 측정(`/humanize-scan`) · 재윤문(`/humanize-redo`) 포함</sub> | <sub>`이 글 AI 티 없애줘` · `/humanize`</sub> | <sub>외부 백업</sub> |
+| <sub>[`ui-ux-pro-max-skill`](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>UI 디자인 시스템 추천 — 제품 유형별 패턴 · 스타일 · 컬러 · 서체 · 안티패턴 → 스택별 UI 구현 → 납품 전 UX 점검, 스타일 80 · 컬러 194 · 서체 조합 74 · UX 지침 141 검색 DB(Python 3) · 디자인 스킬 6종 동봉</sub> | <sub>`내 SaaS 제품 랜딩 페이지 만들어줘` · `헬스케어 대시보드 디자인 시스템 추천해줘`</sub> | <sub>외부 백업</sub> |
+| <sub>[`im-not-ai`](skills/im-not-ai/README.md)</sub> | <sub>AI가 쓴 한글 윤문 — 번역투 · AI 티 10대 카테고리 86개 패턴 + 걸리는 낱말 197개 탐지 → 사실 · 수치는 그대로 두고 문체만 교정, AI 티 측정(`/humanize-scan`) · 재윤문(`/humanize-redo`) 포함</sub> | <sub>`이 글 AI 티 없애줘` · `/humanize`</sub> | <sub>외부 백업</sub> |
 | <sub>[`impeccable`](skills/impeccable/README.md)</sub> | <sub>프론트엔드 디자인 판단 — 방향 수립 · 점검(audit) · 비평(critique) · 다듬기(polish) 등 명령 24개 · 에이전트 5종 (Claude Code 플러그인 백업 · Apache-2.0)</sub> | <sub>`/impeccable critique` · `이 화면 디자인 점검해줘`</sub> | <sub>외부 백업</sub> |
-| <sub>[`taste-skill`](skills/taste-skill/README.md)</sub> | <sub>회사 · 제품 소개용 설득 화면(메인 · 랜딩) 제작 — 브리프 → 문구 → 뽑기(팔레트 · 서체 · 첫 화면) → 키트 제작 → 브라우저 검사 → 마감 게이트 (플러그인 백업 · MIT · Node.js 22 이상 · Chrome · 키트 `assets/` 약 39 MB 포함)</sub> | <sub>`회사 소개 메인 화면 만들어줘`</sub> | <sub>외부 백업</sub> |
+| <sub>[`taste-skill`](skills/taste-skill/README.md)</sub> | <sub>웹사이트 · 랜딩 · 포트폴리오 · 업무용 대시보드 제작 · 비평 — 브리프 → 첫 문장 · 문구 → 스타일 뽑기 → 화면 제작 → 로컬 브라우저 검사, 기존 2.5 키트 절차(마감 게이트) 유지 · 문구 전용 스킬 `taste-copywriting` 동봉 (플러그인 백업 · MIT · Node.js 22 이상 · Chrome · Edge · Chromium · 키트 `assets/` 약 109 MB 포함)</sub> | <sub>`회사 소개 메인 화면 만들어줘`</sub> | <sub>외부 백업</sub> |
 | <sub>[`hallmark`](skills/hallmark/README.md)</sub> | <sub>생성형 티가 나는 UI 방지 — 기존 화면 점검(`audit`) · 재설계(`redesign`) · 정적/렌더 린트 (플러그인 백업 · MIT)</sub> | <sub>`/hallmark audit`</sub> | <sub>외부 백업</sub> |
 | <sub>[`frontend-design`](skills/frontend-design/README.md)</sub> | <sub>색 · 서체 · 레이아웃 방향을 먼저 세우고 화면을 만드는 디자인 지침 (Anthropic 공식 플러그인 백업 · Apache-2.0)</sub> | <sub>`랜딩 페이지 만들어줘`</sub> | <sub>외부 백업</sub> |
 | <sub>[`web-design-guidelines`](skills/web-design-guidelines/SKILL.md)</sub> | <sub>UI 코드를 웹 인터페이스 지침(접근성 · 포커스 · 폼 · 모션 · 타이포 · 성능)과 대조해 `파일:줄`로 지적 (Vercel 스킬 백업 · MIT)</sub> | <sub>`이 UI 접근성 점검해줘`</sub> | <sub>외부 백업</sub> |
@@ -181,7 +181,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 245건 · 최신 2026.12.23). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 253건 · 최신 2026.12.24). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -198,17 +198,19 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 | <sub>7</sub> | <sub>디자인 작업 = 같이 성장</sub> |
 | <sub>8</sub> | <sub>구글 드라이브 파일 · 폴더 찾기 = 색인 먼저</sub> |
 | <sub>9</sub> | <sub>브라우저 = ego lite 기본</sub> |
+| <sub>10</sub> | <sub>하위 에이전트 자동 분담</sub> |
 
 ### 일자별 업데이트 항목
 
 | <sub>일자</sub> | <sub>공통</sub> | <sub>하네스</sub> | <sub>스킬</sub> |
 |:---:|:---|:---|:---|
+| <sub>2026.12.24</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md) · [proposal](agent/proposal/README.md)</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md) · [ia-builder](skills/ia-builder/README.md) · [ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.23</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.22</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.21</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.20</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.19</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
-| <sub>2026.12.18</sub> |  |  | <sub>[im-not-ai](skills/im-not-ai/README.md) · [ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
+| <sub>2026.12.18</sub> |  | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>[im-not-ai](skills/im-not-ai/README.md) · [ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.17</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.16</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.15</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -267,17 +269,25 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 55건</summary>
+<summary><b>2026.12</b> · 63건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
+| <sub>2026.12.24</sub> | <sub>공통</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>README 전역 규칙 표 최신화 — 6종 → 11종, `CLAUDE.md`에 먼저 들어간 규칙 5종 반영: 언어 · 메모리 갱신 · 완료 보고 전 검증 · 환경 기본값(2026.12.03) · 디자인 작업 = 같이 성장(2026.11.25) · 구글 드라이브 찾기 = 색인 먼저(2026.12.03) · 브라우저 = ego lite 기본(2026.12.09) · 하위 에이전트 자동 분담(2026.12.23), 단이 절 사용자 호칭(2026.12.10) 반영</sub> | <sub>김단영</sub> |
+|  | <sub>하네스</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>**A2UI 입력 폼 템플릿 추가(웹 화면 연동용)** — 단계마다 묻는 질문을 웹 화면의 입력 폼으로 받는 선언형 계약 `templates/a2ui/` 신설(질문 유형 10종 스키마 `question-types.schema.json` · 폼 색인 `catalog.json` · 단계 · 분기별 폼 14종 `forms/` = 준비 Step 0 ~ 0.3 · Step 0.5 · 갈리는 요청의 후보 선택 · A ~ H · 기능 ID / 어드민 분기 · 연동 개발 안내 `README.md`) · 「기본으로」로 정할 수 없는 질문(SEO · GEO 적용 · 화면 대응 방식 · 퍼블리싱 방식 등)은 자동 기입 금지 표기(`allowAutoDefault: false`) · 테스트 계정 비밀번호 같은 민감 입력은 파일 기록 금지 표기(`secret: true`) · 터미널 대화의 질문은 기존 `rules/*.md` 그대로 · 검증 도구 `scripts/validate_a2ui.py`(표준 라이브러리 · 필수 키 · 질문 유형 · 선택지 · 조건부 표시 대상 · 색인 누락 · 불일치 점검) · 문서 반영 = `GUIDE.md`(준비 · 4.1 구조 · 4.3 도구 · 4.5 A2UI 입력 폼 신설) · `README.md`(폴더 구성 · 용어 · 자주 묻는 질문) · `CLAUDE.md` 폴더 표 · `UPDATE-GUIDE.md` 점검 표 · 함께 정리 = 문서에 빠져 있던 도구 · 양식(`tc_from_json.py` · `admin_screen.py` · `wirekit.py` · `templates/html/` · 관리자 화면 스타일 3종 · WBS · 대장 입력 양식)과 H-4 WBS · H-5 통합관리대장 · `python-docx` 표기 보강 · 시험: 폼 14종 · 질문 88개 검증 통과</sub> | <sub>김단영</sub> |
+|  | <sub>하네스</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>보안 점검 반영 — 어드민 템플릿 주석(`admin-common` · `admin-krds`) · 이력(`HISTORY.md`)의 고객사 영문 표기를 일반 명칭으로 교체</sub> | <sub>김단영</sub> |
+|  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>보안 점검 반영 — 1600 덱 템플릿(`deck_1600_template.html`) 메시지 수신을 덱 안 iframe이 보낸 이동 키 8종으로 한정(다른 창이 보낸 메시지로 장이 넘어가던 문제 차단 · CodeQL js/missing-origin-check), 헤드리스 크롬으로 키보드 · iframe 이동 유지 확인, 사내 GitLab 주소를 자리 표시로 일반화(`README` · `README-estimate` · `.env.example`)</sub> | <sub>김단영</sub> |
+|  | <sub>스킬</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md)</sub> | <sub>보안 점검 반영 — 소켓 연결에 TLS 1.2 미만 차단 설정 추가(`scripts/slack_mention_bot.py` · CodeQL py/insecure-protocol)</sub> | <sub>김단영</sub> |
+|  | <sub>스킬</sub> | <sub>[ia-builder](skills/ia-builder/README.md)</sub> | <sub>보안 점검 반영 — 결과 예시 엑셀(`samples/결과_예시.xlsx`)의 숨은 외부 연결(다른 PC 파일 경로) · 작성 위치 경로 · 프린터 설정 제거, 시트 · 서식 · 셀 값 동일 · 엑셀 열기 확인</sub> | <sub>김단영</sub> |
+|  | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>사용 가이드 `사용가이드.html` v2.15.0 기준 최신화 — 검색 DB 수치(스타일 80 · 컬러 194 · 서체 조합 74 · 제품 유형 194 · UX 지침 141 · 스택 23 · 추론 규칙 194) · 컬러 토큰 16종 · 추천 예시 재실행 결과 · 스택 감지 불가 시 질문 · 0건 재시도 문구 반영</sub> | <sub>김단영</sub> |
 | <sub>2026.12.23</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 5건(8b5fb8c까지): 갤러리 상태 변경 시 선택 불가 유형·복잡도 필터 해제 · 갤러리 구현 체크리스트에 단계별 체크박스 표시 · 디자인 시스템 검사에서 HTML 속성 경계 내 인라인 스타일 확인</sub> | <sub>김단영</sub> |
 | <sub>2026.12.22</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(1752d28까지): 로고 생성에 WorldRouter 선택 제공자 추가 · 디자인 시스템 BM25 재학습 시 상태 초기화 수정 · 평균 문서 길이 0일 때 오류 방지 처리 개선</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(80b938e까지): 알려진 스택의 컴포넌트 버그 작업 시 Query Contract 순서 명확화 수정 · 한글 등 비ASCII 프로젝트·페이지 이름이 저장 slug에서 구분되도록 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.21</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 6건(52f80ca까지): 슬라이드 목표 추론이 --context 검색 전체에 적용되도록 수정 · 슬라이드 차트 막대에서 소수 · 퍼센트 값 지원 · 값이 0이거나 비어 있는 토큰 참조 해석 오류 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.20</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 5건(c0bde09까지): 브랜드 에셋 검증에서 .mp4 파일명 허용 및 올바른 파일명 제안 · 디자인 토큰 검증에서 여러 줄 블록 주석 건너뛰기 수정 · 저장한 덱에서 design-tokens.css 상대 경로 연결 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.19</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(0e3b53b까지): 디자인 시스템 토큰 검증기에 단일 폰트 패밀리 · 따옴표 누락 경고 추가 · 문자 참조(&#9670; 등)를 16진수 색상으로 잘못 읽던 오류 수정 · components.json의 tsx 설정이 꺼진 경우 .jsx 컴포넌트 탐색 개선</sub> | <sub>김단영</sub> |
-| <sub>2026.12.18</sub> | <sub>스킬</sub> | <sub>[im-not-ai](skills/im-not-ai/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.5.4 · 커밋 1건(2b38e63까지): 필자가 직접 쓴 연결어미 쉼표를 지우지 않도록 수정 · 주입된 쉼표만 골라 제거하도록 쉼표 제거 스크립트 개선 · 진단 규칙 · 빠른 규칙 문서에 쉼표 판정 기준 반영</sub> | <sub>김단영</sub> |
+| <sub>2026.12.18</sub> | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>제안서 5차 학습 — 협력사 선정 제안서 작업 중 판(69장)의 `<head>` 수정 이력 298줄 · 쪽 렌더 · 장별 텍스트 분석. 협력사 선정형 골격(`skeleton-bid` §5-8 · 선정 기준 축이 장을 이끄는 구조) · 장표 유형 14행 · 학습 범위 · 점검 14항목(`slide-quality-bar`), 강조 구절 · 부정 대비 → 범위(⑧) · 라벨 · 태그 · 영문 층위 · 사례 장 명사구(`writing-style`), A4 비율 골격 · 협력사 도식 · 틀 15종 · 구획 수단 하나 · 명도 단계 등급 · 같은 장 반복 수정 수렴 방향 · 직각 3D 명도형 관찰(`slide-layout-guide` §1 · §2-10 · §4 · §5-2), `check_slides.py --release`에 임시 수치 · CSS로 숨긴 문장 · 삭제 기록 스타일 블록 점검, `check_style.pl` [주의]에 결론 상투 동사 · 「~을 기반으로」 추가. 확인 대기 4건(결론 바 합니다체 · 영문 라벨 · 출처 각주 · 직각 3D 명도형)</sub> | <sub>김단영</sub> |
+|  | <sub>스킬</sub> | <sub>[im-not-ai](skills/im-not-ai/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.5.4 · 커밋 1건(2b38e63까지): 필자가 직접 쓴 연결어미 쉼표를 지우지 않도록 수정 · 주입된 쉼표만 골라 제거하도록 쉼표 제거 스크립트 개선 · 진단 규칙 · 빠른 규칙 문서에 쉼표 판정 기준 반영</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(0c17f2c까지): 디자인 로고 제공처 MartLLM 주소 수정 · 동기화 시 브랜드명과 코랄·퍼플·민트 팔레트 유지 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.17</sub> | <sub>하네스</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>**설치 · 업데이트 안내와 문서 최신화 · 고객사 표기 정리** — 설치 안내(`ONBOARDING.md`)를 지금 설치 방식으로 새로 작성(공유 리포 받기 → `share/update.sh` → 패키지 · 환경 점검 → 하네스 폴더에서 시작 → 첫 요청 · 선택 도구 · 문제 해결) · 업데이트 안내(`UPDATE-GUIDE.md`)를 자동 · 수동 업데이트 · 업데이트 뒤 점검 · 예전 방식 설치 PC 정리로 교체 · 사내 서버 · 접속 설정 안내 삭제(작성 규칙 = `guides/` 한 곳 · `fetch_guide.py`는 `guides/`만 읽는 도구로 단순화 · 출력은 규칙 파일 머리 줄 외 동일 · 이전 판 인자는 호환용으로 유지) · `SKILL.md` · `CLAUDE.md` · `README.md` · `GUIDE.md` · `HISTORY.md` · `guides/` 안내 문구를 지금 구성 기준으로 정리(사본 9종 표기 · 없는 규칙 문서 참조 정리 · 어드민 작성자 기본값 표기) · 고객사 표기 삭제(어드민 견본 화면 코드를 중립 코드 `DEMO`로 · 파일 9개 이름 변경 · 견본 글자 · 주소 정리 · 어드민 SB 결과물은 바꾼 글자 외 동일) · 기준 PRD 샘플 페이지의 주소 표기를 일반 표기로</sub> | <sub>김단영</sub> |
 |  | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 4건(b8120d2까지): init --force 시 사용자 스킬 폴더 덮어쓰기 방지 수정 · 브라질 포르투갈어 검색 별칭 추가 · 브랜드 에셋 검증 시 경로 구분자 처리 수정</sub> | <sub>김단영</sub> |
@@ -556,7 +566,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>**배포 패키징**: 루트 `CLAUDE.md`(현관문) + `input/`·`output/`·`.gitignore` + 상대경로 이식성 확인</sub> | <sub>—</sub> |
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>`examples/` few-shot 라이브러리 추가(과거 완성본 4종 + INDEX)</sub> | <sub>—</sub> |
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>**corpus 집단기억** 추가(`corpus/`·`scripts/corpus.py`·`.env`) — 산출물 누적, 유사 선례 검색-증강, qa PASS 시 자동 push</sub> | <sub>—</sub> |
-|  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>GitLab 배포: code.etribe.co.kr/smart-technology/harness_st. **브랜치 2개 — `etribe`(도구 코드, clone 대상) / `corpus`(데이터, orphan)**. main은 protected(미사용)</sub> | <sub>—</sub> |
+|  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>GitLab 배포: 사내 GitLab 프로젝트. **브랜치 2개 — `etribe`(도구 코드, clone 대상) / `corpus`(데이터, orphan)**. main은 protected(미사용)</sub> | <sub>—</sub> |
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>builder "클래스 발명 금지" 규칙 + `scripts/check_classes.py` orphan-class 가드(qa (i))</sub> | <sub>—</sub> |
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>**corpus를 별도 `corpus` 브랜치로 분리**(etribe=코드/corpus=데이터). corpus.py가 gitignored `.corpus/`에 클론·commit·push</sub> | <sub>—</sub> |
 |  | <sub>하네스</sub> | <sub>[proposal](agent/proposal/README.md)</sub> | <sub>**IA 추출 고도화**: `scripts/ia_extract.py`(메가패널 정본·탭/그룹/외부 type·page/view 이중카운트·footer·로그인·경계bleed 섹션비율 dedup) + `ia-extraction-upgrade.md`(오류7·규칙·스키마) + site-ia-extraction/analyst/methodology/report-spec 연결</sub> | <sub>—</sub> |
