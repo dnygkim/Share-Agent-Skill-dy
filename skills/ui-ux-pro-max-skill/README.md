@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 6건(5d580c3까지): React 가이드의 RSC 보안 기준 버전 상향 · 디자인 시스템에서 중국어 글꼴 지정을 지역 기본값보다 우선 적용 · 로고 생성 시 --industry 옵션과 브랜드 고유 글자 사용 수정 | 2026-12-25 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 3건(813772f까지): CIP 프레젠테이션에 JPEG · WebP 목업 포함 · 검색 시 필수 데이터 파일이 없으면 오류로 중단 · MCP 사전 승인 범위를 번들 서버로 한정 | 2026-12-24 | 김단영 |
 | 사용 가이드 `사용가이드.html` v2.15.0 기준 최신화 — 검색 DB 수치(스타일 80 · 컬러 194 · 서체 조합 74 · 제품 유형 194 · UX 지침 141 · 스택 23 · 추론 규칙 194) · 컬러 토큰 16종 · 추천 예시 재실행 결과 · 스택 감지 불가 시 질문 · 0건 재시도 문구 반영 | 2026-12-24 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 5건(8b5fb8c까지): 갤러리 상태 변경 시 선택 불가 유형·복잡도 필터 해제 · 갤러리 구현 체크리스트에 단계별 체크박스 표시 · 디자인 시스템 검사에서 HTML 속성 경계 내 인라인 스타일 확인 | 2026-12-23 | 김단영 |
@@ -61,9 +62,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`813772f`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/813772fca40395c162d07851e652ce9f01d1c0f1)(2026-12-24) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`5d580c3`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/5d580c32798bb449a667760551e4aeec8c257093)(2026-12-25) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: 813772fca40395c162d07851e652ce9f01d1c0f1 -->
+<!-- upstream-sha: 5d580c32798bb449a667760551e4aeec8c257093 -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
