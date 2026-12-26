@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 슬랙 릴리즈노트 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략 · 같은 채널에서 봇 멘션으로 문의 · 기능 추가 검토 요청</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `4acc4f0`(2026.12.25 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 255건(최신 2026.12.25)
+**현재 반영본** — 원본 `4acc4f0`(2026.12.25 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 256건(최신 2026.12.26)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`에서 개인 전용 · 원본 리포 전용 항목만 뺀 나머지를 1:1로 담고, 매주 원본 최신본으로 갱신
@@ -181,7 +181,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 255건 · 최신 2026.12.25). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 256건 · 최신 2026.12.26). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -204,6 +204,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 
 | <sub>일자</sub> | <sub>공통</sub> | <sub>하네스</sub> | <sub>스킬</sub> |
 |:---:|:---|:---|:---|
+| <sub>2026.12.26</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.25</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.24</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md) · [proposal](agent/proposal/README.md)</sub> | <sub>[Slack-Bot](skills/Slack-Bot/README.md) · [ia-builder](skills/ia-builder/README.md) · [ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.23</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -270,10 +271,11 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 65건</summary>
+<summary><b>2026.12</b> · 66건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
+| <sub>2026.12.26</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 7건(990fab9까지): uipro update 시 설치된 어시스턴트만 갱신 · Windsurf · OpenCode 전역 설치 경로를 실제 읽는 위치로 수정 · 검색 정확도 개선: 약식 hex 색상 매칭 · 쇼핑몰 쿼리 분류 수정 · 한국어 README 번역 갱신</sub> | <sub>김단영</sub> |
 | <sub>2026.12.25</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 6건(5d580c3까지): React 가이드의 RSC 보안 기준 버전 상향 · 디자인 시스템에서 중국어 글꼴 지정을 지역 기본값보다 우선 적용 · 로고 생성 시 --industry 옵션과 브랜드 고유 글자 사용 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.24</sub> | <sub>공통</sub> | <sub>[global-house-style](global-house-style/README.md)</sub> | <sub>README 전역 규칙 표 최신화 — 6종 → 11종, `CLAUDE.md`에 먼저 들어간 규칙 5종 반영: 언어 · 메모리 갱신 · 완료 보고 전 검증 · 환경 기본값(2026.12.03) · 디자인 작업 = 같이 성장(2026.11.25) · 구글 드라이브 찾기 = 색인 먼저(2026.12.03) · 브라우저 = ego lite 기본(2026.12.09) · 하위 에이전트 자동 분담(2026.12.23), 단이 절 사용자 호칭(2026.12.10) 반영</sub> | <sub>김단영</sub> |
 |  | <sub>하네스</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>**A2UI 입력 폼 템플릿 추가(웹 화면 연동용)** — 단계마다 묻는 질문을 웹 화면의 입력 폼으로 받는 선언형 계약 `templates/a2ui/` 신설(질문 유형 10종 스키마 `question-types.schema.json` · 폼 색인 `catalog.json` · 단계 · 분기별 폼 14종 `forms/` = 준비 Step 0 ~ 0.3 · Step 0.5 · 갈리는 요청의 후보 선택 · A ~ H · 기능 ID / 어드민 분기 · 연동 개발 안내 `README.md`) · 「기본으로」로 정할 수 없는 질문(SEO · GEO 적용 · 화면 대응 방식 · 퍼블리싱 방식 등)은 자동 기입 금지 표기(`allowAutoDefault: false`) · 테스트 계정 비밀번호 같은 민감 입력은 파일 기록 금지 표기(`secret: true`) · 터미널 대화의 질문은 기존 `rules/*.md` 그대로 · 검증 도구 `scripts/validate_a2ui.py`(표준 라이브러리 · 필수 키 · 질문 유형 · 선택지 · 조건부 표시 대상 · 색인 누락 · 불일치 점검) · 문서 반영 = `GUIDE.md`(준비 · 4.1 구조 · 4.3 도구 · 4.5 A2UI 입력 폼 신설) · `README.md`(폴더 구성 · 용어 · 자주 묻는 질문) · `CLAUDE.md` 폴더 표 · `UPDATE-GUIDE.md` 점검 표 · 함께 정리 = 문서에 빠져 있던 도구 · 양식(`tc_from_json.py` · `admin_screen.py` · `wirekit.py` · `templates/html/` · 관리자 화면 스타일 3종 · WBS · 대장 입력 양식)과 H-4 WBS · H-5 통합관리대장 · `python-docx` 표기 보강 · 시험: 폼 14종 · 질문 88개 검증 통과</sub> | <sub>김단영</sub> |
