@@ -45,3 +45,5 @@
 | R-0039 | 2026-12-12 | 2025-07 | 항공 | 운영 제안 — 유지관리 방안 중 업무 자동화 절(작성 중 판) | PDF 5장 | expressions · diagrams · infographics · design-elements |
 | R-0040 | 2026-12-19 | 2026-12 | 복합 리조트 · 관광 | 웹 플랫폼 개편 사전제언(사전 미팅용 · 결과 전) | HTML 발표본 v0.1 — 앞 9장 본문 · 발표 노트 · 토큰(10장부터 이미지 내장으로 잘림) | expressions · diagrams · infographics · design-elements |
 | R-0041 | 2026-12-19 | 2026-12 | 그룹 IT 계열사 | UX 전략 협력사 선정 제안(경쟁 · 작성 중 · 결과 전) | HTML 작업본 — 디자인 토큰만(커넥터가 CSS 중간에서 자름 · 본문 없음) | design-elements |
+| R-0042 | 2026-12-26 | 2026-12 | 자동차 커머스 플랫폼 | 디자인 · 퍼블리싱 운영 제안(경쟁 · 제출본 · 결과 전) | HTML 제출본 26장 — 앞 12장 본문 · 토큰(뒤쪽은 커넥터가 자름) | expressions · diagrams · infographics · design-elements |
+| R-0043 | 2026-12-26 | 2026-12 | 그룹 IT 계열사 | UX 전략 협력사 선정 제안(경쟁 · 결과 전 · R-0041과 같은 건) | PPTX 약 70장 본문(발표본 HTML은 CSS에서 잘려 같은 날 PPTX 판으로) | expressions · diagrams · infographics · design-elements |
