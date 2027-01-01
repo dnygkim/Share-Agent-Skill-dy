@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_d1_ia",
+  "stage": "D-1",
+  "stageLabel": "IA",
+  "title": "IA 메뉴구조 착수 확인 및 확정 GATE",
+  "description": "D 단계 착수 필수 항목(SEO·GEO 적용)과 IA 양식·트리 구조를 확정합니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/project-kickoff.md",
+    "rules/seo-geo.md",
+    "rules/output-contract.md"
+  ],
+  "questions": [
+    {
+      "id": "seo_geo",
+      "type": "select_or_text",
+      "label": "SEO · GEO 적용 대상 (D 단계 착수 필수)",
+      "prompt": "값이 미정이면 답을 받기 전에 D 단계를 시작할 수 없습니다. ('나중에/알아서' 불가)",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "target",
+          "label": "대상",
+          "description": "IA 비고 열에 색인 대상/제외 표기 및 깊이 4 이상 점검"
+        },
+        {
+          "value": "excluded",
+          "label": "대상 제외",
+          "extraInput": {
+            "key": "exclude_reason",
+            "label": "제외 사유",
+            "placeholder": "예: 내부 관리자 전용",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/seo-geo.md §3.1"
+    },
+    {
+      "id": "ia_format",
+      "type": "select_or_text",
+      "label": "IA 문서 형태",
+      "required": true,
+      "allowAutoDefault": true,
+      "default": "excel_4depth",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "excel_4depth",
+          "label": "엑셀 · 4단계 연결형 헤더",
+          "badge": "기본"
+        },
+        {
+          "value": "excel_platform",
+          "label": "엑셀 · 플랫폼형"
+        },
+        {
+          "value": "html_doc",
+          "label": "HTML (문서형)"
+        },
+        {
+          "value": "custom",
+          "label": "내 양식",
+          "extraInput": {
+            "key": "custom_path",
+            "label": "양식 파일 경로",
+            "placeholder": "기존 IA 엑셀 경로",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/output-contract.md §3"
+    },
+    {
+      "id": "ia_gate_step",
+      "type": "single_select",
+      "label": "IA 승인 단계 (트리 → 골격 v0.1 → 최종 확정)",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "approve_tree",
+          "label": "트리 미리보기 승인 → 골격(v0.1) 생성"
+        },
+        {
+          "value": "approve_final",
+          "label": "IA 최종 확정 (D-2 화면코드 진입 가능)",
+          "badge": "GATE"
+        },
+        {
+          "value": "revise",
+          "label": "메뉴·뎁스 수정 요청",
+          "extraInput": {
+            "key": "revision_note",
+            "label": "수정할 메뉴/화면",
+            "placeholder": "수정 내용 입력",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md D-1 GATE"
+    }
+  ],
+  "actions": [
+    {
+      "id": "request_revision",
+      "label": "수정 요청",
+      "kind": "secondary",
+      "behavior": "request_revision",
+      "validateRequired": false
+    },
+    {
+      "id": "approve_ia",
+      "label": "IA 확인 / 확정",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}

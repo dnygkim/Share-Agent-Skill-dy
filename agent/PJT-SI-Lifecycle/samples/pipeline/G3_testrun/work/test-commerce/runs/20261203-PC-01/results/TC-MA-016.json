@@ -1,0 +1,24 @@
+{
+  "tc_id": "TC-MA-016",
+  "scenario_id": "TS-MA-003",
+  "result": "Block",
+  "hold_code": "EXPECT",
+  "repro": "",
+  "env": "PC · Chrome 158.0.8127.88(headless) · Windows 11 Pro · 폭 1440 / 1081 / 1080 / 761 / 760 / 390px(높이 900)",
+  "actual": "주소 동일(/FO-SB-PW-MA-00001.html) 상태에서 폭별 배치 차이 확인\n1440 · 1081px: 추천 상품 4열 · 메인 비주얼 가로 배치(이미지 자리 3:1 옆 문구) · GNB 글자 표시 · 카테고리와 검색 칸 한 줄\n1080 · 761px: 추천 상품 3열 · 나머지 배치 동일\n760 · 390px: 추천 상품 2열 · 메인 비주얼 세로 배치(이미지 자리 2:1 아래 문구) · GNB 아이콘만 표시 · 검색 칸 다음 줄 전체 폭\n배치가 바뀌는 폭: 1080px 이하 · 760px 이하",
+  "note": "기대결과 미정(폭별 배치 규칙 — QA-25) · 절차 2의 창 폭 변경은 폭별 새 접속으로 대체(실행 도구에 창 폭 변경 액션 부재) · TC-MA-016.png = 760px 추천 상품 영역",
+  "evidence": [
+    "evidence/20261203-PC-01/TC-MA-016.png",
+    "evidence/20261203-PC-01/TC-MA-016_w1440.png",
+    "evidence/20261203-PC-01/TC-MA-016_w1081.png",
+    "evidence/20261203-PC-01/TC-MA-016_w1080.png",
+    "evidence/20261203-PC-01/TC-MA-016_w761.png",
+    "evidence/20261203-PC-01/TC-MA-016_w760.png",
+    "evidence/20261203-PC-01/TC-MA-016_w390.png"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "started": "2026-12-03T19:14:21+09:00",
+  "finished": "2026-12-03T19:14:37+09:00"
+}

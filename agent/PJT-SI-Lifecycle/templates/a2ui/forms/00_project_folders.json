@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "kickoff_folders_board",
+  "stage": "Step 0.5",
+  "stageLabel": "폴더 · 이슈 보드",
+  "title": "프로젝트 폴더 구조 및 GitLab 이슈 보드 설정",
+  "description": "project_folders.py · issue_board.py 실행을 위한 폴더 구조 · 생성 위치 · 이슈 보드 단계를 확인합니다.",
+  "gateType": "input",
+  "sourceRules": [
+    "rules/project-kickoff.md"
+  ],
+  "questions": [
+    {
+      "id": "folder_structure",
+      "type": "select_or_text",
+      "label": "프로젝트 폴더 구조",
+      "prompt": "프로젝트 폴더를 어떤 구조로 만들까요?",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "cards",
+      "options": [
+        {
+          "value": "build",
+          "label": "A) 구축 프로젝트형 (55개 폴더)",
+          "description": "00. 통제관리 ~ 06. 기타 + 각 폴더별 99. History"
+        },
+        {
+          "value": "basic",
+          "label": "B) 기본형 (11개 폴더)",
+          "description": "01. Resource · 02. Work · 03. Business · 04. Output · 99. Backup"
+        },
+        {
+          "value": "custom",
+          "label": "C) 내 구조",
+          "extraInput": {
+            "key": "template_dir",
+            "label": "기준 폴더 경로",
+            "placeholder": "예: ./templates/standard-folders",
+            "required": true
+          }
+        },
+        {
+          "value": "skip",
+          "label": "D) 생성 생략"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md Step 0.5"
+    },
+    {
+      "id": "folder_location",
+      "type": "select_or_text",
+      "label": "생성 위치",
+      "prompt": "어디에 만들까요?",
+      "required": true,
+      "allowAutoDefault": false,
+      "visibleWhen": {
+        "field": "folder_structure",
+        "notEquals": "skip"
+      },
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "local",
+          "label": "1) 로컬 PC",
+          "extraInput": {
+            "key": "local_path",
+            "label": "상위 폴더 경로 및 폴더명",
+            "placeholder": "예: ./projects/TCM",
+            "required": true
+          }
+        },
+        {
+          "value": "gitlab",
+          "label": "2) GitLab",
+          "extraInput": {
+            "key": "gitlab_url",
+            "label": "GitLab 저장소 주소",
+            "placeholder": "https://gitlab.example.com/group/project",
+            "required": true
+          }
+        },
+        {
+          "value": "both",
+          "label": "3) 둘 다 (로컬 생성 후 GitLab 반영)",
+          "extraInput": {
+            "key": "both_paths",
+            "label": "로컬 경로 + GitLab 주소",
+            "placeholder": "로컬 경로 / GitLab URL",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md Step 0.5"
+    },
+    {
+      "id": "confirm_git_push",
+      "type": "toggle",
+      "label": "원격 저장소 올리기(push) 허용",
+      "prompt": "폴더 생성 후 GitLab 원격 저장소로 push(--push)까지 진행할까요?",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": false,
+      "visibleWhen": {
+        "field": "folder_location",
+        "in": [
+          "gitlab",
+          "both"
+        ]
+      },
+      "uiHint": "switch",
+      "sourceRef": "rules/project-kickoff.md Step 0.5"
+    },
+    {
+      "id": "issue_board_mode",
+      "type": "select_or_text",
+      "label": "GitLab 이슈 보드 단계",
+      "prompt": "이슈 보드의 단계를 어떻게 둘까요?",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "default_board",
+      "visibleWhen": {
+        "field": "folder_location",
+        "in": [
+          "gitlab",
+          "both"
+        ]
+      },
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "default_board",
+          "label": "가) 기본 단계 그대로",
+          "description": "Development(요청→협의→결정→리스크→완료) / 담당자별(기획→개발→고객사)"
+        },
+        {
+          "value": "custom_board",
+          "label": "나) 단계 변경",
+          "extraInput": {
+            "key": "board_changes",
+            "label": "변경할 보드 · 단계 내역",
+            "placeholder": "예: 보드명, 추가/제외할 라벨 순서",
+            "required": true
+          }
+        },
+        {
+          "value": "skip_board",
+          "label": "다) 이슈 보드 생략"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md Step 0.5"
+    },
+    {
+      "id": "customer_label",
+      "type": "text",
+      "label": "고객사 표기 (대상:{고객사})",
+      "prompt": "이슈 보드 라벨 `대상:{고객사}`에 쓸 고객사 표기를 입력해 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "visibleWhen": {
+        "field": "issue_board_mode",
+        "in": [
+          "default_board",
+          "custom_board"
+        ]
+      },
+      "placeholder": "예: A사, 고객사명",
+      "sourceRef": "rules/project-kickoff.md Step 0.5"
+    },
+    {
+      "id": "confirm_board_apply",
+      "type": "toggle",
+      "label": "미리보기 확인 후 실제 적용(--apply)",
+      "prompt": "미리보기 점검을 통과하면 GitLab에 실제 보드·라벨을 생성할까요?",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": false,
+      "visibleWhen": {
+        "field": "issue_board_mode",
+        "in": [
+          "default_board",
+          "custom_board"
+        ]
+      },
+      "uiHint": "switch",
+      "sourceRef": "rules/project-kickoff.md Step 0.5"
+    }
+  ],
+  "actions": [
+    {
+      "id": "skip_step05",
+      "label": "건너뛰기",
+      "kind": "ghost",
+      "behavior": "skip",
+      "validateRequired": false
+    },
+    {
+      "id": "submit_step05",
+      "label": "폴더 · 보드 실행",
+      "kind": "primary",
+      "behavior": "submit",
+      "validateRequired": true
+    }
+  ]
+}

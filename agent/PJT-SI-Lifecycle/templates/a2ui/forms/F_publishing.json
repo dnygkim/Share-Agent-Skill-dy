@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_f_publishing",
+  "stage": "F",
+  "stageLabel": "퍼블리싱",
+  "title": "F-1 마크업 환경 확인 및 퍼블리싱 확정 GATE",
+  "description": "SEO/GEO 적용 · 퍼블리싱 방식(정적 vs React, 기본값 없음) · 브라우저 · 접근성 · 코딩리스트 환경을 확정합니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/publishing.md",
+    "rules/seo-geo.md"
+  ],
+  "sections": [
+    {
+      "id": "f_core",
+      "title": "필수 착수 확인 (SEO/GEO · 퍼블리싱 방식)"
+    },
+    {
+      "id": "f_static",
+      "title": "정적 마크업 상세 설정",
+      "visibleWhen": {
+        "field": "publish_mode",
+        "equals": "static"
+      }
+    },
+    {
+      "id": "f_react",
+      "title": "React 구성 상세 설정",
+      "visibleWhen": {
+        "field": "publish_mode",
+        "equals": "react"
+      }
+    },
+    {
+      "id": "f_common",
+      "title": "브라우저 · 접근성 · 인계 조건"
+    }
+  ],
+  "questions": [
+    {
+      "id": "seo_geo",
+      "section": "f_core",
+      "type": "select_or_text",
+      "label": "SEO · GEO 적용 (확인 표 첫 행 — 필수)",
+      "prompt": "진행 기록/PRD 값이 미정이거나 단독 퍼블리싱이면 답을 받기 전 화면을 만들지 않습니다.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "target",
+          "label": "대상",
+          "description": "화면설계서 정의대로 메타·제목·구조화 데이터 마크업 반영"
+        },
+        {
+          "value": "excluded",
+          "label": "대상 제외",
+          "extraInput": {
+            "key": "exclude_reason",
+            "label": "제외 사유",
+            "placeholder": "예: 사내 시스템",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/publishing.md F-1"
+    },
+    {
+      "id": "publish_mode",
+      "section": "f_core",
+      "type": "select_or_text",
+      "label": "퍼블리싱 방식 (정해진 기본값 없음 — 필수 확정)",
+      "prompt": "프로젝트마다 정하는 값입니다. 짐작해 정적으로 시작하지 않습니다.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "cards",
+      "options": [
+        {
+          "value": "static",
+          "label": "정적 (HTML · SCSS · JavaScript)",
+          "description": "화면 하나 = 파일 하나(화면ID.html) + 00_코딩리스트.html"
+        },
+        {
+          "value": "react",
+          "label": "React (페이지 컴포넌트 · TSX)",
+          "description": "개발팀 기준(번들러·라우팅·스타일·Astryx 연결)으로 구성"
+        },
+        {
+          "value": "other",
+          "label": "다른 프레임워크 / 템플릿 엔진",
+          "extraInput": {
+            "key": "framework_name",
+            "label": "지정 스택",
+            "placeholder": "예: Vue 3, Next.js, Thymeleaf",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/publishing.md F-1"
+    },
+    {
+      "id": "static_css_mode",
+      "section": "f_static",
+      "type": "select_or_text",
+      "label": "CSS · 스타일 방식",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "scss_compile",
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "scss_compile",
+          "label": "SCSS → CSS 컴파일 (토큰 → 기본 → 컴포넌트 → 화면)",
+          "badge": "기본"
+        },
+        {
+          "value": "plain_css",
+          "label": "순수 CSS 직접 작성 (Sass 미설치 시)"
+        },
+        {
+          "value": "custom_css",
+          "label": "별도 네이밍/단위 지정",
+          "extraInput": {
+            "key": "css_rule",
+            "label": "규칙 (BEM · rem/px 등)",
+            "placeholder": "예: BEM + rem",
+            "required": false
+          }
+        }
+      ],
+      "sourceRef": "rules/publishing.md F-1"
+    },
+    {
+      "id": "static_js_mode",
+      "section": "f_static",
+      "type": "select_or_text",
+      "label": "JavaScript 방식",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "vanilla",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "vanilla",
+          "label": "순수 JavaScript",
+          "badge": "기본"
+        },
+        {
+          "value": "with_libs",
+          "label": "지정 라이브러리 포함",
+          "extraInput": {
+            "key": "js_libs",
+            "label": "라이브러리 목록",
+            "placeholder": "예: Swiper, Flatpickr",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/publishing.md F-1"
+    },
+    {
+      "id": "react_stack_spec",
+      "section": "f_react",
+      "type": "text",
+      "label": "React 개발팀 기준 (버전 · 번들러 · 라우팅 · 스타일 · SSR 여부)",
+      "prompt": "SEO·GEO 대상이면 SSR/정적 생성 여부도 함께 적어 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "multiline": true,
+      "placeholder": "예: React 19 · Vite · Tailwind CSS · Astryx 원본 이어쓰기",
+      "sourceRef": "rules/publishing.md F-1"
+    },
+    {
+      "id": "kit_import_mode",
+      "section": "f_common",
+      "type": "single_select",
+      "label": "taste-skill / Astryx 시안 반입 방식 (해당 시안 존재 시)",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "import_kit",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "import_kit",
+          "label": "키트 반입 / 원본 이어 쓰기",
+          "badge": "기본"
+        },
+        {
+          "value": "rewrite",
+          "label": "다시 짜기 (프로젝트 SCSS/JS로 이식)"
+        }
+      ],
+      "sourceRef": "rules/publishing.md F-1"
+    },
+    {
+      "id": "browsers",
+      "section": "f_common",
+      "type": "select_or_text",
+      "label": "지원 브라우저",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "modern_2",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "modern_2",
+          "label": "Chrome · Edge · Safari 최신 2개 판 · 삼성 인터넷",
+          "badge": "기본"
+        },
+        {
+          "value": "custom_browser",
+          "label": "고객 지정 브라우저",
+          "extraInput": {
+            "key": "browser_list",
+            "label": "브라우저 범위",
+            "placeholder": "예: 사내 Chrome 110 이상",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/publishing.md F-1"
+    },
+    {
+      "id": "accessibility",
+      "section": "f_common",
+      "type": "select_or_text",
+      "label": "접근성 수준",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "standard_a11y",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "standard_a11y",
+          "label": "기본 (키보드 조작 · 대체 글자 · 대비 4.5:1 · 동작 줄이기)",
+          "badge": "기본"
+        },
+        {
+          "value": "wa_cert",
+          "label": "웹 접근성 품질인증 (WA 인증) 수준"
+        }
+      ],
+      "sourceRef": "rules/publishing.md F-1"
+    },
+    {
+      "id": "handover_format",
+      "section": "f_common",
+      "type": "select_or_text",
+      "label": "인계 대상 · 형식",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "dev_team_dir",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "dev_team_dir",
+          "label": "개발팀에 폴더 그대로 인계 + 00_코딩리스트.html",
+          "badge": "기본"
+        },
+        {
+          "value": "custom_handover",
+          "label": "별도 인계 형식 (압축 · 저장소 · 서버)",
+          "extraInput": {
+            "key": "handover_detail",
+            "label": "인계 형식",
+            "placeholder": "예: GitLab MR / zip 납품",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/publishing.md F-1"
+    }
+  ],
+  "actions": [
+    {
+      "id": "approve_f1",
+      "label": "마크업 환경 확정 및 퍼블리싱 시작",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}

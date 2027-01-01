@@ -1,0 +1,14 @@
+# 이름: 기본형
+# 설명: 자료(Resource) · 작업(Work) · 사업(Business) · 산출(Output) · 백업(Backup) 다섯 묶음
+# 출처: 사용자 제공 샘플 「@ 폴더구조 샘플」 (2026-12-09 · 폴더 이름만 수록)
+01. Resource
+01. Resource/00. Client Input
+01. Resource/01. Research
+01. Resource/02. Profile
+02. Work
+02. Work/AI추출
+02. Work/MD파일
+02. Work/old
+03. Business
+04. Output
+99. Backup

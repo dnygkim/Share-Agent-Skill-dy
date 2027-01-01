@@ -1,0 +1,26 @@
+{
+  "_안내": [
+    "D-1 IA 생성의 기본 규격(D-2 화면코드 연결형 헤더) — ia-builder 입력 JSON 양식. rules/project-kickoff.md D-1",
+    "첫 열 이름을 No. 로, 화면타입 열을 Depth 열 앞에 둔다 — D-2 화면코드(screen-spec-id)의 파서가 이 헤더로 표를 찾는다",
+    "화면타입 값: Page · Popup · Layer · Tab · Bottom Sheet. 화면이 없는 상위 메뉴 행은 Menu",
+    "시트는 채널 단위(Front / Admin). code 는 Depth 경로 번호(1 · 1.1 · 1.1.1)",
+    "SEO · GEO 적용 대상이면 화면 행의 note 앞에 「검색: 대상 — (대표 질의)」 또는 「검색: 제외 — (사유)」를 적는다 — 다른 비고와는 「 / 」로 나눈다 · 팝업과 메뉴 행 제외 (rules/seo-geo.md §3.3)",
+    "이 _안내 키는 ia-builder 가 읽지 않는다. 지워도 된다"
+  ],
+  "project": {"name": "{{서비스명}}", "author": "{{작성자}}", "author_date": "{{시작일}}", "version": "v0.1"},
+  "doc_type": "IA(메뉴구조도)",
+  "max_depth": 3,
+  "labels": {"code": "No."},
+  "layout": ["code", {"key": "ui_type", "label": "화면타입", "width": 14, "align": "center"}, "depths", "page_def", "detail", "note"],
+  "sheets": [
+    {
+      "sheet_name": "Front",
+      "title": "{{서비스명}} IA — Front",
+      "rows": [
+        {"depth": 1, "name": "(1Depth 화면)", "code": "1", "ui_type": "Page", "page_def": "(화면 유형 — 핵심 목적)", "detail": "(화면 안 구체 요소)", "note": ""},
+        {"depth": 1, "name": "(1Depth 메뉴)", "code": "2", "ui_type": "Menu"},
+        {"depth": 2, "name": "(2Depth 화면)", "code": "2.1", "ui_type": "Page", "page_def": "", "detail": "", "note": ""}
+      ]
+    }
+  ]
+}

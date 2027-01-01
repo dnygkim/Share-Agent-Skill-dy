@@ -1,0 +1,187 @@
+{
+  "plan": "../samples/pipeline/G3_testrun/work/test-commerce/runs/20261203-PC-01/plan_TS-MA-003_8-w1440.json",
+  "browser": "chromium",
+  "device": null,
+  "headed": false,
+  "monitor": "",
+  "results": [
+    {
+      "tc_id": "TC-MA-019",
+      "ok": true,
+      "steps": [
+        {
+          "i": 1,
+          "action": "goto",
+          "ok": true,
+          "error": null,
+          "ms": 69
+        },
+        {
+          "i": 2,
+          "action": "scroll",
+          "ok": true,
+          "error": null,
+          "ms": 47
+        },
+        {
+          "i": 3,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 516
+        },
+        {
+          "i": 4,
+          "action": "expect_visible",
+          "ok": true,
+          "error": null,
+          "ms": 38
+        },
+        {
+          "i": 5,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 5
+        },
+        {
+          "i": 6,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 7,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 8,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 9,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 10,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 52
+        },
+        {
+          "i": 11,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 12,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 28
+        },
+        {
+          "i": 13,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 14,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 33
+        },
+        {
+          "i": 15,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 16,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 170
+        },
+        {
+          "i": 17,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 5
+        },
+        {
+          "i": 18,
+          "action": "expect_count",
+          "ok": true,
+          "error": null,
+          "ms": 3
+        },
+        {
+          "i": 19,
+          "action": "click",
+          "ok": true,
+          "error": null,
+          "ms": 67
+        },
+        {
+          "i": 20,
+          "action": "wait",
+          "ok": true,
+          "error": null,
+          "ms": 2
+        },
+        {
+          "i": 21,
+          "action": "expect_url",
+          "ok": true,
+          "error": null,
+          "ms": 0
+        },
+        {
+          "i": 22,
+          "action": "expect_text",
+          "ok": true,
+          "error": null,
+          "ms": 36
+        },
+        {
+          "i": 23,
+          "action": "screenshot",
+          "ok": true,
+          "error": null,
+          "ms": 166
+        }
+      ],
+      "screenshots": [
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-019_footer.png",
+        "..\\samples\\pipeline\\G3_testrun\\evidence\\20261203-PC-01\\TC-MA-019.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "started": "2026-12-03T19:14:43+09:00",
+      "finished": "2026-12-03T19:14:44+09:00"
+    }
+  ]
+}

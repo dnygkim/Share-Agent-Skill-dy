@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_a_requirements",
+  "stage": "A",
+  "stageLabel": "요구사항",
+  "title": "요구사항 정의 입력 및 확정 GATE",
+  "description": "회의록·RFP·고객 자료에서 도출한 요구사항을 검토·편집하고 확정합니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/project-kickoff.md",
+    "rules/seo-geo.md"
+  ],
+  "questions": [
+    {
+      "id": "source_files",
+      "type": "file_upload",
+      "label": "참고 자료 첨부 (회의록 · RFP · 기존 문서)",
+      "prompt": "요구사항을 도출할 원문 파일이나 경로를 첨부해 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "multiple": true,
+      "allowPathText": true,
+      "accept": [
+        ".pdf",
+        ".docx",
+        ".xlsx",
+        ".md",
+        ".txt",
+        ".pptx"
+      ],
+      "sourceRef": "rules/project-kickoff.md A"
+    },
+    {
+      "id": "add_seo_nfr",
+      "type": "toggle",
+      "label": "SEO · GEO 비기능 요구사항 추가 여부",
+      "prompt": "SEO · GEO 적용 대상인데 받은 자료에 해당 요구가 없습니다. 비기능 요구로 더할까요?",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": true,
+      "uiHint": "switch",
+      "sourceRef": "rules/seo-geo.md §3.2"
+    },
+    {
+      "id": "requirements_rows",
+      "type": "editable_table",
+      "label": "요구사항 목록 확인 · 선별 (GATE)",
+      "prompt": "체크된 항목만 요구사항 정의서와 다음 단계(PRD)에 반영합니다. AI 추정 항목과 우선순위 미정 항목을 꼭 확인해 주세요.",
+      "required": true,
+      "allowAutoDefault": true,
+      "selectableRows": true,
+      "allowAddRow": true,
+      "allowRemoveRow": true,
+      "columns": [
+        {
+          "key": "reqId",
+          "label": "요구사항 ID",
+          "editor": "text",
+          "width": "120px"
+        },
+        {
+          "key": "channel",
+          "label": "채널",
+          "editor": "select",
+          "options": [
+            "FO",
+            "BO",
+            "공통"
+          ]
+        },
+        {
+          "key": "title",
+          "label": "요구사항명",
+          "editor": "text"
+        },
+        {
+          "key": "priority",
+          "label": "우선순위",
+          "editor": "select",
+          "options": [
+            "필수",
+            "높음",
+            "보통",
+            "낮음",
+            "미정"
+          ]
+        },
+        {
+          "key": "source",
+          "label": "출처/구분",
+          "editor": "text",
+          "width": "140px"
+        }
+      ],
+      "defaultRows": [
+        {
+          "reqId": "REQ-FO-001",
+          "channel": "FO",
+          "title": "상품 목록 조회 및 필터링",
+          "priority": "필수",
+          "source": "RFP p.4"
+        },
+        {
+          "reqId": "REQ-FO-002",
+          "channel": "FO",
+          "title": "장바구니 및 주문/결제 처리",
+          "priority": "필수",
+          "source": "회의록 1차"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md A GATE"
+    },
+    {
+      "id": "gate_decision",
+      "type": "single_select",
+      "label": "요구사항 확정 판정",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "approve",
+          "label": "요구사항 확정 (엑셀 생성 및 다음 단계 준비)",
+          "badge": "GATE"
+        },
+        {
+          "value": "revise",
+          "label": "수정 · 보완 요청",
+          "extraInput": {
+            "key": "revision_note",
+            "label": "수정 요청 사항",
+            "placeholder": "추가·제외할 요구사항을 적어 주세요",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md A GATE"
+    }
+  ],
+  "actions": [
+    {
+      "id": "request_revision",
+      "label": "수정 요청",
+      "kind": "secondary",
+      "behavior": "request_revision",
+      "validateRequired": false
+    },
+    {
+      "id": "approve_requirements",
+      "label": "요구사항 확정",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}

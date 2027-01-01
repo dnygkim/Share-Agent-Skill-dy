@@ -1,0 +1,18 @@
+{
+  "tc_id": "TC-MA-001",
+  "scenario_id": "TS-MA-001",
+  "result": "Pass",
+  "actual": "",
+  "repro": "",
+  "env": "PC · Chrome 158.0.8127.88(headless) · Windows 11 Pro · 1440×900",
+  "hold_code": null,
+  "note": "참고: 메인 비주얼 · 상품 사진은 자리 표시 상태(퍼블리싱 견본) · 외부 글꼴 주소 차단 실행으로 대체 글꼴 표시 · favicon 미지정으로 /favicon.ico 요청 404",
+  "evidence": [
+    "evidence/20261203-PC-01/TC-MA-001.png"
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "started": "2026-12-03T19:08:37+09:00",
+  "finished": "2026-12-03T19:08:37+09:00"
+}

@@ -1,0 +1,129 @@
+{
+  "browser": "chromium",
+  "channel": "chrome",
+  "launch_args": [
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "base_url": "http://127.0.0.1:52433",
+  "tcs": [
+    {
+      "tc_id": "TC-MA-019",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "차터 — 비로그인 상태(새 브라우저 컨텍스트)"
+        },
+        {
+          "action": "scroll",
+          "dy": 900,
+          "memo": "푸터 위치로 스크롤"
+        },
+        {
+          "action": "wait",
+          "ms": 500
+        },
+        {
+          "action": "expect_visible",
+          "selector": "footer"
+        },
+        {
+          "action": "expect_text",
+          "selector": "footer",
+          "value": "이용약관"
+        },
+        {
+          "action": "expect_text",
+          "selector": "footer",
+          "value": "개인정보처리방침"
+        },
+        {
+          "action": "expect_text",
+          "selector": "footer",
+          "value": "고객센터"
+        },
+        {
+          "action": "expect_text",
+          "selector": "footer",
+          "value": "사업자 정보 자리"
+        },
+        {
+          "action": "expect_count",
+          "selector": "footer a",
+          "value": 0,
+          "memo": "관찰 — 푸터 안 링크 요소 수"
+        },
+        {
+          "action": "click",
+          "selector": ".foot__links li:nth-child(1)",
+          "memo": "「이용약관」 선택"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-MA-00001.html",
+          "memo": "관찰 — 이동 여부"
+        },
+        {
+          "action": "click",
+          "selector": ".foot__links li:nth-child(2)",
+          "memo": "「개인정보처리방침」 선택"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-MA-00001.html"
+        },
+        {
+          "action": "click",
+          "selector": ".foot__links li:nth-child(3)",
+          "memo": "「고객센터」 선택"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-MA-00001.html"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-019_footer"
+        },
+        {
+          "action": "expect_count",
+          "selector": "a:has-text(\"로그인\"), button:has-text(\"로그인\")",
+          "value": 0,
+          "memo": "관찰 — 「로그인」 글자가 든 링크 · 버튼 수"
+        },
+        {
+          "action": "expect_count",
+          "selector": "a:has-text(\"로그아웃\"), button:has-text(\"로그아웃\")",
+          "value": 0,
+          "memo": "관찰 — 「로그아웃」 글자가 든 링크 · 버튼 수"
+        },
+        {
+          "action": "click",
+          "selector": "ul.util li:nth-child(3) a",
+          "memo": "GNB 사람 아이콘(마이) 선택"
+        },
+        {
+          "action": "wait",
+          "url": "FO-SB-PW-MY-00001.html"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-MY-00001.html"
+        },
+        {
+          "action": "expect_text",
+          "value": "Error code: 404",
+          "memo": "관찰 — 도착 화면 미제작(서버 404 응답 화면)"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-019"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "template": "type2",
+  "project": {
+    "title": "테스트커머스 쇼핑몰 구축",
+    "subtitle": "화면명세서",
+    "phase": "설계",
+    "doc_no": "TCM-DG",
+    "date": "2026-12-03",
+    "version": "Ver 0.2",
+    "author": "김기획",
+    "approver": "",
+    "reason": "G-1 검수 반영 — 관리자 주문 상세(Popup) 추가"
+  },
+  "id_rule": {
+    "format": "{biz}-{gubun}-{ch}-{cat}-{seq}",
+    "seq_digits": 5,
+    "suffixes": {"Popup": "P", "Layer": "L", "Tab": "T", "Bottom Sheet": "B"}
+  },
+  "sheets": [
+    {
+      "ia_sheet": "Front",
+      "out_sheet": "FO",
+      "title": "[FO] 테스트커머스 쇼핑몰 화면명세서",
+      "biz": "FO",
+      "gubun_code": "SB",
+      "channels": [
+        {"code": "PW", "id_header": "PC 화면ID", "cnt_header": "PCW\n본수"}
+      ],
+      "code_columns": false,
+      "default_type": "Page",
+      "category_key_depth": 1,
+      "common_menus": [],
+      "codes": {
+        "메인": ["MAIN", "MA"],
+        "상품": ["PRODUCT", "PD"],
+        "주문": ["ORDER", "OR"],
+        "마이": ["MY", "MY"]
+      }
+    },
+    {
+      "ia_sheet": "Admin",
+      "out_sheet": "BO",
+      "title": "[BO] 테스트커머스 관리자 화면명세서",
+      "biz": "BO",
+      "gubun_code": "SB",
+      "channels": [
+        {"code": "PW", "id_header": "PC 화면ID", "cnt_header": "PCW\n본수"}
+      ],
+      "code_columns": true,
+      "default_type": "Page",
+      "category_key_depth": 1,
+      "common_menus": [],
+      "codes": {
+        "상품 관리": ["PRODUCT", "PD"],
+        "주문 관리": ["ORDER", "OR"]
+      }
+    }
+  ]
+}

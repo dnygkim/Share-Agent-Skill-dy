@@ -1,0 +1,1024 @@
+{
+  "form": "seo-geo-check",
+  "meta": {
+    "tool": "seo_geo.py v0.1",
+    "date": "2026-12-04",
+    "ws": "TCM-IM-퍼블리싱-v0.1-20261203",
+    "brand": "테스트커머스",
+    "start": "FO-SB-PW-MA-00001",
+    "exclude": [],
+    "exclude_plan": [
+      "FO-SB-PW-OR-00001",
+      "FO-SB-PW-OR-00002",
+      "FO-SB-PW-OR-00003",
+      "FO-SB-PW-MY-00001"
+    ],
+    "frd": [
+      "frd-bo.json",
+      "frd-fo.json"
+    ]
+  },
+  "summary": {
+    "pass": 11,
+    "warn": 9,
+    "fail": 0,
+    "na": 16,
+    "handoff": 6,
+    "blocked": 0,
+    "manual": {
+      "ok": 3,
+      "bad": 3,
+      "wait": 2,
+      "na": 2,
+      "read": true
+    },
+    "findings": {
+      "total": 12,
+      "high": 1,
+      "mid": 2,
+      "low": 9
+    },
+    "screens": {
+      "total": 10,
+      "checked": 1,
+      "pending": 8,
+      "inside": 1,
+      "index": 1,
+      "noindex": 0,
+      "unlisted": 0
+    }
+  },
+  "items": [
+    {
+      "no": 1,
+      "name": "크롤링 · 색인",
+      "status": "주의",
+      "checks": [
+        {
+          "id": "1-1",
+          "item": 1,
+          "label": "문서 언어",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "lang 지정 1/1장 · 값 ko",
+          "screens": []
+        },
+        {
+          "id": "1-2",
+          "item": 1,
+          "label": "제목",
+          "result": "주의",
+          "level": "중",
+          "back": "F",
+          "value": "title 보유 1/1장 · 글자 수 29자",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "1-3",
+          "item": 1,
+          "label": "설명",
+          "result": "주의",
+          "level": "하",
+          "back": "F",
+          "value": "설명 보유 1/1장 · 글자 수 65자",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "1-4",
+          "item": 1,
+          "label": "대표 주소",
+          "result": "인계",
+          "level": "",
+          "back": "F · 개발 인계",
+          "value": "절대 주소 0장 · 상대 주소 0장 · 미지정 1장",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "1-5",
+          "item": 1,
+          "label": "색인 지시",
+          "result": "주의",
+          "level": "상",
+          "back": "F · 개발 인계",
+          "value": "noindex 지정 1장(색인 대상 1 · 색인 제외 0)",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "1-6",
+          "item": 1,
+          "label": "사이트 파일",
+          "result": "인계",
+          "level": "",
+          "back": "개발 인계",
+          "value": "robots.txt 부재 · sitemap.xml 부재",
+          "screens": []
+        },
+        {
+          "id": "1-7",
+          "item": 1,
+          "label": "이동 방식",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "onclick 비링크 요소 0건 · javascript: 주소 링크 0건",
+          "screens": []
+        },
+        {
+          "id": "1-8",
+          "item": 1,
+          "label": "본문 글자",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "본문 글자 수 503자",
+          "screens": []
+        }
+      ],
+      "manual": [
+        {
+          "id": "1-M1",
+          "item": 1,
+          "ask": "색인에서 뺄 화면 범위(로그인 뒤 · 주문 · 결제 · 관리자)의 확정과 --exclude 반영 여부",
+          "back": "D-1",
+          "result": "충족",
+          "level": "",
+          "note": "색인 제외 범위 확정 — PRD 프로젝트 스펙 9절 · 정책 POL-SEO-01 · IA 비고(검색: 제외) · 화면설계서의 화면별 색인 값(제외 4장)이 같은 범위 · 점검에는 --frd로 반영",
+          "fix": "",
+          "screens": []
+        }
+      ],
+      "handoff": [
+        {
+          "to": "개발",
+          "text": "robots.txt · sitemap.xml · canonical · 응답 코드(404 · 301) · 서버 렌더링 여부"
+        },
+        {
+          "to": "개발",
+          "text": "canonical 미지정 1장 — 운영 도메인 확정 뒤 화면별 절대 주소 지정"
+        },
+        {
+          "to": "개발",
+          "text": "robots.txt · sitemap.xml 부재 — 배포 서버 기준으로 작성"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "name": "속도 · 모바일",
+      "status": "통과",
+      "checks": [
+        {
+          "id": "2-1",
+          "item": 2,
+          "label": "화면 폭 지정",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "width=device-width 지정 1/1장 · 확대 제한 0장",
+          "screens": []
+        },
+        {
+          "id": "2-2",
+          "item": 2,
+          "label": "이미지 크기 속성",
+          "result": "대상 외",
+          "level": "",
+          "back": "F",
+          "value": "img 0개 · 크기 속성 누락 0개",
+          "screens": []
+        },
+        {
+          "id": "2-3",
+          "item": 2,
+          "label": "지연 로딩",
+          "result": "대상 외",
+          "level": "",
+          "back": "F",
+          "value": "img 2개 이상 0장 · lazy 누락 0개 · 첫 이미지 lazy 0장",
+          "screens": []
+        },
+        {
+          "id": "2-4",
+          "item": 2,
+          "label": "이미지 용량",
+          "result": "대상 외",
+          "level": "",
+          "back": "F",
+          "value": "로컬 이미지 0개",
+          "screens": []
+        },
+        {
+          "id": "2-5",
+          "item": 2,
+          "label": "렌더 차단 스크립트",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "head 안 외부 스크립트 0개 · 렌더 차단 0개",
+          "screens": []
+        },
+        {
+          "id": "2-6",
+          "item": 2,
+          "label": "스타일 · 스크립트 용량",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "화면당 로컬 CSS 합계 최대 18KB · JS 합계 최대 3KB",
+          "screens": []
+        },
+        {
+          "id": "2-7",
+          "item": 2,
+          "label": "외부 자원",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "화면당 외부 자원 도메인 최대 1곳(cdn.jsdelivr.net)",
+          "screens": []
+        }
+      ],
+      "manual": [],
+      "handoff": [
+        {
+          "to": "개발",
+          "text": "실제 속도 측정(Core Web Vitals — LCP · INP · CLS)"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "name": "내부 링크",
+      "status": "주의",
+      "checks": [
+        {
+          "id": "3-1",
+          "item": 3,
+          "label": "끊어진 내부 링크",
+          "result": "주의",
+          "level": "하",
+          "back": "F",
+          "value": "내부 링크 21건 · 끊어진 링크 0건 · 미제작 도착 20건",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "3-2",
+          "item": 3,
+          "label": "빈 링크",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "빈 링크 0건",
+          "screens": []
+        },
+        {
+          "id": "3-3",
+          "item": 3,
+          "label": "고아 화면",
+          "result": "대상 외",
+          "level": "",
+          "back": "D-1 · F",
+          "value": "색인 대상 화면 1장",
+          "screens": []
+        },
+        {
+          "id": "3-4",
+          "item": 3,
+          "label": "클릭 깊이",
+          "result": "대상 외",
+          "level": "",
+          "back": "D-1",
+          "value": "색인 대상 화면 1장",
+          "screens": []
+        },
+        {
+          "id": "3-5",
+          "item": 3,
+          "label": "링크 글자",
+          "result": "통과",
+          "level": "",
+          "back": "F · D-3",
+          "value": "글자가 모호한 링크 0건",
+          "screens": []
+        },
+        {
+          "id": "3-6",
+          "item": 3,
+          "label": "경로 표시",
+          "result": "대상 외",
+          "level": "",
+          "back": "D-3 · F",
+          "value": "깊이 2 이상 화면 0장 · 경로 표시 보유 0장",
+          "screens": []
+        }
+      ],
+      "manual": [],
+      "handoff": []
+    },
+    {
+      "no": 4,
+      "name": "FAQ · 구조화 데이터",
+      "status": "주의",
+      "checks": [
+        {
+          "id": "4-1",
+          "item": 4,
+          "label": "구조화 데이터 문법",
+          "result": "대상 외",
+          "level": "",
+          "back": "F",
+          "value": "JSON-LD 블록 0개 · 문법 오류 0개",
+          "screens": []
+        },
+        {
+          "id": "4-2",
+          "item": 4,
+          "label": "화면 유형별 타입",
+          "result": "주의",
+          "level": "중",
+          "back": "F · 값은 개발 인계",
+          "value": "유형 추정 1장(메인 1) · 권장 타입 보유 0장",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "4-3",
+          "item": 4,
+          "label": "필수 속성",
+          "result": "대상 외",
+          "level": "",
+          "back": "F · 값은 개발 인계",
+          "value": "필수 속성을 보는 타입 노드 0개 · 누락 0건",
+          "screens": []
+        },
+        {
+          "id": "4-4",
+          "item": 4,
+          "label": "화면과 일치",
+          "result": "대상 외",
+          "level": "",
+          "back": "F · D-3",
+          "value": "FAQPage 0장(질문 0건 · 화면 부재 0건) · 평점 / 리뷰 마크업 0장",
+          "screens": []
+        },
+        {
+          "id": "4-5",
+          "item": 4,
+          "label": "공유 메타",
+          "result": "주의",
+          "level": "하",
+          "back": "F",
+          "value": "og 4종 보유 0/1장",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        }
+      ],
+      "manual": [
+        {
+          "id": "4-M1",
+          "item": 4,
+          "ask": "자주 묻는 질문 영역이 필요한 화면의 화면설계 반영 여부",
+          "back": "D-3",
+          "result": "미흡",
+          "level": "하",
+          "note": "구매 전에 묻는 질문(배송비 · 취소 가능 시점)의 답을 둘 영역 부재 — 화면설계서 v0.4는 화면별 검색 · AI 노출 정의만 추가, 상품 상세의 자주 묻는 질문 영역은 미반영",
+          "fix": "상품 상세 화면설계에 자주 묻는 질문 영역 추가 — 답은 정책(POL-ORD-02) · 배송비 가정(A-001) 값과 일치 · 구조화 데이터 타입에 FAQPage 추가(POL-SEO-04)",
+          "screens": [
+            "FO-SB-PW-PD-00002"
+          ]
+        }
+      ],
+      "handoff": [
+        {
+          "to": "개발",
+          "text": "구조화 데이터의 실제 값 채우기"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "name": "구매 의도",
+      "status": "통과",
+      "checks": [],
+      "manual": [
+        {
+          "id": "5-M1",
+          "item": 5,
+          "ask": "PRD 의 페르소나 · 구매 단계별 대표 질의와 그 질의에 답하는 화면의 대응 여부",
+          "back": "B",
+          "result": "충족",
+          "level": "",
+          "note": "대표 질의와 받는 화면 수록 — PRD 프로젝트 스펙 9절에 구매 단계 3개(알아보기 · 견주기 · 정하기)의 질의와 화면, 화면설계서의 화면별 대표 질의와 같은 값",
+          "fix": "",
+          "screens": []
+        }
+      ],
+      "handoff": []
+    },
+    {
+      "no": 6,
+      "name": "답 먼저 구조",
+      "status": "주의",
+      "checks": [
+        {
+          "id": "6-1",
+          "item": 6,
+          "label": "큰 제목",
+          "result": "주의",
+          "level": "하",
+          "back": "F · D-3",
+          "value": "h1 1개 1장 · 0개 0장 · 2개 이상 0장",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "6-2",
+          "item": 6,
+          "label": "제목 위계",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "제목 2개 · 단계 건너뛰기 0곳",
+          "screens": []
+        },
+        {
+          "id": "6-3",
+          "item": 6,
+          "label": "첫 문단",
+          "result": "주의",
+          "level": "하",
+          "back": "D-3 · B",
+          "value": "첫 문단 보유 0/1장",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "6-4",
+          "item": 6,
+          "label": "질문형 소제목",
+          "result": "대상 외",
+          "level": "",
+          "back": "D-3 · F",
+          "value": "질문형 소제목 0개 · 답 문단 부재 0개",
+          "screens": []
+        }
+      ],
+      "manual": [
+        {
+          "id": "6-M1",
+          "item": 6,
+          "ask": "검색으로 들어올 화면의 첫 문단이 그 화면이 답해야 하는 질문의 답인지 여부",
+          "back": "D-3",
+          "result": "미확인",
+          "level": "",
+          "note": "검색으로 들어올 상품 목록 · 상품 상세 미제작 — 제작 뒤 판단(메인의 첫 문단 부재는 6-3 지적으로 처리)",
+          "fix": "",
+          "screens": []
+        }
+      ],
+      "handoff": []
+    },
+    {
+      "no": 7,
+      "name": "브랜드 정보 일관성",
+      "status": "주의",
+      "checks": [
+        {
+          "id": "7-1",
+          "item": 7,
+          "label": "사이트 이름 표기",
+          "result": "주의",
+          "level": "하",
+          "back": "F · B",
+          "value": "사이트 이름 표기 1종(테스트커머스(제목 1장)) · og:site_name 보유 0/1장",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "7-2",
+          "item": 7,
+          "label": "연락처 · 사업자 정보",
+          "result": "대상 외",
+          "level": "",
+          "back": "F · B",
+          "value": "전화번호 0종 · 사업자등록번호 0종",
+          "screens": []
+        }
+      ],
+      "manual": [
+        {
+          "id": "7-M1",
+          "item": 7,
+          "ask": "서비스 이름 · 주소 · 연락처 표기 정본의 확정 여부",
+          "back": "B",
+          "result": "미흡",
+          "level": "하",
+          "note": "서비스 이름 정본은 확정(글자 표기는 한글 「테스트커머스」) — 주소 · 연락처를 포함한 사업자 정보 6종의 값은 미결 Q-006, 화면 로고의 영문 표기와 푸터 자리 표시는 퍼블리싱 견본 교체 전 상태",
+          "fix": "Q-006 회신 뒤 04_PROJECT_SPEC.md 9절 「표기 정본」에 값 기재 → 푸터와 구조화 데이터에 같은 값 사용",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        }
+      ],
+      "handoff": []
+    },
+    {
+      "no": 8,
+      "name": "콘텐츠 갱신",
+      "status": "사람 확인",
+      "checks": [
+        {
+          "id": "8-1",
+          "item": 8,
+          "label": "날짜 표기",
+          "result": "대상 외",
+          "level": "",
+          "back": "F",
+          "value": "날짜 글자 보유 0장 · time 요소 사용 0장",
+          "screens": []
+        },
+        {
+          "id": "8-2",
+          "item": 8,
+          "label": "연도 표기",
+          "result": "대상 외",
+          "level": "",
+          "back": "F",
+          "value": "저작권 연도 표기 0장",
+          "screens": []
+        }
+      ],
+      "manual": [
+        {
+          "id": "8-M1",
+          "item": 8,
+          "ask": "값이 바뀌는 화면(가격 · 일정 · 수치)의 갱신일 표기 자리 유무",
+          "back": "D-3",
+          "result": "대상 외",
+          "level": "",
+          "note": "1차 범위에 글 · 공지 · 정책 본문 화면 부재 — 상품 가격은 판매 시점 값이라 갱신일 표기 대상 제외",
+          "fix": "",
+          "screens": []
+        }
+      ],
+      "handoff": [
+        {
+          "to": "운영",
+          "text": "콘텐츠 갱신 주기와 담당"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "name": "링크 · 언급",
+      "status": "사람 확인",
+      "checks": [
+        {
+          "id": "9-1",
+          "item": 9,
+          "label": "외부 링크 표기",
+          "result": "대상 외",
+          "level": "",
+          "back": "F",
+          "value": "외부 링크 0건 · 새 창 0건 · noopener 누락 0건",
+          "screens": []
+        }
+      ],
+      "manual": [
+        {
+          "id": "9-M1",
+          "item": 9,
+          "ask": "다른 곳에서 인용할 만한 근거 자료(수치 · 출처)의 화면 수록 여부",
+          "back": "B",
+          "result": "미확인",
+          "level": "",
+          "note": "상품 상세(소재 · 치수 등 상품 정보) 미제작 — 제작 뒤 판단",
+          "fix": "",
+          "screens": []
+        }
+      ],
+      "handoff": [
+        {
+          "to": "운영",
+          "text": "외부 링크 · 언급 확보(사람이 하는 일)"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "name": "리뷰",
+      "status": "사람 확인",
+      "checks": [
+        {
+          "id": "10-1",
+          "item": 10,
+          "label": "리뷰 표기",
+          "result": "대상 외",
+          "level": "",
+          "back": "F · 개발 인계",
+          "value": "리뷰 · 평점 글자 보유 0장 · 마크업 보유 0장",
+          "screens": []
+        }
+      ],
+      "manual": [
+        {
+          "id": "10-M1",
+          "item": 10,
+          "ask": "리뷰 · 평점 표기가 실제 사용자 리뷰의 값인지 여부(임의 값 · 대가성 리뷰 표기 금지)",
+          "back": "B",
+          "result": "대상 외",
+          "level": "",
+          "note": "1차 범위에 리뷰 · 평점 기능 부재(화면 표기 0건)",
+          "fix": "",
+          "screens": []
+        }
+      ],
+      "handoff": [
+        {
+          "to": "운영",
+          "text": "리뷰 수집 · 답글"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "name": "AI 답변 노출",
+      "status": "주의",
+      "checks": [
+        {
+          "id": "11-1",
+          "item": 11,
+          "label": "AI 크롤러 정책",
+          "result": "인계",
+          "level": "",
+          "back": "개발 인계",
+          "value": "robots.txt 부재",
+          "screens": []
+        },
+        {
+          "id": "11-2",
+          "item": 11,
+          "label": "미리보기 차단",
+          "result": "통과",
+          "level": "",
+          "back": "F",
+          "value": "미리보기 차단 지정 0장",
+          "screens": []
+        },
+        {
+          "id": "11-3",
+          "item": 11,
+          "label": "llms.txt",
+          "result": "인계",
+          "level": "",
+          "back": "개발 인계",
+          "value": "llms.txt 부재",
+          "screens": []
+        },
+        {
+          "id": "11-4",
+          "item": 11,
+          "label": "근거 표기",
+          "result": "대상 외",
+          "level": "",
+          "back": "D-3 · B",
+          "value": "글 상세 0장 · 작성자와 날짜 표기 보유 0장",
+          "screens": []
+        }
+      ],
+      "manual": [
+        {
+          "id": "11-M1",
+          "item": 11,
+          "ask": "AI 크롤러 허용 / 차단 정책의 결정 여부",
+          "back": "B",
+          "result": "미흡",
+          "level": "하",
+          "note": "AI 크롤러 허용 / 차단 정책 미정 — 미결 Q-007로 등록(제안: 허용 · 색인 제외 화면만 수집 차단)",
+          "fix": "Q-007 회신 뒤 04_PROJECT_SPEC.md 9절 「AI 크롤러 정책」에 확정 값 기재 → robots.txt 작성 때 반영(개발 인계)",
+          "screens": []
+        }
+      ],
+      "handoff": [
+        {
+          "to": "운영",
+          "text": "AI 답변 언급 측정 — 대표 질의를 AI 서비스에 물어 본 결과 기록(배포 뒤)"
+        },
+        {
+          "to": "개발",
+          "text": "robots.txt 작성 때 AI 크롤러(GPTBot · OAI-SearchBot · ClaudeBot · PerplexityBot · Google-Extended · Applebot-Extended · CCBot) 허용 / 차단 정책 반영"
+        },
+        {
+          "to": "개발",
+          "text": "llms.txt 작성 여부 결정(선택 항목)"
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "name": "측정",
+      "status": "통과",
+      "checks": [
+        {
+          "id": "12-1",
+          "item": 12,
+          "label": "분석 태그",
+          "result": "인계",
+          "level": "",
+          "back": "개발 인계",
+          "value": "분석 태그 보유 0/1장",
+          "screens": [
+            "FO-SB-PW-MA-00001"
+          ]
+        },
+        {
+          "id": "12-2",
+          "item": 12,
+          "label": "소유 확인",
+          "result": "인계",
+          "level": "",
+          "back": "운영 인계",
+          "value": "google-site-verification 부재 · naver-site-verification 부재",
+          "screens": []
+        }
+      ],
+      "manual": [
+        {
+          "id": "12-M1",
+          "item": 12,
+          "ask": "성과로 볼 측정 지표의 PRD 기재 여부",
+          "back": "B",
+          "result": "충족",
+          "level": "",
+          "note": "측정 지표 수록 — PRD 프로젝트 스펙 9절에 검색 유입 수 · 검색 노출 수 · 검색 유입의 주문 수, 도구 연결은 개발 · 운영 인계",
+          "fix": "",
+          "screens": []
+        }
+      ],
+      "handoff": [
+        {
+          "to": "개발",
+          "text": "분석 태그 · 전환 이벤트"
+        },
+        {
+          "to": "운영",
+          "text": "검색 등록(구글 서치 콘솔 · 네이버 서치어드바이저)과 기준선 기록"
+        },
+        {
+          "to": "개발",
+          "text": "분석 태그 미설치 1장 — 운영 계정 확정 뒤 공통 영역에 설치"
+        },
+        {
+          "to": "운영",
+          "text": "소유 확인 메타(google-site-verification · naver-site-verification) 미지정 — 검색 등록 때 발급 값을 메인 head 에 반영"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "SG-01",
+      "level": "상",
+      "item": 1,
+      "check": "1-5",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "색인 대상 화면의 noindex 1장(작업본 보호용이면 오픈 전 제거)",
+      "fix": "오픈 전 robots meta 의 noindex 삭제(개발 인계 목록에 등록)",
+      "back": "F · 개발 인계",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-02",
+      "level": "중",
+      "item": 1,
+      "check": "1-2",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "제목에 화면ID가 든 화면 1장(운영용 제목 필요) / 화면설계서에 정한 제목과 다른 화면 1장",
+      "fix": "title 의 화면ID 삭제 · 운영용 제목으로 교체 / 화면설계서의 「검색 · AI 노출」 정의와 같은 값으로 교체 · 바꿀 사유가 있으면 화면설계서 갱신",
+      "back": "F",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-03",
+      "level": "중",
+      "item": 4,
+      "check": "4-2",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "화면 유형의 권장 타입 미지정 1장 — 메인(Organization 또는 WebSite) 1장",
+      "fix": "화면 유형에 맞는 JSON-LD 타입 추가(값은 개발 단계에서 실제 데이터로 채우기)",
+      "back": "F · 값은 개발 인계",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-04",
+      "level": "하",
+      "item": 1,
+      "check": "1-3",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "화면설계서에 정한 설명과 다른 화면 1장",
+      "fix": "화면설계서의 「검색 · AI 노출」 정의와 같은 값으로 교체 · 바꿀 사유가 있으면 화면설계서 갱신",
+      "back": "F",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-05",
+      "level": "하",
+      "item": 3,
+      "check": "3-1",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "미제작 화면으로 가는 링크 20건(도착 화면 4개)",
+      "fix": "미제작 화면 제작 뒤 재점검",
+      "back": "F",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-06",
+      "level": "하",
+      "item": 4,
+      "check": "4-5",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "공유 메타 누락 1장 — og:title 1장 · og:description 1장 · og:image 1장 · og:url 1장",
+      "fix": "head 에 og:title · og:description · og:image · og:url 지정",
+      "back": "F",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-07",
+      "level": "하",
+      "item": 4,
+      "check": "4-M1",
+      "screens": [
+        "FO-SB-PW-PD-00002"
+      ],
+      "what": "구매 전에 묻는 질문(배송비 · 취소 가능 시점)의 답을 둘 영역 부재 — 화면설계서 v0.4는 화면별 검색 · AI 노출 정의만 추가, 상품 상세의 자주 묻는 질문 영역은 미반영",
+      "fix": "상품 상세 화면설계에 자주 묻는 질문 영역 추가 — 답은 정책(POL-ORD-02) · 배송비 가정(A-001) 값과 일치 · 구조화 데이터 타입에 FAQPage 추가(POL-SEO-04)",
+      "back": "D-3",
+      "by": "사람 확인"
+    },
+    {
+      "id": "SG-08",
+      "level": "하",
+      "item": 6,
+      "check": "6-1",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "화면설계서에 정한 큰 제목과 다른 화면 1장",
+      "fix": "화면설계서의 「검색 · AI 노출」 정의와 같은 값으로 교체 · 바꿀 사유가 있으면 화면설계서 갱신",
+      "back": "F · D-3",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-09",
+      "level": "하",
+      "item": 6,
+      "check": "6-3",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "h1 다음 제목 전까지 40자 이상 문단 부재 1장",
+      "fix": "h1 바로 아래에 화면의 핵심 답을 담은 40자 이상 문단 배치",
+      "back": "D-3 · B",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-10",
+      "level": "하",
+      "item": 7,
+      "check": "7-1",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "og:site_name 미지정 1장",
+      "fix": "head 에 og:site_name 지정",
+      "back": "F · B",
+      "by": "자동 점검"
+    },
+    {
+      "id": "SG-11",
+      "level": "하",
+      "item": 7,
+      "check": "7-M1",
+      "screens": [
+        "FO-SB-PW-MA-00001"
+      ],
+      "what": "서비스 이름 정본은 확정(글자 표기는 한글 「테스트커머스」) — 주소 · 연락처를 포함한 사업자 정보 6종의 값은 미결 Q-006, 화면 로고의 영문 표기와 푸터 자리 표시는 퍼블리싱 견본 교체 전 상태",
+      "fix": "Q-006 회신 뒤 04_PROJECT_SPEC.md 9절 「표기 정본」에 값 기재 → 푸터와 구조화 데이터에 같은 값 사용",
+      "back": "B",
+      "by": "사람 확인"
+    },
+    {
+      "id": "SG-12",
+      "level": "하",
+      "item": 11,
+      "check": "11-M1",
+      "screens": [],
+      "what": "AI 크롤러 허용 / 차단 정책 미정 — 미결 Q-007로 등록(제안: 허용 · 색인 제외 화면만 수집 차단)",
+      "fix": "Q-007 회신 뒤 04_PROJECT_SPEC.md 9절 「AI 크롤러 정책」에 확정 값 기재 → robots.txt 작성 때 반영(개발 인계)",
+      "back": "B",
+      "by": "사람 확인"
+    }
+  ],
+  "pages": [
+    {
+      "screen": "FO-SB-PW-MA-00001",
+      "title_screen": "메인",
+      "file": "FO-SB-PW-MA-00001.html",
+      "index": true,
+      "index_reason": "관리자 · 제외 패턴 밖 — 색인 대상 추정",
+      "type": "메인",
+      "lang": "ko",
+      "title": "FO-SB-PW-MA-00001 메인 (테스트커머스)",
+      "description": "테스트커머스 쇼핑몰 메인. 카테고리와 검색, 메인 비주얼, 추천 상품 여덟 개를 색 견본 판 구성으로 보여 주는 화면",
+      "canonical": "",
+      "robots": "noindex, nofollow",
+      "h1": [
+        "TEST COMMERCE"
+      ],
+      "headings": [
+        [
+          1,
+          "TEST COMMERCE"
+        ],
+        [
+          2,
+          "추천 상품"
+        ]
+      ],
+      "jsonld_types": [],
+      "links": {
+        "internal": 21,
+        "external": 0,
+        "broken": 0,
+        "pending": 20,
+        "empty": 0
+      },
+      "images": {
+        "count": 0,
+        "no_size": 0,
+        "no_alt": 0
+      },
+      "text_len": 503,
+      "og": {
+        "title": "",
+        "description": "",
+        "image": "",
+        "url": "",
+        "site_name": ""
+      }
+    }
+  ],
+  "site": {
+    "robots": {
+      "found": false,
+      "lines": 0,
+      "block_all": false,
+      "sitemaps": 0,
+      "ai_lines": 0,
+      "ai_bots": []
+    },
+    "sitemap": {
+      "found": false,
+      "locs": 0
+    },
+    "llms": {
+      "found": false,
+      "lines": 0
+    }
+  },
+  "prd": {
+    "source": "원고",
+    "files": 11,
+    "persona": false,
+    "journey": true,
+    "query": true
+  }
+}

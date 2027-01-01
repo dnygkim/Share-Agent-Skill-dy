@@ -1,0 +1,35 @@
+{
+  "project": {"name": "테스트커머스", "author": "김기획", "author_date": "2026-12-04", "version": "v0.3"},
+  "doc_type": "IA(메뉴구조도)",
+  "max_depth": 3,
+  "labels": {"code": "No."},
+  "layout": ["code", {"key": "ui_type", "label": "화면타입", "width": 14, "align": "center"}, "depths", "page_def", "detail", "note"],
+  "sheets": [
+    {
+      "sheet_name": "Front",
+      "title": "테스트커머스 IA — Front",
+      "rows": [
+        {"depth": 1, "name": "메인", "code": "1", "ui_type": "Page", "page_def": "메인 — 추천 상품과 카테고리로 탐색 시작", "detail": "비주얼 이미지(최대 3장 자동 전환), 추천 상품 8개, 검색 진입", "note": "검색: 대상 — 테스트커머스 / 테스트커머스 쇼핑몰"},
+        {"depth": 1, "name": "상품", "code": "2", "ui_type": "Menu"},
+        {"depth": 2, "name": "상품 목록", "code": "2.1", "ui_type": "Page", "page_def": "목록 — 카테고리 · 검색 · 정렬", "detail": "상품명 검색(2자 이상), 정렬 3종, 20개씩 추가 조회", "note": "검색: 대상 — {카테고리명} 쇼핑 / 테스트커머스 {카테고리명}"},
+        {"depth": 2, "name": "상품 상세", "code": "2.2", "ui_type": "Page", "page_def": "상세 — 상품 정보 확인과 담기 · 구매", "detail": "가격, 옵션 선택, 재고 상태, 장바구니 담기, 바로 구매", "note": "검색: 대상 — {상품명} / {상품명} 가격"},
+        {"depth": 1, "name": "주문", "code": "3", "ui_type": "Menu"},
+        {"depth": 2, "name": "장바구니", "code": "3.1", "ui_type": "Page", "page_def": "목록 — 담은 상품 확인과 선택 주문", "detail": "수량 변경, 선택 삭제, 품절 상품 제외", "note": "검색: 제외 — 방문자마다 내용이 다른 화면"},
+        {"depth": 2, "name": "주문서", "code": "3.2", "ui_type": "Page", "page_def": "입력 — 배송지와 결제 수단 입력 후 결제", "detail": "받는 사람 · 연락처 · 주소, 결제 수단 2종, 결제하기", "note": "검색: 제외 — 주문 절차 화면(로그인 필요) / 미입력 안내 · 재고 부족 안내(방어설계 보강)"},
+        {"depth": 2, "name": "주문 완료", "code": "3.3", "ui_type": "Page", "page_def": "결과 — 주문 접수 결과 안내", "detail": "주문번호, 결제 금액, 배송지", "note": "검색: 제외 — 주문 절차 화면(주문 결과)"},
+        {"depth": 1, "name": "마이", "code": "4", "ui_type": "Menu"},
+        {"depth": 2, "name": "주문 조회", "code": "4.1", "ui_type": "Page", "page_def": "목록 — 주문 내역과 배송 상태 확인", "detail": "주문 목록, 주문 취소 버튼(결제완료만), 배송 조회", "note": "검색: 제외 — 로그인한 구매자 전용 화면 / 주문 0건 상태(방어설계 보강)"},
+        {"depth": 3, "name": "주문 취소 확인", "code": "4.1.1", "ui_type": "Popup", "page_def": "확인 — 취소 사유 선택과 취소 확정", "detail": "취소 사유 3종, 취소하기, 닫기"}
+      ]
+    },
+    {
+      "sheet_name": "Admin",
+      "title": "테스트커머스 IA — Admin",
+      "rows": [
+        {"depth": 1, "name": "상품 관리", "code": "1", "ui_type": "Page", "page_def": "목록 + 등록 · 수정 — 상품과 재고 · 노출 관리", "detail": "검색, 재고 부족 표시, 기본 정보(카테고리 포함), 이미지, 옵션, 재고, 상품 설명, 노출 여부", "note": "검색: 제외 — 관리자 화면"},
+        {"depth": 1, "name": "주문 관리", "code": "2", "ui_type": "Page", "page_def": "목록 — 주문 확인과 상태 변경", "detail": "검색, 개인정보 마스킹, 상품준비 · 배송중 · 배송완료 변경, 관리자 취소", "note": "검색: 제외 — 관리자 화면"},
+        {"depth": 2, "name": "주문 상세", "code": "2.1", "ui_type": "Popup", "page_def": "상세 — 주문 한 건의 상품 · 결제 · 배송지 확인", "detail": "주문 정보, 배송지(마스킹), 개인정보 원문 보기(권한 계정 · 조회 기록)", "note": "G-1 검수 QA-04 반영"}
+      ]
+    }
+  ]
+}

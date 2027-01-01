@@ -1,0 +1,30 @@
+/* 메인 비주얼: 상품 판과 같은 네 칸 격자 */
+.hero { position: relative; margin-top: var(--space-6); }
+.hero__stage { display: grid; gap: var(--board-gap); }
+.hero__slide { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--board-gap); border-radius: var(--radius); }
+.hero__slide .mat { grid-column: span 3; }
+.hero__slide .photo { aspect-ratio: 3 / 1; }
+.hero__slide:hover .mat, .hero__slide:focus-visible .mat { transform: translateY(calc(-1 * var(--space-1))); }
+.hero__label { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5) var(--space-5) calc(var(--space-3) + var(--hit) + var(--space-2)); border-radius: var(--radius); background: var(--color-surface); }
+.hero__say { display: block; font-size: var(--text-3xl); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; text-wrap: balance; }
+.hero__note { display: block; color: var(--color-text-quiet); font-size: var(--text-sm); }
+/* 이동 화살표: 한 장 전체가 링크라는 단서. 문구 아래에 놓는다 */
+.hero__go { margin-top: var(--space-2); transition: transform var(--time-quick) var(--ease-out); }
+.hero__slide:hover .hero__go, .hero__slide:focus-visible .hero__go { transform: translateX(var(--space-1)); }
+.hero__ctrl { display: none; }
+/* 스크립트가 붙은 뒤: 세 장을 한 자리에 겹쳐 놓고 한 장씩 보인다 */
+.hero.is-live .hero__stage { gap: 0; }
+.hero.is-live .hero__slide { grid-area: 1 / 1; transition: opacity var(--time-slow) var(--ease-out), visibility 0s; }
+.hero.is-live .hero__slide:not(.is-on) { opacity: 0; visibility: hidden; transition: opacity var(--time-slow) var(--ease-out), visibility 0s linear var(--time-slow); }
+.hero.is-live .hero__ctrl { position: absolute; right: var(--space-3); bottom: var(--space-3); z-index: 2; display: flex; align-items: center; gap: var(--space-1); }
+/* 한 장뿐이면 전환도 조작부도 없다 */
+.hero.is-single .hero__ctrl { display: none; }
+.hero__dot, .hero__toggle { display: grid; place-items: center; width: var(--hit); height: var(--hit); padding: 0; border: 0; border-radius: var(--radius); background: none; cursor: pointer; }
+.hero__dot:hover, .hero__toggle:hover { background: var(--color-bg); }
+.hero__dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--color-strong); }
+.hero__dot[aria-current="true"]::before { background: var(--color-strong); }
+.hero__toggle .ico--play { display: none; }
+.hero__toggle[data-paused="true"] .ico--play { display: block; }
+.hero__toggle[data-paused="true"] .ico--pause { display: none; }
+/* 이미지 없이 바탕색과 문구만: 이미지 불러오기 실패 */
+.hero__slide.is-plain .photo { background: none; }

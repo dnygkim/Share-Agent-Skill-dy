@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="revision" content="20261203">
+<!-- ═══ 수정 이력 ═══
+  [20261203] 김기획 · 수정 페이지: 전체 · 내역: 메인 상태 모음 퍼블리싱 신규 작성(디자인 시안 v0.1 기준)
+-->
+<meta name="robots" content="noindex, nofollow">
+<title>FO-SB-PW-MA-00001 메인 상태 모음 (테스트커머스)</title>
+<meta name="description" content="테스트커머스 쇼핑몰 메인의 상태 모음. 이미지 불러오기 실패, 추천 상품 0개, 공통 오류 띠, 긴 상품명을 모아 그린 화면">
+<meta name="theme-color" content="#e8eae5">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-screen="FO-SB-PW-MA-00001">
+<main class="wrap">
+  <header class="states-top">
+    <h1>메인 상태 모음</h1>
+    <p>FO-SB-PW-MA-00001, <a href="FO-SB-PW-MA-00001.html">본 화면 열기</a></p>
+  </header>
+
+  <section class="state" aria-labelledby="st-3">
+    <h2 class="state__title" id="st-3">3 메인 비주얼 <span class="state__when">이미지 불러오기 실패: 배경색과 문구만 표시</span></h2>
+    <div class="state__frame">
+      <div class="state__pad">
+        <div class="hero" data-sb="3">
+          <a class="hero__slide is-plain m-living" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002">
+            <span class="mat"><span class="photo" aria-hidden="true"></span></span>
+            <span class="hero__label"><span class="hero__say">새로 들어온 생활 소품</span><span class="hero__note">예시 문구</span><svg class="ico hero__go" aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="state" aria-labelledby="st-4-2">
+    <h2 class="state__title" id="st-4-2">4-2 추천 상품 0개 <span class="state__when">대상 상품 0개: 추천 상품 영역 미생성, 메인 비주얼 바로 아래 푸터 배치</span></h2>
+    <div class="state__frame" data-sb="4-2">
+      <div class="state__pad state__pad--page">
+        <div class="hero">
+          <div class="hero__slide m-living">
+            <span class="mat"><span class="photo" aria-hidden="true"><span class="slot slot--pc">메인 비주얼 이미지 3:1</span><span class="slot slot--mo">메인 비주얼 이미지 2:1</span></span></span>
+            <span class="hero__label"><span class="hero__say">새로 들어온 생활 소품</span><span class="hero__note">예시 문구</span><svg class="ico hero__go" aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <div class="foot__in state__pad">
+          <ul class="foot__links">
+            <li>이용약관</li>
+            <li>개인정보처리방침</li>
+            <li>고객센터</li>
+          </ul>
+          <p class="foot__biz"><span class="slot slot--flat">사업자 정보 자리 (상호, 대표자, 사업자등록번호, 통신판매업 신고번호, 주소, 연락처)</span></p>
+          <p translate="no">© TEST COMMERCE</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="state" aria-labelledby="st-4-3">
+    <h2 class="state__title" id="st-4-3">4-3 공통 오류 띠 <span class="state__when">추천 상품 불러오기 실패: 화면 유지</span></h2>
+    <div class="state__frame">
+      <div class="state__pad">
+        <div class="shelf">
+          <div class="shelf__head">
+            <p class="shelf__title">추천 상품</p>
+            <a class="more" href="FO-SB-PW-PD-00001.html" data-link="FO-SB-PW-PD-00001">전체 보기<svg class="ico ico--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="band" role="alert" data-sb="4-3">
+            <span>요청을 처리하지 못했습니다</span>
+            <button class="btn btn--quiet" type="button">다시 시도</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="state" aria-labelledby="st-long">
+    <h2 class="state__title" id="st-long">추천 상품의 긴 상품명 <span class="state__when">계약 밖 확인용: 이름은 두 줄까지, 넘는 글자는 말줄임표 처리, 가격 줄은 칸마다 같은 높이</span></h2>
+    <div class="state__frame">
+      <div class="state__pad">
+        <ul class="board">
+        <li><a class="cell m-apparel" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="mat"><span class="photo" aria-hidden="true"><span class="slot">상품 사진 1:1</span></span></span><span class="label"><span class="cat"><span class="key" aria-hidden="true"></span>의류</span><span class="name"><span class="name__text">기본 티셔츠 화이트</span></span><span class="price">19,900원</span></span></a></li>
+        <li><a class="cell m-goods" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="mat"><span class="photo" aria-hidden="true"><span class="slot">상품 사진 1:1</span></span></span><span class="label"><span class="cat"><span class="key" aria-hidden="true"></span>잡화</span><span class="name"><span class="name__text">오래 들고 다니는 두꺼운 캔버스 토트백 내추럴 라지 사이즈 예시 이름</span></span><span class="price">32,000원</span></span></a></li>
+        <li><a class="cell m-living is-soldout" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="mat"><span class="photo" aria-hidden="true"><span class="slot">상품 사진 1:1</span></span></span><span class="label"><span class="cat"><span class="key" aria-hidden="true"></span>생활</span><span class="name"><span class="name__text"><span class="chip">품절</span>손잡이가 달린 무광 도자기 머그컵 350ml 두 개 묶음 예시 이름</span></span><span class="price">12,000원</span></span></a></li>
+        <li><a class="cell m-apparel" href="FO-SB-PW-PD-00002.html" data-link="FO-SB-PW-PD-00002"><span class="mat"><span class="photo" aria-hidden="true"><span class="slot">상품 사진 1:1</span></span></span><span class="label"><span class="cat"><span class="key" aria-hidden="true"></span>의류</span><span class="name"><span class="name__text">린넨 셔츠 네이비</span></span><span class="price">45,000원</span></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

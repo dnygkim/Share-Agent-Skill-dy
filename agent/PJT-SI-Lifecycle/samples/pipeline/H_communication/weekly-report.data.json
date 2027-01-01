@@ -1,0 +1,203 @@
+{
+  "mode": "W1",
+  "base_file": ".claude/skills/weekly-report/assets/W1_blank.pptx",
+  "output_file": "samples/pipeline/H_communication/TCM-PM-주간보고서(12월1주차)-v0.1-20261203.pptx",
+  "service_title": "테스트커머스",
+  "project_title": "쇼핑몰 구축 프로젝트",
+  "week_label": "12월 1주차",
+  "report_date": "2026.12.04",
+  "period": "기간 : 2026. 11. 30 ~ 2026. 12. 04",
+  "actual_basis": "12월 04일",
+  "week_no": 1,
+  "this_week_range": "11/30~12/4",
+  "next_week_no": 2,
+  "next_week_range": "12/7~12/11",
+  "schedule": {
+    "months": [
+      [
+        "12월",
+        5
+      ],
+      [
+        "1월",
+        4
+      ],
+      [
+        "2월",
+        4
+      ],
+      [
+        "3월",
+        5
+      ]
+    ],
+    "rows": [
+      {
+        "phase": "기획",
+        "task": "요구사항 정의 · PRD",
+        "weeks": [
+          1,
+          1
+        ]
+      },
+      {
+        "phase": "기획",
+        "task": "Service Flow · IA · 화면코드",
+        "weeks": [
+          1,
+          2
+        ]
+      },
+      {
+        "phase": "기획",
+        "task": "화면설계 (사용자 · 관리자)",
+        "weeks": [
+          1,
+          3
+        ]
+      },
+      {
+        "phase": "기획",
+        "task": "테스트케이스 작성",
+        "weeks": [
+          9,
+          10
+        ]
+      },
+      {
+        "phase": "디자인",
+        "task": "디자인 방향 · 메인 시안",
+        "weeks": [
+          1,
+          2
+        ]
+      },
+      {
+        "phase": "디자인",
+        "task": "상세 디자인 (전체 화면)",
+        "weeks": [
+          2,
+          5
+        ]
+      },
+      {
+        "phase": "퍼블리싱",
+        "task": "화면 퍼블리싱",
+        "weeks": [
+          4,
+          8
+        ]
+      },
+      {
+        "phase": "개발",
+        "task": "개발 환경 구성",
+        "weeks": [
+          2,
+          3
+        ]
+      },
+      {
+        "phase": "개발",
+        "task": "분석 및 설계",
+        "weeks": [
+          3,
+          5
+        ]
+      },
+      {
+        "phase": "개발",
+        "task": "사용자 화면 개발",
+        "weeks": [
+          5,
+          12
+        ]
+      },
+      {
+        "phase": "개발",
+        "task": "관리자 화면 개발",
+        "weeks": [
+          6,
+          12
+        ]
+      },
+      {
+        "phase": "개발",
+        "task": "결제 · 외부 연동",
+        "weeks": [
+          8,
+          12
+        ]
+      },
+      {
+        "phase": "테스트",
+        "task": "통합 테스트 · 결함 조치",
+        "weeks": [
+          13,
+          15
+        ]
+      },
+      {
+        "phase": "오픈",
+        "task": "통합 오픈",
+        "weeks": [
+          16,
+          16
+        ],
+        "mark": 16
+      },
+      {
+        "phase": "안정화",
+        "task": "안정화 · 운영 이관",
+        "weeks": [
+          17,
+          18
+        ]
+      }
+    ],
+    "current_week": 1
+  },
+  "progress": {
+    "전체": {
+      "prev_actual": 0,
+      "this_plan": 12,
+      "this_actual": 13.5,
+      "next_plan": 22
+    },
+    "기획 (분석/설계)": {
+      "prev_actual": 0,
+      "this_plan": 40,
+      "this_actual": 45,
+      "next_plan": 60
+    },
+    "디자인": {
+      "prev_actual": 0,
+      "this_plan": 5,
+      "this_actual": 6,
+      "next_plan": 20
+    }
+  },
+  "tasks": {
+    "프로젝트 관리": {
+      "this_done": "메인 디자인 시안 리뷰 회의(12/3)\n산출물 형태 확정(A ~ D)",
+      "this_output": "TCM-PM-회의록(디자인시안리뷰)-v0.1-20261203",
+      "next_plan": "받침 색 결정 회의\n메인 비주얼 등록 방식 회신 반영(12/8)",
+      "next_output": "회의록"
+    },
+    "기획 (분석/설계)": {
+      "this_done": "A 요구사항 정의 확정\nB PRD 확정\nC Service Flow 확정\nD-1 IA · D-2 화면코드 확정\nD-3 화면설계 9장 작성(FO 7 · BO 2)",
+      "this_output": "요구사항정의서 · PRD · 플로우차트 · IA · 화면명세서 · 화면설계서",
+      "next_plan": "화면설계서 수정(메인 비주얼 규격 · 오류 뒤 상태 · 푸터 연결)\nG-1 PRD · 화면설계 · Service Flow 검수",
+      "next_output": "화면설계서 v0.2 · QA검토리포트"
+    },
+    "디자인": {
+      "this_done": "E-1 디자인 방향 수립(견본 판)\nE-2 메인 시안 제작 · 시안 검사",
+      "this_output": "디자인시안프롬프트 · 디자인시안 · 시안검사리포트",
+      "next_plan": "받침 색 비교 시안 2종\nE-3 상세 디자인 제작 착수(목록 · 상세)",
+      "next_output": "디자인시안 v0.2"
+    }
+  },
+  "issues": {
+    "요청 사항": "상품 사진 3장(1:1) 전달\n푸터 사업자 정보 표시 항목 확정(12/10)",
+    "이슈 사항": "메인 비주얼 등록 관리 화면의 1차 범위 포함 여부 미정 — 12/8 회신 뒤 일정 영향 확인"
+  }
+}

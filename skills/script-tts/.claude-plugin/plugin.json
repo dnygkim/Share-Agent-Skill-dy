@@ -1,0 +1,8 @@
+{
+  "name": "script-tts",
+  "description": "한국어 스크립트(발표 대본 · 내레이션)를 edge-tts 신경망 음성으로 MP3 변환 — 장표별 분할 · 자막(.srt) · 발음 사전",
+  "version": "1.0.0",
+  "author": {
+    "name": "김단영"
+  }
+}

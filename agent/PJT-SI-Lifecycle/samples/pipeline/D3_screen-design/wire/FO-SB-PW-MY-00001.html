@@ -1,0 +1,45 @@
+<div class="main">
+<div class="cv pc">
+  {{gnb}}
+  <div class="cx pt40 pb80">
+    <div class="t32">주문 조회</div>
+    <div style="margin-top:28px"><div class="tb">
+      <div class="tr mk" data-no="1"><div class="td th c" style="width:230px">주문번호</div><div class="td th c" style="width:150px">주문일</div><div class="td th f1">상품</div><div class="td th c" style="width:170px">결제 금액</div><div class="td th c" style="width:230px">주문 상태</div><div class="td th c" style="width:250px">관리</div></div>
+      <div class="tr"><div class="td c" style="width:230px">20261201-000123</div><div class="td c" style="width:150px">2026.12.01</div><div class="td f1">린넨 셔츠 네이비 외 1건</div><div class="td c" style="width:170px">80,000원</div><div class="td c" style="width:230px"><span class="mk b" data-no="2">결제완료</span></div><div class="td c" style="width:250px"><div class="mk" data-no="3" data-go="#p1"><span class="btn sm">주문 취소</span></div></div></div>
+      <div class="tr"><div class="td c" style="width:230px">20261128-000098</div><div class="td c" style="width:150px">2026.11.28</div><div class="td f1">캔버스 토트백</div><div class="td c" style="width:170px">35,000원</div><div class="td c" style="width:230px">상품준비</div><div class="td c" style="width:250px">-</div></div>
+      <div class="tr"><div class="td c" style="width:230px">20261120-000061</div><div class="td c" style="width:150px">2026.11.20</div><div class="td f1">우드 트레이</div><div class="td c" style="width:170px">21,000원</div><div class="td c" style="width:230px">배송중</div><div class="td c" style="width:250px"><div class="mk col g4 ac" data-no="4"><span class="t14">○○택배 1234567890</span><span class="lnk t14 ud">배송 조회</span></div></div></div>
+      <div class="tr"><div class="td c" style="width:230px">20261103-000017</div><div class="td c" style="width:150px">2026.11.03</div><div class="td f1">데일리 양말 3켤레</div><div class="td c" style="width:170px">12,900원</div><div class="td c" style="width:230px">배송완료</div><div class="td c" style="width:250px"><div class="col g4 ac"><span class="t14">○○택배 1234567001</span><span class="lnk t14 ud">배송 조회</span></div></div></div>
+      <div class="tr"><div class="td c" style="width:230px">20261027-000005</div><div class="td c" style="width:150px">2026.10.27</div><div class="td f1">무지 머그컵</div><div class="td c" style="width:170px">15,000원</div><div class="td c" style="width:230px"><span class="lgray">취소</span></div><div class="td c" style="width:250px">-</div></div>
+    </div></div>
+    <div class="pg" style="padding-top:40px"><svg class="ic s20 lgray"><use href="#i-left"/></svg><span>1</span><span class="lgray">2</span><span class="lgray">3</span><svg class="ic s20"><use href="#i-right"/></svg></div>
+  </div>
+  {{foot}}
+</div>
+</div>
+<div class="side">
+  <div class="pop" id="p1">
+    <div class="col"><div class="sj"><b>3-1</b><span>주문 취소 확인</span></div><div class="sj-id">FO-SB-PW-MY-00001P1</div></div>
+    <div class="dlg col" style="gap:22px">
+      <div class="row sb ac"><div class="t25">주문 취소</div><svg class="ic"><use href="#i-close"/></svg></div>
+      <div class="t18">취소하면 결제가 함께 취소됩니다</div>
+      <div class="mk col g16" data-no="3-2"><div class="lab">취소 사유 <i>*</i></div><div class="row g12 ac"><span class="rdo on"></span><span class="t18">단순 변심</span></div><div class="row g12 ac"><span class="rdo"></span><span class="t18">주문 실수</span></div><div class="row g12 ac"><span class="rdo"></span><span class="t18">기타</span></div></div>
+      <div class="row je g20"><div class="mk" data-no="3-4"><div class="btn sq">닫기</div></div><div class="mk" data-no="3-3" data-at="b"><div class="btn sq active">취소하기</div></div></div>
+    </div>
+  </div>
+  <div class="pop" id="s1">
+    <div class="sj"><b>3-5</b><span>사유 미선택</span></div>
+    <div class="state"><div class="msg" style="padding:20px 24px">취소 사유를 선택해 주세요</div></div>
+  </div>
+  <div class="pop" id="s2">
+    <div class="sj"><b>3-6</b><span>취소 불가</span></div>
+    <div class="dlg col g24"><div class="t18">이미 준비가 시작되어 취소할 수 없습니다</div><div class="row je g8"><div class="btn sq active">확인</div></div></div>
+  </div>
+  <div class="pop" id="s4">
+    <div class="sj"><b>3-7</b><span>결제 취소 실패</span></div>
+    <div class="dlg col g24"><div class="t18">취소 처리에 실패했습니다. 고객센터로 문의해 주세요</div><div class="row je g8"><div class="btn sq active">확인</div></div></div>
+  </div>
+  <div class="pop" id="s3">
+    <div class="sj"><b>1-1</b><span>주문 0건</span></div>
+    <div class="state"><div class="empty"><svg class="ic s64 lgray"><use href="#i-box"/></svg><div class="t20">주문 내역이 없습니다</div><div class="btn" style="width:220px" data-link="FO-SB-PW-PD-00001">상품 보러 가기</div></div></div>
+  </div>
+</div>

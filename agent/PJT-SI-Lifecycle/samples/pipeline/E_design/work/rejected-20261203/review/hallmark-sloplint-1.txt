@@ -1,0 +1,37 @@
+assets\site.css
+  FAIL 15 :131 .cell transitions box-shadow while :focus-visible sets it (the ring fades in) | fix: Rings appear instantly: transition the hover property only, or draw the ring with a property that is not transitioned
+  FAIL 15 :197 .cell, .btn transitions box-shadow while :focus-visible sets it (the ring fades in)
+  FAIL 20 :1 no Hallmark stamp on the first non-empty line of any CSS | fix: The stamp comment is line 1 of the CSS; only @charset may precede it
+  FAIL 24a :108 padding: 4px 6px on .hero__ctrl where --space-1 exists | fix: Use var(--space-1)
+  FAIL 24a :140 padding: 4px 8px on .chip where --space-1 exists
+  FAIL 62 :92 .hero__slide is hidden at rest (opacity: 0) and depends on a script to appear | fix: Visible by default: scope the hidden state under a .js class the script adds, or animate from visible with @starting-style
+  REFLEX 7b :23 pure #fff: color: var(--color-on-strong) (::selection) | fix: Tint the base toward the anchor hue
+  REFLEX 7b :41 pure #fff: color: var(--color-on-strong) (.skip)
+  REFLEX 7b :52 pure #fff: background: var(--color-surface) (.mast)
+  REFLEX 7b :72 pure #fff: color: var(--color-on-strong) (.tabs a[aria-current="page"])
+  REFLEX 7b :82 pure #fff: background: var(--color-surface) (.find)
+  REFLEX 7b :102 pure #fff: background: var(--color-surface) (.hero__label)
+  REFLEX 7b :108 pure #fff: background: var(--color-surface) (.hero__ctrl)
+  REFLEX 7b :130 pure #fff: background: var(--color-surface) (.cell)
+  REFLEX 7b :136 pure #fff: background: var(--color-surface) (.slot)
+  REFLEX 7b :140 pure #fff: color: var(--chip-text) (.chip)
+  REFLEX 7b :157 pure #fff: color: var(--color-on-strong) (.band)
+  REFLEX 7b :158 pure #fff: color: var(--color-on-strong) (.btn)
+  REFLEX 7b :161 pure #fff: background: var(--color-surface) (.btn--paper)
+  REFLEX 7b :163 pure #fff: outline-color: var(--color-on-strong) (.band :focus-visible)
+  REFLEX 24b :108 padding: 4px 6px (off the 4px scale) on .hero__ctrl | fix: Use the 4px spacing scale
+  REFLEX 24b :136 padding: 6px 10px (off the 4px scale) on .slot
+  REFLEX 24b :225 margin-left: -14px (off the 4px scale) on .tabs
+  WARN F3 :25 no text-wrap: balance on any display head (2 head rule(s), e.g. h1, h2, h3, p, ul) | fix: Add text-wrap: balance to h1/h2-level heads
+  WARN F4 :161 2 filled primary-button recipes: .btn + .btn--paper | fix: One filled primary per page; demote the rest to outline/quiet variants
+pc\FO-SB-PW-MA-00001.html
+  FAIL 19 :11 dash "—" in copy | fix: A comma, a colon, a full stop or parentheses; never a dash
+  FAIL 67 :33 "TEST COMMERCE" typed in capitals at 14px (<a>) | fix: Sentence case in the body face; capitals survive only as a wordmark or as the display voice
+  FAIL 67 :110 "© TEST COMMERCE" typed in capitals at 14px (<p>)
+  WARN F23 :1 the document lacks a meta description | fix: Name the language, title the page in its own words, and describe it in one sentence for link previews
+assets\tokens.css
+  FAIL 20 :1 no Hallmark stamp on the first non-empty line of any CSS
+  REFLEX 7b :52 pure #fff: --color-surface: var(--paper) (:root)
+  REFLEX 7b :58 pure #fff: --color-on-strong: var(--paper) (:root)
+  REFLEX 26b :1 no :disabled styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+sloplint: 10 FAIL, 20 REFLEX, 3 WARN across 3 file(s).

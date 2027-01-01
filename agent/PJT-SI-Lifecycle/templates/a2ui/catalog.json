@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "0.1.0",
+  "catalogId": "etribe.pjt-si-lifecycle.a2ui.v0.1",
+  "schemaPath": "question-types.schema.json",
+  "questionTypes": [
+    {
+      "type": "single_select",
+      "label": "단일 선택",
+      "description": "라디오·칩·카드 중 1개 선택 (선택지별 extraInput 지원)"
+    },
+    {
+      "type": "multi_select",
+      "label": "다중 선택",
+      "description": "체크박스·칩 복수 선택"
+    },
+    {
+      "type": "text",
+      "label": "직접 입력",
+      "description": "단문/장문 텍스트 입력 (pattern · secret 마스킹 지원)"
+    },
+    {
+      "type": "select_or_text",
+      "label": "선택 + 직접 입력",
+      "description": "프리셋 선택지 + 보충 직접입력 칸 병행"
+    },
+    {
+      "type": "toggle",
+      "label": "토글 (예/아니오)",
+      "description": "적용/미적용 불리언 스위치"
+    },
+    {
+      "type": "number_group",
+      "label": "복수 수치 입력",
+      "description": "단위(%)·범위가 있는 수치 칸 묶음 (예: 주간보고 진척률 4칸)"
+    },
+    {
+      "type": "date_range",
+      "label": "기간 · 기준일",
+      "description": "시작일 · 종료일 · 기준일 날짜 선택"
+    },
+    {
+      "type": "url_list",
+      "label": "URL 목록",
+      "description": "URL + 구분(지정/참고) + 메모 반복 행"
+    },
+    {
+      "type": "file_upload",
+      "label": "파일 첨부 · 경로",
+      "description": "파일 업로드 또는 로컬 경로 텍스트 입력"
+    },
+    {
+      "type": "editable_table",
+      "label": "표 확인 · 편집",
+      "description": "행 체크 선택 · 인라인 셀 수정 · 행 추가/삭제"
+    }
+  ],
+  "forms": [
+    {
+      "formId": "kickoff_init",
+      "stage": "Step 0~0.3",
+      "stageLabel": "착수 준비",
+      "title": "프로젝트 착수 기본 정보 · 산출물 형태 · SEO/GEO 확인",
+      "gateType": "input",
+      "questionCount": 12,
+      "path": "forms/00_kickoff.json"
+    },
+    {
+      "formId": "kickoff_folders_board",
+      "stage": "Step 0.5",
+      "stageLabel": "폴더 · 이슈 보드",
+      "title": "프로젝트 폴더 구조 및 GitLab 이슈 보드 설정",
+      "gateType": "input",
+      "questionCount": 6,
+      "path": "forms/00_project_folders.json"
+    },
+    {
+      "formId": "routing_disambig",
+      "stage": "Disambig",
+      "stageLabel": "단계 확인",
+      "title": "요청 해석이 여러 단계로 갈립니다 — 진행할 단계를 골라 주세요",
+      "gateType": "disambig",
+      "questionCount": 2,
+      "path": "forms/00_disambig.json"
+    },
+    {
+      "formId": "stage_a_requirements",
+      "stage": "A",
+      "stageLabel": "요구사항",
+      "title": "요구사항 정의 입력 및 확정 GATE",
+      "gateType": "gate",
+      "questionCount": 4,
+      "path": "forms/A_requirements.json"
+    },
+    {
+      "formId": "stage_b_prd",
+      "stage": "B",
+      "stageLabel": "PRD",
+      "title": "추적형 PRD 착수 확인 및 확정 GATE",
+      "gateType": "gate",
+      "questionCount": 5,
+      "path": "forms/B_prd.json"
+    },
+    {
+      "formId": "stage_c_service_flow",
+      "stage": "C",
+      "stageLabel": "Flow",
+      "title": "Service Flow 방어설계 보강 및 일괄 승인 GATE",
+      "gateType": "gate",
+      "questionCount": 4,
+      "path": "forms/C_service_flow.json"
+    },
+    {
+      "formId": "stage_d1_ia",
+      "stage": "D-1",
+      "stageLabel": "IA",
+      "title": "IA 메뉴구조 착수 확인 및 확정 GATE",
+      "gateType": "gate",
+      "questionCount": 3,
+      "path": "forms/D1_ia.json"
+    },
+    {
+      "formId": "stage_d2_screen_code",
+      "stage": "D-2",
+      "stageLabel": "화면코드",
+      "title": "화면코드 채번 · 화면명세서 3단계 승인 GATE",
+      "gateType": "gate",
+      "questionCount": 4,
+      "path": "forms/D2_screen_code.json"
+    },
+    {
+      "formId": "stage_d3_screen_design",
+      "stage": "D-3",
+      "stageLabel": "화면설계",
+      "title": "화면설계서(FRD) 형태 확인 · 확정 GATE · 다음 단계 선택",
+      "gateType": "gate",
+      "questionCount": 4,
+      "path": "forms/D3_screen_design.json"
+    },
+    {
+      "formId": "stage_e_design",
+      "stage": "E",
+      "stageLabel": "디자인",
+      "title": "디자인 착수 확인(레퍼런스 · 스킬 · 퍼블리싱 방식) 및 방향/시안 GATE",
+      "gateType": "gate",
+      "questionCount": 9,
+      "path": "forms/E_design.json"
+    },
+    {
+      "formId": "stage_f_publishing",
+      "stage": "F",
+      "stageLabel": "퍼블리싱",
+      "title": "F-1 마크업 환경 확인 및 퍼블리싱 확정 GATE",
+      "gateType": "gate",
+      "questionCount": 9,
+      "path": "forms/F_publishing.json"
+    },
+    {
+      "formId": "stage_g_qa_seo",
+      "stage": "G",
+      "stageLabel": "검수",
+      "title": "검수 · 테스트케이스 · 테스트 실행 · SEO/GEO 점검 입력",
+      "gateType": "gate",
+      "questionCount": 9,
+      "path": "forms/G_qa_seo.json"
+    },
+    {
+      "formId": "stage_h_communication",
+      "stage": "H",
+      "stageLabel": "커뮤니케이션",
+      "title": "커뮤니케이션 산출물(산출물 규정 · 회의록 · 주간보고 · WBS · 통합관리대장)",
+      "gateType": "gate",
+      "questionCount": 9,
+      "path": "forms/H_communication.json"
+    },
+    {
+      "formId": "mode_feature_admin",
+      "stage": "Feature/Admin",
+      "stageLabel": "기능 단위 · 어드민",
+      "title": "기능 ID 단위(PRD · SB) 및 어드민/챗봇 특수 분기 입력",
+      "gateType": "input",
+      "questionCount": 8,
+      "path": "forms/feature_admin.json"
+    }
+  ]
+}

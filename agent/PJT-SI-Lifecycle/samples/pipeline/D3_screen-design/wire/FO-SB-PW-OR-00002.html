@@ -1,0 +1,37 @@
+<div class="main">
+<div class="cv pc">
+  {{gnb}}
+  <div class="cx pt40 pb80">
+    <div class="t32">주문서</div>
+    <div class="row pt24" style="gap:130px">
+      <div class="col f1" style="gap:52px">
+        <div class="mk col g16" data-no="1"><div class="t25">주문 상품</div><div class="tb"><div class="tr"><div class="td f1"><div class="row g20 ac"><div class="img" style="width:90px;height:90px"></div><div class="col g4"><div class="t20">린넨 셔츠 네이비</div><div class="t16 gray">옵션: M · 수량 1개</div></div></div></div><div class="td r" style="width:150px"><span class="t18 b">45,000원</span></div></div></div></div>
+        <div class="mk col g20" data-no="2"><div class="t25">배송지</div>
+          <div class="row g20"><div class="fld f1"><div class="lab">받는 사람 <i>*</i></div><div class="in ph">이름 입력</div></div><div class="fld f1"><div class="lab">연락처 <i>*</i></div><div class="in ph">숫자만 입력</div></div></div>
+          <div class="fld"><div class="lab">주소 <i>*</i></div><div class="row g12"><div class="in dis" style="width:200px">우편번호</div><div class="btn line" style="height:56px">우편번호 검색</div></div><div class="in dis">기본 주소</div><div class="in ph">상세 주소 입력</div></div>
+        </div>
+        <div class="mk col g20" data-no="3"><div class="t25">결제 수단</div><div class="row g40"><div class="row g12 ac"><span class="rdo on"></span><span class="t18">신용카드</span></div><div class="row g12 ac"><span class="rdo"></span><span class="t18">계좌이체</span></div></div></div>
+      </div>
+      <div class="col g20" style="width:380px">
+        <div class="box mk col g16" data-no="4"><div class="t20 b">결제 금액</div><div class="row sb t18"><span>상품 합계</span><span>45,000원</span></div><div class="row sb t18"><span>배송비</span><span>3,000원</span></div><div class="hr"></div><div class="row sb ae"><span class="t18 b">합계</span><span class="t25 b">48,000원</span></div></div>
+        <div class="mk" data-no="5" data-go="#s3" data-link="FO-SB-PW-OR-00003" data-label="결제하기 · 승인 성공" data-pass="주문번호"><div class="btn lg solid">결제하기</div></div>
+      </div>
+    </div>
+  </div>
+  {{foot}}
+</div>
+</div>
+<div class="side">
+  <div class="pop" id="s1">
+    <div class="sj"><b>2-1</b><span>필수 칸 미입력</span></div>
+    <div class="state"><div class="col g8" style="padding:24px"><div class="lab">받는 사람 <i>*</i></div><div class="in ph err">이름 입력</div><div class="msg">필수 입력 항목입니다</div></div></div>
+  </div>
+  <div class="pop" id="s2">
+    <div class="sj"><b>5-1</b><span>결제 승인 실패</span></div>
+    <div class="toast" style="width:474px"><span>결제에 실패했습니다. 다시 시도해 주세요</span></div>
+  </div>
+  <div class="pop" id="s3">
+    <div class="sj"><b>5-2</b><span>재고 부족</span></div>
+    <div class="dlg col g24"><div class="t18">재고가 부족한 상품이 있습니다. 결제는 취소되었습니다</div><div class="row je g8"><div class="btn sq active" data-link="FO-SB-PW-OR-00001" data-pass="부족한 상품">장바구니로 이동</div></div></div>
+  </div>
+</div>

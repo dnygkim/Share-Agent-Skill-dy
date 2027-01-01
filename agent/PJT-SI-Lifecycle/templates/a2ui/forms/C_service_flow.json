@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_c_service_flow",
+  "stage": "C",
+  "stageLabel": "Flow",
+  "title": "Service Flow 방어설계 보강 및 일괄 승인 GATE",
+  "description": "flowchart-defense 패턴 1~8 점검 결과와 Figma 전송 대상을 확인합니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/project-kickoff.md"
+  ],
+  "questions": [
+    {
+      "id": "customer_flowchart",
+      "type": "file_upload",
+      "label": "고객 제공 플로우차트 (선택 · 검토/보강 시)",
+      "prompt": "기존 흐름도 파일이 있으면 첨부해 주세요. 원본 인벤토리 확정 후 패턴 1~8로 보강합니다.",
+      "required": false,
+      "allowAutoDefault": true,
+      "allowPathText": true,
+      "accept": [
+        ".pptx",
+        ".pdf",
+        ".png",
+        ".jpg",
+        ".md"
+      ],
+      "sourceRef": "rules/project-kickoff.md C"
+    },
+    {
+      "id": "defense_patterns",
+      "type": "multi_select",
+      "label": "방어설계 보강 적용 패턴 (flowchart-defense)",
+      "prompt": "흐름도에 반영할 예외·방어 분기를 선택해 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": [
+        "p1_error",
+        "p2_empty",
+        "p3_cancel",
+        "p4_deadend"
+      ],
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "p1_error",
+          "label": "패턴 1: 시스템·결제·API 실패"
+        },
+        {
+          "value": "p2_empty",
+          "label": "패턴 2: 빈 결과 (0건)"
+        },
+        {
+          "value": "p3_cancel",
+          "label": "패턴 3: 취소 · 이탈 · 되돌아가기"
+        },
+        {
+          "value": "p4_deadend",
+          "label": "패턴 4: 막다른 길 해소"
+        },
+        {
+          "value": "p5_auth",
+          "label": "패턴 5: 권한 없음 · 세션 만료"
+        },
+        {
+          "value": "p6_dup",
+          "label": "패턴 6: 중복 요청 · 동시성 충돌"
+        },
+        {
+          "value": "p7_edit",
+          "label": "패턴 7: 입력 수정 · 유효성 실패"
+        },
+        {
+          "value": "p8_timeout",
+          "label": "패턴 8: 타임아웃 · 재시도"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md C"
+    },
+    {
+      "id": "figma_destination",
+      "type": "select_or_text",
+      "label": "Figma 생성 대상",
+      "prompt": "승인된 Mermaid 플로우를 어느 Figma 파일·페이지에 생성할까요?",
+      "required": false,
+      "allowAutoDefault": true,
+      "default": "mermaid_only",
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "design_file",
+          "label": "Figma Design 파일 (/design/…)",
+          "extraInput": {
+            "key": "url",
+            "label": "파일/페이지 주소",
+            "placeholder": "https://www.figma.com/design/...",
+            "required": true
+          }
+        },
+        {
+          "value": "figjam_board",
+          "label": "FigJam 보드 (/board/…)",
+          "extraInput": {
+            "key": "url",
+            "label": "보드 주소",
+            "placeholder": "https://www.figma.com/board/...",
+            "required": true
+          }
+        },
+        {
+          "value": "mermaid_only",
+          "label": "Mermaid 문서만 생성 (Figma 생략)"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md C"
+    },
+    {
+      "id": "gate_decision",
+      "type": "single_select",
+      "label": "플로우차트 · 화면 후보 일괄 승인",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "approve",
+          "label": "일괄 승인 (Figma 생성 및 D-1 전달)",
+          "badge": "GATE"
+        },
+        {
+          "value": "revise",
+          "label": "수정 후 재확인",
+          "extraInput": {
+            "key": "revision_note",
+            "label": "수정할 흐름/분기",
+            "placeholder": "예: 비회원 취소 분기 보완",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md C GATE"
+    }
+  ],
+  "actions": [
+    {
+      "id": "request_revision",
+      "label": "수정 요청",
+      "kind": "secondary",
+      "behavior": "request_revision",
+      "validateRequired": false
+    },
+    {
+      "id": "approve_flow",
+      "label": "플로우 일괄 승인",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "browser": "chromium",
+  "channel": "chrome",
+  "launch_args": [
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "base_url": "http://127.0.0.1:52433",
+  "tcs": [
+    {
+      "tc_id": "TC-MA-001",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "절차 1 — 쇼핑몰 주소 접속(퍼블리싱 화면 파일)"
+        },
+        {
+          "action": "expect_url",
+          "contains": "FO-SB-PW-MA-00001.html",
+          "memo": "로그인 화면 등 다른 주소로 이동 없이 메인 표시"
+        },
+        {
+          "action": "expect_count",
+          "selector": "nav[aria-label=\"카테고리\"] .tabs a",
+          "value": 4,
+          "memo": "카테고리 메뉴 4개"
+        },
+        {
+          "action": "expect_text",
+          "selector": "nav[aria-label=\"카테고리\"] .tabs li:nth-child(1)",
+          "value": "전체"
+        },
+        {
+          "action": "expect_text",
+          "selector": "nav[aria-label=\"카테고리\"] .tabs li:nth-child(2)",
+          "value": "의류"
+        },
+        {
+          "action": "expect_text",
+          "selector": "nav[aria-label=\"카테고리\"] .tabs li:nth-child(3)",
+          "value": "잡화"
+        },
+        {
+          "action": "expect_text",
+          "selector": "nav[aria-label=\"카테고리\"] .tabs li:nth-child(4)",
+          "value": "생활"
+        },
+        {
+          "action": "expect_visible",
+          "selector": "nav[aria-label=\"카테고리\"] .tabs li:nth-child(4) a"
+        },
+        {
+          "action": "expect_visible",
+          "selector": "a.find",
+          "memo": "「상품명 검색」 칸"
+        },
+        {
+          "action": "expect_text",
+          "selector": "a.find",
+          "value": "상품명 검색"
+        },
+        {
+          "action": "expect_visible",
+          "selector": "section.hero .hero__slide.is-on",
+          "memo": "메인 비주얼"
+        },
+        {
+          "action": "expect_visible",
+          "selector": "section.shelf .shelf__title",
+          "memo": "추천 상품 영역"
+        },
+        {
+          "action": "expect_text",
+          "selector": "section.shelf .shelf__title",
+          "value": "추천 상품"
+        },
+        {
+          "action": "expect_count",
+          "selector": "section.shelf .board .cell",
+          "value": 8,
+          "memo": "추천 상품 카드 8개"
+        },
+        {
+          "action": "expect_count",
+          "selector": "input[type=\"password\"]",
+          "value": 0,
+          "memo": "로그인 입력 요구 화면 아님"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-001"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-MA-002",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html"
+        },
+        {
+          "action": "click",
+          "selector": "nav[aria-label=\"카테고리\"] a.m-apparel",
+          "memo": "절차 1 — 「의류」 선택"
+        },
+        {
+          "action": "wait",
+          "url": "FO-SB-PW-PD-00001.html"
+        },
+        {
+          "action": "expect_url",
+          "contains": "FO-SB-PW-PD-00001.html?category=apparel"
+        },
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "절차 2 — 메인으로 돌아와 「전체」"
+        },
+        {
+          "action": "click",
+          "selector": "nav[aria-label=\"카테고리\"] .tabs li:nth-child(1) a"
+        },
+        {
+          "action": "wait",
+          "url": "FO-SB-PW-PD-00001.html"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-PD-00001.html"
+        },
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "절차 2 — 「잡화」"
+        },
+        {
+          "action": "click",
+          "selector": "nav[aria-label=\"카테고리\"] a.m-goods"
+        },
+        {
+          "action": "wait",
+          "url": "FO-SB-PW-PD-00001.html"
+        },
+        {
+          "action": "expect_url",
+          "contains": "FO-SB-PW-PD-00001.html?category=goods"
+        },
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "절차 2 — 「생활」"
+        },
+        {
+          "action": "click",
+          "selector": "nav[aria-label=\"카테고리\"] a.m-living"
+        },
+        {
+          "action": "wait",
+          "url": "FO-SB-PW-PD-00001.html"
+        },
+        {
+          "action": "expect_url",
+          "contains": "FO-SB-PW-PD-00001.html?category=living"
+        },
+        {
+          "action": "expect_text",
+          "value": "Error code: 404",
+          "memo": "관찰 — 도착 화면 미제작(서버 404 응답 화면)"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-002"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-MA-003",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html"
+        },
+        {
+          "action": "click",
+          "selector": "a.find span",
+          "memo": "절차 1 — 「상품명 검색」 칸 선택"
+        },
+        {
+          "action": "wait",
+          "url": "focus=search"
+        },
+        {
+          "action": "expect_url",
+          "contains": "FO-SB-PW-PD-00001.html?focus=search"
+        },
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "절차 2 — 메인으로 돌아와 돋보기 선택"
+        },
+        {
+          "action": "click",
+          "selector": "a.find svg"
+        },
+        {
+          "action": "wait",
+          "url": "focus=search"
+        },
+        {
+          "action": "expect_url",
+          "contains": "FO-SB-PW-PD-00001.html?focus=search"
+        },
+        {
+          "action": "expect_text",
+          "value": "Error code: 404",
+          "memo": "관찰 — 도착 화면 미제작(서버 404 응답 화면)"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-003"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-MA-004",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "절차 1 — 메인 접속 후 조작 없이 대기"
+        },
+        {
+          "action": "expect_count",
+          "selector": ".hero__slide",
+          "value": 3,
+          "memo": "메인 비주얼 3장"
+        },
+        {
+          "action": "expect_count",
+          "selector": ".hero__dot",
+          "value": 3,
+          "memo": "순서 점 3개"
+        },
+        {
+          "action": "wait",
+          "ms": 2000,
+          "memo": "약 2초"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__slide.is-on.m-living",
+          "memo": "1번째 표시"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__dot:nth-child(1)[aria-current=\"true\"]",
+          "memo": "1번째 점 현재 표시"
+        },
+        {
+          "action": "wait",
+          "ms": 2000,
+          "memo": "약 4초"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__slide.is-on.m-living",
+          "memo": "5초 전 — 1번째 유지"
+        },
+        {
+          "action": "wait",
+          "ms": 2000,
+          "memo": "약 6초"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__slide.is-on.m-apparel",
+          "memo": "5초 경과 — 2번째로 전환"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__dot:nth-child(2)[aria-current=\"true\"]",
+          "memo": "2번째 점 현재 표시"
+        },
+        {
+          "action": "expect_hidden",
+          "selector": ".hero__slide.m-living",
+          "memo": "1번째 숨김"
+        },
+        {
+          "action": "wait",
+          "ms": 3000,
+          "memo": "약 9초"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__slide.is-on.m-apparel",
+          "memo": "10초 전 — 2번째 유지"
+        },
+        {
+          "action": "wait",
+          "ms": 2000,
+          "memo": "약 11초"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__slide.is-on.m-goods",
+          "memo": "10초 경과 — 3번째로 전환"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__dot:nth-child(3)[aria-current=\"true\"]",
+          "memo": "3번째 점 현재 표시"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-004"
+        },
+        {
+          "action": "wait",
+          "ms": 5000,
+          "memo": "약 16초 — 참고 관찰(기대결과 밖 · G2-47)"
+        },
+        {
+          "action": "expect_visible",
+          "selector": ".hero__slide.is-on.m-living",
+          "memo": "참고 — 3번째 다음 1번째로 순환"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-MA-005",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html"
+        },
+        {
+          "action": "click",
+          "selector": ".hero__slide.is-on .mat",
+          "memo": "절차 1 — 메인 비주얼 이미지 선택"
+        },
+        {
+          "action": "wait",
+          "url": "FO-SB-PW-PD-00002.html"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-PD-00002.html"
+        },
+        {
+          "action": "expect_text",
+          "value": "Error code: 404",
+          "memo": "관찰 — 도착 화면 미제작(서버 404 응답 화면)"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-005"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-MA-008",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html"
+        },
+        {
+          "action": "click",
+          "selector": ".board li:nth-child(1) a.cell",
+          "memo": "절차 1 — 추천 상품 카드 하나 선택"
+        },
+        {
+          "action": "wait",
+          "url": "FO-SB-PW-PD-00002.html"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-PD-00002.html"
+        },
+        {
+          "action": "goto",
+          "url": "/FO-SB-PW-MA-00001.html",
+          "memo": "절차 2 — 메인으로 돌아와 「전체 보기」 선택"
+        },
+        {
+          "action": "click",
+          "selector": "a.more"
+        },
+        {
+          "action": "wait",
+          "url": "FO-SB-PW-PD-00001.html"
+        },
+        {
+          "action": "expect_url",
+          "contains": "/FO-SB-PW-PD-00001.html"
+        },
+        {
+          "action": "expect_text",
+          "value": "Error code: 404",
+          "memo": "관찰 — 도착 화면 미제작(서버 404 응답 화면)"
+        },
+        {
+          "action": "screenshot",
+          "name": "TC-MA-008"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "tc_id": "TC-MA-004",
+  "scenario_id": "TS-MA-001",
+  "result": "Pass",
+  "actual": "",
+  "repro": "",
+  "env": "PC · Chrome 158.0.8127.88(headless) · Windows 11 Pro · 1440×900",
+  "hold_code": null,
+  "note": "참고: 접속 뒤 약 2초 · 4초 시점 1번째 유지, 약 6초 · 9초 시점 2번째, 약 11초 시점 3번째 표시 확인 · 3번째 다음 1번째로 순환(약 16초 시점 · 기대결과 밖 · G2-47) · 이미지는 자리 표시 상태",
+  "evidence": [
+    "evidence/20261203-PC-01/TC-MA-004.png"
+  ],
+  "console_errors": [],
+  "started": "2026-12-03T19:08:38+09:00",
+  "finished": "2026-12-03T19:08:54+09:00"
+}

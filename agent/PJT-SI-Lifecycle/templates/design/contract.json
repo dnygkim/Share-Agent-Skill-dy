@@ -1,0 +1,55 @@
+{
+  "form": "design-contract",
+  "_안내": "화면 계약 — 시안이 담아야 하는 화면별 요소 · 문구 · 상태 · 이동. 화면설계서가 있으면 손으로 쓰지 않는다(python scripts/design_track.py init --ws … --frd …). 화면설계서 없이 시작할 때(PRD 뒤 · 바로 추출)만 이 양식을 베껴 쓰고, 다 쓴 뒤 init 을 한 번 돌려 화면별 보기(contract/)를 만든다. 쓰는 법은 guides/design-draft.md §2.",
+  "_항목": {
+    "source": "frd(화면설계서) | prd(PRD에서 직접) | brief(요청 · 확인한 내용)",
+    "direction": "E-1에서 확정한 디자인 방향 한 줄 — 시안 보드 머리에 나온다",
+    "history": "[{date, author, pages, note}] — 시안 보드의 수정 이력 메타. 시안을 고쳐 내보낼 때마다 한 줄 더한다(최신이 위)",
+    "screens[].id": "화면 ID. 채번 전이면 TMP-01 부터 임시로 매긴다(단계 ID D-1 · 공통 기능 ID D-01 과 겹치지 않게)",
+    "screens[].variant": "pc | mobile — 시안 파일은 {작업 폴더}/{variant}/{id}.html",
+    "screens[].mode": "E-1에서 정한다 — persuade(설득: 메인 · 랜딩 · 프로모션) | operate(작업: 목록 · 폼 · 관리 화면) | read(읽기: 안내 · 약관 · 상세 글) | experience(작품 자체: 쇼케이스)",
+    "screens[].key": "대표 화면이면 true — E-2에서 먼저 만들고 승인받는 화면",
+    "elements[].no": "번호 — 본 화면의 영역 · 요소는 1 2 3, 거기에 딸린 것(세부 요소 · 팝업 · 상태)은 부모 번호-순번(4-1 · 4-2). 시안의 data-sb 와 1:1",
+    "elements[].kind": "el(본 화면 요소) | state(빈 결과 · 오류 · 완료 안내 같은 상태) | popup(팝업 · 레이어 · 바텀 시트 — 화면 ID가 있으면 sub 에 적는다)",
+    "elements[].in": "팝업 · 상태 조각 안에 있는 요소면 그 조각의 번호",
+    "elements[].lines": "화면설계서 설명 표기 그대로 — 「- 」 상세, 「* 」 예외 · 안내 문구, 「> 」 근거, 「**소제목**」",
+    "elements[].wire": "화면설계서 와이어에 그려진 글자(문구 · 예시 값) 그대로 — init --frd 가 채운다. 손으로 쓰는 계약(PRD 뒤 · 바로 추출)은 비워 둔다",
+    "common": "{texts: [글자], icons: [아이콘 이름]} — 화면설계서가 번호를 달지 않은 영역(머리 · 바닥)의 글자와 아이콘. 시안은 글자를 그대로 옮긴다(추적 점검이 본 화면에 있는지 참고로 알린다)",
+    "links": "[{to: 도착 화면 ID, label: 누르는 곳}] — 시안에서는 그 요소에 data-link=\"도착 화면 ID\"",
+    "waived": "[{no, reason, approved}] — 시안에서 뺀 요소. 지우지 말고 사유와 확인 날짜를 적는다(추적 점검이 「합의한 변경」으로 센다)",
+    "screens[].seo": "SEO · GEO 적용 대상 프로젝트만 쓴다 — {index: 대상 | 제외, query: 대표 질의, title: 제목, desc: 설명, h1: 큰 제목, answer: 답 문장이 놓이는 요소 번호, schema: 구조화 데이터 타입, note: 그 밖}. 화면설계서가 있으면 init --frd 가 채운다. 화면설계서 없이 쓰는 계약은 손으로 적는다(다시 돌려도 지켜진다). 대상 제외 프로젝트는 쓰지 않는다 — rules/seo-geo.md §3.3 · §3.4"
+  },
+  "project": "서비스명",
+  "code": "코드",
+  "source": "brief",
+  "source_label": "요청 · 확인한 내용",
+  "direction": "",
+  "history": [],
+  "screens": [
+    {
+      "id": "TMP-01",
+      "title": "화면명",
+      "path": "채널 > 메뉴",
+      "type": "Page",
+      "variant": "pc",
+      "group": "채널",
+      "mode": "",
+      "key": true,
+      "purpose": "이 화면에서 사용자가 끝내야 하는 일 한 줄",
+      "actor": "누가 쓰는가",
+      "entry": ["어디서 들어오는가"],
+      "move": ["어디로 나가는가"],
+      "data": "",
+      "req": [],
+      "policy": [],
+      "elements": [
+        {"no": "1", "kind": "el", "parent": "", "name": "영역 · 요소 이름", "lines": ["- 보이는 것 · 동작 · 규칙", "* 예외 · 안내 문구"]},
+        {"no": "1-1", "kind": "state", "parent": "1", "name": "빈 결과 · 오류 같은 상태", "lines": ["* 조건: 보이는 문구와 버튼"]}
+      ],
+      "links": [{"to": "D-02", "label": "누르는 곳"}],
+      "common": {"texts": ["가게 이름", "© 가게 이름"], "icons": []},
+      "waived": [],
+      "note": ""
+    }
+  ]
+}

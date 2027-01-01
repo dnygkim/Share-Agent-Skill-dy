@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "stage_b_prd",
+  "stage": "B",
+  "stageLabel": "PRD",
+  "title": "추적형 PRD 착수 확인 및 확정 GATE",
+  "description": "SEO/GEO 적용 · 화면 대응 방식 · 대표 질의 · HTML 컬러 3종을 확인하고 추적형 PRD를 확정합니다.",
+  "gateType": "gate",
+  "sourceRules": [
+    "rules/project-kickoff.md",
+    "rules/seo-geo.md",
+    "rules/output-contract.md"
+  ],
+  "questions": [
+    {
+      "id": "seo_geo",
+      "type": "select_or_text",
+      "label": "SEO · GEO 적용 대상 확인",
+      "prompt": "검색 결과나 AI 답변을 거쳐 들어오는 공개 화면이 있는 서비스입니까?",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "target",
+          "label": "대상",
+          "description": "프로젝트 스펙 9절 · 정책 POL-SEO 반영"
+        },
+        {
+          "value": "excluded",
+          "label": "대상 제외",
+          "extraInput": {
+            "key": "exclude_reason",
+            "label": "제외 사유",
+            "placeholder": "예: 로그인 전용 내부 시스템",
+            "required": true
+          }
+        },
+        {
+          "value": "later",
+          "label": "나중에 (미정)",
+          "description": "PRD 스펙 9절에 미정(Q-번호)으로 기록"
+        }
+      ],
+      "sourceRef": "rules/seo-geo.md §3.1"
+    },
+    {
+      "id": "responsive_mode",
+      "type": "select_or_text",
+      "label": "화면 대응 방식 (PRD 프로젝트 스펙 필수)",
+      "prompt": "Step 0.1에서 미정이었던 경우 반드시 확정해야 B GATE를 통과합니다.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "radio",
+      "options": [
+        {
+          "value": "responsive",
+          "label": "반응형",
+          "extraInput": {
+            "key": "breakpoints",
+            "label": "분기점",
+            "placeholder": "예: 1080 · 760",
+            "required": false
+          }
+        },
+        {
+          "value": "adaptive",
+          "label": "적응형"
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md B"
+    },
+    {
+      "id": "seo_queries",
+      "type": "editable_table",
+      "label": "SEO · GEO 대표 질의 확인",
+      "prompt": "페르소나 · 요구사항에서 뽑은 대표 질의와 구매/이용 단계 매핑을 확인해 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "visibleWhen": {
+        "field": "seo_geo",
+        "equals": "target"
+      },
+      "allowAddRow": true,
+      "allowRemoveRow": true,
+      "columns": [
+        {
+          "key": "query",
+          "label": "대표 질의",
+          "editor": "text"
+        },
+        {
+          "key": "intent",
+          "label": "탐색 단계",
+          "editor": "select",
+          "options": [
+            "인지",
+            "비교",
+            "전환",
+            "지원"
+          ]
+        },
+        {
+          "key": "targetScreen",
+          "label": "대응 화면",
+          "editor": "text"
+        }
+      ],
+      "defaultRows": [
+        {
+          "query": "대표 상품 검색 질의 예시",
+          "intent": "비교",
+          "targetScreen": "상품 목록 / 상품 상세"
+        }
+      ],
+      "sourceRef": "rules/seo-geo.md §3.2"
+    },
+    {
+      "id": "html_colors",
+      "type": "select_or_text",
+      "label": "HTML 컬러 3종 확인 (Primary · Secondary · Default)",
+      "prompt": "Primary(토프바·강조선) · Secondary(주의·미확정) · Default(바탕·선) 색을 정합니다.",
+      "required": true,
+      "allowAutoDefault": true,
+      "default": "default_bw",
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "default_bw",
+          "label": "기본으로 (흑백 문서 스타일)",
+          "badge": "권장"
+        },
+        {
+          "value": "ci",
+          "label": "고객사 CI 적용",
+          "extraInput": {
+            "key": "ci_ref",
+            "label": "고객사 사이트/브랜드 참고",
+            "placeholder": "예: https://...",
+            "required": false
+          }
+        },
+        {
+          "value": "custom_hex",
+          "label": "HEX 직접 지정",
+          "extraInput": {
+            "key": "hex_values",
+            "label": "Primary / Secondary / Default",
+            "placeholder": "예: #14130F / #7A4A2C / #F1EDE5",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md B"
+    },
+    {
+      "id": "gate_decision",
+      "type": "single_select",
+      "label": "PRD 확정 판정 (build_prd.py --check 통과 후)",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "chips",
+      "options": [
+        {
+          "value": "approve",
+          "label": "PRD 확정",
+          "badge": "GATE"
+        },
+        {
+          "value": "revise",
+          "label": "원고 수정 후 재빌드",
+          "extraInput": {
+            "key": "revision_note",
+            "label": "수정할 장 · 정책 · 미결 항목",
+            "placeholder": "수정 지시 입력",
+            "required": true
+          }
+        }
+      ],
+      "sourceRef": "rules/project-kickoff.md B GATE"
+    }
+  ],
+  "actions": [
+    {
+      "id": "request_revision",
+      "label": "원고 수정 요청",
+      "kind": "secondary",
+      "behavior": "request_revision",
+      "validateRequired": false
+    },
+    {
+      "id": "approve_prd",
+      "label": "PRD 확정",
+      "kind": "primary",
+      "behavior": "approve_gate",
+      "validateRequired": true
+    }
+  ]
+}

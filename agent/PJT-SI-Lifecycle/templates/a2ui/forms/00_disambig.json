@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "0.1.0",
+  "formId": "routing_disambig",
+  "stage": "Disambig",
+  "stageLabel": "단계 확인",
+  "title": "요청 해석이 여러 단계로 갈립니다 — 진행할 단계를 골라 주세요",
+  "description": "에이전트가 rules/routing.md §3 기준으로 후보를 채워 전달하는 공용 분기 선택 템플릿입니다.",
+  "gateType": "disambig",
+  "sourceRules": [
+    "rules/routing.md",
+    "rules/stage-single.md"
+  ],
+  "questions": [
+    {
+      "id": "selected_candidate",
+      "type": "single_select",
+      "label": "진행할 단계 선택",
+      "prompt": "현재 가진 산출물과 목적에 맞는 단계를 하나 선택해 주세요.",
+      "required": true,
+      "allowAutoDefault": false,
+      "uiHint": "cards",
+      "options": [
+        {
+          "value": "D-1",
+          "label": "IA 메뉴구조",
+          "description": "아직 메뉴·화면 구성이 없을 때 (ia-builder)"
+        },
+        {
+          "value": "D-2",
+          "label": "화면코드 채번",
+          "description": "IA 엑셀은 있고 화면ID가 없을 때 (screen-spec-id)"
+        },
+        {
+          "value": "F-3",
+          "label": "코딩리스트",
+          "description": "퍼블리싱 화면이 이미 있을 때 (publish_track.py)"
+        }
+      ],
+      "sourceRef": "rules/routing.md §3"
+    },
+    {
+      "id": "additional_context",
+      "type": "text",
+      "label": "추가 맥락 · 파일 경로 (선택)",
+      "prompt": "참고할 기존 파일 경로나 서비스 설명이 있으면 함께 적어 주세요.",
+      "required": false,
+      "allowAutoDefault": true,
+      "multiline": true,
+      "placeholder": "예: output/tcm/D-1. IA/TCM-DG-IA-v0.1.xlsx",
+      "sourceRef": "rules/routing.md §1"
+    }
+  ],
+  "actions": [
+    {
+      "id": "confirm_candidate",
+      "label": "선택한 단계로 진행",
+      "kind": "primary",
+      "behavior": "submit",
+      "validateRequired": true
+    }
+  ]
+}
