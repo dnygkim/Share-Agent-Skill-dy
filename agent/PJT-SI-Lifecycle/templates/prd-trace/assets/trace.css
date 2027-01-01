@@ -153,3 +153,4 @@ body.tr-wide.tr-impact .in.page{max-width:none;margin-left:max(0px,calc((100% - 
 }
 @media (prefers-reduced-motion:reduce){body.trace .toc,body.tr-wide .tr-panel{transition:none}.trace .flash{animation:none}}
 @media print{.tr-find,.tr-panel,.tr-sheet{display:none}body.tr-wide.tr-impact .in.page{max-width:var(--wrap);margin:0 auto}}
+.collect-view td.num{white-space:nowrap}

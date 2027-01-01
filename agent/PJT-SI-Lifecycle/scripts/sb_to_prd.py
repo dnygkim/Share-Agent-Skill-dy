@@ -11,6 +11,7 @@ D-3 화면설계의 PRD 반영에서 쓴다. 화면설계서가 끝난 화면을
         --config "output/{slug}/B. PRD/원고/prd.config.json" -o "output/{slug}/B. PRD/원고"
 
     --replace 화면ID …   이미 원고에 있는 화면을 화면설계서 내용으로 다시 쓴다(손으로 채운 내용이 지워진다)
+    --edge               이미 원고에 있는 화면의 개요 표에 「예외 점검」 행만 더하거나 맞춘다(다른 내용은 건드리지 않는다)
     --seo                이미 원고에 있는 화면의 개요 표에 「검색 · AI 노출」 행만 더하거나 맞춘다(다른 내용은 건드리지 않는다)
     --dry-run            파일을 쓰지 않고 무엇이 더해질지만 보여 준다
 
@@ -19,6 +20,7 @@ D-3 화면설계의 PRD 반영에서 쓴다. 화면설계서가 끝난 화면을
 옮기는 대응 — FRD 시트 (기본):
     화면 · subs 하나              → ### {화면ID} {화면명}
     purpose · actor · entry · move · data · req → 개요 표 「목적」 · 「사용자·권한」 · 「진입」 · 「이동」 · 「생성·변경 데이터」 · 「근거 요구사항」
+    edge (예외 점검 10항목)              → 개요 표 「예외 점검」 — 적용 · 확인 필요 · 미해당 (guides/exception-check.md)
     seo (SEO · GEO 적용 대상 프로젝트)  → 개요 표 「검색 · AI 노출」 — 색인 · 대표 질의 · 제목 · 설명 · 큰 제목 · 답 문장 자리 · 구조화 데이터 (rules/seo-geo.md §3.2)
     항목정의(items) 하나            → 기능 행 하나 — title = 「항목」, 줄 = 「규칙」, 「* …」(빨강) = 「예외·안내 문구」
     예외 줄만 있는 하위 항목(N-k)    → 행을 따로 만들지 않고 부모 항목(N)의 「예외·안내 문구」에 합친다(상태 조각)
@@ -60,6 +62,10 @@ META_ROWS = ["화면 유형", "근거 요구사항", "목적", "사용자·권�
 SEO_ROW = "검색 · AI 노출"
 SEO_LABELS = (("index", "색인"), ("query", "대표 질의"), ("title", "제목"), ("desc", "설명"), ("h1", "큰 제목"), ("answer", "답 문장 자리"),
               ("schema", "구조화 데이터"), ("note", "그 밖"))          # build_frd.py 와 같은 값
+# 화면마다 돌리는 예외 점검 10항목 — 화면설계서 입력의 edge 칸 → 개요 표 「예외 점검」 (guides/exception-check.md · build_prd.py 와 같은 값)
+EDGE_ROW = "예외 점검"
+EDGE_ITEMS = ("실패", "빈 값", "동시", "시간", "개수", "옛 데이터", "권한", "상태 중복", "좁은 폭", "다른 경로")
+EDGE_OF = {}
 SEO_OF = {}                                                          # {화면ID: 「검색 · AI 노출」 칸의 줄} — --seo 가 이미 있는 화면에 쓴다
 
 
@@ -250,6 +256,8 @@ def screen_md(sid, name, typ, purpose, sections, enter, move, req_text, over=Non
             meta[k] = cell(v)
     L = ["### %s %s" % (sid, name), "", "| 구분 | 내용 |", "|---|---|"]
     L += ["| %s | %s |" % (k, meta[k]) for k in META_ROWS]
+    if meta.get(EDGE_ROW):
+        L.append("| %s | %s |" % (EDGE_ROW, meta[EDGE_ROW]))
     if meta.get(SEO_ROW):
         L.append("| %s | %s |" % (SEO_ROW, meta[SEO_ROW]))
     n = 0
@@ -349,12 +357,29 @@ def seo_lines(seo, items=()):
     return out
 
 
-def put_seo_row(text, lines):
-    """화면 하나의 원고에서 개요 표의 「검색 · AI 노출」 행을 맞춘다 — 있으면 바꾸고 없으면 개요 표 끝에 더한다. → (새 글, 바뀌었는가)"""
-    row = "| %s | %s |" % (SEO_ROW, cell(lines))
+def edge_lines(edge):
+    """화면설계서의 edge 칸 → 개요 표 「예외 점검」 칸에 적을 줄. 칸이 없으면 빈 목록.
+    {"적용": {"실패": "저장 실패 때 입력 유지"}, "확인 필요": {"동시": "Q-003"}, "미해당": "나머지"}"""
+    if not isinstance(edge, dict):
+        return []
+    out = []
+    for label in ("적용", "확인 필요", "미해당"):
+        v = edge.get(label)
+        if isinstance(v, dict):
+            v = " · ".join("%s(%s)" % (k, frd_text(x)) if frd_text(x or "") else k for k, x in v.items())
+        elif isinstance(v, (list, tuple)):
+            v = " · ".join(clean(x) for x in v if clean(x))
+        if v:
+            out.append("%s: %s" % (label, v))
+    return out
+
+
+def put_row(text, name, lines):
+    """화면 하나의 원고에서 개요 표의 한 행(「검색 · AI 노출」 · 「예외 점검」)을 맞춘다 — 있으면 바꾸고 없으면 개요 표 끝에 더한다(「예외 점검」은 「검색 · AI 노출」 행 앞). → (새 글, 바뀌었는가)"""
+    row = "| %s | %s |" % (name, cell(lines))
     L = text.split("\n")
     for i, ln in enumerate(L):
-        if re.match(r"^\|\s*%s\s*\|" % re.escape(SEO_ROW), ln):
+        if re.match(r"^\|\s*%s\s*\|" % re.escape(name), ln):
             if ln == row:
                 return text, False
             L[i] = row
@@ -365,7 +390,12 @@ def put_seo_row(text, lines):
     end = start
     while end + 1 < len(L) and L[end + 1].startswith("|"):
         end += 1
-    L.insert(end + 1, row)
+    at = end + 1
+    if name == EDGE_ROW:                                     # 새 화면과 같은 순서 — 「예외 점검」은 「검색 · AI 노출」 앞
+        seo_at = next((i for i in range(start, end + 1) if re.match(r"^\|\s*%s\s*\|" % re.escape(SEO_ROW), L[i])), None)
+        if seo_at is not None:
+            at = seo_at
+    L.insert(at, row)
     return "\n".join(L), True
 
 
@@ -394,6 +424,8 @@ def convert_frd(scr, by_id, links, name_to_id):
         if one is scr:                                       # 팝업 · 레이어는 본 화면에 속한다 — 검색 · AI 노출 정의는 본 화면에만 있다
             SEO_OF[oid] = seo_lines(scr.get("seo"), scr.get("items") or [])
             over[SEO_ROW] = SEO_OF[oid]
+            EDGE_OF[oid] = edge_lines(scr.get("edge"))
+            over[EDGE_ROW] = EDGE_OF[oid]
         out.append((oid,) + screen_md(oid, name, info.get("type") or one.get("type") or "Page", as_list(one.get("purpose")),
                                       [("화면 구성", frd_rows(items))], enter, move, own, over, made_rows=True))
     return out
@@ -471,6 +503,7 @@ def main():
     ap.add_argument("--channel", help="화면 목록이 없을 때 채널 코드")
     ap.add_argument("--replace", nargs="*", default=[], metavar="화면ID", help="원고에 이미 있어도 다시 쓸 화면")
     ap.add_argument("--seo", action="store_true", help="이미 원고에 있는 화면의 개요 표에 화면설계서의 「검색 · AI 노출」 정의만 더하거나 맞춘다")
+    ap.add_argument("--edge", action="store_true", help="이미 원고에 있는 화면의 개요 표에 화면설계서의 「예외 점검」만 더하거나 맞춘다")
     ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않는다")
     args = ap.parse_args()
 
@@ -544,16 +577,18 @@ def main():
                     % (NOTE, title, " %d" % (idx + 1) if idx is not None else "", cname, ch, ch))
             cur = []
         have = {sid for sid, _ in cur}
-        added, replaced, kept, no_req, seo_put = [], [], [], [], []
+        added, replaced, kept, no_req, seo_put, edge_put = [], [], [], [], [], []
         for _, sid, md, n, has_req in [m for m in made if m[0] == ch]:
             if sid in have and sid not in args.replace:
-                if args.seo and SEO_OF.get(sid):
+                for on, name, src_of, put in ((args.edge, EDGE_ROW, EDGE_OF, edge_put), (args.seo, SEO_ROW, SEO_OF, seo_put)):
+                    if not (on and src_of.get(sid)):
+                        continue
                     for j, (i, t) in enumerate(cur):
                         if i == sid:
-                            t2, changed = put_seo_row(t, SEO_OF[sid])
+                            t2, changed = put_row(t, name, src_of[sid])
                             if changed:
                                 cur[j] = (i, t2)
-                                seo_put.append(sid)
+                                put.append(sid)
                 kept.append(sid)
                 continue
             if not has_req:
@@ -575,12 +610,14 @@ def main():
             print("  더한 화면: " + " · ".join(added))
         if seo_put:
             print("  「검색 · AI 노출」 행을 맞춘 화면 %d개: %s" % (len(seo_put), " · ".join(seo_put)))
+        if edge_put:
+            print("  「예외 점검」 행을 맞춘 화면 %d개: %s" % (len(edge_put), " · ".join(edge_put)))
         if no_req:
             warn("근거 요구사항을 찾지 못한 화면 %d개 — 개요 표에 요구 ID 를 적을 것: %s" % (len(no_req), " · ".join(no_req)))
         if idx is None or not (chans[idx].get("doc")):
             warn('prd.config.json 의 channels 에 추가할 것: {"code": "%s", "name": "%s", "doc": "%s"}' % (ch, cname, doc))
         total_add += len(added) + len(replaced)
-        if not args.dry_run and (added or replaced or seo_put):
+        if not args.dry_run and (added or replaced or seo_put or edge_put):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
     if other_ch:

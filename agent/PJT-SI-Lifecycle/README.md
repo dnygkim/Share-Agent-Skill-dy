@@ -460,6 +460,7 @@ PJT-SI-Lifecycle/
 │   ├── features-list.md         기능 ID ↔ 기능명 · 카테고리 (14분류 91개)
 │   ├── prd-structure.md         PRD 9섹션 + 화면 타입 17종 체크리스트
 │   ├── prd-trace-guide.md       추적형 PRD(B PRD 기본 규격) · 장 구성 · 원고별 표 열 · ID와 연결 · 빌드와 점검
+│   ├── exception-check.md       화면마다 돌리는 예외 점검 10항목 · 바뀐 결정의 옛 표현 찾기
 │   ├── flowchart-rules.md       Mermaid 도형 · 색 클래스(플로우차트 템플릿 기준) · 작성 원칙
 │   ├── frd-writing.md           화면설계서 기본 양식(FRD 시트) · 번호 규칙(N · N-k) · 설명 · 와이어 키트 · 화면 플로우(선택) · 만들기와 확인
 │   ├── sb-writing.md            화면 분리 · Description에 쓰는 것(공통) · 종전 2560 시트 호환
@@ -490,7 +491,7 @@ PJT-SI-Lifecycle/
 │   ├── req_to_prd.py            확정 요구사항(JSON) → PRD 요구사항 원고 · 요구 ID 채움
 │   ├── ia_to_prd.py             확정 IA(+ D-2 채번 결과) → PRD IA 원고 · 본문 화면 목록 · 화면 목록(screen-list.json)
 │   ├── sb_to_prd.py             화면설계서 입력(frd-*.json · 종전 screens.json) → PRD 화면 상세 원고 초안 · --seo = 이미 있는 화면의 「검색 · AI 노출」 행만 갱신
-│   ├── build_prd.py             추적형 PRD 원고(md) → 단일 HTML · 연결 점검(--check · SEO · GEO 적용 기재 점검 포함) · 블록 번호 기입(--assign-ids)
+│   ├── build_prd.py             추적형 PRD 원고(md) → 단일 HTML · 연결 점검(--check · SEO · GEO 적용 기재 · 예외 점검 · 정책과 다른 수치 포함) · 옛 표현 찾기(--find) · 블록 번호 기입(--assign-ids)
 │   ├── build_doc.py             md 원고 → 문서형 HTML (전용 도구가 없는 단계의 HTML 형태 · 장 헤드라인 · 큰 숫자 줄 · Mermaid · 원고 점검 --check)
 │   ├── design_track.py          E 디자인 도구 · skills(스킬 준비 점검 · 최신 판 확인) · kit(taste-skill 키트 복사 · 판 대조) · astryx(작업 화면 컴포넌트 시스템 — setup 작업 폴더 설치 · run 명령 실행 · export 시안 파일로 내보내기 · status 현황) · init(화면 계약) · check(요소 번호 ↔ 시안 추적 · 전 화면 누락 점검 · 화면 목록 대조) · measure(화면 깨짐 측정 — 문서 폭 넘침 · 화면 밖 요소 · 작은 누르는 영역) · export(시안 보드 · trace.json · 발송용 이미지 PNG / JPG / WebP) · ref(레퍼런스 캡처 · 목록 · 등록 취소 · 대조)
 │   ├── chrome_cdp.py            레퍼런스 주소 캡처(Chrome 원격 조종 · 화면을 가리는 층 숨김 · 긴 화면 이어 붙이기 · 모바일 폭) — design_track.py ref add 가 호출 · 모듈 스크립트 화면(taste-skill 키트)의 발송용 이미지 캡처(export --shots)
@@ -633,6 +634,7 @@ PJT-SI-Lifecycle/
 
 | <div align="center"><sub>요약내용</sub><img width="1" height="1"></div> | <sub>업데이트 일자</sub><img width="1" height="1"> | <sub>소유자</sub><img width="45" height="1"> |
 |:---|:---:|:---:|
+| <sub>**예외 점검 · 확인 질문 양식 · 옛 표현 점검 추가** — 화면마다 예외 10항목(실패 · 빈 값 · 동시 · 시간 · 개수 · 옛 데이터 · 권한 · 상태 중복 · 좁은 폭 · 다른 경로)을 적용 / 확인 필요 / 미해당으로 기록(`guides/exception-check.md` · 화면설계서 입력 `edge` 칸 → PRD 「예외 점검」 행 · 해당 항목만 적고 「미해당: 나머지」로 마감) · 확인 질문에 답 전 처리 · 답 기한 칸 추가와 「제안대로, Q-003만 …」 답변 방식 · 결정이 바뀐 뒤 옛 표현이 남은 줄 찾기(`build_prd.py --find "옛말=새말"` · `--also` · `retired_terms`) · 정책과 수치가 다른 곳을 확인 후보로 표시 · 예전 PRD 원고는 고치지 않아도 그대로 빌드</sub> | <sub>2026.12.31</sub> | <sub>김단영</sub> |
 | <sub>**A2UI 입력 폼 템플릿 추가(웹 화면 연동용)** — 단계마다 묻는 질문을 웹 화면의 입력 폼으로 받는 선언형 계약 `templates/a2ui/` 신설(질문 유형 10종 스키마 `question-types.schema.json` · 폼 색인 `catalog.json` · 단계 · 분기별 폼 14종 `forms/` = 준비 Step 0 ~ 0.3 · Step 0.5 · 갈리는 요청의 후보 선택 · A ~ H · 기능 ID / 어드민 분기 · 연동 개발 안내 `README.md`) · 「기본으로」로 정할 수 없는 질문(SEO · GEO 적용 · 화면 대응 방식 · 퍼블리싱 방식 등)은 자동 기입 금지 표기(`allowAutoDefault: false`) · 테스트 계정 비밀번호 같은 민감 입력은 파일 기록 금지 표기(`secret: true`) · 터미널 대화의 질문은 기존 `rules/*.md` 그대로 · 검증 도구 `scripts/validate_a2ui.py`(표준 라이브러리 · 필수 키 · 질문 유형 · 선택지 · 조건부 표시 대상 · 색인 누락 · 불일치 점검) · 문서 반영 = `GUIDE.md`(준비 · 4.1 구조 · 4.3 도구 · 4.5 A2UI 입력 폼 신설) · `README.md`(폴더 구성 · 용어 · 자주 묻는 질문) · `CLAUDE.md` 폴더 표 · `UPDATE-GUIDE.md` 점검 표 · 함께 정리 = 문서에 빠져 있던 도구 · 양식(`tc_from_json.py` · `admin_screen.py` · `wirekit.py` · `templates/html/` · 관리자 화면 스타일 3종 · WBS · 대장 입력 양식)과 H-4 WBS · H-5 통합관리대장 · `python-docx` 표기 보강 · 시험: 폼 14종 · 질문 88개 검증 통과</sub> | <sub>2026.12.24</sub> | <sub>김단영</sub> |
 | <sub>보안 점검 반영 — 어드민 템플릿 주석(`admin-common` · `admin-krds`) · 이력(`HISTORY.md`)의 고객사 영문 표기를 일반 명칭으로 교체</sub> | <sub>2026.12.24</sub> | <sub>김단영</sub> |
 | <sub>**설치 · 업데이트 안내와 문서 최신화 · 고객사 표기 정리** — 설치 안내(`ONBOARDING.md`)를 지금 설치 방식으로 새로 작성(공유 리포 받기 → `share/update.sh` → 패키지 · 환경 점검 → 하네스 폴더에서 시작 → 첫 요청 · 선택 도구 · 문제 해결) · 업데이트 안내(`UPDATE-GUIDE.md`)를 자동 · 수동 업데이트 · 업데이트 뒤 점검 · 예전 방식 설치 PC 정리로 교체 · 사내 서버 · 접속 설정 안내 삭제(작성 규칙 = `guides/` 한 곳 · `fetch_guide.py`는 `guides/`만 읽는 도구로 단순화 · 출력은 규칙 파일 머리 줄 외 동일 · 이전 판 인자는 호환용으로 유지) · `SKILL.md` · `CLAUDE.md` · `README.md` · `GUIDE.md` · `HISTORY.md` · `guides/` 안내 문구를 지금 구성 기준으로 정리(사본 9종 표기 · 없는 규칙 문서 참조 정리 · 어드민 작성자 기본값 표기) · 고객사 표기 삭제(어드민 견본 화면 코드를 중립 코드 `DEMO`로 · 파일 9개 이름 변경 · 견본 글자 · 주소 정리 · 어드민 SB 결과물은 바꾼 글자 외 동일) · 기준 PRD 샘플 페이지의 주소 표기를 일반 표기로</sub> | <sub>2026.12.17</sub> | <sub>김단영</sub> |

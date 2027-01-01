@@ -8,7 +8,7 @@
 | <sub>슬랙 알림</sub> | <sub>매일 09:10</sub> | <sub>전일 업데이트 내역을 슬랙 릴리즈노트 채널에 한 건으로 묶어 게시 — 업데이트 없는 날은 생략 · 같은 채널에서 봇 멘션으로 문의 · 기능 추가 검토 요청</sub> |
 | <sub>내 PC 업데이트</sub> | <sub>매주 월 09:00</sub> | <sub>이 리포를 받아 내 Claude Code에 반영 — 아래 「처음 설치」 3)을 등록한 PC만</sub> |
 
-**현재 반영본** — 원본 `6e1752b`(2027.01.01 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 143건(최신 2026.12.29)
+**현재 반영본** — 원본 `43e3d5a`(2027.01.02 커밋) · 하네스 5종 · 스킬 25종 · 릴리즈노트 144건(최신 2026.12.31)
 <!-- SYNC-STATUS:END -->
 
 김단영(dykim)의 Claude Code **스킬**과 **에이전트 하네스**를 받아 쓰는 공유용 리포. 원본 리포 `dykim-claude-agents-skills`의 공유 대상 항목을 담고 매주 원본 최신본으로 갱신
@@ -179,7 +179,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 <!-- RELEASE-NOTES:START — share/build-release-notes.sh 가 미러할 때마다 다시 만든다. 이 사이는 직접 고치지 않는다 -->
 ## 릴리즈노트
 
-원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 143건 · 최신 2026.12.29). 상세는 항목 이름을 눌러 해당 README 에서 확인
+원본 각 폴더 README 의 릴리즈노트를 일자별로 모은 기록 (총 144건 · 최신 2026.12.31). 상세는 항목 이름을 눌러 해당 README 에서 확인
 
 ### 공통 반영 사항
 
@@ -202,6 +202,7 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 
 | <sub>일자</sub> | <sub>공통</sub> | <sub>하네스</sub> | <sub>스킬</sub> |
 |:---:|:---|:---|:---|
+| <sub>2026.12.31</sub> |  | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> |  |
 | <sub>2026.12.29</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.28</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
 | <sub>2026.12.27</sub> |  |  | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> |
@@ -265,10 +266,11 @@ QA        qa-master (TC 엑셀 설계) → agent/test-runner (브라우저 수�
 ### 상세 내역 (월별)
 
 <details open>
-<summary><b>2026.12</b> · 60건</summary>
+<summary><b>2026.12</b> · 61건</summary>
 
 | <sub>일자</sub> | <sub>구분</sub> | <sub>항목</sub> | <div align="center"><sub>내용</sub></div> | <sub>소유자</sub> |
 |:---:|:---:|:---:|:---|:---:|
+| <sub>2026.12.31</sub> | <sub>하네스</sub> | <sub>[PJT-SI-Lifecycle](agent/PJT-SI-Lifecycle/README.md)</sub> | <sub>**예외 점검 · 확인 질문 양식 · 옛 표현 점검 추가** — 화면마다 예외 10항목(실패 · 빈 값 · 동시 · 시간 · 개수 · 옛 데이터 · 권한 · 상태 중복 · 좁은 폭 · 다른 경로)을 적용 / 확인 필요 / 미해당으로 기록(`guides/exception-check.md` · 화면설계서 입력 `edge` 칸 → PRD 「예외 점검」 행 · 해당 항목만 적고 「미해당: 나머지」로 마감) · 확인 질문에 답 전 처리 · 답 기한 칸 추가와 「제안대로, Q-003만 …」 답변 방식 · 결정이 바뀐 뒤 옛 표현이 남은 줄 찾기(`build_prd.py --find "옛말=새말"` · `--also` · `retired_terms`) · 정책과 수치가 다른 곳을 확인 후보로 표시 · 예전 PRD 원고는 고치지 않아도 그대로 빌드</sub> | <sub>김단영</sub> |
 | <sub>2026.12.29</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 1건(c5bf3c9까지): STACK.md의 오래된 기술 스택 개수 표기 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.28</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 1건(336a501까지): 변호사·미용실 등 지역 업종 요청의 데이터 매칭 수정</sub> | <sub>김단영</sub> |
 | <sub>2026.12.27</sub> | <sub>스킬</sub> | <sub>[ui-ux-pro-max-skill](skills/ui-ux-pro-max-skill/README.md)</sub> | <sub>원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(6232af2까지): 매니페스트에 전체 스택 23종과 지원 플랫폼 표기 수정 · ui-styling 추적 중이던 커버리지 DB 제거와 테스트 산출물 무시 설정 정리</sub> | <sub>김단영</sub> |

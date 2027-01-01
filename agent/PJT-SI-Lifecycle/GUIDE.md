@@ -1,6 +1,6 @@
 # PJT-SI-Lifecycle 사용 가이드
 
-> 작업 단계 · 구성 · 사용 방법을 한 문서로 정리한 안내서 (2026-12-24 기준 · A ~ H 단계 구성)
+> 작업 단계 · 구성 · 사용 방법을 한 문서로 정리한 안내서 (2026-12-31 기준 · A ~ H 단계 구성)
 > 규칙의 정본은 `rules/` 문서 · 이 문서는 처음 쓰는 사람을 위한 길잡이 · 설치 = [`ONBOARDING.md`](ONBOARDING.md) · 업데이트 = [`UPDATE-GUIDE.md`](UPDATE-GUIDE.md)
 
 ## 1. 한눈에 보기
@@ -163,6 +163,9 @@ flowchart LR
 ```
 
 - PRD는 계속 갱신되는 문서 — D-1 · D-2 · D-3이 끝날 때마다 연결 스크립트로 다시 반영
+- 확인 질문은 「확인할 내용 · 제안 · 답 전 처리 · 답 기한」 표로 제시 — 답은 「제안대로」 또는 「제안대로, Q-003만 …」 · 번호는 단계가 바뀌어도 이어서 사용
+- D-3에서 화면마다 예외 점검 10항목 확인(`guides/exception-check.md`) — 해당 항목만 적고 답을 모르는 항목은 확인 질문으로 등록
+- 확정 뒤 정책 · 문구 · 이름이 바뀌면 옛 표현이 남은 줄을 찾아 함께 수정
 - D-3이 끝나면 요약 보고 뒤 이어서 할 것 확인: E 디자인 / G-1 검수 먼저 / 여기서 중단
 - SEO · GEO 적용 대상이면: PRD 명시(본문 머리 줄 · 성공 기준 · 프로젝트 스펙 9절 · 정책 `POL-SEO`) → D-1 IA 비고의 색인 표기 → D-3 화면별 「검색 · AI 노출」 정의 → 설계 점검 `seo_geo.py plan` · 값이 미정이면 D 진입 때 먼저 질문(2.4)
 
@@ -289,7 +292,7 @@ output/{slug}/
 | `scripts/init_project.py` | 작업 폴더(A ~ H 단계 폴더)와 진행 기록 생성 · SEO · GEO 적용 값 기입(`--seo`) |
 | `scripts/project_folders.py` | 프로젝트 폴더 구조 생성(준비 Step 0.5) — 구조 보기 `list` · `show` · 로컬 PC `create` · Git 저장소(GitLab) `git`(커밋까지 · 올리기는 확인 뒤 `--push`) |
 | `scripts/issue_board.py` | GitLab 이슈 보드 단계 생성(준비 Step 0.5 · 위치가 GitLab일 때) — 단계 보기 `show` · 고쳐 쓸 사본 `init` · GitLab 맞추기 `gitlab`(미리보기 · 적용은 확인 뒤 `--apply`) · 점검 `selftest` |
-| `scripts/build_prd.py` | PRD 원고(md) → 단일 HTML · 연결 점검 · 화면 대응 방식과 SEO · GEO 적용 기재 점검 |
+| `scripts/build_prd.py` | PRD 원고(md) → 단일 HTML · 연결 점검 · 화면 대응 방식과 SEO · GEO 적용 기재 점검 · 화면별 예외 점검의 빈 곳 · 정책과 수치가 다른 곳 · 옛 표현 찾기(`--find "옛말=새말"`) |
 | `scripts/req_to_prd.py` · `ia_to_prd.py` · `sb_to_prd.py` | 요구사항 · IA · 화면설계서를 PRD 원고에 반영 |
 | `scripts/build_frd.py` · `frd_to_figma.py` | 화면설계서(FRD 시트) HTML · Figma |
 | `scripts/flow_to_figma.py` | 플로우차트 Figma |

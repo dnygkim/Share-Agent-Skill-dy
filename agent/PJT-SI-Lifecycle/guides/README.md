@@ -18,9 +18,10 @@
 | <sub>`sb-writing.md`</sub> | <sub>화면 분리 원칙 · Description에 쓰는 것과 쓰지 않는 것(공통) · 종전 2560 시트의 HTML-to-Figma 호환</sub> | <sub>`SKILL.md` §4 Step 2~3</sub> |
 | <sub>`frd-writing.md`</sub> | <sub>화면설계서 기본 양식(FRD 시트 · ETRIBE 화면설계 가이드) · 시트 구성 · 번호 규칙(N · N-k) · 설명 · 와이어 키트 · 화면 플로우(선택 사항) · 입력 파일 · 만들기와 확인</sub> | <sub>`SKILL.md` §4 Step 3~6 · 착수 D-3 화면설계</sub> |
 | <sub>`prd-trace-guide.md`</sub> | <sub>추적형 PRD(착수 B PRD 단계의 기본 규격) · 장 구성 · 원고별 표 열 · ID와 연결 · 미결 / 내부 정의 / 가정 블록 · 빌드와 점검</sub> | <sub>`rules/project-kickoff.md` B · 뒤 단계의 PRD 반영</sub> |
+| <sub>`exception-check.md`</sub> | <sub>화면마다 돌리는 예외 점검 10항목 · 적는 법(적용 / 확인 필요 / 미해당) · 바뀐 결정의 옛 표현 찾기(`--find` · `retired_terms`) · 같은 규칙을 여러 곳에 적은 때</sub> | <sub>착수 C · D-3 · G-1</sub> |
 | <sub>`design-draft.md`</sub> | <sub>디자인 시안 쓰는 법(E 디자인) · 시안 파일 구성 · 화면 계약을 옮기는 표시(`data-screen` · `data-sb` · `data-link`) · 상태 시안 · 화면설계서에서 지키는 것과 시안이 정하는 것 · 토큰 · 한글 서비스 보정 · 하한 · 스킬 사이 지적의 판정</sub> | <sub>`rules/design-track.md` E-2 · E-3</sub> |
 
-- `prd-trace-guide.md`(2026.11.30) · `frd-writing.md`(2026.12.01) · `design-draft.md`(2026.12.03) = 이 리포에서 만든 규칙 · `fetch_guide.py` 묶음 밖이라 해당 단계 규칙 문서가 직접 지정
+- `prd-trace-guide.md`(2026.11.30) · `frd-writing.md`(2026.12.01) · `design-draft.md`(2026.12.03) · `exception-check.md`(2026.12.31) = 이 리포에서 만든 규칙 · `fetch_guide.py` 묶음 밖이라 해당 단계 규칙 문서가 직접 지정
 
 ### 여기 없는 것 (이미 리포에 구현)
 

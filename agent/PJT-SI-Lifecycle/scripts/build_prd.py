@@ -26,6 +26,7 @@
 
 표준 라이브러리만 사용 · Python 3.9 호환.
 """
+import glob
 import argparse
 import fnmatch
 import html as htmllib
@@ -90,6 +91,7 @@ COLLECT_COLS = {
     "N": ["#", "채널", "화면ID", "소절", "정할 내용", "{PL}"],
     "A": ["#", "가정", "위치", "확인"],
 }
+ASK_COLS = ["답 전 처리", "답 기한"]                          # 블록의 「답 전」 · 「기한」이 모이는 칸 (guides/prd-trace-guide.md §6.1)
 REQ_HEAD = ["NO", "ID", "채널", "대분류", "요구사항", "상세 내용", "수용 여부", "확인 주체", "협의 상태"]
 
 
@@ -289,6 +291,7 @@ class Build:
         self.req_total = self.req_ok = 0
         self.req_ids = []
         self.req_rejected = set()
+        self.ask_used = set()      # 「답 전」 · 「기한」을 적은 블록 종류 (Q · N)
         self.pl = cfg.get("proposal_label") or "제안"
         self.ql = cfg.get("customer_label") or "고객 확인"
         pats = cfg.get("screen_id_patterns") or DEFAULT_SCREEN_PATTERNS
@@ -497,11 +500,13 @@ class Renderer:
             return None
         k, explicit, rest = parsed
         pl = self.b.pl
-        labels = {"Q": ["제안", pl, "근거"], "N": ["제안", pl], "A": ["확인"], "X": []}[k]
+        labels = {"Q": ["제안", pl, "답 전", "기한", "근거"], "N": ["제안", pl, "답 전", "기한"], "A": ["확인"], "X": []}[k]
         main, fields = split_fields(rest, labels) if labels else (rest, [])
         got = {}
         for lbl, val in fields:
             got[pl if lbl in ("제안", pl) else lbl] = val
+        if got.get("답 전") or got.get("기한"):
+            self.b.ask_used.add(k)
         n, sid = self.scope_n(), self.scr["id"]
         key = (n, k)
         self.scr["blk"][key] = self.scr["blk"].get(key, 0) + 1
@@ -516,7 +521,7 @@ class Renderer:
         head = {"Q": '<b class="k kq">미결(%s):</b>' % esc(self.b.ql), "N": '<b class="k">내부 정의 필요:</b>',
                 "A": '<b class="k">⚠️ 가정:</b>', "X": '<b class="k">메모:</b>'}[k]
         p = head + " " + inline(main)
-        for lbl in ([pl, "근거"] if k == "Q" else [pl] if k == "N" else ["확인"] if k == "A" else []):
+        for lbl in ([pl, "답 전", "기한", "근거"] if k == "Q" else [pl, "답 전", "기한"] if k == "N" else ["확인"] if k == "A" else []):
             if lbl in got:
                 p += ' / <b class="k k2">%s:</b> %s' % (esc(lbl), inline(got[lbl]))
         h = ['<blockquote id="%s" data-t="blk" data-k="%s"%s class="blk"><p>%s</p>%s</blockquote>'
@@ -528,10 +533,12 @@ class Renderer:
             sub_t = ("%s. %s" % (self.sub["n"], self.sub["title"])) if self.sub else "-"
             if k == "Q":
                 f = [("채널", esc(chl)), ("화면ID", esc(sid)), ("소절", esc(sub_t)), ("확인할 내용", inline(main)),
-                     (pl, inline(got.get(pl, "-"))), ("근거", inline(got.get("근거", "-")))]
+                     (pl, inline(got.get(pl, "-"))), ("답 전 처리", inline(got.get("답 전", "-"))),
+                     ("답 기한", inline(got.get("기한", "-"))), ("근거", inline(got.get("근거", "-")))]
             elif k == "N":
                 f = [("채널", esc(chl)), ("화면ID", esc(sid)), ("소절", esc(sub_t)), ("정할 내용", inline(main)),
-                     (pl, inline(got.get(pl, "-")))]
+                     (pl, inline(got.get(pl, "-"))), ("답 전 처리", inline(got.get("답 전", "-"))),
+                     ("답 기한", inline(got.get("기한", "-")))]
             else:
                 where = " ".join(x for x in (self.tab, sid, sub_t if sub_t != "-" else "개요") if x)
                 f = [("가정", inline(main)), ("위치", esc(where)), ("확인", inline(got.get("확인", "미확인")))]
@@ -546,6 +553,9 @@ class Renderer:
         self.pending = None
         header = [c.strip() for c in blk["header"]]
         cols = ["#"] + header[1:]
+        gone = [c for c in ASK_COLS if c not in cols]
+        if k in self.b.ask_used and gone:
+            self.b.warn("%s %d줄: 블록에 적은 「답 전」 · 「기한」이 이 모음 표에 미표시 — 머리글에 추가할 칸: %s" % (self.fname, blk["line"], " · ".join(gone)))
         recs = []
         for r in blk["rows"]:
             r = list(r) + [""] * (len(header) - len(r))
@@ -691,7 +701,10 @@ class Renderer:
                     if k not in COLLECT_COLS:
                         b.err("%s %d줄: collect 종류는 Q · N · A — %s" % (self.fname, blk["line"], k))
                     else:
-                        cols = [c for c in parts[1:] if c] or COLLECT_COLS[k]
+                        cols = [c for c in parts[1:] if c]
+                        if not cols:                                     # 「답 전」 · 「기한」을 쓴 원고에만 두 칸을 더한다 — 안 쓴 원고의 표는 그대로
+                            i = COLLECT_COLS[k].index("{PL}") + 1 if k in b.ask_used else 0
+                            cols = COLLECT_COLS[k][:i] + ASK_COLS + COLLECT_COLS[k][i:] if i else COLLECT_COLS[k]
                         self.pending = (k, [b.pl if c == "{PL}" else c for c in cols])
             elif t == "table":
                 self.out.append(self.table_block(blk))
@@ -1033,6 +1046,132 @@ def seo_scope_warns(spec, prd, policy, screen_texts):
     return warns
 
 
+# 화면마다 돌리는 예외 점검 10항목 (guides/exception-check.md · sb_to_prd.py · build_frd.py 와 같은 값)
+EDGE_ROW = "예외 점검"
+EDGE_ITEMS = ("실패", "빈 값", "동시", "시간", "개수", "옛 데이터", "권한", "상태 중복", "좁은 폭", "다른 경로")
+
+
+def strip_notes(text):
+    """작성 안내 주석을 뺀다 — 줄 번호는 유지."""
+    return re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), (text or "").replace("\r\n", "\n"), flags=re.S)
+
+
+def edge_status(screen_texts):
+    """화면 상세의 개요 표 「예외 점검」 행을 읽는다
+    → (대상 화면 수, 행이 없는 화면, [(화면, 빠진 항목)], 번호 없는 「확인 필요」 화면, [(화면, [문제])])
+    문제 = 없는 판정 · 항목 이름(오타) · 두 번 판정한 항목 · 양식 자리 표시가 남은 칸 — 손으로 고친 행도 build_frd.py --check 와 같은 기준.
+    팝업 · 레이어 · 바텀시트는 본 화면에서 함께 보므로 세지 않는다."""
+    total, missing, partial, unnumbered, odd = 0, [], [], [], []
+    for text in screen_texts:
+        for part in re.split(r"(?m)^### ", strip_notes(text))[1:]:
+            sid = (part.split(None, 1) or [""])[0]
+            typ = re.search(r"(?m)^\|\s*화면 유형\s*\|([^|\n]*)\|", part)
+            if typ and re.search(r"popup|layer|sheet|팝업|레이어|바텀", typ.group(1), re.I):
+                continue
+            total += 1
+            m = re.search(r"(?m)^\|\s*%s\s*\|(.*)\|\s*$" % EDGE_ROW, part)
+            val = m.group(1).strip() if m else ""
+            if val in ("", "-", "미정") or (val.startswith("(") and val.endswith(")")):     # 괄호로 감싼 것은 양식의 자리 표시
+                missing.append(sid)
+                continue
+            named, rest, seen, dup, bad, bad_label = set(), False, [], [], [], []
+            for seg in re.split(r"<br\s*/?>", val):
+                label, _, body = seg.partition(":")
+                if label.strip() not in ("적용", "확인 필요", "미해당"):
+                    bad_label.append(label.strip()[:12])
+                flat = body
+                while re.search(r"\([^()]*\)", flat):                     # 괄호 안 설명은 빼고 항목 이름만 본다
+                    flat = re.sub(r"\([^()]*\)", "", flat)
+                names = [x.strip() for x in flat.split("·") if x.strip() not in ("", "-")]
+                for x in names:
+                    if x == "나머지":
+                        continue
+                    if x not in EDGE_ITEMS:
+                        bad.append(x)
+                    elif x in seen:
+                        dup.append(x)
+                    seen.append(x)
+                named |= set(names)
+                if label.strip() == "미해당" and "나머지" in names:
+                    rest = True
+                if label.strip() == "확인 필요" and body.strip(" -"):
+                    if len(re.findall(r"\b[QNA]-\d{3}\b", body)) < len(set(names) & set(EDGE_ITEMS)):
+                        unnumbered.append(sid)
+            probs = []
+            if bad_label:
+                probs.append("판정 이름 「%s」(적용 · 확인 필요 · 미해당 중 하나)" % " · ".join(bad_label))
+            if bad:
+                probs.append("없는 항목 이름 「%s」" % " · ".join(bad))
+            if dup:
+                probs.append("두 번 판정한 항목 「%s」" % " · ".join(dict.fromkeys(dup)))
+            if re.search(r"규칙 한 줄 또는 정책 ID|\(\((?![^()]*\b[A-Z]{1,4}-[A-Z0-9-]*\d)[^()]*\)\)", val):   # 화면설계서 입력 양식의 자리 표시가 그대로 옮겨 온 칸
+                probs.append("양식 자리 표시가 남은 칸")
+            if probs:
+                odd.append((sid, probs))
+            left = [] if rest else [x for x in EDGE_ITEMS if x not in named]
+            if left:
+                partial.append((sid, left))
+    return total, missing, partial, unnumbered, odd
+
+
+def retired_hits(terms, docs, also=()):
+    """바뀐 결정의 옛 표현이 남은 줄을 찾는다. terms = [{"old","new","except":[…]}] · docs = [(종류, 파일명, 글)]
+    → [(옛말, 새말, [(파일, 줄, 글)])] — 개정 이력은 옛 표현이 남는 것이 맞으므로 보지 않는다.
+    새말 안에 옛말이 들어 있으면(휴대폰 → 휴대폰번호) 새말 자리는 세지 않는다. except 의 글이 그 줄이나 그 화면 제목에 있으면 넘어간다."""
+    out = []
+    for t in terms:
+        old, newer = str(t.get("old") or ""), str(t.get("new") or "")
+        if not old:
+            continue
+        skip, hits = [str(x) for x in t.get("except") or [] if x], []
+        for kind, fname, text in list(docs) + [("also", f, x) for f, x in also]:
+            if kind == "history":
+                continue
+            scr = ""
+            for ln, line in enumerate(strip_notes(text).split("\n"), 1):
+                if line.startswith("### "):
+                    scr = line
+                bare = line.replace(newer, "\0") if newer and old in newer else line
+                if old in bare and not any(x in line or x in scr for x in skip):
+                    hits.append((fname, ln, line.strip()))
+        out.append((old, newer, hits))
+    return out
+
+
+VAL_RE = re.compile(r"(?<![\d.\-])(\d[\d,]*(?:\.\d+)?)\s*(개월|시간|영업일|MB|GB|kg|분|초|일|년|자|건|개|회|종|명|원|%)(?![A-Za-z])")
+
+
+def value_gaps(docs):
+    """정책 · 공통 기능 ID 를 적은 줄의 수치가 그 정책 문장의 수치와 다른 곳 — 같은 단위가 양쪽에 있을 때만. 확인 후보일 뿐 오류는 아니다."""
+    def vals(x):
+        out = {}
+        for n, u in VAL_RE.findall(re.sub(r"\b[A-Z][A-Z0-9-]*-\d+\b", " ", x)):
+            out.setdefault(u, set()).add(n.replace(",", ""))
+        return out
+    id_rx = re.compile(r"(?<![A-Za-z0-9-])(?:%s|%s)(?![A-Za-z0-9])" % (POL_PATTERN, CF_PATTERN))
+    rules = {}
+    for kind, _f, text in docs:
+        if kind == "policy":
+            for line in strip_notes(text).split("\n"):
+                m = re.match(r"^\|\s*(%s|%s)\s*\|" % (POL_PATTERN, CF_PATTERN), line)
+                if m:
+                    rules[m.group(1)] = vals(line)
+    out = []
+    for kind, fname, text in docs:
+        if kind in ("policy", "history", "requirements"):
+            continue
+        for ln, line in enumerate(strip_notes(text).split("\n"), 1):
+            for seg in re.split(r"<br\s*/?>|(?<!\\)\|", line):
+                ids = [i for i in dict.fromkeys(id_rx.findall(seg)) if i in rules]
+                if len(ids) != 1:                                        # 정책 둘을 함께 적은 줄은 어느 쪽 수치인지 알 수 없다
+                    continue
+                for u, ns in vals(seg).items():
+                    ref = rules[ids[0]].get(u)
+                    if ref and not ns <= ref:
+                        out.append((fname, ln, ids[0], "%s%s" % ("·".join(sorted(ns - ref)), u), "%s%s" % ("·".join(sorted(ref)), u)))
+    return out
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -1046,6 +1185,8 @@ def main():
     ap.add_argument("--check", action="store_true", help="HTML 을 만들지 않고 점검만")
     ap.add_argument("--strict", action="store_true", help="없는 ID 표기가 있으면 실패로 처리")
     ap.add_argument("--assign-ids", action="store_true", help="번호 없는 미결 · 내부 정의 · 가정 블록에 번호를 원고에 적어 넣음")
+    ap.add_argument("--find", action="append", default=[], metavar="옛말=새말", help="바뀐 결정의 옛 표현이 남은 줄 찾기 (여러 번 가능). 늘 볼 것은 prd.config.json 의 retired_terms 에 등록")
+    ap.add_argument("--also", nargs="*", default=[], metavar="파일", help="옛 표현을 함께 찾을 PRD 밖의 글자 파일 — frd-*.json · 플로우차트 md 등 (와일드카드 가능)")
     args = ap.parse_args()
 
     src = Path(args.src)
@@ -1147,6 +1288,42 @@ def main():
     print("  요구사항 연결이 없는 화면 %d건%s"
           % (len(scr_noreq), (": " + ", ".join(scr_noreq[:20]) + (" …" if len(scr_noreq) > 20 else "")) if scr_noreq else ""))
     print("  정책 · 공통 기능 연결이 없는 기능 행 %d / %d" % (rows_nopol, rows_total))
+    e_total, e_missing, e_partial, e_unnum, e_odd = edge_status([t for _, t in ch_texts if t])
+    if e_total:
+        print("  예외 점검을 적은 화면 %d / %d%s" % (e_total - len(e_missing), e_total,
+              (" — 빈 화면: " + ", ".join(e_missing[:20]) + (" …" if len(e_missing) > 20 else "")) if e_missing else ""))
+    for sid, left in e_partial:
+        build.warn("%s 예외 점검에 판정이 없는 항목: %s — 적용 · 확인 필요 · 미해당 가운데 하나 기재(나머지가 모두 미해당이면 「미해당: 나머지」)" % (sid, " · ".join(left)))
+    if e_unnum:
+        build.warn("예외 점검 「확인 필요」에 미결 번호(Q · N · A)가 빠진 화면 %d개: %s" % (len(e_unnum), ", ".join(e_unnum[:20])))
+    for sid, probs in e_odd:
+        build.warn("%s 예외 점검 행 — %s · 항목 이름과 적는 법은 guides/exception-check.md" % (sid, " · ".join(probs)))
+    gaps = value_gaps(docs_for_check)
+    if gaps:
+        print("  정책과 수치가 다른 곳(확인 후보) %d건" % len(gaps))
+        for fname, ln, pid, a, b in gaps[:20]:
+            print("    %s %d줄: %s — 이 줄 %s / 정책 %s" % (fname, ln, pid, a, b))
+        if len(gaps) > 20:
+            print("    … 외 %d건" % (len(gaps) - 20))
+    terms = [t for t in cfg.get("retired_terms") or [] if isinstance(t, dict)]
+    for x in args.find:
+        old, _, newer = x.partition("=")
+        terms.append({"old": old.strip(), "new": newer.strip()})
+    if args.also and not terms:
+        build.warn("--also 는 옛 표현과 함께 쓴다 — --find \"옛말=새말\" 또는 prd.config.json 의 retired_terms 필요")
+    also = []
+    for pat in args.also:
+        found = sorted(glob.glob(pat)) or ([pat] if Path(pat).is_file() else [])
+        if not found:
+            build.warn("--also 파일 부재: %s" % pat)
+        also += [(Path(f).name, Path(f).read_text(encoding="utf-8-sig")) for f in found]
+    for old, newer, hits in retired_hits(terms, docs_for_check, also):
+        if not hits:
+            print("  옛 표현 「%s」%s 0건" % (old, " → 「%s」" % newer if newer else ""))
+            continue
+        build.warn("옛 표현 「%s」%s %d건" % (old, " → 「%s」" % newer if newer else "", len(hits)) +
+                   "".join("\n    %s %d줄: %s" % (f, ln, t if len(t) <= 110 else t[:110] + "…") for f, ln, t in hits[:20]) +
+                   ("\n    … 외 %d건" % (len(hits) - 20) if len(hits) > 20 else ""))
     m = re.search(r"(?m)^\|\s*화면 대응 방식\s*\|([^|\r\n]*)\|", re.sub(r"<!--.*?-->", "", texts.get("spec") or "", flags=re.S))
     if not (m and re.search(r"반응형|적응형", m.group(1)) and "/ 적응형" not in m.group(1)):
         build.warns.append("프로젝트 스펙에 「화면 대응 방식」(반응형 / 적응형 가운데 하나)이 없음 — D-3 화면설계 · E 디자인 · F 퍼블리싱이 이 값을 쓴다")

@@ -49,6 +49,8 @@ FONT_LINKS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncac
               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Poppins:wght@700&display=swap">')
 VARIANT_CHANNEL = {"pc": "PC WEB", "mobile": "MO WEB"}
 REQ_LABELS = (("purpose", "목적"), ("actor", "권한"), ("entry", "진입"), ("move", "이동"), ("data", "데이터"))
+# 화면의 예외 점검 10항목(edge) — guides/exception-check.md · build_prd.py · sb_to_prd.py 와 같은 값
+EDGE_ITEMS = ("실패", "빈 값", "동시", "시간", "개수", "옛 데이터", "권한", "상태 중복", "좁은 폭", "다른 경로")
 # 화면의 「검색 · AI 노출」 정의(seo) — SEO · GEO 적용 대상 프로젝트의 화면만 쓴다 (rules/seo-geo.md §3.3 · 점검 scripts/seo_geo.py plan)
 SEO_LABELS = (("index", "색인"), ("query", "대표 질의"), ("title", "제목"), ("desc", "설명"), ("h1", "큰 제목"), ("answer", "답 문장 자리"),
               ("schema", "구조화 데이터"), ("note", "그 밖"))
@@ -399,6 +401,21 @@ def check(s):
                 warn.append("항목정의 %s 의 줄 「%s」 — 행 안에서 번호를 다시 매기지 않음(하위 번호 항목으로 빼거나 굵은 소제목 · 가. 나.)" % (it.get("no"), str(ln).strip()[:18]))
     for m in re.findall(r"#[0-9a-fA-F]{6}\b|\b\d+px\b", "\n".join("\n".join(it.get("lines", [])) for it in s["items"])):
         warn.append("설명에 색상값 · 픽셀 크기(%s) — 디자인 단계에서 정할 값" % m)
+    edge = s.get("edge")
+    if edge is not None:                                     # 예외 점검의 꼴 — 화면마다 채웠는지는 PRD 로 옮긴 뒤 build_prd.py 가 본다
+        if not isinstance(edge, dict) or set(edge) - {"적용", "확인 필요", "미해당"}:
+            warn.append("edge — 「적용」 · 「확인 필요」 · 「미해당」 세 칸의 묶음 형태 필요")
+        else:
+            names = [x for v in edge.values() for x in (v if isinstance(v, (dict, list, tuple)) else [p.strip() for p in str(v or "").split("·")]) if x]
+            bad = [x for x in names if x not in EDGE_ITEMS and x != "나머지"]
+            if bad:
+                warn.append("edge 의 항목 「%s」 — 쓰는 항목은 %s" % (" · ".join(bad), " · ".join(EDGE_ITEMS)))
+            if "나머지" not in names and set(EDGE_ITEMS) - set(names):
+                warn.append("edge 에 판정이 없는 항목: %s" % " · ".join(x for x in EDGE_ITEMS if x not in names))
+            held = [k for v in edge.values() if isinstance(v, dict) for k, x in v.items()
+                    if re.fullmatch(r"\s*\(.*\)\s*", str(x or ""), re.S) and not re.search(r"\b[A-Z]{1,4}-[A-Z0-9-]*\d", str(x))]
+            if held:                                             # 양식의 「(규칙 한 줄 또는 정책 ID)」 같은 자리 표시가 그대로 남은 칸
+                warn.append("edge 의 「%s」 설명 — 양식 자리 표시 그대로(규칙 한 줄 · 정책 ID · 미결 번호로 교체)" % " · ".join(held))
     seo = s.get("seo")
     if seo is not None:                                      # 「검색 · AI 노출」 정의의 꼴 — 채웠는지는 scripts/seo_geo.py plan 이 본다
         if not isinstance(seo, dict):
