@@ -4,6 +4,7 @@
 
 | 요약내용 | 업데이트 일자 | 소유자 |
 |---|---|---|
+| 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 6건(06e6878까지): 디자인 시스템 토큰 참조가 긴 값 안에서도 해석되도록 수정 · 슬라이드 JSON 입력 오류 보고 및 아이콘 배치 개수 검증 개선 · shadcn 설정 필드 형식 오류 허용 및 CIP 산출물 목록 중복 정리 | 2027-01-02 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 1건(c5bf3c9까지): STACK.md의 오래된 기술 스택 개수 표기 수정 | 2026-12-29 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 1건(336a501까지): 변호사·미용실 등 지역 업종 요청의 데이터 매칭 수정 | 2026-12-28 | 김단영 |
 | 원본 깃허브 업데이트 반영 — v2.15.0 · 커밋 2건(6232af2까지): 매니페스트에 전체 스택 23종과 지원 플랫폼 표기 수정 · ui-styling 추적 중이던 커버리지 DB 제거와 테스트 산출물 무시 설정 정리 | 2026-12-27 | 김단영 |
@@ -66,9 +67,9 @@
   <a href="README.zh.md">🇨🇳 简体中文</a>
 </p>
 
-> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`c5bf3c9`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6)(2026-12-29) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
+> **참고:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 원본 리포(MIT 라이선스) 백업 · 기준 **v2.15.0 이후 최신** · 커밋 [`06e6878`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/06e6878af77ac4043691a4eefed5063b56679892)(2027-01-02) · 매일 23:30 원본 깃허브 확인 후 바뀐 파일 1:1 반영 · 이 README = 원본 영문 README([README.en.md](README.en.md))의 한국어 번역, 원본 반영 때 함께 갱신 · 원본이 제공하는 다른 언어판(README.ko.md 등)은 그대로 보관
 
-<!-- upstream-sha: c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6 -->
+<!-- upstream-sha: 06e6878af77ac4043691a4eefed5063b56679892 -->
 <!-- ko-body:start — 이 줄 아래 = 영문 README 번역 본문 (공유 리포 share/uiux-upstream-sync.sh 가 갱신) -->
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"><img src="https://img.shields.io/github/v/release/nextlevelbuilder/ui-ux-pro-max-skill?style=for-the-badge&color=blue" alt="GitHub 릴리스"></a>
